@@ -13,9 +13,83 @@
 [![MCP](https://img.shields.io/badge/MCP-Canvas%20Bridge-10B981?style=flat-square)](scripts/canvas-mcp.mjs)
 [![License: MIT](https://img.shields.io/badge/License-MIT-F59E0B?style=flat-square)](LICENSE)
 
-[核心能力](#-核心能力) · [系统架构](#-系统架构) · [快速开始](#-快速开始) · [MCP 接入](#-agent-与-mcp-生态) · [目录结构](#-目录结构) · [开源致谢与声明](#-第三方开源项目致谢与声明)
+[赞助商](#赞助商) · [效果展示](#效果展示) · [核心能力](#核心能力) · [系统架构](#系统架构) · [快速开始](#快速开始) · [目录结构](#目录结构) · [开源致谢与声明](#第三方开源项目致谢与声明) · [联系方式](#联系方式)
 
 </div>
+
+---
+
+## 赞助商
+
+<table>
+  <tr>
+    <td align="center" width="180">
+      <a href="https://soonstudio.ai/" target="_blank" rel="noopener noreferrer">
+        <img src="docs/assets/sponsors/soonstudio.png" alt="SoonStudio" width="56" height="56" />
+        <br />
+        <strong>SoonStudio</strong>
+      </a>
+    </td>
+    <td>
+      <a href="https://soonstudio.ai/" target="_blank" rel="noopener noreferrer"><strong>SoonStudio（超速空间站）</strong></a> 是面向创作者与开发者的一站式多模态模型 API 平台，把<strong>文本、图像、视频、音频</strong>四类主流模型能力接入同一条创作流程——按能力发现模型、在 Playground 在线试跑，并通过 API 无缝连接画布工作流。Atelier Canvas 已内置原生通道支持（涵盖 OpenRouter、Runware、Fal、GPT Image 2.6、Nano Banana 3、Seedance 2.6、Midjourney V9、HappyWan 等主流模型）。👉 <a href="https://soonstudio.ai/" target="_blank" rel="noopener noreferrer">访问 SoonStudio 官网</a>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="180">
+      <a href="https://metaso.cn/minimax-h3/?s=Madax" target="_blank" rel="noopener noreferrer">
+        <img src="docs/assets/sponsors/metaso.png" alt="秘塔科技 META SOTA" width="56" height="56" />
+        <br />
+        <strong>秘塔科技</strong>
+      </a>
+    </td>
+    <td>
+      <strong>MiniMax H3 视频生成 API｜秘塔科技</strong> 秘塔科技提供高性价比的 MiniMax H3 视频生成服务：视频生成 1 分钱一秒，8000 张 GPU 支撑服务，<strong>768P 低至 0.01 元/秒，1080P 低至 0.016 元/秒</strong>。支持直出 30 秒视频，API 兼容 OpenAI 协议，同时支持 ComfyUI，比本地部署还便宜。【HappyWan】限时折扣：<strong>5.8 折！</strong> 🎁 通过 <a href="https://metaso.cn/minimax-h3/?s=Madax" target="_blank" rel="noopener noreferrer">专属链接注册</a>，即可享受赠送额度及专属优惠。
+    </td>
+  </tr>
+</table>
+
+---
+
+## 效果展示
+
+<table>
+  <tr>
+    <td align="center" width="50%">
+      <img src="docs/screenshots/01-studio-home.png" alt="Atelier Studio 首页工作台" width="100%" />
+      <br />
+      <sub><b>Studio 首页工作台</b> · 多模态快捷创作与 Harness 对话入口</sub>
+    </td>
+    <td align="center" width="50%">
+      <img src="docs/screenshots/02-canvas-dark.png" alt="无限节点画布（深色主题）" width="100%" />
+      <br />
+      <sub><b>无限节点画布（深色）</b> · 文本 → 绘画 → 视频多模态连线编排与小地图</sub>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="50%">
+      <img src="docs/screenshots/03-canvas-light.png" alt="无限节点画布（浅色主题）" width="100%" />
+      <br />
+      <sub><b>无限节点画布（浅色）</b> · 明亮工作室主题与双主题即时切换</sub>
+    </td>
+    <td align="center" width="50%">
+      <img src="docs/screenshots/04-toolbox.png" alt="创作与游戏工具箱" width="100%" />
+      <br />
+      <sub><b>创作与游戏工具箱</b> · 84 项图像精修、电商套图、空间设计与游戏美术工具</sub>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="50%">
+      <img src="docs/screenshots/05-inspiration.png" alt="视觉灵感库" width="100%" />
+      <br />
+      <sub><b>视觉灵感库</b> · 聚合社区开源灵感源、标签筛选与一键复用提示词</sub>
+    </td>
+    <td align="center" width="50%">
+      <img src="docs/screenshots/06-api-access.png" alt="开放式 API 接入中心" width="100%" />
+      <br />
+      <sub><b>开放式 API 接入中心</b> · 统一管理多厂商密钥、自定义协议与赞助商通道</sub>
+    </td>
+  </tr>
+</table>
 
 ---
 
@@ -184,6 +258,7 @@ Atelier-Canvas/
 ├── tools/                      # PSD-UI 与 Sketch-UI 辅助工具源码
 ├── third_party/                # 上游集成源码（Procedural Terrains，含原仓库 MIT 许可）
 ├── public/                     # 静态资源、PhotoCraft 本地 WASM 引擎、第三方 NOTICE 与许可文件
+├── docs/                       # 界面实机截图与赞助商品牌视觉素材
 ├── browser-extensions/         # OpenAI 余额同步浏览器扩展
 ├── THIRD_PARTY_NOTICES.md      # 完整的第三方开源组件、作者与许可证声明清单
 └── LICENSE                     # MIT 开源许可证
@@ -246,6 +321,20 @@ Atelier Canvas 的实现集成、借鉴或索引了众多优秀的开源项目�
 ### 专项运行时许可提示（Spine Runtimes）
 
 > 本项目集成了 `@esotericsoftware/spine-webgl` 以支持 **Spine 动画实验室** 预览功能。根据 [Spine Runtimes License Agreement](public/licenses/spine-runtimes.txt)（Copyright © 2013–2025 Esoteric Software LLC），任何分发或使用包含 Spine Runtimes 的衍生软件时，各使用方须自行持有有效的 Spine Editor 许可并保留原始版权声明。
+
+---
+
+## 联系方式
+
+项目定制二次开发需求 / AI 工作流与生图 API 合作可联系。
+
+微信：`GnehzXinLan` · QQ 邮箱：[291973855@qq.com](mailto:291973855@qq.com)
+
+## 赞助支持
+
+本项目长期开放广告赞助与合作，欢迎品牌 / 产品投放，你的支持是持续更新的动力！
+
+有广告赞助意向请通过上方联系方式沟通。
 
 ---
 
