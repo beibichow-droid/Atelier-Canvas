@@ -1,0 +1,75 @@
+// Synthetic two-layer UI regression: actual Ctrl+T, drag handles, Enter, Escape, undo/redo and reopen.
+// node scripts/photocraft/check-transform.mjs <URL> <playwright-core> <output> [before|after]
+import { createRequire } from 'node:module';
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { join, resolve } from 'node:path';
+import assert from 'node:assert/strict';
+const { chromium } = createRequire(import.meta.url)(process.argv[3] || 'playwright-core');
+const out = resolve(process.argv[4]); mkdirSync(out, { recursive: true });
+const label = process.argv[5] || 'after';
+const browser = await chromium.launch({ channel: 'msedge', headless: true, args: ['--enable-unsafe-swiftshader'] });
+const page = await browser.newPage({ viewport: { width: 1440, height: 960 } });
+const errors = []; page.on('pageerror', e => errors.push(e.message));
+const command = id => page.evaluate(id => window.atelier.request('command', { id }), id);
+const transformKey = () => page.locator('canvas').press('Control+t');
+const snapshot = () => page.evaluate(async () => {
+    const s = await window.atelier.request('snapshot');
+    const img = await createImageBitmap(new Blob([s.image], { type: 'image/png' }));
+    const c = document.createElement('canvas'); c.width = img.width; c.height = img.height;
+    const ctx = c.getContext('2d'); ctx.drawImage(img, 0, 0);
+    return { image: Array.from(s.image), project: Array.from(s.project), alpha: [100, 180, 300, 400].map(x => ctx.getImageData(x, 180, 1, 1).data[3]) };
+});
+const watchdog = setTimeout(() => browser.close(), 180000);
+try {
+    if (label === 'before') await page.route('**/engine/photocraft_web_bg.wasm', r => r.fulfill({ contentType: 'application/wasm', body: readFileSync(join(out, 'before.wasm')) }));
+    await page.goto(new URL('/photocraft/index.html', process.argv[2]).href);
+    await page.waitForFunction(() => window.atelier, undefined, { timeout: 180000 });
+    await page.evaluate(() => window.atelier.ready); await page.waitForTimeout(1200);
+    await page.evaluate(async () => {
+        const c = document.createElement('canvas'); c.width = 640; c.height = 480;
+        const ctx = c.getContext('2d'); ctx.fillStyle = '#e54646'; ctx.fillRect(80, 120, 80, 80);
+        const blob = await new Promise(r => c.toBlob(r));
+        await window.atelier.request('open', { name: 'two-layers.png' }, new Uint8Array(await blob.arrayBuffer()));
+    });
+    await page.waitForTimeout(650);
+    await command('select.all');
+    await page.waitForTimeout(150);
+    const { selection } = await page.evaluate(() => window.atelier.request('status'));
+    const p = (x, y) => [selection.screen.x + x / 640 * selection.screen.width, selection.screen.y + y / 480 * selection.screen.height];
+    await command('select.deselect');
+    await command('layer.new.layerViaCopy');
+    await transformKey(); await page.waitForTimeout(150);
+    await page.mouse.move(...p(100, 140)); await page.mouse.down();
+    await page.mouse.move(...p(300, 140), { steps: 6 }); await page.mouse.up();
+    await page.keyboard.press('Enter'); await page.waitForTimeout(300);
+    await page.screenshot({ path: join(out, `${label}-fixture.png`) });
+    const original = await snapshot();
+    assert.deepEqual(original.alpha, [255, 0, 255, 0], 'fixture has two independent squares');
+    await command('select.allLayers');
+    await transformKey(); await page.waitForTimeout(200);
+    await page.screenshot({ path: join(out, `${label}-multi-box.png`) });
+    await page.mouse.move(...p(360, 200)); await page.mouse.down();
+    await page.keyboard.down('Shift');
+    await page.mouse.move(...p(500, 240), { steps: 8 }); await page.mouse.up(); await page.keyboard.up('Shift');
+    await page.screenshot({ path: join(out, `${label}-multi-preview.png`) });
+    await page.keyboard.press('Enter'); await page.waitForTimeout(300);
+    const transformed = await snapshot();
+    const bothTransformed = JSON.stringify(transformed.alpha) === JSON.stringify([255, 255, 0, 255]);
+    if (label === 'after') assert(bothTransformed, `joint frame scales and repositions both layers: ${transformed.alpha}`);
+    else assert(!bothTransformed, 'the old engine should reproduce the multi-layer defect');
+    await page.keyboard.press('Control+z'); await page.waitForTimeout(250);
+    assert.deepEqual((await snapshot()).image, original.image, 'one undo restores both layers');
+    await page.keyboard.press('Control+Shift+z'); await page.waitForTimeout(250);
+    assert.deepEqual((await snapshot()).image, transformed.image, 'one redo reapplies both');
+    await transformKey(); await page.waitForTimeout(100);
+    await page.keyboard.press('ArrowRight'); await page.keyboard.press('Escape');
+    assert.deepEqual((await snapshot()).image, transformed.image, 'Escape discards preview edits');
+    await page.evaluate(bytes => window.atelier.request('open', { name: 'two-layers.pcraft' }, new Uint8Array(bytes)), transformed.project);
+    assert.deepEqual((await snapshot()).image, transformed.image, 'layered project reopens with identical pixels');
+    const status = await page.evaluate(() => window.atelier.request('status'));
+    assert.equal(status.layers, 2); assert.deepEqual(errors, []);
+    await page.screenshot({ path: join(out, `${label}-multi-result.png`) });
+    const result = { label, bothTransformed, samples: transformed.alpha, layers: status.layers, undoRedo: true, cancel: true, reopen: true, errors };
+    writeFileSync(join(out, `${label}-transform.json`), JSON.stringify(result, null, 2));
+    console.log(JSON.stringify(result));
+} finally { clearTimeout(watchdog); await browser.close(); }

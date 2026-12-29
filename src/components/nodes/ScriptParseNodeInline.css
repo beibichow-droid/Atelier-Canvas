@@ -1,0 +1,634 @@
+.sp-node {
+    --sp-bg: var(--design-surface, #ffffff);
+    --sp-surface: var(--design-raised, rgba(24, 24, 27, 0.04));
+    --sp-surface-hover: rgba(24, 24, 27, 0.08);
+    --sp-recess: var(--design-raised, #f4f4f5);
+    --sp-border: var(--design-line, rgba(24, 24, 27, 0.1));
+    --sp-border-strong: rgba(24, 24, 27, 0.22);
+    --sp-text: var(--design-ink, #18181b);
+    --sp-text-muted: var(--design-muted, #71717a);
+    --sp-text-faint: var(--design-muted, #a1a1aa);
+    --sp-active-bg: #18181b;
+    --sp-active-text: #fafafa;
+    --sp-active-border: #18181b;
+    --sp-action-bg: var(--design-action-bg, #18181b);
+    --sp-action-text: var(--design-action-ink, #fafafa);
+    --sp-action-hover: #27272a;
+    --sp-action-border: transparent;
+    --sp-danger-bg: rgba(239, 68, 68, 0.08);
+    --sp-danger-border: rgba(239, 68, 68, 0.24);
+    --sp-danger-text: #dc2626;
+    color: var(--sp-text);
+}
+
+.sp-node.is-dark {
+    --sp-bg: var(--design-surface, #1f1f1f);
+    --sp-surface: rgba(255, 255, 255, 0.04);
+    --sp-surface-hover: rgba(255, 255, 255, 0.08);
+    --sp-recess: rgba(0, 0, 0, 0.2);
+    --sp-border: var(--design-line, rgba(255, 255, 255, 0.08));
+    --sp-border-strong: rgba(255, 255, 255, 0.18);
+    --sp-text: var(--design-ink, #e4e4e7);
+    --sp-text-muted: var(--design-muted, #a1a1aa);
+    --sp-text-faint: #71717a;
+    --sp-active-bg: rgba(255, 255, 255, 0.14);
+    --sp-active-text: var(--design-ink, #f4f4f5);
+    --sp-active-border: rgba(255, 255, 255, 0.2);
+    --sp-action-bg: rgba(255, 255, 255, 0.1);
+    --sp-action-text: var(--design-ink, #f4f4f5);
+    --sp-action-hover: rgba(255, 255, 255, 0.16);
+    --sp-action-border: rgba(255, 255, 255, 0.12);
+    --sp-danger-bg: rgba(248, 113, 113, 0.12);
+    --sp-danger-border: rgba(248, 113, 113, 0.28);
+    --sp-danger-text: #fca5a5;
+}
+
+.sp-card {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 12px;
+    overflow: hidden;
+    border-radius: 16px;
+    background: transparent;
+}
+
+/* 顶部模式切换 + 镜头数 */
+.sp-header {
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.sp-seg {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    padding: 2px;
+    border-radius: 9px;
+    background: var(--sp-surface);
+    border: 1px solid var(--sp-border);
+}
+
+.sp-seg-btn {
+    height: 24px;
+    padding: 0 10px;
+    border-radius: 7px;
+    border: 0;
+    background: transparent;
+    color: var(--sp-text-muted);
+    font-size: 11px;
+    font-weight: 500;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background-color 140ms ease, color 140ms ease;
+}
+
+.sp-seg-btn:hover {
+    color: var(--sp-text);
+}
+
+.sp-seg-btn.is-active {
+    background: var(--sp-active-bg);
+    color: var(--sp-active-text);
+}
+
+.sp-shot-ctrl {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    height: 28px;
+    padding: 0 8px;
+    border-radius: 9px;
+    border: 1px solid var(--sp-border);
+    background: var(--sp-surface);
+    font-size: 11px;
+    color: var(--sp-text-muted);
+    font-variant-numeric: tabular-nums;
+}
+
+.sp-shot-auto {
+    border: 0;
+    background: transparent;
+    padding: 2px 4px;
+    border-radius: 5px;
+    font-size: 11px;
+    color: var(--sp-text-muted);
+    cursor: pointer;
+    transition: background-color 140ms ease, color 140ms ease;
+}
+
+.sp-shot-auto:hover {
+    color: var(--sp-text);
+}
+
+.sp-shot-auto.is-active {
+    background: var(--sp-active-bg);
+    color: var(--sp-active-text);
+}
+
+.sp-shot-divider {
+    width: 1px;
+    height: 12px;
+    background: var(--sp-border);
+}
+
+.sp-shot-input {
+    width: 36px;
+    border: 0;
+    outline: none;
+    background: transparent;
+    text-align: center;
+    font-size: 11px;
+    color: var(--sp-text);
+    appearance: textfield;
+}
+
+.sp-shot-input::placeholder {
+    color: var(--sp-text-faint);
+}
+
+.sp-shot-input::-webkit-outer-spin-button,
+.sp-shot-input::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+/* 主文本区（对齐分镜节点 bg-black/20 圆角内框） */
+.sp-editor-box {
+    flex: 1;
+    min-height: 96px;
+    display: flex;
+    flex-direction: column;
+    border-radius: 12px;
+    border: 1px solid var(--sp-border);
+    background: var(--sp-recess);
+    overflow: hidden;
+    transition: border-color 140ms ease;
+}
+
+.sp-editor-box:focus-within {
+    border-color: var(--sp-border-strong);
+}
+
+.sp-editor-subbar {
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    padding: 7px 10px 6px;
+    border-bottom: 1px solid var(--sp-border);
+}
+
+.sp-chip-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px;
+    min-width: 0;
+}
+
+.sp-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    height: 22px;
+    padding: 0 7px;
+    border-radius: 6px;
+    border: 1px solid transparent;
+    background: transparent;
+    color: var(--sp-text-muted);
+    font-size: 11px;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background-color 140ms ease, color 140ms ease, border-color 140ms ease;
+}
+
+.sp-chip:hover {
+    background: var(--sp-surface-hover);
+    color: var(--sp-text);
+}
+
+.sp-chip.is-active {
+    background: var(--sp-active-bg);
+    border-color: var(--sp-active-border);
+    color: var(--sp-active-text);
+}
+
+.sp-chip-dot {
+    width: 4px;
+    height: 4px;
+    border-radius: 999px;
+    background: currentColor;
+    opacity: 0.65;
+}
+
+.sp-ghost-btn {
+    flex-shrink: 0;
+    height: 22px;
+    padding: 0 6px;
+    border-radius: 6px;
+    border: 0;
+    background: transparent;
+    color: var(--sp-text-muted);
+    font-size: 10px;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background-color 140ms ease, color 140ms ease;
+}
+
+.sp-ghost-btn:hover {
+    background: var(--sp-surface-hover);
+    color: var(--sp-text);
+}
+
+.sp-source-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 2px 7px;
+    border-radius: 999px;
+    background: var(--sp-surface);
+    border: 1px solid var(--sp-border);
+    font-size: 10px;
+    color: var(--sp-text-muted);
+    white-space: nowrap;
+}
+
+.sp-editor-content {
+    position: relative;
+    flex: 1;
+    min-height: 0;
+}
+
+.sp-editor-text {
+    position: absolute;
+    inset: 0;
+    overflow: auto;
+    padding: 10px 12px;
+    font-size: 12.5px;
+    line-height: 1.65;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    color: var(--sp-text);
+}
+
+.sp-editor-text.is-empty {
+    color: var(--sp-text-faint);
+}
+
+.sp-editor-textarea {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    resize: none;
+    border: 0;
+    outline: none;
+    background: transparent;
+    padding: 10px 12px;
+    font-size: 12.5px;
+    line-height: 1.65;
+    color: var(--sp-text);
+}
+
+.sp-editor-textarea::placeholder {
+    color: var(--sp-text-faint);
+}
+
+/* 底部模型 + 开始解析操作栏 */
+.sp-action-row {
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.sp-model-slot {
+    flex: 1 1 auto;
+    min-width: 0;
+}
+
+.sp-model-slot .node-dropdown-button {
+    width: 100% !important;
+    max-width: 100% !important;
+    height: 30px !important;
+    padding: 0 8px !important;
+    border-radius: 8px !important;
+    border: 1px solid var(--sp-border) !important;
+    background: var(--sp-surface) !important;
+    color: var(--sp-text) !important;
+    font-size: 11px !important;
+    justify-content: space-between !important;
+}
+
+.sp-model-slot .node-dropdown-button:hover {
+    background: var(--sp-surface-hover) !important;
+}
+
+.sp-primary-btn {
+    flex: 0 0 auto;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    height: 30px;
+    padding: 0 12px;
+    border-radius: 8px;
+    border: 1px solid var(--sp-action-border);
+    background: var(--sp-action-bg);
+    color: var(--sp-action-text);
+    font-size: 12px;
+    font-weight: 500;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: opacity 140ms ease, background-color 140ms ease;
+}
+
+.sp-primary-btn:hover:not(:disabled) {
+    background: var(--sp-action-hover);
+}
+
+.sp-primary-btn:disabled {
+    opacity: 0.36;
+    cursor: not-allowed;
+}
+
+/* 高级设置折叠区（彻底摆脱 .sketch-chat-toolbar 截断） */
+.sp-advanced {
+    flex-shrink: 0;
+    border-radius: 10px;
+    border: 1px solid var(--sp-border);
+    background: transparent;
+}
+
+.sp-advanced-toggle {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    height: 30px;
+    padding: 0 10px;
+    border: 0;
+    border-radius: 10px;
+    background: transparent;
+    color: var(--sp-text-muted);
+    font-size: 11px;
+    cursor: pointer;
+    transition: background-color 140ms ease, color 140ms ease;
+}
+
+.sp-advanced-toggle:hover {
+    background: var(--sp-surface);
+    color: var(--sp-text);
+}
+
+.sp-advanced-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-weight: 500;
+    white-space: nowrap;
+}
+
+.sp-advanced-summary {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    min-width: 0;
+    overflow: hidden;
+    font-size: 10px;
+    color: var(--sp-text-faint);
+}
+
+.sp-advanced-summary span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.sp-advanced-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 8px 10px 10px;
+    border-top: 1px solid var(--sp-border);
+}
+
+.sp-extra-prompt {
+    width: 100%;
+    min-height: 44px;
+    max-height: 80px;
+    padding: 6px 8px;
+    border-radius: 7px;
+    border: 1px solid var(--sp-border);
+    background: var(--sp-recess);
+    color: var(--sp-text);
+    font-size: 11px;
+    line-height: 1.45;
+    resize: none;
+    outline: none;
+}
+
+.sp-extra-prompt::placeholder {
+    color: var(--sp-text-faint);
+}
+
+.sp-extra-prompt:focus {
+    border-color: var(--sp-border-strong);
+}
+
+.sp-setting-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    min-height: 26px;
+}
+
+.sp-setting-label {
+    flex: 0 0 auto;
+    font-size: 11px;
+    color: var(--sp-text-muted);
+    white-space: nowrap;
+}
+
+.sp-setting-control {
+    flex: 1 1 auto;
+    min-width: 0;
+    display: flex;
+    justify-content: flex-end;
+}
+
+.sp-setting-control [data-chat-platform-group-picker] {
+    width: auto !important;
+    max-width: 100% !important;
+}
+
+.sp-setting-control .node-dropdown-button {
+    width: auto !important;
+    max-width: 210px !important;
+    height: 26px !important;
+    padding: 0 8px !important;
+    border-radius: 7px !important;
+    border: 1px solid var(--sp-border) !important;
+    background: var(--sp-surface) !important;
+    color: var(--sp-text) !important;
+    font-size: 11px !important;
+}
+
+.sp-setting-control .node-dropdown-button > span {
+    max-width: 170px !important;
+    width: auto !important;
+}
+
+/* 错误条 */
+.sp-error {
+    flex-shrink: 0;
+    padding: 7px 10px;
+    border-radius: 9px;
+    border: 1px solid var(--sp-danger-border);
+    background: var(--sp-danger-bg);
+    color: var(--sp-danger-text);
+    font-size: 11px;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+}
+
+/* 完成态（300×300 紧凑卡） */
+.sp-done-stats {
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    padding: 8px 10px;
+    border-radius: 10px;
+    border: 1px solid var(--sp-border);
+    background: var(--sp-recess);
+    font-size: 11px;
+    color: var(--sp-text-muted);
+    font-variant-numeric: tabular-nums;
+}
+
+.sp-done-stats-main {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.sp-done-stats-main strong {
+    color: var(--sp-text);
+    font-weight: 600;
+}
+
+.sp-stages {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 4px;
+}
+
+.sp-stages-track {
+    width: 100%;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+}
+
+.sp-stage-item {
+    position: relative;
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 7px;
+    border: 0;
+    background: transparent;
+    padding: 4px 2px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 140ms ease;
+}
+
+.sp-stage-item:hover {
+    background: var(--sp-surface);
+}
+
+.sp-stage-item:not(:last-child)::after {
+    content: '';
+    position: absolute;
+    top: 15px;
+    left: calc(50% + 14px);
+    right: calc(-50% + 14px);
+    height: 1px;
+    background: var(--sp-border);
+    pointer-events: none;
+}
+
+.sp-stage-dot {
+    width: 24px;
+    height: 24px;
+    border-radius: 999px;
+    border: 1px solid var(--sp-border-strong);
+    background: var(--sp-surface);
+    color: var(--sp-text-muted);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
+    transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
+}
+
+.sp-stage-item.is-done .sp-stage-dot,
+.sp-stage-item.is-active .sp-stage-dot {
+    background: var(--sp-active-bg);
+    border-color: var(--sp-active-border);
+    color: var(--sp-active-text);
+}
+
+.sp-stage-label {
+    font-size: 11px;
+    line-height: 1.3;
+    color: var(--sp-text-muted);
+    white-space: nowrap;
+}
+
+.sp-stage-item.is-active .sp-stage-label {
+    color: var(--sp-text);
+    font-weight: 500;
+}
+
+.sp-open-btn {
+    flex-shrink: 0;
+    width: 100%;
+    height: 36px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    border-radius: 10px;
+    border: 1px solid var(--sp-action-border);
+    background: var(--sp-action-bg);
+    color: var(--sp-action-text);
+    font-size: 12.5px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color 140ms ease;
+}
+
+.sp-open-btn:hover {
+    background: var(--sp-action-hover);
+}

@@ -1,0 +1,27 @@
+.jimeng-cli-card { --jimeng-muted: #71717a; --jimeng-line: rgba(113,113,122,.17); padding: 18px; color: #27272a; }
+.jimeng-cli-dark { --jimeng-muted: #a1a1aa; --jimeng-line: rgba(255,255,255,.08); color: #e4e4e7; }
+.jimeng-cli-header { display: flex; align-items: center; gap: 10px; }
+.jimeng-cli-icon { display: grid; place-items: center; width: 36px; height: 36px; flex-shrink: 0; border-radius: 11px; background: rgba(113,113,122,.12); }
+.jimeng-cli-heading { flex: 1; min-width: 0; }
+.jimeng-cli-heading h3 { margin: 0 0 4px; font-size: 14px; font-weight: 600; }
+.jimeng-cli-heading > span, .jimeng-cli-note { color: var(--jimeng-muted); font-size: 11px; line-height: 1.6; }
+.jimeng-cli-status { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; padding: 4px 8px; border-radius: 7px; color: var(--jimeng-muted); background: rgba(113,113,122,.08); font-size: 11px; }
+.jimeng-cli-status i { width: 5px; height: 5px; border-radius: 50%; background: currentColor; }
+.jimeng-cli-status.is-connected { color: #059669; background: rgba(16,185,129,.08); }
+.jimeng-cli-dark .jimeng-cli-status.is-connected { color: #6ee7b7; }
+.jimeng-cli-metrics { display: grid; grid-template-columns: 1fr 1fr; margin: 18px 0 12px; padding: 14px 0; border-block: 1px solid var(--jimeng-line); }
+.jimeng-cli-metrics > div { display: flex; flex-direction: column; align-items: flex-start; gap: 7px; min-width: 0; }
+.jimeng-cli-metrics > div + div { border-left: 1px solid var(--jimeng-line); padding-left: 20px; }
+.jimeng-cli-label { display: flex; align-items: center; gap: 6px; font-size: 11px; color: var(--jimeng-muted); }
+.jimeng-cli-metrics strong, .jimeng-cli-link { font-size: 16px; font-weight: 600; line-height: 1.5; }
+.jimeng-cli-link { display: inline-flex; align-items: center; gap: 7px; background: none; border: 0; color: inherit; cursor: pointer; padding: 0; }
+.jimeng-cli-link:hover { text-decoration: underline; text-underline-offset: 4px; }
+.jimeng-cli-metrics small { color: var(--jimeng-muted); font-size: 11px; line-height: 1.6; }
+.jimeng-cli-message { margin: 0 0 12px; font-size: 12px; line-height: 1.6; overflow-wrap: anywhere; }
+.jimeng-cli-footer { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
+.jimeng-cli-actions { display: flex; flex-wrap: wrap; gap: 6px; margin-left: auto; }
+.jimeng-cli-actions .sketch-button { display: inline-flex; align-items: center; gap: 5px; min-height: 28px; }
+.jimeng-cli-card button:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+.jimeng-cli-spin { animation: jimeng-cli-spin 1.4s linear infinite; }
+@keyframes jimeng-cli-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .jimeng-cli-spin { animation: none; } }

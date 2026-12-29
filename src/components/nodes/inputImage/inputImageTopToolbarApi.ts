@@ -1,0 +1,144 @@
+import type { Dispatch, MutableRefObject, RefObject, SetStateAction } from 'react';
+import type { CanvasNode, Connection } from '../../../types';
+import type { ApiConfig } from '../../../config/api.types';
+import type { ColorAdjustParams } from '../../../utils/colorAdjustProcessor';
+/** 图片输入节点顶部胶囊工具栏 lazy chunk：由 InputImageNode 每帧组装后注入 */
+export type InputImageTopToolbarApi = {
+    isToolbarHoveredRef: MutableRefObject<boolean>;
+    syncSuppressHoverUi: () => void;
+    isSelected: boolean;
+    isDark: boolean;
+    canvasZoomMediaOpacity: number;
+    isAnglePanelOpen: boolean;
+    setIsAnglePanelOpen: Dispatch<SetStateAction<boolean>>;
+    isCropSelectMode: boolean;
+    setIsCropSelectMode: Dispatch<SetStateAction<boolean>>;
+    isImage: boolean;
+    isVideo: boolean;
+    runEditImage?: (
+        originalImageUrl: string,
+        prompt: string,
+        config: ApiConfig,
+        ratio?: string,
+        resolution?: string,
+        options?: {
+            onRemoteTaskId?: (remoteTaskId: string) => void;
+            onProgress?: (progress: number) => void;
+            refImages?: string[];
+            markerMasks?: { nodeId: string; mask: string; width: number; height: number }[];
+            platformGroup?: string;
+            genUseAliyunOss?: boolean;
+            sourceSettings?: Record<string, unknown>;
+            rawPrompt?: boolean;
+        },
+    ) => Promise<string[] | null>;
+    setNodes?: Dispatch<SetStateAction<CanvasNode[]>>;
+    setConnections?: Dispatch<SetStateAction<Connection[]>>;
+    generateIdProp?: () => string;
+    isEditImageToolOpen: boolean;
+    setIsEditImageToolOpen: Dispatch<SetStateAction<boolean>>;
+    setEditImageError: Dispatch<SetStateAction<string | null>>;
+    closeEditImageTool: () => void | Promise<void>;
+    isExtractingFrames: boolean;
+    videoFrameExtractMenuRef: RefObject<HTMLButtonElement | null>;
+    isVideoFrameExtractOpen: boolean;
+    setIsVideoFrameExtractOpen: Dispatch<SetStateAction<boolean>>;
+    setIsToolsMenuOpen: Dispatch<SetStateAction<boolean>>;
+    handleExtractFirstLastFrames: () => void | Promise<void>;
+    handleExtractCustomFrames: () => void;
+    toolsMenuRef: RefObject<HTMLButtonElement | null>;
+    isToolsMenuOpen: boolean;
+    hasCanvasNode: boolean;
+    isMarkerMode: boolean;
+    setIsMarkerMode: Dispatch<SetStateAction<boolean>>;
+    isAnnotationOpen: boolean;
+    setIsAnnotationOpen: Dispatch<SetStateAction<boolean>>;
+    isEraserToolOpen: boolean;
+    setIsEraserToolOpen: Dispatch<SetStateAction<boolean>>;
+    setEraseError: Dispatch<SetStateAction<string | null>>;
+    setEraserMaskBlob: Dispatch<SetStateAction<Blob | null>>;
+    setEraserSaveMeta: Dispatch<SetStateAction<{ markColorNamesZh: string[] }>>;
+    setIsEraserPainting: Dispatch<SetStateAction<boolean>>;
+    isLightPanelOpen: boolean;
+    setIsLightPanelOpen: Dispatch<SetStateAction<boolean>>;
+    /** 关闭重打光面板并取消 isActive，下游缩略条隐藏灯光芯片 */
+    dismissLightPanel: () => void;
+    isPortraitTexturePanelOpen: boolean;
+    setIsPortraitTexturePanelOpen: Dispatch<SetStateAction<boolean>>;
+    isFaceRetouchOpen: boolean;
+    setIsFaceRetouchOpen: Dispatch<SetStateAction<boolean>>;
+    isMoodAdjustPanelOpen: boolean;
+    setIsMoodAdjustPanelOpen: Dispatch<SetStateAction<boolean>>;
+    isColorAdjustPanelOpen: boolean;
+    setIsColorAdjustPanelOpen: Dispatch<SetStateAction<boolean>>;
+    setColorAdjustPreviewParams: Dispatch<SetStateAction<ColorAdjustParams | null>>;
+    isLutColorPanelOpen: boolean;
+    setIsLutColorPanelOpen: Dispatch<SetStateAction<boolean>>;
+    isVideoDepthDialogOpen: boolean;
+    setIsVideoDepthDialogOpen: Dispatch<SetStateAction<boolean>>;
+    isImageDepthProcessing: boolean;
+    handleImageDepth: () => void | Promise<void>;
+    isLocalMattingProcessing: boolean;
+    handleLocalMatting: () => void | Promise<void>;
+    isImageCutoutOpen: boolean;
+    setIsImageCutoutOpen: Dispatch<SetStateAction<boolean>>;
+    isJimengCutoutOpen: boolean;
+    setIsJimengCutoutOpen: Dispatch<SetStateAction<boolean>>;
+    isJimengInterpolationOpen: boolean;
+    setIsJimengInterpolationOpen: Dispatch<SetStateAction<boolean>>;
+    isJimengRecreateOpen: boolean;
+    setIsJimengRecreateOpen: Dispatch<SetStateAction<boolean>>;
+    isVideoAspectCropOpen: boolean;
+    setIsVideoAspectCropOpen: Dispatch<SetStateAction<boolean>>;
+    isVideoTrimOpen: boolean;
+    setIsVideoTrimOpen: Dispatch<SetStateAction<boolean>>;
+    isVideoReverseOpen: boolean;
+    setIsVideoReverseOpen: Dispatch<SetStateAction<boolean>>;
+    isVideoExtractAudioOpen: boolean;
+    setIsVideoExtractAudioOpen: Dispatch<SetStateAction<boolean>>;
+    isVideoCompressOpen: boolean;
+    setIsVideoCompressOpen: Dispatch<SetStateAction<boolean>>;
+    isVideoToGifOpen: boolean;
+    setIsVideoToGifOpen: Dispatch<SetStateAction<boolean>>;
+    isPanoramaPanelOpen: boolean;
+    setIsPanoramaPanelOpen: Dispatch<SetStateAction<boolean>>;
+    isGridSplitModalOpen: boolean;
+    setIsGridSplitModalOpen: Dispatch<SetStateAction<boolean>>;
+    setGridSplitSourceUrl: Dispatch<SetStateAction<string>>;
+    handleOpenGridSplit: () => void | Promise<void>;
+    handleQuickGridSplit: (rows: number, columns: number) => void | Promise<void>;
+    isFreeSplitModalOpen: boolean;
+    setIsFreeSplitModalOpen: Dispatch<SetStateAction<boolean>>;
+    setFreeSplitSourceUrl: Dispatch<SetStateAction<string>>;
+    handleOpenFreeSplit: () => void | Promise<void>;
+    isLayerSplitOpen: boolean;
+    isLayerSplitProcessing: boolean;
+    onLayerSplitCustom: () => void;
+    onLayerSplitExit: () => void;
+    expandModalOpen: boolean;
+    showExpandTool: boolean;
+    expandModalImageConfigs: ApiConfig[];
+    handleOpenExpand: () => void;
+    isXianyiRembgProcessing: boolean;
+    handleRemoveBackgroundXianyi: () => void | Promise<void>;
+    isTextEditPanelOpen: boolean;
+    setIsTextEditPanelOpen: Dispatch<SetStateAction<boolean>>;
+    /** 关闭文字编辑并清除已保存标记（textEditData；菜单项旁小蓝点） */
+    clearTextEditSaved: (options?: { keepOpen?: boolean }) => void;
+    node: CanvasNode;
+    isMoveObjectPanelOpen: boolean;
+    setIsMoveObjectPanelOpen: Dispatch<SetStateAction<boolean>>;
+    ensureRembgLinked: () => void;
+    ensureImageInfoJsonLinked: () => void;
+    isHighlighted: boolean;
+    handleToggleHighlight: () => void;
+    handleOpenCanvas: () => void;
+    ensureHdUpscaleLinked: (kind: 'image' | 'video') => void;
+    handleChangeImage: () => void | Promise<void>;
+    displayContent: string;
+    /** 改图提交用的原图引用；缺省时工具栏回退到 displayContent */
+    editImageSourceUrl?: string;
+    videoPlaybackSrc: string;
+    handleInputImageDownload: (e: React.MouseEvent) => void | Promise<void>;
+    handleDoubleClick: (e?: React.MouseEvent | MouseEvent) => void | Promise<void>;
+};

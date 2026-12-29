@@ -1,0 +1,205 @@
+/* 画布视频节点底部悬浮控制条 —— 对齐 qiaodomayi 节点内嵌播放器 */
+
+.simple-video-player {
+    position: relative;
+    height: 100%;
+    width: 100%;
+    min-height: 0;
+}
+
+.simple-video-player video::-webkit-media-controls,
+.simple-video-player video::-webkit-media-controls-enclosure,
+.simple-video-player video::-webkit-media-controls-panel {
+    display: none !important;
+}
+
+.simple-video-player .video-hover-controls {
+    z-index: 11;
+    background: linear-gradient(transparent 0%, rgba(0, 0, 0, 0.78) 100%);
+    flex-direction: row;
+    align-items: center;
+    gap: 6px;
+    padding: 8px;
+    display: none;
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    user-select: none;
+    pointer-events: auto;
+    contain: layout style;
+}
+
+.simple-video-player:hover .video-hover-controls,
+.simple-video-player.is-playing .video-hover-controls,
+.simple-video-player.is-controls-visible .video-hover-controls {
+    display: flex;
+}
+
+/* 播放中的视频单独成层，进度条更新不要把画布世界层整帧重绘。 */
+.simple-video-player.is-playing video {
+    transform: translate3d(0, 0, 0);
+}
+
+.simple-video-player.is-playing .video-hover-controls {
+    transform: translateZ(0);
+}
+
+.simple-video-player.is-pointer-passthrough {
+    pointer-events: none;
+}
+
+.simple-video-player.is-pointer-passthrough .video-hover-controls {
+    pointer-events: auto;
+}
+
+.simple-video-player .video-progress-track {
+    cursor: pointer;
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 999px;
+    flex: 1;
+    min-width: 0;
+    height: 2px;
+    position: relative;
+    overflow: visible;
+}
+
+.simple-video-player .video-progress-track::before {
+    content: "";
+    position: absolute;
+    top: -8px;
+    bottom: -8px;
+    left: 0;
+    right: 0;
+}
+
+.simple-video-player .video-progress-fill {
+    border-radius: inherit;
+    background: #fff;
+    height: 100%;
+    position: relative;
+}
+
+.simple-video-player .video-progress-fill::after {
+    content: "";
+    background: #fff;
+    border-radius: 50%;
+    width: 8px;
+    height: 8px;
+    position: absolute;
+    top: 50%;
+    right: -4px;
+    transform: translateY(-50%);
+    box-shadow: 0 0 2px rgba(0, 0, 0, 0.3);
+}
+
+.simple-video-player .video-hover-time {
+    color: rgba(255, 255, 255, 0.92);
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+    white-space: nowrap;
+    flex-shrink: 0;
+    font-size: 11px;
+    line-height: 1;
+}
+
+.simple-video-player .video-hover-action {
+    color: rgba(255, 255, 255, 0.9);
+    cursor: pointer;
+    background: transparent;
+    border: none;
+    flex-shrink: 0;
+    justify-content: center;
+    align-items: center;
+    width: 18px;
+    height: 18px;
+    padding: 0;
+    transition: opacity 0.15s;
+    display: inline-flex;
+}
+
+.simple-video-player .video-hover-action:hover {
+    opacity: 0.7;
+}
+
+.simple-video-player .video-hover-action svg {
+    pointer-events: none;
+    width: 16px;
+    height: 16px;
+}
+
+.simple-video-player .video-hover-text-btn {
+    white-space: nowrap;
+    background: rgba(255, 255, 255, 0.15);
+    border-radius: 16px;
+    width: auto;
+    height: auto;
+    padding: 3px 6px;
+    font-size: 10px;
+}
+
+.simple-video-player .video-hover-text-btn:hover {
+    opacity: 1;
+    background: rgba(255, 255, 255, 0.25);
+}
+
+.simple-video-player .video-hover-text-btn:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+.simple-video-player .video-volume-wrap {
+    flex-shrink: 0;
+    display: inline-flex;
+    position: relative;
+}
+
+.simple-video-player .video-volume-popup {
+    z-index: 12;
+    padding-bottom: 4px;
+    position: absolute;
+    bottom: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.simple-video-player .video-volume-popup-inner {
+    background: rgba(0, 0, 0, 0.72);
+    border-radius: 9px;
+    justify-content: center;
+    align-items: center;
+    width: 18px;
+    height: 68px;
+    display: flex;
+}
+
+.simple-video-player .video-volume-slider {
+    -webkit-appearance: none;
+    appearance: none;
+    cursor: pointer;
+    background: rgba(255, 255, 255, 0.28);
+    border-radius: 1.5px;
+    outline: none;
+    width: 52px;
+    height: 3px;
+    transform: rotate(-90deg);
+}
+
+.simple-video-player .video-volume-slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    cursor: pointer;
+    background: #fff;
+    border: none;
+    border-radius: 50%;
+    width: 8px;
+    height: 8px;
+}
+
+.simple-video-player .video-volume-slider::-moz-range-thumb {
+    cursor: pointer;
+    background: #fff;
+    border: none;
+    border-radius: 50%;
+    width: 8px;
+    height: 8px;
+}

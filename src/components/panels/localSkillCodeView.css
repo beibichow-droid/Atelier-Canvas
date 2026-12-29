@@ -1,0 +1,25 @@
+.local-skill-code-view { min-width: 0; overflow: auto; color: #cbd5e1; background: #151515; tab-size: 4; scrollbar-width: thin; scrollbar-color: #444 transparent; }
+.local-skill-code-view:focus-visible { outline: 1px solid #777; outline-offset: -1px; }
+.local-skill-code-view pre { padding: 12px 0; margin: 0; font: 12px/1.75 Consolas, 'SFMono-Regular', monospace; white-space: pre; background: transparent; border: 0; border-radius: 0; }
+.local-skill-code-line { display: flex; min-width: max-content; padding-right: 18px; border-left: 2px solid transparent; }
+.local-skill-code-line-number { width: 48px; padding-right: 14px; flex-shrink: 0; text-align: right; color: #727272; user-select: none; }
+.local-skill-code-line-sign { width: 18px; flex-shrink: 0; user-select: none; opacity: .8; }
+.local-skill-code-line code { font: inherit; white-space: inherit; background: none; padding: 0; }
+.local-skill-code-line.is-added { background: rgb(46 160 67 / 12%); border-left-color: #3fb950; }
+.local-skill-code-line.is-removed { background: rgb(248 81 73 / 14%); border-left-color: #f85149; }
+.local-skill-code-line.is-added .local-skill-code-line-sign { color: #6acb85; }
+.local-skill-code-line.is-removed .local-skill-code-line-sign { color: #ff8e87; }
+.local-skill-code-view.is-wrapped pre { white-space: pre-wrap; }
+.local-skill-code-view.is-wrapped .local-skill-code-line { min-width: 0; }
+.local-skill-code-view.is-wrapped code { min-width: 0; overflow-wrap: anywhere; }
+.local-skill-code-view.is-compact { max-height: 250px; }
+.local-code-token-comment { color: #81888f; }
+.local-code-token-string { color: #a5d6a7; }
+.local-code-token-keyword { color: #c6a0f6; }
+.local-code-token-number { color: #e5bf8d; }
+.local-code-token-tag { color: #8ac7e9; }
+:is(.local-skill-document-view.is-light, .sketch-chat-messages:not(.sketch-chat-messages-dark)) .local-skill-code-view { background: #fafafa; color: #343a40; }
+:is(.local-skill-document-view.is-light, .sketch-chat-messages:not(.sketch-chat-messages-dark)) .local-code-token-string { color: #316c3b; }
+:is(.local-skill-document-view.is-light, .sketch-chat-messages:not(.sketch-chat-messages-dark)) .local-code-token-keyword { color: #7953ad; }
+:is(.local-skill-document-view.is-light, .sketch-chat-messages:not(.sketch-chat-messages-dark)) .local-code-token-number { color: #986a30; }
+:is(.local-skill-document-view.is-light, .sketch-chat-messages:not(.sketch-chat-messages-dark)) .local-code-token-tag { color: #276298; }

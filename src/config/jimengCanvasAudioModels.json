@@ -1,0 +1,13 @@
+[
+    {"id":"jimeng-canvas-audio-seed-tts","model":"legacy_tts","provider":"即梦 CLI Seed TTS","shortLabel":"Seed TTS","type":"Speech","maxChars":300},
+    {"id":"jimeng-canvas-audio-seed-tts-3.0","model":"seedtts3","provider":"即梦 CLI Seed TTS 3.0","shortLabel":"Seed TTS 3.0","type":"Speech","maxChars":10000},
+    {"id":"jimeng-canvas-audio-minimax-speech-2.6-hd","model":"minimax_speech_2.6_hd","provider":"即梦 CLI MiniMax Speech 2.6 HD","shortLabel":"MiniMax Speech 2.6 HD","type":"Speech","maxChars":10000},
+    {"id":"jimeng-canvas-audio-minimax-speech-2.6-turbo","model":"minimax_speech_2.6_turbo","provider":"即梦 CLI MiniMax Speech 2.6 Turbo","shortLabel":"MiniMax Speech 2.6 Turbo","type":"Speech","maxChars":10000},
+    {"id":"jimeng-canvas-audio-minimax-speech-2.8-hd","model":"minimax_speech_2.8_hd","provider":"即梦 CLI MiniMax Speech 2.8 HD","shortLabel":"MiniMax Speech 2.8 HD","type":"Speech","maxChars":10000},
+    {"id":"jimeng-canvas-audio-minimax-speech-2.8-turbo","model":"minimax_speech_2.8_turbo","provider":"即梦 CLI MiniMax Speech 2.8 Turbo","shortLabel":"MiniMax Speech 2.8 Turbo","type":"Speech","maxChars":10000},
+    {"id":"jimeng-canvas-audio-seedaudio-1.0","model":"seed_audio_v1","provider":"即梦 CLI SeedAudio 1.0","shortLabel":"SeedAudio 1.0","type":"Speech","maxChars":3000},
+    {"id":"jimeng-canvas-audio-seedaudio-1.5","model":"seed_audio_v1_5","provider":"即梦 CLI Seed Audio 1.5","shortLabel":"Seed Audio 1.5","type":"Speech","maxChars":10000,"readingMaxChars":300},
+    {"id":"jimeng-canvas-audio-seedmusic-1.0","model":"seed_music_1.0","provider":"即梦 CLI SeedMusic 1.0 Preview","shortLabel":"SeedMusic 1.0 Preview","type":"Music","maxChars":4000},
+    {"id":"jimeng-canvas-audio-labs-v3","model":"speech_v_v3","provider":"即梦 CLI 音频模型 Labs V3","shortLabel":"Labs V3","type":"Speech","maxChars":2000},
+    {"id":"jimeng-canvas-audio-labs-v4","model":"speech_v_v4","provider":"即梦 CLI 音频模型 Labs V4","shortLabel":"Labs V4","type":"Speech","maxChars":10000}
+]

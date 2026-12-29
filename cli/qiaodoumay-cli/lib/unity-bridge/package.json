@@ -1,0 +1,7 @@
+{
+  "name": "com.atelier.bridge",
+  "version": "2.0.0",
+  "displayName": "Atelier Bridge",
+  "description": "Lets the Atelier desktop app inspect, script and preview this project from Unity batch mode.",
+  "unity": "2019.4"
+}

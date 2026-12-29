@@ -1,0 +1,16 @@
+.mq { width: 100%; box-sizing: border-box; border: 1px solid var(--studio-line, rgba(127,127,127,0.22)); border-radius: 14px; background: var(--studio-surface, #1a1a1e); color: var(--studio-text-2, rgba(255,255,255,0.74)); padding: 6px; font-size: 12px; line-height: 18px; }
+.mq-header { display: flex; align-items: center; gap: 8px; padding: 4px 8px 6px; color: var(--studio-text-3, rgba(255,255,255,0.5)); font-size: 11px; }
+.mq-header-btn { margin: 0; padding: 0 6px; height: 20px; border: 0; border-radius: 6px; background: transparent; color: var(--studio-text-2, rgba(255,255,255,0.74)); font: inherit; font-size: 11px; cursor: pointer; }
+.mq-header-btn:first-of-type { margin-left: auto; }
+.mq-header-btn:hover { background: rgba(127,127,127,0.2); color: var(--studio-text-1, #fff); }
+.mq-header-btn:focus-visible { outline: 2px solid rgba(117,166,219,0.7); outline-offset: 1px; }
+.mq-list { display: grid; gap: 2px; list-style: none; margin: 0; padding: 0; max-height: 180px; overflow: auto; scrollbar-width: thin; }
+.mq-item { display: flex; align-items: center; gap: 8px; min-width: 0; padding: 5px 8px; border-radius: 9px; }
+.mq-item:hover, .mq-item:focus-within { background: var(--studio-surface-2, rgba(127,127,127,0.14)); }
+.mq-marker { display: inline-flex; flex: none; color: var(--studio-text-4, rgba(255,255,255,0.32)); }
+.mq-text { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--studio-text-1, #fff); }
+.mq-action { flex: none; display: inline-flex; align-items: center; justify-content: center; gap: 4px; height: 22px; padding: 0 7px; border: 0; border-radius: 7px; background: transparent; color: var(--studio-text-2, rgba(255,255,255,0.74)); font: inherit; font-size: 11px; cursor: pointer; opacity: 0; }
+.mq-item:hover .mq-action, .mq-item:focus-within .mq-action, .mq-action:focus-visible { opacity: 1; }
+.mq-action:hover { background: rgba(127,127,127,0.2); color: var(--studio-text-1, #fff); }
+.mq-action:focus-visible { outline: 2px solid rgba(117,166,219,0.7); outline-offset: 1px; }
+@media (hover: none) { .mq-action { opacity: 1; } }

@@ -1,0 +1,46 @@
+/* 悬停时由 canvasConnectorScale 按需直写 transform: scale(...)，其余远景节点零开销。 */
+.node-wrapper[data-dense-overview-stub] .dense-overview-connector {
+    width: 56px;
+    height: 56px;
+    top: 50%;
+    padding: 12px;
+    border: 0;
+    background: transparent;
+    transform: translateY(-50%);
+    opacity: 0;
+    pointer-events: auto;
+    touch-action: none;
+    transition: none;
+}
+
+.dense-overview-connector.node-input-connector-hit {
+    right: 100%;
+    transform-origin: right center;
+}
+
+.node-wrapper[data-dense-overview-stub]:not([data-node-hover-chrome="true"]) .dense-overview-connector {
+    width: 14px;
+    padding-inline: 0;
+}
+
+.dense-overview-connector.node-output-connector-hit {
+    left: 100%;
+    transform-origin: left center;
+}
+
+.node-wrapper[data-dense-overview-stub][data-node-hover-chrome="true"] .dense-overview-connector {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.dense-overview-connector-plus {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    border: 1.75px solid currentColor;
+    border-radius: 50%;
+    font: 24px/1 Arial, sans-serif;
+    pointer-events: none;
+}

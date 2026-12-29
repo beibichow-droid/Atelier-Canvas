@@ -1,0 +1,7 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><title>OpenAI 余额同步</title>
+<style>body{width:300px;margin:0;padding:20px;background:#202020;color:#eee;font:14px system-ui}h2{font-size:18px;margin:0 0 10px}p{color:#aaa;line-height:1.6;margin:0 0 12px}label{display:block;margin-bottom:6px;font-size:13px;color:#ccc}input{box-sizing:border-box;width:100%;padding:10px;border:1px solid #444;border-radius:10px;background:#292929;color:#eee}.row{display:flex;gap:8px;margin-top:12px}button{border:0;border-radius:20px;padding:9px 16px;background:#383838;color:#eee;cursor:pointer}button:disabled{opacity:.5;cursor:default}#sync{background:#2563eb}#status{font-size:13px;margin-top:12px;margin-bottom:0}</style>
+<h2>OpenAI 余额同步</h2><p>使用这个浏览器已有的登录。只向本机画布发送余额、组织 ID 和到期信息，不读取密码或 Cookie。</p>
+<label for="token">画布连接码</label><input id="token" type="password" autocomplete="off" placeholder="粘贴画布中复制的连接码">
+<div class="row"><button id="connect">连接画布</button><button id="sync" hidden>立即同步余额</button></div>
+<p id="status" role="status"></p><script src="popup.js"></script></html>

@@ -1,0 +1,14 @@
+.af-results { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 10px; width: min(100%, 720px); }
+.af-results button { display: grid; gap: 6px; min-height: 140px; padding: 8px; border-radius: 10px; }
+.af-results img, .af-results .sg-media { width: 100%; height: 96px; object-fit: contain; image-rendering: pixelated; }
+.af-results span { overflow: hidden; font-size: 10px; text-overflow: ellipsis; white-space: nowrap; }
+.af-steps { display: grid; gap: 6px; margin-top: 10px; }
+.af-step { display: grid; grid-template-columns: 1fr auto; gap: 6px; align-items: center; }
+.af-step > button:first-child { justify-content: flex-start; text-align: left; }
+.af-step-actions { display: flex; gap: 4px; }
+.af-step-actions button { padding: 6px; }
+.af-kinds { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.af-kinds button { font-size: 11px; padding: 7px 8px; }
+.af-fields { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; }
+.af-fields label { display: grid; gap: 4px; font-size: 11px; color: var(--studio-text-3, #888); }
+.af-fields input { width: 100%; }

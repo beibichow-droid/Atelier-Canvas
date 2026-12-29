@@ -1,0 +1,10 @@
+.gip-workspace .gip-pixelated img { image-rendering: pixelated; }
+.gip-workspace .ed-field .node-dropdown-button { padding: 6px 9px; border: 1px solid var(--studio-border, #ffffff14); border-radius: 7px; background: var(--studio-bg, #101012); font-size: 11px; }
+.gip-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 10px; }
+.gip-fields label { display: flex; flex-direction: column; gap: 6px; min-width: 0; color: var(--studio-text-2, #bbb); font-size: 10px; }
+.gip-fields input { width: 100%; min-width: 0; box-sizing: border-box; padding: 7px 8px; border: 1px solid var(--studio-border, #ffffff14); border-radius: 7px; background: var(--studio-bg, #101012); }
+.gip-label { margin: 18px 0 0; font-size: 11px; color: var(--studio-text-2, #bbb); }
+.gip-dimensions { flex: 1; margin: 0; font-size: 11px; color: var(--studio-text-3, #888); }
+.gip-steps { margin: 12px 0 0; font-size: 10px; line-height: 1.8; color: var(--studio-text-3, #888); overflow-wrap: anywhere; }
+.gip-output { display: flex; justify-content: space-between; margin-bottom: 12px; font-size: 11px; color: var(--studio-text-3, #888); }
+.gip-output span { color: var(--studio-text-2, #bbb); font-variant-numeric: tabular-nums; }

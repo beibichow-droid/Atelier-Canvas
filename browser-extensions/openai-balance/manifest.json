@@ -1,0 +1,11 @@
+{
+  "manifest_version": 3,
+  "name": "Atelier OpenAI 余额同步",
+  "version": "1.0.0",
+  "minimum_chrome_version": "120",
+  "description": "读取已登录的 OpenAI 官方账单余额，仅回传本机 Atelier 画布。不读取 Cookie、密码或 API Key。",
+  "permissions": ["storage", "alarms", "scripting"],
+  "host_permissions": ["https://platform.openai.com/*", "http://127.0.0.1/*"],
+  "background": { "service_worker": "background.js" },
+  "action": { "default_popup": "popup.html", "default_title": "OpenAI 余额同步" }
+}

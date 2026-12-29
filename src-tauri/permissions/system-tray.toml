@@ -1,0 +1,4 @@
+[[permission]]
+identifier = "allow-system-tray-panel"
+description = "Read tray summaries, open a listed item, dismiss the panel, or request a normal saved exit."
+commands.allow = ["system_tray_snapshot", "system_tray_action", "dismiss_system_tray"]

@@ -1,0 +1,11 @@
+.material-search-controls { display: flex; flex-shrink: 0; align-items: center; flex-wrap: wrap; gap: 8px; min-width: 0; padding: 10px 24px 0; color: var(--lib-text); font-size: 12px; }
+.material-search-controls > .local-model-download { flex: 0 1 320px; }
+.material-search-mode { flex-shrink: 0; max-width: 90px; padding-left: 6px; }
+.material-search-mode .material-search-mode-button { border: 0; border-radius: 8px; background: transparent; color: inherit; font: inherit; font-size: 12px; }
+.material-search-mode .material-search-mode-button:focus { outline: none; box-shadow: none; }
+.material-search-mode .material-search-mode-button:focus-visible { background: var(--lib-active); }
+.material-search-mode-menu { border-radius: 14px; padding: 6px; }
+.material-search-mode-menu button { border-radius: 9px; }
+.material-search-mode-menu button:focus:not(:focus-visible) { outline: none; box-shadow: none; }
+.material-search-controls small { opacity: .65; }
+.material-search-controls .material-search-error { max-width: 260px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: #c45b45; }

@@ -1,0 +1,29 @@
+.thumbnail-hover-preview-card {
+    box-shadow: none;
+    animation: thumbnail-preview-enter 100ms cubic-bezier(.4, 0, .2, 1) both;
+}
+
+.thumbnail-hover-preview[data-state="closed"] .thumbnail-hover-preview-card {
+    animation-name: thumbnail-preview-exit;
+}
+
+@keyframes thumbnail-preview-enter {
+    from { opacity: 0; scale: .8; }
+    to { opacity: 1; scale: 1; }
+}
+
+@keyframes thumbnail-preview-exit {
+    from { opacity: 1; scale: 1; }
+    to { opacity: 0; scale: .8; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .thumbnail-hover-preview-card,
+    .thumbnail-hover-preview[data-state="closed"] .thumbnail-hover-preview-card {
+        animation: none;
+    }
+
+    .thumbnail-hover-preview[data-state="closed"] .thumbnail-hover-preview-card {
+        opacity: 0;
+    }
+}

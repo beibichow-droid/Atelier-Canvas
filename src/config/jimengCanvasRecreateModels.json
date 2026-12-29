@@ -1,0 +1,4 @@
+[
+    {"id":"jimeng-cli-recreate-v1.0","model":"dreamina_seedance_45_pro_recast","provider":"即梦视频复刻 V1.0","type":"Recreate","subModes":["object_swap","motion_transfer","creative_recast"],"resolutions":["480p","720p","1080p"],"defaultResolution":"720p","maxImages":30,"maxVideos":1},
+    {"id":"jimeng-cli-recreate-v1.0-lite","model":"dreamina_wan_30_recast","provider":"即梦视频复刻 V1.0 lite","type":"Recreate","subModes":["object_swap","motion_transfer"],"resolutions":["720p","1080p"],"defaultResolution":"1080p","maxImages":10,"maxVideos":1}
+]

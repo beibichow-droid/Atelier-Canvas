@@ -1,0 +1,5 @@
+__pycache__/
+build/
+build.log
+!dist/
+!dist/sketch_ui.exe

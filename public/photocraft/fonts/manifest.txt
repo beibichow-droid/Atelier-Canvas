@@ -1,0 +1,2 @@
+# family | style | file | scripts | licence | licence file | sha256 | source
+Noto Sans SC | Regular | fonts/NotoSansSC.ttf | Hans,Hant,Latn | OFL-1.1 | fonts/OFL.txt

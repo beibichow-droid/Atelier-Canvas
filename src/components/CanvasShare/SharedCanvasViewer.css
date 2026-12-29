@@ -1,0 +1,414 @@
+.scv-sandbox-shell {
+    /* 对齐画布原生中性黑灰（#000000 画布底 / #161616~#1f1f1f 面板与节点），去除蓝紫偏色 */
+    --scv-glass-bg: rgba(20, 20, 20, 0.8);
+    --scv-glass-menu-bg: rgba(24, 24, 24, 0.92);
+    --scv-surface: rgba(255, 255, 255, 0.07);
+    --scv-surface-hover: rgba(255, 255, 255, 0.12);
+    --scv-surface-active: rgba(255, 255, 255, 0.17);
+    --scv-fg: rgba(255, 255, 255, 0.92);
+    --scv-muted: rgba(255, 255, 255, 0.62);
+    --scv-faint: rgba(255, 255, 255, 0.44);
+    --scv-rim-outer: rgba(255, 255, 255, 0.1);
+    --scv-rim-top: rgba(255, 255, 255, 0.14);
+    --scv-rim-bottom: rgba(255, 255, 255, 0.04);
+    --scv-shadow:
+        inset 0 0.5px 0 var(--scv-rim-top),
+        inset 0 -0.5px 0 var(--scv-rim-bottom),
+        0 0 0 0.5px var(--scv-rim-outer),
+        0 18px 42px -18px rgba(0, 0, 0, 0.85),
+        0 4px 12px -4px rgba(0, 0, 0, 0.5);
+    --scv-divider: rgba(255, 255, 255, 0.1);
+    --scv-ok: #30d158;
+    --scv-ok-glow: rgba(48, 209, 88, 0.3);
+    --scv-warn: #ff9f0a;
+    --scv-warn-bg: rgba(255, 159, 10, 0.15);
+    --scv-warn-fg: #ffb340;
+    --scv-warn-glow: rgba(255, 159, 10, 0.3);
+    --scv-accent-bg: rgba(255, 255, 255, 0.1);
+    --scv-accent-fg: rgba(255, 255, 255, 0.88);
+    --scv-err: #ff6961;
+    --scv-primary-bg: #ededed;
+    --scv-primary-fg: #141414;
+    --scv-icon-tile-bg: rgba(255, 255, 255, 0.075);
+
+    position: absolute;
+    top: 16px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 650;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    max-width: calc(100% - 120px);
+    pointer-events: none;
+    -webkit-app-region: no-drag;
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "PingFang SC", "Microsoft YaHei UI", sans-serif;
+    -webkit-font-smoothing: antialiased;
+    animation: scv-float-in 280ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.scv-sandbox-shell.is-light {
+    /* 对齐亮色画布原生底色 #dfdfdf，保持纯中性雾白玻璃 */
+    --scv-glass-bg: rgba(242, 242, 242, 0.84);
+    --scv-glass-menu-bg: rgba(248, 248, 248, 0.94);
+    --scv-surface: rgba(0, 0, 0, 0.05);
+    --scv-surface-hover: rgba(0, 0, 0, 0.09);
+    --scv-surface-active: rgba(0, 0, 0, 0.13);
+    --scv-fg: rgba(24, 24, 24, 0.92);
+    --scv-muted: rgba(24, 24, 24, 0.62);
+    --scv-faint: rgba(24, 24, 24, 0.45);
+    --scv-rim-outer: rgba(0, 0, 0, 0.1);
+    --scv-rim-top: rgba(255, 255, 255, 0.9);
+    --scv-rim-bottom: rgba(0, 0, 0, 0.04);
+    --scv-shadow:
+        inset 0 0.5px 0 var(--scv-rim-top),
+        inset 0 -0.5px 0 var(--scv-rim-bottom),
+        0 0 0 0.5px var(--scv-rim-outer),
+        0 16px 38px -16px rgba(0, 0, 0, 0.16),
+        0 3px 10px -4px rgba(0, 0, 0, 0.08);
+    --scv-divider: rgba(0, 0, 0, 0.1);
+    --scv-ok: #248a3d;
+    --scv-ok-glow: rgba(36, 138, 61, 0.25);
+    --scv-warn: #d97706;
+    --scv-warn-bg: rgba(245, 158, 11, 0.14);
+    --scv-warn-fg: #b45309;
+    --scv-warn-glow: rgba(217, 119, 6, 0.24);
+    --scv-accent-bg: rgba(0, 0, 0, 0.07);
+    --scv-accent-fg: rgba(24, 24, 24, 0.9);
+    --scv-err: #d70015;
+    --scv-primary-bg: #1d1d1d;
+    --scv-primary-fg: #f5f5f5;
+    --scv-icon-tile-bg: rgba(0, 0, 0, 0.05);
+}
+
+@keyframes scv-float-in {
+    from {
+        opacity: 0;
+        transform: translateX(-50%) translateY(-5px) scale(0.985);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(-50%) translateY(0) scale(1);
+    }
+}
+
+@keyframes scv-menu-in {
+    from {
+        opacity: 0;
+        transform: translateY(-4px) scale(0.98);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.scv-sandbox-pill {
+    pointer-events: auto;
+    height: 40px;
+    padding: 0 6px 0 14px;
+    border-radius: 999px;
+    background: var(--scv-glass-bg);
+    backdrop-filter: blur(28px) saturate(140%);
+    -webkit-backdrop-filter: blur(28px) saturate(140%);
+    box-shadow: var(--scv-shadow);
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--scv-fg);
+    max-width: 100%;
+    transition: box-shadow 220ms ease;
+}
+
+.scv-dot {
+    width: 6.5px;
+    height: 6.5px;
+    border-radius: 50%;
+    background: var(--scv-ok);
+    box-shadow: 0 0 0 3px var(--scv-ok-glow);
+    flex-shrink: 0;
+    transition: background-color 220ms ease, box-shadow 220ms ease;
+}
+
+.scv-dot.is-modified {
+    background: var(--scv-warn);
+    box-shadow: 0 0 0 3px var(--scv-warn-glow);
+}
+
+.scv-title-group {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    min-width: 0;
+}
+
+.scv-bar-title {
+    font-size: 13px;
+    font-weight: 590;
+    letter-spacing: -0.015em;
+    color: var(--scv-fg);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    max-width: 210px;
+}
+
+.scv-bar-tag {
+    padding: 2px 8px;
+    border-radius: 999px;
+    font-size: 10.5px;
+    font-weight: 500;
+    letter-spacing: 0.01em;
+    color: var(--scv-muted);
+    background: var(--scv-surface);
+    white-space: nowrap;
+    flex-shrink: 0;
+    transition: background-color 220ms ease, color 220ms ease;
+}
+
+.scv-bar-tag.is-modified {
+    color: var(--scv-warn-fg);
+    background: var(--scv-warn-bg);
+}
+
+.scv-bar-meta {
+    font-size: 11px;
+    letter-spacing: 0.005em;
+    color: var(--scv-faint);
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+    flex-shrink: 0;
+}
+
+.scv-divider {
+    width: 1px;
+    height: 14px;
+    background: var(--scv-divider);
+    flex-shrink: 0;
+    margin: 0 1px;
+}
+
+.scv-btn {
+    height: 28px;
+    padding: 0 10px;
+    border-radius: 999px;
+    border: 0;
+    background: transparent;
+    color: var(--scv-muted);
+    font: inherit;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: -0.005em;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    cursor: pointer;
+    white-space: nowrap;
+    flex-shrink: 0;
+    transition: background-color 150ms ease, color 150ms ease, transform 150ms ease, opacity 150ms ease;
+}
+
+.scv-btn:hover:not(:disabled) {
+    background: var(--scv-surface-hover);
+    color: var(--scv-fg);
+}
+
+.scv-btn:active:not(:disabled) {
+    transform: scale(0.96);
+}
+
+.scv-btn:disabled {
+    opacity: 0.42;
+    cursor: default;
+}
+
+.scv-btn.is-ghost-highlight {
+    background: var(--scv-warn-bg);
+    color: var(--scv-warn-fg);
+}
+
+.scv-btn.is-ghost-highlight:hover:not(:disabled) {
+    background: rgba(255, 159, 10, 0.22);
+    color: var(--scv-warn-fg);
+}
+
+.scv-btn.is-icon {
+    width: 28px;
+    padding: 0;
+    justify-content: center;
+}
+
+.scv-btn.is-close {
+    width: 28px;
+    height: 28px;
+    padding: 0;
+    justify-content: center;
+    background: var(--scv-surface);
+    color: var(--scv-muted);
+}
+
+.scv-btn.is-close:hover:not(:disabled) {
+    background: var(--scv-surface-active);
+    color: var(--scv-fg);
+}
+
+.scv-btn.is-primary {
+    height: 28px;
+    padding: 0 11px 0 13px;
+    background: var(--scv-primary-bg);
+    color: var(--scv-primary-fg);
+    font-weight: 560;
+}
+
+.scv-btn.is-primary:hover:not(:disabled) {
+    opacity: 0.9;
+    color: var(--scv-primary-fg);
+    background: var(--scv-primary-bg);
+}
+
+.scv-menu-wrap {
+    position: relative;
+    flex-shrink: 0;
+}
+
+.scv-menu {
+    position: absolute;
+    top: calc(100% + 10px);
+    right: 0;
+    width: 304px;
+    padding: 6px;
+    border-radius: 16px;
+    background: var(--scv-glass-menu-bg);
+    backdrop-filter: blur(32px) saturate(140%);
+    -webkit-backdrop-filter: blur(32px) saturate(140%);
+    box-shadow:
+        inset 0 0.5px 0 var(--scv-rim-top),
+        0 0 0 0.5px var(--scv-rim-outer),
+        0 24px 56px -18px rgba(0, 0, 0, 0.85),
+        0 6px 18px -6px rgba(0, 0, 0, 0.45);
+    z-index: 40;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    transform-origin: top right;
+    animation: scv-menu-in 170ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.scv-menu-item {
+    border: 0;
+    background: transparent;
+    color: var(--scv-fg);
+    padding: 9px 10px;
+    border-radius: 11px;
+    text-align: left;
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    cursor: pointer;
+    font: inherit;
+    transition: background-color 140ms ease;
+}
+
+.scv-menu-item:hover:not(:disabled) {
+    background: var(--scv-surface-hover);
+}
+
+.scv-menu-item:disabled {
+    opacity: 0.45;
+    cursor: default;
+}
+
+.scv-menu-icon {
+    width: 30px;
+    height: 30px;
+    border-radius: 9px;
+    background: var(--scv-icon-tile-bg);
+    color: var(--scv-fg);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 1px;
+}
+
+.scv-menu-copy {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+}
+
+.scv-menu-copy strong {
+    font-size: 12.5px;
+    font-weight: 560;
+    letter-spacing: -0.01em;
+    color: var(--scv-fg);
+}
+
+.scv-menu-copy span {
+    font-size: 11px;
+    line-height: 1.45;
+    color: var(--scv-faint);
+}
+
+.scv-menu-sep {
+    height: 1px;
+    background: var(--scv-divider);
+    margin: 4px 10px;
+}
+
+.scv-menu-link {
+    border: 0;
+    background: transparent;
+    color: var(--scv-accent-fg);
+    padding: 7px 10px;
+    border-radius: 10px;
+    text-align: left;
+    font: inherit;
+    font-size: 11.5px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color 140ms ease;
+}
+
+.scv-menu-link:hover {
+    background: var(--scv-accent-bg);
+}
+
+.scv-toast {
+    pointer-events: auto;
+    padding: 7px 9px 7px 14px;
+    border-radius: 999px;
+    background: var(--scv-glass-menu-bg);
+    backdrop-filter: blur(28px) saturate(140%);
+    -webkit-backdrop-filter: blur(28px) saturate(140%);
+    box-shadow: var(--scv-shadow);
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 12px;
+    color: var(--scv-fg);
+    animation: scv-menu-in 190ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.scv-toast.is-err {
+    color: var(--scv-err);
+}
+
+@media (max-width: 1100px) {
+    .scv-sandbox-shell {
+        max-width: calc(100% - 40px);
+    }
+    .scv-bar-meta {
+        display: none;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .scv-sandbox-shell,
+    .scv-menu,
+    .scv-toast {
+        animation: none;
+    }
+}

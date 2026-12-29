@@ -1,0 +1,1775 @@
+/* ── 侧栏极简高定视觉系统：统一 29px 光学中轴线、白色实心选中态、精致比例与自定义导航 ── */
+
+html[data-studio-shell] .desktop-titlebar-brand {
+    padding-left: 15px;
+}
+
+html[data-studio-shell] .desktop-titlebar-title {
+    font-size: 11.5px;
+    font-weight: 400;
+    letter-spacing: 0.025em;
+    color: color-mix(in srgb, var(--studio-chrome-text) 46%, transparent);
+}
+
+html[data-studio-shell] .desktop-titlebar-menus {
+    align-items: center;
+    gap: 4px;
+    margin-left: 0;
+}
+
+html[data-studio-shell] .desktop-titlebar-title + .desktop-titlebar-menus::before {
+    content: "";
+    flex: 0 0 1px;
+    width: 1px;
+    height: 10px;
+    background: color-mix(in srgb, var(--studio-chrome-text) 14%, transparent);
+}
+
+html[data-studio-shell] .desktop-titlebar-menu-btn {
+    padding: 0 8px;
+}
+
+.studio-sidebar-header {
+    height: 46px;
+    flex: 0 0 46px;
+    gap: 10px;
+    padding: 6px 12px 6px 16px;
+}
+
+.studio-sidebar-logo {
+    flex: 0 0 26px;
+    width: 26px;
+    height: 26px;
+    border-radius: 7px;
+    box-shadow: 0 0 0 0.5px color-mix(in srgb, var(--studio-text-1) 12%, transparent);
+    transition: transform 160ms var(--fx-ease-out), box-shadow 150ms var(--fx-ease-out);
+}
+
+.studio-sidebar-logo:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 0 1px color-mix(in srgb, var(--studio-text-1) 20%, transparent);
+}
+
+.studio-sidebar-logo:active {
+    transform: scale(0.94);
+    transition-duration: 90ms;
+}
+
+.studio-titlebar-fold {
+    transition: background-color 150ms var(--fx-ease-out), color 150ms var(--fx-ease-out);
+}
+
+.studio-titlebar-fold .studio-fold-mark {
+    transition: transform 160ms var(--fx-ease-out);
+}
+
+.studio-titlebar-fold:hover .studio-fold-mark {
+    transform: scale(1.06);
+}
+
+.studio-titlebar-fold:active .studio-fold-mark {
+    transform: scale(0.9);
+    transition-duration: 90ms;
+}
+
+.studio-sidebar-logo img {
+    width: 26px;
+    height: 26px;
+}
+
+.studio-sidebar-brand-name {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    min-width: 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.studio-sidebar-brand-word {
+    font-size: 14.5px;
+    font-weight: 500;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    color: var(--studio-text-1);
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.studio-sidebar-brand-version {
+    flex: 0 0 auto;
+    padding: 2px 5px;
+    border-radius: 5px;
+    border: 1px solid color-mix(in srgb, var(--studio-text-1) 14%, transparent);
+    background: color-mix(in srgb, var(--studio-text-1) 4%, transparent);
+    color: color-mix(in srgb, var(--studio-text-1) 48%, transparent);
+    font-size: 10px;
+    font-weight: 500;
+    line-height: 1;
+    letter-spacing: 0.02em;
+    font-variant-numeric: tabular-nums;
+}
+
+/* ── 导航分区与精简排版 ── */
+.studio-sidebar .studio-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    width: var(--studio-sidebar-w);
+    padding: 6px 10px 8px;
+}
+
+.studio-nav-group {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.studio-sidebar .studio-nav .studio-nav-item {
+    height: 34px;
+    gap: 10px;
+    padding: 0 8px 0 8px;
+    border-radius: 8.5px;
+    background: transparent;
+    color: color-mix(in srgb, var(--studio-text-1) 62%, transparent);
+    font-size: 13px;
+    font-weight: 450;
+    letter-spacing: -0.005em;
+    box-shadow: none;
+    transition: background-color 200ms var(--fx-ease-out), color 200ms var(--fx-ease-out);
+}
+
+.studio-sidebar .studio-nav .studio-nav-item.is-tool {
+    height: 32px;
+}
+
+.studio-sidebar .studio-nav .studio-nav-item:hover {
+    background: color-mix(in srgb, var(--studio-text-1) 5%, transparent);
+    color: var(--studio-text-1);
+}
+
+.studio-sidebar .studio-nav .studio-nav-item:active {
+    background: color-mix(in srgb, var(--studio-text-1) 8%, transparent);
+    transition-duration: 100ms;
+}
+
+.studio-sidebar .studio-nav .studio-nav-item.is-active,
+.studio-sidebar .studio-nav .studio-nav-item.is-active:hover {
+    background: color-mix(in srgb, var(--studio-text-1) 6%, transparent);
+    box-shadow: none;
+    color: var(--studio-text-1);
+    font-weight: 540;
+}
+
+.studio-sidebar[data-sidebar-tone="light"] .studio-nav .studio-nav-item.is-active,
+.studio-sidebar[data-sidebar-tone="light"] .studio-nav .studio-nav-item.is-active:hover {
+    background: color-mix(in srgb, var(--studio-text-1) 5.5%, transparent);
+    box-shadow: none;
+    color: var(--studio-text-1);
+}
+
+.studio-sidebar .studio-nav .studio-nav-ic {
+    width: 22px;
+    height: 22px;
+    opacity: 0.78;
+    transition: opacity 200ms var(--fx-ease-out), color 200ms var(--fx-ease-out), transform 160ms var(--fx-ease-out);
+}
+
+.studio-sidebar .studio-nav .studio-nav-item:hover .studio-nav-ic,
+.studio-sidebar .studio-nav .studio-nav-item.is-active .studio-nav-ic {
+    opacity: 1;
+}
+
+.studio-sidebar .studio-nav .studio-nav-item:active .studio-nav-ic {
+    transform: scale(0.92);
+    transition-duration: 100ms;
+}
+
+/* ── 参考 Muse 侧栏多部件微动效：静止零开销，悬停仅播放一次灵动的分部件小动作（纯 SVG + CSS，零 Lottie/JS） ── */
+.studio-sidebar .studio-nav .studio-nav-item[data-nav="home"] .home-nav-spark,
+.studio-sidebar .studio-nav .studio-nav-item[data-nav="projects"] .projects-nav-sheet {
+    opacity: 0;
+}
+
+.studio-sidebar .studio-nav .studio-nav-item[data-nav="projects"].is-active .projects-nav-sheet {
+    fill: none;
+    stroke: currentColor;
+}
+
+.studio-sidebar .studio-nav .studio-nav-item[data-nav="home"].is-active .home-nav-spark {
+    fill: currentColor;
+    stroke: none;
+}
+
+.studio-sidebar .studio-nav .studio-nav-item[data-nav="generation"] .pen-nav-line {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 0;
+}
+
+.studio-sidebar .studio-nav .studio-nav-item :is(
+    .home-nav-brush,
+    .home-nav-spark,
+    .projects-nav-body,
+    .canvas-nav-tile,
+    .pen-nav-nib,
+    .wrench-nav-body,
+    .bot-nav-head,
+    .bot-nav-antenna,
+    .bot-nav-eye,
+    .photocraft-nav-plate,
+    .photocraft-nav-label,
+    .create-desk-nav-frame,
+    .create-desk-nav-star,
+    .create-desk-nav-dot,
+    .materials-nav-front,
+    .materials-nav-hill
+) {
+    transform-box: fill-box;
+    transform-origin: center;
+}
+
+.studio-sidebar .studio-nav .studio-nav-item[data-nav="home"] .home-nav-brush {
+    transform-origin: 45% 55%;
+}
+
+.studio-sidebar .studio-nav .studio-nav-item[data-nav="generation"] .pen-nav-nib {
+    transform-origin: 15% 85%;
+}
+
+.studio-sidebar .studio-nav .studio-nav-item[data-nav="bots"] .bot-nav-head {
+    transform-origin: 50% 72%;
+}
+
+.studio-sidebar .studio-nav .studio-nav-item[data-nav="bots"] .bot-nav-antenna {
+    transform-origin: 100% 100%;
+}
+
+.studio-sidebar .studio-nav .studio-nav-item[data-nav="materials"] .materials-nav-hill {
+    transform-origin: 50% 100%;
+}
+
+@keyframes studio-nav-brush-swish {
+    0%, 100% { transform: translate(0, 0) rotate(0deg); }
+    24% { transform: translate(-1px, -0.8px) rotate(-13deg); }
+    52% { transform: translate(1.2px, 0.4px) rotate(9deg); }
+    78% { transform: translate(-0.4px, -0.2px) rotate(-3deg); }
+}
+
+@keyframes studio-nav-brush-spark {
+    0% { opacity: 0; transform: scale(0.3) translate(1px, 1px); }
+    34% { opacity: 0.95; transform: scale(1.15) translate(-0.8px, -0.8px); }
+    72% { opacity: 0.5; transform: scale(0.8) translate(-1.3px, -1.2px); }
+    100% { opacity: 0; transform: scale(0.3) translate(-1.6px, -1.4px); }
+}
+
+@keyframes studio-nav-folder-bob {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    28% { transform: translateY(0.4px) rotate(-3.5deg); }
+    62% { transform: translateY(-0.6px) rotate(2deg); }
+}
+
+@keyframes studio-nav-folder-peek {
+    0% { opacity: 0; transform: translateY(0.5px); }
+    22% { opacity: 0.95; transform: translateY(-2.5px) rotate(-2deg); }
+    58% { opacity: 0.95; transform: translateY(-2px) rotate(1.5deg); }
+    100% { opacity: 0; transform: translateY(0.4px); }
+}
+
+@keyframes studio-nav-tile-tl {
+    0%, 100% { transform: translate(0, 0) scale(1); }
+    42% { transform: translate(-1.1px, -1.1px) scale(1.06); }
+}
+
+@keyframes studio-nav-tile-tr {
+    0%, 100% { transform: translate(0, 0) scale(1); }
+    42% { transform: translate(1.1px, -1.1px) scale(1.06); }
+}
+
+@keyframes studio-nav-tile-br {
+    0%, 100% { transform: translate(0, 0) scale(1); }
+    42% { transform: translate(1.1px, 1.1px) scale(1.06); }
+}
+
+@keyframes studio-nav-tile-bl {
+    0%, 100% { transform: translate(0, 0) scale(1); }
+    42% { transform: translate(-1.1px, 1.1px) scale(1.06); }
+}
+
+@keyframes studio-nav-pen-write {
+    0%, 100% { transform: translate(0, 0) rotate(0deg); }
+    20% { transform: translate(-1.6px, -0.4px) rotate(-9deg); }
+    44% { transform: translate(0.2px, -0.1px) rotate(4deg); }
+    68% { transform: translate(1.8px, -0.5px) rotate(-5deg); }
+    86% { transform: translate(0.3px, 0) rotate(2deg); }
+}
+
+@keyframes studio-nav-line-draw {
+    0% { stroke-dashoffset: 0.92; opacity: 0.35; }
+    12% { stroke-dashoffset: 0.92; opacity: 1; }
+    68%, 100% { stroke-dashoffset: 0; opacity: 1; }
+}
+
+@keyframes studio-nav-wrench-ratchet {
+    0%, 100% { transform: rotate(0deg); }
+    24% { transform: rotate(-16deg); }
+    50% { transform: rotate(8deg); }
+    74% { transform: rotate(-6deg); }
+}
+
+@keyframes studio-nav-bot-head-tilt {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    26% { transform: translateY(-1px) rotate(-6.5deg); }
+    58% { transform: translateY(0.2px) rotate(4.5deg); }
+    82% { transform: translateY(0) rotate(-1.5deg); }
+}
+
+@keyframes studio-nav-bot-antenna-wag {
+    0%, 100% { transform: rotate(0deg); }
+    25% { transform: rotate(-14deg); }
+    52% { transform: rotate(10deg); }
+    76% { transform: rotate(-4deg); }
+}
+
+@keyframes studio-nav-bot-blink {
+    0%, 28%, 58%, 100% { transform: scaleY(1); }
+    42% { transform: scaleY(0.12); }
+}
+
+@keyframes studio-nav-card-tilt {
+    0%, 100% { transform: scale(1) rotate(0deg); }
+    30% { transform: scale(1.04) rotate(-5deg); }
+    68% { transform: scale(1.01) rotate(3deg); }
+}
+
+@keyframes studio-nav-ps-parallax {
+    0%, 100% { transform: translate(0, 0) scale(1); }
+    32% { transform: translate(0.6px, -0.5px) scale(1.08); }
+    70% { transform: translate(-0.4px, 0.3px) scale(1.02); }
+}
+
+@keyframes studio-nav-frame-breathe {
+    0%, 100% { transform: scale(1); }
+    40% { transform: scale(1.035); }
+}
+
+@keyframes studio-nav-star-twinkle {
+    0% { transform: scale(1) rotate(0deg); }
+    36% { transform: scale(1.18) rotate(52deg); }
+    74% { transform: scale(0.95) rotate(84deg); }
+    100% { transform: scale(1) rotate(90deg); }
+}
+
+@keyframes studio-nav-dot-hop {
+    0%, 100% { transform: translateY(0) scale(1); }
+    36% { transform: translateY(-1.5px) scale(1.28); }
+    70% { transform: translateY(0.3px) scale(0.94); }
+}
+
+@keyframes studio-nav-card-peek {
+    0%, 100% { transform: translate(0, 0) rotate(0deg); }
+    38% { transform: translate(-1.8px, -1.6px) rotate(-5deg); }
+    74% { transform: translate(-0.4px, -0.3px) rotate(1deg); }
+}
+
+@keyframes studio-nav-card-front {
+    0%, 100% { transform: rotate(0deg); }
+    38% { transform: rotate(2.8deg); }
+    74% { transform: rotate(-1.2deg); }
+}
+
+@keyframes studio-nav-sun-rise {
+    0%, 100% { transform: translate(0, 0) scale(1); }
+    42% { transform: translate(0.8px, -1.8px) scale(1.16); }
+}
+
+@keyframes studio-nav-hill-settle {
+    0%, 100% { transform: scaleY(1); }
+    38% { transform: scaleY(1.09); }
+    72% { transform: scaleY(0.97); }
+}
+
+.studio-sidebar .studio-nav .studio-nav-item[data-nav="home"]:hover .home-nav-brush {
+    animation: studio-nav-brush-swish 520ms var(--fx-ease-out) 1;
+}
+
+.studio-sidebar .studio-nav .studio-nav-item[data-nav="home"]:hover .home-nav-spark {
+    animation: studio-nav-brush-spark 480ms var(--fx-ease-out) 40ms 1;
+}
+
+.studio-sidebar .studio-nav .studio-nav-item[data-nav="projects"]:hover .projects-nav-body {
+    animation: studio-nav-folder-bob 460ms var(--fx-ease-out) 1;
+}
+
+.studio-sidebar .studio-nav .studio-nav-item[data-nav="projects"]:hover .projects-nav-sheet {
+    animation: studio-nav-folder-peek 520ms var(--fx-ease-out) 1;
+}
+
+.studio-sidebar .studio-nav .studio-nav-item[data-nav="canvas"]:hover .canvas-nav-tile.is-t1 {
+    animation: studio-nav-tile-tl 360ms var(--fx-ease-out) 0ms 1;
+}
+
+.studio-sidebar .studio-nav .studio-nav-item[data-nav="canvas"]:hover .canvas-nav-tile.is-t2 {
+    animation: studio-nav-tile-tr 360ms var(--fx-ease-out) 45ms 1;
+}
+
+.studio-sidebar .studio-nav .studio-nav-item[data-nav="canvas"]:hover .canvas-nav-tile.is-t3 {
+    animation: studio-nav-tile-br 360ms var(--fx-ease-out) 90ms 1;
+}
+
+.studio-sidebar .studio-nav .studio-nav-item[data-nav="canvas"]:hover .canvas-nav-tile.is-t4 {
+    animation: studio-nav-tile-bl 360ms var(--fx-ease-out) 135ms 1;
+}
+
+.studio-sidebar .studio-nav .studio-nav-item[data-nav="generation"]:hover .pen-nav-nib {
+    animation: studio-nav-pen-write 560ms var(--fx-ease-out) 1;
+}
+
+.studio-sidebar .studio-nav .studio-nav-item[data-nav="generation"]:hover .pen-nav-line {
+    animation: studio-nav-line-draw 560ms var(--fx-ease-out) 1;
+}
+
+.studio-sidebar .studio-nav .studio-nav-item[data-nav="toolbox"]:hover .wrench-nav-body {
+    animation: studio-nav-wrench-ratchet 540ms var(--fx-ease-out) 1;
+}
+
+.studio-sidebar .studio-nav .studio-nav-item[data-nav="bots"]:hover .bot-nav-head {
+    animation: studio-nav-bot-head-tilt 540ms var(--fx-ease-out) 1;
+}
+
+.studio-sidebar .studio-nav .studio-nav-item[data-nav="bots"]:hover .bot-nav-antenna {
+    animation: studio-nav-bot-antenna-wag 560ms var(--fx-ease-out) 30ms 1;
+}
+
+.studio-sidebar .studio-nav .studio-nav-item[data-nav="bots"]:hover .bot-nav-eye {
+    animation: studio-nav-bot-blink 500ms ease-in-out 1;
+}
+
+.studio-sidebar .studio-nav .studio-nav-item[data-nav="photocraft"]:hover .photocraft-nav-plate {
+    animation: studio-nav-card-tilt 440ms var(--fx-ease-out) 1;
+}
+
+.studio-sidebar .studio-nav .studio-nav-item[data-nav="photocraft"]:hover .photocraft-nav-label {
+    animation: studio-nav-ps-parallax 440ms var(--fx-ease-out) 40ms 1;
+}
+
+.studio-sidebar .studio-nav .studio-nav-item[data-nav="workspace"]:hover .create-desk-nav-frame {
+    animation: studio-nav-frame-breathe 420ms var(--fx-ease-out) 1;
+}
+
+.studio-sidebar .studio-nav .studio-nav-item[data-nav="workspace"]:hover .create-desk-nav-star {
+    animation: studio-nav-star-twinkle 560ms var(--fx-ease-out) 1;
+}
+
+.studio-sidebar .studio-nav .studio-nav-item[data-nav="workspace"]:hover .create-desk-nav-dot {
+    animation: studio-nav-dot-hop 460ms var(--fx-ease-out) 90ms 1;
+}
+
+.studio-sidebar .studio-nav .studio-nav-item[data-nav="materials"]:hover .materials-nav-back {
+    animation: studio-nav-card-peek 500ms var(--fx-ease-out) 1;
+}
+
+.studio-sidebar .studio-nav .studio-nav-item[data-nav="materials"]:hover .materials-nav-front {
+    animation: studio-nav-card-front 480ms var(--fx-ease-out) 1;
+}
+
+.studio-sidebar .studio-nav .studio-nav-item[data-nav="materials"]:hover .materials-nav-sun {
+    animation: studio-nav-sun-rise 520ms var(--fx-ease-out) 50ms 1;
+}
+
+.studio-sidebar .studio-nav .studio-nav-item[data-nav="materials"]:hover .materials-nav-hill {
+    animation: studio-nav-hill-settle 440ms var(--fx-ease-out) 1;
+}
+
+/* 选中态：恢复纯白（浅色主题为纯黑、预设主题跟随强调色）实心填充图标，镂空处自适应侧栏底色 */
+.studio-sidebar .studio-nav .studio-nav-item.is-active .studio-nav-ic,
+.studio-sidebar .studio-nav .studio-nav-item.is-active .studio-nav-ic svg {
+    color: var(--studio-text-1);
+    fill: currentColor;
+}
+
+.studio-sidebar .studio-nav .studio-nav-item[data-nav="bots"].is-active .studio-nav-ic svg {
+    fill: var(--studio-text-1);
+    stroke: var(--studio-text-1);
+}
+
+.studio-sidebar .studio-nav .studio-nav-item[data-nav="bots"].is-active .studio-nav-ic svg :is(path[d="M15 13v2"], path[d="M9 13v2"]) {
+    fill: none;
+    stroke: var(--studio-sidebar-surface);
+}
+
+.studio-sidebar .studio-nav .studio-nav-item[data-nav="photocraft"].is-active .photocraft-nav-plate {
+    fill: var(--studio-text-1);
+    stroke: var(--studio-text-1);
+}
+
+.studio-sidebar .studio-nav .studio-nav-item[data-nav="photocraft"].is-active .photocraft-nav-label {
+    fill: var(--studio-sidebar-surface);
+    stroke: none;
+}
+
+.studio-sidebar .studio-nav .studio-nav-item[data-nav="materials"].is-active .studio-nav-ic svg .materials-nav-back,
+.studio-sidebar .studio-nav .studio-nav-item[data-nav="materials"].is-active .studio-nav-ic svg .materials-nav-hill {
+    fill: none;
+}
+
+.studio-sidebar .studio-nav .studio-nav-item[data-nav="materials"].is-active .studio-nav-ic svg .materials-nav-sun {
+    fill: var(--studio-sidebar-surface);
+    stroke: none;
+}
+
+.studio-sidebar .studio-nav .studio-nav-item[data-nav="materials"].is-active .studio-nav-ic svg .materials-nav-hill {
+    stroke: var(--studio-sidebar-surface);
+}
+
+.studio-sidebar .studio-nav .studio-nav-item[data-nav="workspace"].is-active .studio-nav-ic svg :is(.create-desk-nav-star, .create-desk-nav-dot) {
+    fill: var(--studio-sidebar-surface);
+    stroke: var(--studio-sidebar-surface);
+}
+
+/* ── 工具分组小标题与自定义触发按钮（展开/折叠锁定同一高度，避免图标纵向跳动） ── */
+.studio-nav-section-head {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 24px;
+    margin-top: 8px;
+    margin-bottom: 2px;
+    padding: 0 2px 0 8px;
+}
+
+.studio-nav-section-head.is-first {
+    margin-top: 2px;
+}
+
+.studio-nav-section-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    min-width: 0;
+    height: 22px;
+    padding: 0 2px 0 0;
+    border: 0;
+    background: transparent;
+    color: var(--studio-text-3);
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    cursor: pointer;
+    transition: color 140ms var(--studio-ease);
+}
+
+.studio-nav-section-toggle:hover {
+    color: var(--studio-text-2);
+}
+
+.studio-nav-section-toggle svg {
+    opacity: 0.65;
+}
+
+.studio-nav-section-chevron {
+    transition: transform 180ms var(--fx-ease-out);
+}
+
+.studio-nav-section-toggle[aria-expanded="false"] .studio-nav-section-chevron {
+    transform: rotate(-90deg);
+}
+
+/* ── 更多入口平滑折叠（仅 transform/opacity/grid-template-rows，零固定高度与常驻开销） ── */
+.studio-nav-collapse {
+    display: grid;
+    grid-template-rows: 1fr;
+    opacity: 1;
+    visibility: visible;
+    transition:
+        grid-template-rows 200ms var(--fx-ease-out),
+        opacity 150ms var(--fx-ease-out),
+        visibility 0ms linear 0ms;
+}
+
+.studio-nav-collapse.is-collapsed {
+    grid-template-rows: 0fr;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition:
+        grid-template-rows 180ms var(--fx-ease-out),
+        opacity 120ms ease,
+        visibility 0ms linear 180ms;
+}
+
+.studio-nav-collapse-inner {
+    min-height: 0;
+    overflow: hidden;
+    padding: 3px 4px;
+    margin: -3px -4px;
+}
+
+.studio-nav-count {
+    font-style: normal;
+    font-size: 10.5px;
+    font-variant-numeric: tabular-nums;
+    color: var(--studio-text-3);
+    opacity: 0.62;
+    line-height: 1;
+}
+
+.studio-nav-customize-btn {
+    display: grid;
+    place-items: center;
+    width: 22px;
+    height: 22px;
+    padding: 0;
+    border: 0;
+    border-radius: 6px;
+    background: transparent;
+    color: var(--studio-text-3);
+    opacity: 0.56;
+    cursor: pointer;
+    transition: opacity 150ms var(--fx-ease-out), color 150ms var(--fx-ease-out), background-color 150ms var(--fx-ease-out);
+}
+
+.studio-nav-customize-btn svg {
+    transition: transform 160ms var(--fx-ease-out);
+}
+
+.studio-nav-customize-btn:hover svg {
+    transform: scale(1.08);
+}
+
+.studio-nav-customize-btn:active svg {
+    transform: scale(0.9);
+    transition-duration: 90ms;
+}
+
+.studio-nav-customize-btn:hover,
+.studio-nav-customize-btn:focus-visible,
+.studio-nav-customize-btn[aria-expanded="true"] {
+    opacity: 1;
+}
+
+.studio-nav-customize-btn:hover,
+.studio-nav-customize-btn[aria-expanded="true"] {
+    color: var(--studio-text-1);
+    background: color-mix(in srgb, var(--studio-text-1) 8%, transparent);
+}
+
+.studio-nav-more-btn {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    height: 32px;
+    margin-top: 4px;
+    padding: 0 8px 0 8px;
+    border: 0;
+    border-radius: 8.5px;
+    background: transparent;
+    color: color-mix(in srgb, var(--studio-text-1) 62%, transparent);
+    font-size: 12.5px;
+    font-weight: 450;
+    text-align: left;
+    cursor: pointer;
+    transition: background-color 140ms var(--studio-ease), color 140ms var(--studio-ease);
+}
+
+.studio-nav-more-btn:hover,
+.studio-nav-more-btn.is-open {
+    background: color-mix(in srgb, var(--studio-text-1) 5%, transparent);
+    color: var(--studio-text-1);
+}
+
+.studio-nav-more-btn .studio-nav-ic {
+    width: 22px;
+    height: 22px;
+    flex: 0 0 22px;
+    opacity: 0.78;
+    transition: opacity 150ms var(--fx-ease-out), transform 180ms var(--fx-ease-out);
+}
+
+.studio-nav-more-btn:hover .studio-nav-ic,
+.studio-nav-more-btn.is-open .studio-nav-ic {
+    opacity: 1;
+}
+
+.studio-nav-more-btn:hover .studio-nav-ic {
+    transform: scale(1.08);
+}
+
+.studio-nav-more-btn:active .studio-nav-ic {
+    transform: scale(0.92);
+    transition-duration: 90ms;
+}
+
+.studio-nav-more-label {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex: 1;
+    min-width: 0;
+}
+
+.studio-nav-more-label em {
+    font-style: normal;
+    font-size: 10.5px;
+    font-variant-numeric: tabular-nums;
+    padding: 0 5px;
+    line-height: 16px;
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--studio-text-1) 7%, transparent);
+    color: var(--studio-text-3);
+}
+
+/* ── 展开/折叠顺滑极简过渡：收起时文字先瞬隐再收窄边框，杜绝文字被半截裁切与悬停抖动 ── */
+.studio-sidebar-slot {
+    transition: flex-basis 210ms var(--studio-ease), width 210ms var(--studio-ease), --studio-sidebar-visible-w 210ms var(--studio-ease);
+}
+
+.studio-sidebar-brand-name,
+.studio-sidebar .studio-nav-label,
+.studio-sidebar .studio-nav-section-toggle,
+.studio-sidebar .studio-nav-customize-btn,
+.studio-sidebar .studio-sidebar-content,
+.studio-sidebar .studio-section,
+.studio-sidebar .studio-pinned-list,
+.studio-sidebar .studio-sidebar-theme-toggles {
+    transition: opacity 140ms var(--studio-ease) 55ms, visibility 0ms linear 0ms;
+}
+
+/* ── 折叠图标条（52px 栏 + 6px 接缝 = 58px，光学中轴线精确锁定 29px；悬停平滑展开，所有图标坐标全程零抖动） ── */
+.studio-root:not(.is-sidebar-open) .studio-sidebar-slot.is-sidebar-preview,
+.studio-root:not(.is-sidebar-open) .studio-sidebar-slot[data-sidebar-menu-open] {
+    --studio-preview-inset: calc(var(--studio-sidebar-w) - var(--studio-sidebar-w-collapsed));
+    --studio-sidebar-visible-w: var(--studio-sidebar-w);
+}
+
+.studio-root:not(.is-sidebar-open) .studio-sidebar-slot:is(.is-sidebar-preview, [data-sidebar-menu-open]) .studio-sidebar {
+    box-shadow: 1px 0 0 color-mix(in srgb, var(--studio-text-1) 8%, transparent), 8px 0 28px rgba(0, 0, 0, 0.28);
+}
+
+.studio-root:not(.is-sidebar-open) .studio-sidebar-slot:not(.is-sidebar-preview):not([data-sidebar-menu-open]) .studio-sidebar .studio-sidebar-brand-name,
+.studio-root:not(.is-sidebar-open) .studio-sidebar-slot:not(.is-sidebar-preview):not([data-sidebar-menu-open]) .studio-sidebar .studio-nav-label,
+.studio-root:not(.is-sidebar-open) .studio-sidebar-slot:not(.is-sidebar-preview):not([data-sidebar-menu-open]) .studio-sidebar .studio-nav-section-toggle,
+.studio-root:not(.is-sidebar-open) .studio-sidebar-slot:not(.is-sidebar-preview):not([data-sidebar-menu-open]) .studio-sidebar .studio-nav-customize-btn,
+.studio-root:not(.is-sidebar-open) .studio-sidebar-slot:not(.is-sidebar-preview):not([data-sidebar-menu-open]) .studio-sidebar .studio-sidebar-content,
+.studio-root:not(.is-sidebar-open) .studio-sidebar-slot:not(.is-sidebar-preview):not([data-sidebar-menu-open]) .studio-sidebar .studio-section,
+.studio-root:not(.is-sidebar-open) .studio-sidebar-slot:not(.is-sidebar-preview):not([data-sidebar-menu-open]) .studio-sidebar .studio-pinned-list,
+.studio-root:not(.is-sidebar-open) .studio-sidebar-slot:not(.is-sidebar-preview):not([data-sidebar-menu-open]) .studio-sidebar .studio-sidebar-theme-toggles {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 55ms linear, visibility 0ms linear 55ms;
+}
+
+.studio-root:not(.is-sidebar-open) .studio-sidebar-slot:not(.is-sidebar-preview):not([data-sidebar-menu-open]) .studio-nav-section-head {
+    background: transparent;
+}
+
+.studio-root:not(.is-sidebar-open) .studio-sidebar-slot:not(.is-sidebar-preview):not([data-sidebar-menu-open]) .studio-nav-section-head.has-rail-divider::after {
+    content: "";
+    position: absolute;
+    left: 7px;
+    top: 50%;
+    width: 24px;
+    height: 1px;
+    transform: translateY(-50%);
+    background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--studio-text-1) 20%, transparent), transparent);
+    pointer-events: none;
+}
+
+.studio-root:not(.is-sidebar-open) .studio-sidebar-slot:not(.is-sidebar-preview):not([data-sidebar-menu-open]) .studio-nav .studio-nav-item {
+    height: 34px;
+}
+
+.studio-root:not(.is-sidebar-open) .studio-sidebar-slot:not(.is-sidebar-preview):not([data-sidebar-menu-open]) .studio-nav .studio-nav-item.is-tool {
+    height: 32px;
+}
+
+.studio-root:not(.is-sidebar-open) .studio-sidebar-slot:not(.is-sidebar-preview):not([data-sidebar-menu-open]) .studio-nav .studio-nav-item.is-active,
+.studio-root:not(.is-sidebar-open) .studio-sidebar-slot:not(.is-sidebar-preview):not([data-sidebar-menu-open]) .studio-nav .studio-nav-item:hover,
+.studio-root:not(.is-sidebar-open) .studio-sidebar-slot:not(.is-sidebar-preview):not([data-sidebar-menu-open]) .studio-nav .studio-nav-item:active {
+    background: transparent;
+    box-shadow: none;
+}
+
+/* 折叠态选中仅纯白实心填充图标，不套厚重灰框；悬停浮出轻柔居中圆角背底 */
+.studio-root:not(.is-sidebar-open) .studio-sidebar-slot:not(.is-sidebar-preview):not([data-sidebar-menu-open]) .studio-nav .studio-nav-item.is-active .studio-nav-ic,
+.studio-root:not(.is-sidebar-open) .studio-sidebar-slot:not(.is-sidebar-preview):not([data-sidebar-menu-open]) .studio-nav .studio-nav-item.is-active .studio-nav-ic svg {
+    position: relative;
+    color: var(--studio-text-1);
+    fill: currentColor;
+}
+
+.studio-root:not(.is-sidebar-open) .studio-sidebar-slot:not(.is-sidebar-preview):not([data-sidebar-menu-open]) .studio-nav .studio-nav-item[data-nav="bots"].is-active .studio-nav-ic svg {
+    fill: var(--studio-text-1);
+    stroke: var(--studio-text-1);
+}
+
+.studio-root:not(.is-sidebar-open) .studio-sidebar-slot:not(.is-sidebar-preview):not([data-sidebar-menu-open]) .studio-nav .studio-nav-item[data-nav="bots"].is-active .studio-nav-ic svg :is(path[d="M15 13v2"], path[d="M9 13v2"]) {
+    fill: none;
+    stroke: var(--studio-sidebar-surface);
+}
+
+.studio-root:not(.is-sidebar-open) .studio-sidebar-slot:not(.is-sidebar-preview):not([data-sidebar-menu-open]) .studio-nav .studio-nav-item[data-nav="photocraft"].is-active .photocraft-nav-plate {
+    fill: var(--studio-text-1);
+    stroke: var(--studio-text-1);
+}
+
+.studio-root:not(.is-sidebar-open) .studio-sidebar-slot:not(.is-sidebar-preview):not([data-sidebar-menu-open]) .studio-nav .studio-nav-item[data-nav="photocraft"].is-active .photocraft-nav-label {
+    fill: var(--studio-sidebar-surface);
+    stroke: none;
+}
+
+.studio-root:not(.is-sidebar-open) .studio-sidebar-slot:not(.is-sidebar-preview):not([data-sidebar-menu-open]) .studio-nav .studio-nav-item[data-nav="materials"].is-active .studio-nav-ic svg .materials-nav-back,
+.studio-root:not(.is-sidebar-open) .studio-sidebar-slot:not(.is-sidebar-preview):not([data-sidebar-menu-open]) .studio-nav .studio-nav-item[data-nav="materials"].is-active .studio-nav-ic svg .materials-nav-hill {
+    fill: none;
+}
+
+.studio-root:not(.is-sidebar-open) .studio-sidebar-slot:not(.is-sidebar-preview):not([data-sidebar-menu-open]) .studio-nav .studio-nav-item[data-nav="materials"].is-active .studio-nav-ic svg .materials-nav-sun {
+    fill: var(--studio-sidebar-surface);
+    stroke: none;
+}
+
+.studio-root:not(.is-sidebar-open) .studio-sidebar-slot:not(.is-sidebar-preview):not([data-sidebar-menu-open]) .studio-nav .studio-nav-item[data-nav="materials"].is-active .studio-nav-ic svg .materials-nav-hill {
+    stroke: var(--studio-sidebar-surface);
+}
+
+.studio-root:not(.is-sidebar-open) .studio-sidebar-slot:not(.is-sidebar-preview):not([data-sidebar-menu-open]) .studio-nav .studio-nav-item[data-nav="workspace"].is-active .studio-nav-ic svg :is(.create-desk-nav-star, .create-desk-nav-dot) {
+    fill: var(--studio-sidebar-surface);
+    stroke: var(--studio-sidebar-surface);
+}
+
+/* 折叠态背底常驻但透明缩放待命，悬停平滑浮出居中圆角背底，避免 content 切换导致硬跳 */
+.studio-root:not(.is-sidebar-open) .studio-sidebar-slot:not(.is-sidebar-preview):not([data-sidebar-menu-open]) aside.studio-sidebar .studio-nav .studio-nav-item .studio-nav-ic::before,
+.studio-root:not(.is-sidebar-open) .studio-sidebar-slot:not(.is-sidebar-preview):not([data-sidebar-menu-open]) aside.studio-sidebar .studio-nav .studio-nav-more-btn .studio-nav-ic::before {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 34px;
+    height: 34px;
+    border-radius: 9px;
+    background: color-mix(in srgb, var(--studio-text-1) 6.5%, transparent);
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.84);
+    pointer-events: none;
+    transition:
+        opacity 150ms var(--fx-ease-out),
+        transform 180ms var(--fx-ease-out),
+        background-color 150ms var(--fx-ease-out);
+}
+
+.studio-root:not(.is-sidebar-open) .studio-sidebar-slot:not(.is-sidebar-preview):not([data-sidebar-menu-open]) aside.studio-sidebar .studio-nav .studio-nav-item:hover .studio-nav-ic::before,
+.studio-root:not(.is-sidebar-open) .studio-sidebar-slot:not(.is-sidebar-preview):not([data-sidebar-menu-open]) aside.studio-sidebar .studio-nav .studio-nav-more-btn:hover .studio-nav-ic::before,
+.studio-root:not(.is-sidebar-open) .studio-sidebar-slot:not(.is-sidebar-preview):not([data-sidebar-menu-open]) aside.studio-sidebar .studio-nav .studio-nav-more-btn.is-open .studio-nav-ic::before {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+}
+
+.studio-root:not(.is-sidebar-open) .studio-sidebar-slot:not(.is-sidebar-preview):not([data-sidebar-menu-open]) aside.studio-sidebar .studio-nav .studio-nav-item.is-active:hover .studio-nav-ic::before {
+    background: color-mix(in srgb, var(--studio-text-1) 7%, transparent);
+}
+
+.studio-root:not(.is-sidebar-open) .studio-sidebar-slot:not(.is-sidebar-preview):not([data-sidebar-menu-open]) aside.studio-sidebar .studio-nav .studio-nav-item:active .studio-nav-ic::before,
+.studio-root:not(.is-sidebar-open) .studio-sidebar-slot:not(.is-sidebar-preview):not([data-sidebar-menu-open]) aside.studio-sidebar .studio-nav .studio-nav-more-btn:active .studio-nav-ic::before {
+    transform: translate(-50%, -50%) scale(0.92);
+    transition-duration: 90ms;
+}
+
+.studio-root:not(.is-sidebar-open) .studio-sidebar-slot:not(.is-sidebar-preview):not([data-sidebar-menu-open]) .studio-nav-item .studio-nav-ic,
+.studio-root:not(.is-sidebar-open) .studio-sidebar-slot:not(.is-sidebar-preview):not([data-sidebar-menu-open]) .studio-nav-more-btn .studio-nav-ic {
+    position: relative;
+}
+
+.studio-root:not(.is-sidebar-open) .studio-sidebar-slot:not(.is-sidebar-preview):not([data-sidebar-menu-open]) .studio-nav-item .studio-nav-ic > *,
+.studio-root:not(.is-sidebar-open) .studio-sidebar-slot:not(.is-sidebar-preview):not([data-sidebar-menu-open]) .studio-nav-more-btn .studio-nav-ic > * {
+    position: relative;
+    z-index: 1;
+}
+
+.studio-root:not(.is-sidebar-open) .studio-sidebar-slot:not(.is-sidebar-preview):not([data-sidebar-menu-open]) .studio-nav-more-btn {
+    height: 32px;
+    width: 38px;
+    margin-top: 4px;
+    padding: 0 8px 0 8px;
+    background: transparent;
+}
+
+.studio-root:not(.is-sidebar-open) .studio-sidebar-slot:not(.is-sidebar-preview):not([data-sidebar-menu-open]) .studio-profile-trigger:hover,
+.studio-root:not(.is-sidebar-open) .studio-sidebar-slot:not(.is-sidebar-preview):not([data-sidebar-menu-open]) .studio-profile-trigger[aria-expanded="true"] {
+    background: transparent;
+}
+
+.studio-root:not(.is-sidebar-open) .studio-sidebar-slot:not(.is-sidebar-preview):not([data-sidebar-menu-open]) .studio-profile-trigger .creator-avatar {
+    transition: transform 160ms var(--fx-ease-out), box-shadow 150ms var(--fx-ease-out);
+}
+
+.studio-root:not(.is-sidebar-open) .studio-sidebar-slot:not(.is-sidebar-preview):not([data-sidebar-menu-open]) .studio-profile-trigger:is(:hover, [aria-expanded="true"]) .creator-avatar {
+    box-shadow: 0 0 0 2px color-mix(in srgb, var(--studio-text-1) 18%, transparent);
+}
+
+/* ── 侧栏滚动内容区与渐变羽化 ── */
+.studio-sidebar-content {
+    padding-bottom: 18px;
+}
+
+.studio-sidebar-content[data-scrolled] {
+    mask-image: linear-gradient(to bottom, transparent, #000 20px);
+}
+
+.studio-sidebar-content[data-can-scroll-down] {
+    mask-image: linear-gradient(to bottom, #000 calc(100% - 28px), transparent);
+}
+
+.studio-sidebar-content[data-scrolled][data-can-scroll-down] {
+    mask-image: linear-gradient(to bottom, transparent, #000 20px, #000 calc(100% - 28px), transparent);
+}
+
+.studio-sidebar-content .studio-section,
+.studio-sidebar-content .studio-pinned-list {
+    padding: 0 4px 6px 10px;
+}
+
+/* 外层 .studio-sidebar-content 已统一负责滚动与留槽，去掉内层重复的右侧 8px 空白让列表与标题栏对齐 */
+.studio-sidebar-content .studio-project-tree > .studio-project-list {
+    scrollbar-gutter: auto;
+    padding-right: 0;
+}
+
+.studio-sidebar-content .studio-pinned-list {
+    margin-bottom: 4px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid color-mix(in srgb, var(--studio-text-1) 6%, transparent);
+}
+
+.studio-pinned-heading {
+    display: flex;
+    align-items: center;
+    padding: 3px 2px 3px 6px;
+}
+
+.studio-pinned-heading > button {
+    display: flex;
+    align-items: center;
+    flex: 1;
+    gap: 6px;
+    min-width: 0;
+    padding: 3px 0;
+    border: 0;
+    background: transparent;
+    color: var(--studio-text-3);
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    text-align: left;
+    cursor: pointer;
+}
+
+.studio-pinned-heading > button:hover {
+    color: var(--studio-text-2);
+}
+
+.studio-pinned-heading-ic {
+    opacity: 0.72;
+    flex-shrink: 0;
+}
+
+.studio-project-tree > .studio-tree-heading {
+    padding: 4px 2px 4px 8px;
+    gap: 1px;
+}
+
+.studio-project-tree > .studio-tree-heading > button:first-child {
+    gap: 5px;
+    padding: 4px 0;
+    font-size: 11px;
+    font-weight: 550;
+    letter-spacing: 0.02em;
+    color: var(--studio-text-3);
+}
+
+.studio-project-tree > .studio-tree-heading > button:first-child:hover {
+    color: var(--studio-text-2);
+}
+
+.studio-project-tree > .studio-tree-heading .studio-tree-action {
+    width: 22px;
+    height: 22px;
+    flex: 0 0 22px;
+    border-radius: 6px;
+}
+
+.studio-tree-subhead {
+    padding: 9px 6px 3px;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    color: var(--studio-text-3);
+}
+
+.studio-workspace-groups {
+    gap: 1px;
+    margin-bottom: 6px;
+    padding-bottom: 6px;
+    border-bottom: 1px solid color-mix(in srgb, var(--studio-text-1) 6%, transparent);
+}
+
+.studio-chat-group.is-chat-section {
+    margin-top: 8px;
+    padding-top: 8px;
+    border-top: 1px solid color-mix(in srgb, var(--studio-text-1) 6.5%, transparent);
+}
+
+/* ── 文件分类行（项目夹 / 未归档 / 工作区 / 对话） ── */
+.studio-project-tree .studio-tree-project {
+    margin-bottom: 1px;
+}
+
+.studio-project-tree .studio-tree-folder {
+    min-height: 30px;
+    padding: 0 2px 0 8px;
+    border-radius: 7.5px;
+    transition: background-color 130ms var(--studio-ease);
+}
+
+.studio-project-tree .studio-tree-folder:hover {
+    background: color-mix(in srgb, var(--studio-text-1) 4.5%, transparent);
+}
+
+.studio-project-tree .studio-tree-folder-title {
+    min-height: 30px;
+    gap: 8px;
+    padding: 0;
+    font-size: 12.5px;
+    font-weight: 500;
+    letter-spacing: -0.005em;
+    color: color-mix(in srgb, var(--studio-text-1) 82%, transparent);
+}
+
+.studio-project-tree .studio-tree-folder-title > svg:first-child {
+    width: 14.5px;
+    height: 14.5px;
+    color: var(--studio-text-3);
+    transition: color 130ms var(--studio-ease);
+}
+
+.studio-project-tree .studio-tree-folder:hover .studio-tree-folder-title > svg:first-child {
+    color: var(--studio-text-2);
+}
+
+.studio-project-tree .studio-tree-folder.is-inbox .studio-tree-folder-title {
+    color: color-mix(in srgb, var(--studio-text-1) 74%, transparent);
+}
+
+.studio-project-tree .studio-tree-folder-name {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.studio-tree-folder-pin {
+    flex-shrink: 0;
+    opacity: 0.6;
+}
+
+.studio-tree-count {
+    flex-shrink: 0;
+    margin-left: auto;
+    padding: 0 4px;
+    font-style: normal;
+    font-size: 10.5px;
+    font-weight: 450;
+    font-variant-numeric: tabular-nums;
+    color: var(--studio-text-3);
+    opacity: 0.72;
+    transition: opacity 120ms var(--studio-ease);
+}
+
+.studio-tree-chevron {
+    flex-shrink: 0;
+    opacity: 0.42;
+    transition: opacity 120ms var(--studio-ease);
+}
+
+/* 树目录内该箭头常驻透明，直接移出排版流，避免在计数右侧白占 20px 宽度 */
+.studio-project-tree .studio-tree-folder-title > svg.studio-tree-chevron {
+    display: none;
+}
+
+.studio-project-tree .studio-tree-folder.is-chat-folder:is(:hover, :focus-within) .studio-tree-folder-title {
+    padding-right: 30px;
+}
+
+.studio-project-tree .studio-tree-folder:is(:hover, :focus-within, :has([data-project-menu-open]), :has([data-canvas-menu-open])) .studio-tree-folder-title > em.studio-tree-count,
+.studio-project-tree .studio-tree-folder:is(:hover, :focus-within, :has([data-project-menu-open]), :has([data-canvas-menu-open])) .studio-tree-folder-title > svg.studio-tree-chevron {
+    opacity: 0;
+}
+
+/* ── 树形竖向引导线 ── */
+.studio-project-tree .studio-tree-children {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+    margin: 1px 0 3px 15px;
+    padding-left: 10px;
+    border-left: 1px solid color-mix(in srgb, var(--studio-text-1) 7.5%, transparent);
+}
+
+/* ── 画布与对话子行 ── */
+.studio-project-tree .studio-tree-canvas,
+.studio-pinned-list .studio-tree-canvas {
+    min-height: 29px;
+    border-radius: 7.5px;
+    transition: background-color 130ms var(--studio-ease), box-shadow 130ms var(--studio-ease);
+}
+
+.studio-project-tree .studio-tree-canvas:hover,
+.studio-pinned-list .studio-tree-canvas:hover {
+    background: color-mix(in srgb, var(--studio-text-1) 4.5%, transparent);
+}
+
+.studio-project-tree .studio-tree-canvas.is-active,
+.studio-project-tree .studio-tree-canvas.is-active:hover,
+.studio-pinned-list .studio-tree-canvas.is-active,
+.studio-pinned-list .studio-tree-canvas.is-active:hover {
+    background: color-mix(in srgb, var(--studio-text-1) 8.5%, transparent);
+    box-shadow: inset 0 0 0 0.5px color-mix(in srgb, var(--studio-text-1) 8.5%, transparent);
+}
+
+.studio-project-tree .studio-tree-canvas .studio-project-item,
+.studio-pinned-list .studio-tree-canvas .studio-project-item {
+    min-height: 29px;
+    padding: 4px 6px;
+    gap: 8px;
+    font-size: 12.5px;
+    letter-spacing: -0.005em;
+    color: color-mix(in srgb, var(--studio-text-1) 72%, transparent);
+}
+
+.studio-project-tree .studio-tree-canvas.is-active .studio-project-item,
+.studio-pinned-list .studio-tree-canvas.is-active .studio-project-item {
+    font-weight: 510;
+    color: var(--studio-text-1);
+}
+
+.studio-file-thumb,
+.studio-file-thumb-badge {
+    box-shadow: inset 0 0 0 0.5px color-mix(in srgb, var(--studio-text-1) 14%, transparent);
+}
+
+.studio-file-thumb-badge {
+    background: color-mix(in srgb, var(--studio-text-1) 6.5%, transparent);
+    color: var(--studio-text-2);
+}
+
+.studio-file-thumb {
+    background: color-mix(in srgb, var(--studio-text-1) 6%, transparent);
+}
+
+.studio-project-tree .studio-tree-more {
+    display: inline-flex;
+    align-items: center;
+    align-self: flex-start;
+    gap: 4px;
+    margin: 2px 0 1px 2px;
+    padding: 3px 8px 3px 5px;
+    border-radius: 6px;
+    font-size: 11.5px;
+    font-variant-numeric: tabular-nums;
+    color: var(--studio-text-3);
+    transition: background-color 130ms var(--studio-ease), color 130ms var(--studio-ease);
+}
+
+.studio-project-tree .studio-tree-more:hover {
+    background: color-mix(in srgb, var(--studio-text-1) 5.5%, transparent);
+    color: var(--studio-text-2);
+}
+
+/* ── 底部个人区（28px 头像与 29px 光学中轴线精确对齐） ── */
+.studio-sidebar-footer {
+    padding: 7px 10px 8px;
+}
+
+.studio-sidebar-footer .studio-profile-trigger {
+    padding: 5px 7px 5px 5px;
+    gap: 9px;
+    border-radius: 8px;
+    transition: background-color 150ms var(--fx-ease-out), color 150ms var(--fx-ease-out);
+}
+
+.studio-sidebar-footer .creator-avatar {
+    width: 28px;
+    height: 28px;
+    font-size: 12px;
+    transition: transform 160ms var(--fx-ease-out), box-shadow 150ms var(--fx-ease-out);
+}
+
+.studio-sidebar-footer .studio-profile-trigger:hover .creator-avatar {
+    transform: scale(1.04);
+}
+
+.studio-sidebar-footer .studio-profile-trigger:active .creator-avatar {
+    transform: scale(0.94);
+    transition-duration: 90ms;
+}
+
+/* ── 磨砂玻璃菜单与弹出面板（暗色 / 浅色 / 自定义 / 预设统一） ── */
+.studio-project-menu,
+.studio-organize-menu,
+.studio-nav-popover {
+    border: 0;
+    color: var(--studio-text-1, #e5e5e5);
+    background: color-mix(in srgb, var(--studio-sidebar-surface, #1d1d1f) 88%, transparent);
+    -webkit-backdrop-filter: blur(28px) saturate(180%);
+    backdrop-filter: blur(28px) saturate(180%);
+    box-shadow:
+        0 0 0 0.5px color-mix(in srgb, var(--studio-text-1, #fff) 13%, transparent),
+        inset 0 1px 0 color-mix(in srgb, var(--studio-text-1, #fff) 8%, transparent),
+        0 20px 52px -12px rgba(0, 0, 0, 0.48);
+}
+
+.studio-folder-menu [role="separator"],
+.studio-organize-menu [role="separator"],
+.studio-nav-context-menu [role="separator"] {
+    height: 1px;
+    margin: 5px 4px;
+    background: color-mix(in srgb, var(--studio-text-1, #fff) 8%, transparent);
+}
+
+.studio-project-menu button:hover,
+.studio-project-menu button:focus-visible {
+    background: color-mix(in srgb, var(--studio-text-1, #fff) 7.5%, transparent);
+}
+
+.studio-nav-context-menu {
+    width: 184px;
+    padding: 6px;
+    border-radius: 13px;
+}
+
+.studio-nav-context-menu button {
+    min-height: 32px;
+    padding: 0 9px;
+    gap: 8px;
+    font-size: 12.5px;
+    border-radius: 8px;
+}
+
+.studio-nav-ctx-ic {
+    display: inline-grid;
+    place-items: center;
+    width: 15px;
+    height: 15px;
+    flex-shrink: 0;
+    opacity: 0.82;
+}
+
+/* ── 扁平化整理菜单 ── */
+.studio-organize-menu {
+    width: 228px;
+    padding: 8px;
+    border-radius: 14px;
+    overflow: visible;
+}
+
+.studio-organize-heading {
+    padding: 4px 6px 5px;
+    font-size: 10.5px;
+    font-weight: 550;
+    letter-spacing: 0.03em;
+    color: var(--studio-text-3, rgba(255, 255, 255, 0.5));
+}
+
+.studio-organize-segmented {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2px;
+    padding: 2.5px;
+    border-radius: 9px;
+    background: color-mix(in srgb, var(--studio-text-1, #fff) 5%, transparent);
+    box-shadow: inset 0 0 0 0.5px color-mix(in srgb, var(--studio-text-1, #fff) 6%, transparent);
+}
+
+.studio-organize-segmented.is-three {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.studio-organize-menu .studio-organize-segmented button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    min-height: 26px;
+    padding: 0 6px;
+    border-radius: 6.5px;
+    font-size: 11.5px;
+    font-weight: 450;
+    color: var(--studio-text-2, rgba(255, 255, 255, 0.72));
+    white-space: nowrap;
+    transition: background-color 130ms var(--studio-ease), color 130ms var(--studio-ease);
+}
+
+.studio-organize-menu .studio-organize-segmented button.is-active {
+    background: color-mix(in srgb, var(--studio-text-1, #fff) 13%, transparent);
+    box-shadow: inset 0 0 0 0.5px color-mix(in srgb, var(--studio-text-1, #fff) 12%, transparent);
+    color: var(--studio-text-1, #fff);
+    font-weight: 530;
+}
+
+.studio-organize-menu .studio-organize-option {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 30px;
+    padding: 0 8px;
+    border-radius: 7.5px;
+    font-size: 12px;
+    color: var(--studio-text-2, rgba(255, 255, 255, 0.76));
+}
+
+.studio-organize-menu .studio-organize-option[aria-checked="true"] {
+    color: var(--studio-text-1, #fff);
+    font-weight: 510;
+}
+
+.studio-organize-menu .studio-organize-customize {
+    min-height: 32px;
+    padding: 0 8px;
+    gap: 8px;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--studio-text-1, #fff);
+}
+
+/* ── 自定义导航弹出面板 ── */
+.studio-nav-popover {
+    position: fixed;
+    z-index: 10060;
+    width: min(296px, calc(100vw - 16px));
+    max-height: min(560px, calc(100vh - 16px));
+    display: flex;
+    flex-direction: column;
+    padding: 12px;
+    border-radius: 16px;
+    animation: creator-menu-in 150ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.studio-nav-pop-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 10px;
+}
+
+.studio-nav-pop-title {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+}
+
+.studio-nav-pop-title strong {
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: -0.015em;
+}
+
+.studio-nav-pop-title span {
+    font-size: 11px;
+    color: var(--studio-text-3);
+    line-height: 1.35;
+}
+
+.studio-nav-pop-close {
+    flex: 0 0 24px;
+    width: 24px;
+    height: 24px;
+    display: grid;
+    place-items: center;
+    border: 0;
+    border-radius: 7px;
+    background: transparent;
+    color: var(--studio-text-3);
+    cursor: pointer;
+}
+
+.studio-nav-pop-close:hover {
+    background: color-mix(in srgb, var(--studio-text-1) 8%, transparent);
+    color: var(--studio-text-1);
+}
+
+.studio-nav-pop-presets {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    margin-bottom: 10px;
+}
+
+.studio-nav-preset-pill {
+    height: 24px;
+    padding: 0 10px;
+    border: 0;
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--studio-text-1) 5.5%, transparent);
+    color: var(--studio-text-2);
+    font-size: 11px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color 130ms var(--studio-ease), color 130ms var(--studio-ease);
+}
+
+.studio-nav-preset-pill:hover {
+    background: color-mix(in srgb, var(--studio-text-1) 9%, transparent);
+    color: var(--studio-text-1);
+}
+
+.studio-nav-preset-pill.is-active {
+    background: color-mix(in srgb, var(--studio-text-1) 14%, transparent);
+    box-shadow: inset 0 0 0 0.5px color-mix(in srgb, var(--studio-text-1) 16%, transparent);
+    color: var(--studio-text-1);
+}
+
+.studio-nav-preset-reset {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    margin-left: auto;
+    height: 24px;
+    padding: 0 6px;
+    border: 0;
+    border-radius: 6px;
+    background: transparent;
+    color: var(--studio-text-3);
+    font-size: 11px;
+    cursor: pointer;
+}
+
+.studio-nav-preset-reset:hover {
+    color: var(--studio-text-1);
+    background: color-mix(in srgb, var(--studio-text-1) 6%, transparent);
+}
+
+.studio-nav-pop-body {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    scrollbar-width: thin;
+}
+
+.studio-nav-pop-section-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 4px 4px;
+    font-size: 10.5px;
+    font-weight: 550;
+    letter-spacing: 0.03em;
+    color: var(--studio-text-3);
+}
+
+.studio-nav-pop-section-head small {
+    font-size: 10px;
+    font-variant-numeric: tabular-nums;
+    opacity: 0.78;
+}
+
+.studio-nav-pop-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+    padding: 3px;
+    border-radius: 12px;
+    background: color-mix(in srgb, var(--studio-text-1) 3.5%, transparent);
+    box-shadow: inset 0 0 0 0.5px color-mix(in srgb, var(--studio-text-1) 6%, transparent);
+}
+
+.studio-nav-pop-row {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    min-height: 36px;
+    padding: 3px 6px 3px 3px;
+    border-radius: 8.5px;
+    transition: background-color 130ms var(--studio-ease), opacity 130ms var(--studio-ease);
+}
+
+.studio-nav-pop-row:hover {
+    background: color-mix(in srgb, var(--studio-text-1) 5.5%, transparent);
+}
+
+.studio-nav-pop-row.is-hidden {
+    opacity: 0.62;
+}
+
+.studio-nav-pop-row.is-hidden:hover {
+    opacity: 0.92;
+}
+
+.studio-nav-pop-row.is-dragging {
+    opacity: 0.35;
+}
+
+.studio-nav-pop-row.is-drop-before::before {
+    content: "";
+    position: absolute;
+    left: 6px;
+    right: 6px;
+    top: -1px;
+    height: 1.5px;
+    border-radius: 999px;
+    background: var(--studio-text-1);
+    opacity: 0.75;
+}
+
+.studio-nav-pop-grip {
+    flex: 0 0 14px;
+    display: grid;
+    place-items: center;
+    color: var(--studio-text-3);
+    opacity: 0.42;
+    cursor: grab;
+}
+
+.studio-nav-pop-row:hover .studio-nav-pop-grip {
+    opacity: 0.85;
+}
+
+.studio-nav-pop-jump {
+    flex: 1 1 auto;
+    min-width: 0;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 2px 4px 2px 0;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    text-align: left;
+    cursor: pointer;
+}
+
+.studio-nav-pop-ic {
+    flex: 0 0 18px;
+    width: 18px;
+    height: 18px;
+    display: grid;
+    place-items: center;
+    color: var(--studio-text-1);
+    opacity: 0.86;
+}
+
+.studio-nav-pop-text {
+    flex: 1 1 auto;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+}
+
+.studio-nav-pop-text strong {
+    font-size: 12px;
+    font-weight: 520;
+    line-height: 1.25;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.studio-nav-pop-text small {
+    font-size: 10px;
+    color: var(--studio-text-3);
+    line-height: 1.25;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.studio-nav-pop-dot {
+    flex: 0 0 5px;
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: var(--studio-text-1);
+    opacity: 0.72;
+}
+
+.studio-nav-pop-move {
+    display: inline-flex;
+    align-items: center;
+    gap: 1px;
+    opacity: 0;
+    transition: opacity 120ms var(--studio-ease);
+}
+
+.studio-nav-pop-row:hover .studio-nav-pop-move,
+.studio-nav-pop-row:focus-within .studio-nav-pop-move {
+    opacity: 1;
+}
+
+.studio-nav-pop-move button {
+    width: 18px;
+    height: 18px;
+    display: grid;
+    place-items: center;
+    padding: 0;
+    border: 0;
+    border-radius: 5px;
+    background: transparent;
+    color: var(--studio-text-3);
+    cursor: pointer;
+}
+
+.studio-nav-pop-move button:hover:not(:disabled) {
+    background: color-mix(in srgb, var(--studio-text-1) 10%, transparent);
+    color: var(--studio-text-1);
+}
+
+.studio-nav-pop-move button:disabled {
+    opacity: 0.25;
+    cursor: default;
+}
+
+.studio-nav-switch {
+    position: relative;
+    flex: 0 0 28px;
+    width: 28px;
+    height: 16px;
+    padding: 0;
+    border: 0;
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--studio-text-1) 15%, transparent);
+    cursor: pointer;
+    transition: background-color 160ms var(--studio-ease);
+}
+
+.studio-nav-switch > span {
+    position: absolute;
+    left: 2px;
+    top: 2px;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--studio-sidebar-surface, #191919);
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
+    transition: transform 160ms var(--studio-ease), background-color 160ms var(--studio-ease);
+}
+
+.studio-nav-switch.is-on {
+    background: color-mix(in srgb, var(--studio-text-1) 86%, transparent);
+}
+
+.studio-nav-switch.is-on > span {
+    transform: translateX(12px);
+}
+
+.studio-nav-switch:disabled {
+    opacity: 0.42;
+    cursor: default;
+}
+
+.studio-nav-popover button:focus-visible,
+.studio-nav-customize-btn:focus-visible,
+.studio-nav-section-toggle:focus-visible,
+.studio-nav-more-btn:focus-visible {
+    outline: 1.5px solid color-mix(in srgb, var(--studio-text-1) 45%, transparent);
+    outline-offset: 1px;
+}
+
+/* 预设纸感主题兼容：选中导航图标与开关强调色跟随主题 */
+html[data-studio-preset][data-studio-shell] .studio-sidebar .studio-nav .studio-nav-item.is-active,
+html[data-studio-preset][data-studio-shell] .studio-sidebar .studio-nav .studio-nav-item.is-active:hover {
+    background: var(--studio-content-hover);
+    color: var(--studio-design-accent);
+    box-shadow: none;
+}
+
+html[data-studio-preset][data-studio-shell] .studio-root:not(.is-sidebar-open) .studio-sidebar-slot:not(.is-sidebar-preview):not([data-sidebar-menu-open]) .studio-nav .studio-nav-item.is-active,
+html[data-studio-preset][data-studio-shell] .studio-root:not(.is-sidebar-open) .studio-sidebar-slot:not(.is-sidebar-preview):not([data-sidebar-menu-open]) .studio-nav .studio-nav-item.is-active:hover {
+    background: transparent;
+}
+
+html[data-studio-preset][data-studio-shell] .studio-sidebar .studio-nav .studio-nav-item.is-active .studio-nav-ic,
+html[data-studio-preset][data-studio-shell] .studio-sidebar .studio-nav .studio-nav-item.is-active .studio-nav-ic svg,
+html[data-studio-preset][data-studio-shell] .studio-sidebar .studio-nav .studio-nav-item[data-nav="bots"].is-active .studio-nav-ic svg {
+    color: var(--studio-design-accent);
+    fill: var(--studio-design-accent);
+    stroke: var(--studio-design-accent);
+}
+
+html[data-studio-preset][data-studio-shell] .studio-sidebar .studio-nav .studio-nav-item[data-nav="photocraft"].is-active .photocraft-nav-plate {
+    fill: var(--studio-design-accent);
+    stroke: var(--studio-design-accent);
+}
+
+html[data-studio-preset][data-studio-shell] .studio-nav-switch.is-on {
+    background: var(--studio-design-accent);
+}
+
+html[data-studio-preset][data-studio-shell] .studio-nav-switch.is-on > span {
+    background: var(--studio-design-on-accent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .studio-sidebar-logo,
+    .studio-titlebar-fold,
+    .studio-titlebar-fold .studio-fold-mark,
+    .studio-sidebar .studio-nav .studio-nav-item,
+    .studio-sidebar .studio-nav .studio-nav-ic,
+    .studio-sidebar .studio-nav .studio-nav-ic > svg,
+    .studio-sidebar .studio-nav .studio-nav-item[data-nav]:hover :is(
+        .home-nav-brush,
+        .home-nav-spark,
+        .projects-nav-body,
+        .projects-nav-sheet,
+        .canvas-nav-tile,
+        .pen-nav-nib,
+        .pen-nav-line,
+        .wrench-nav-body,
+        .bot-nav-head,
+        .bot-nav-antenna,
+        .bot-nav-eye,
+        .photocraft-nav-plate,
+        .photocraft-nav-label,
+        .create-desk-nav-frame,
+        .create-desk-nav-star,
+        .create-desk-nav-dot,
+        .materials-nav-back,
+        .materials-nav-front,
+        .materials-nav-sun,
+        .materials-nav-hill
+    ),
+    .studio-root:not(.is-sidebar-open) .studio-sidebar-slot:not(.is-sidebar-preview):not([data-sidebar-menu-open]) aside.studio-sidebar .studio-nav .studio-nav-item .studio-nav-ic::before,
+    .studio-root:not(.is-sidebar-open) .studio-sidebar-slot:not(.is-sidebar-preview):not([data-sidebar-menu-open]) aside.studio-sidebar .studio-nav .studio-nav-more-btn .studio-nav-ic::before,
+    .studio-root:not(.is-sidebar-open) .studio-sidebar-slot:not(.is-sidebar-preview):not([data-sidebar-menu-open]) .studio-profile-trigger .creator-avatar,
+    .studio-nav-section-chevron,
+    .studio-nav-collapse,
+    .studio-nav-customize-btn,
+    .studio-nav-customize-btn svg,
+    .studio-nav-more-btn .studio-nav-ic,
+    .studio-sidebar-footer .studio-profile-trigger,
+    .studio-sidebar-footer .creator-avatar {
+        animation: none;
+        transition: none;
+    }
+
+    .studio-sidebar-logo:is(:hover, :active),
+    .studio-titlebar-fold:is(:hover, :active) .studio-fold-mark,
+    .studio-sidebar .studio-nav .studio-nav-item:is(:hover, :active) .studio-nav-ic,
+    .studio-nav-customize-btn:is(:hover, :active) svg,
+    .studio-nav-more-btn:is(:hover, :active) .studio-nav-ic,
+    .studio-sidebar-footer .studio-profile-trigger:is(:hover, :active) .creator-avatar {
+        transform: none;
+    }
+
+    .studio-root:not(.is-sidebar-open) .studio-sidebar-slot:not(.is-sidebar-preview):not([data-sidebar-menu-open]) aside.studio-sidebar .studio-nav :is(.studio-nav-item, .studio-nav-more-btn):is(:hover, :active, .is-open) .studio-nav-ic::before {
+        transform: translate(-50%, -50%);
+    }
+}

@@ -1,0 +1,5 @@
+{
+  "name": "Atelier.Bridge.Editor",
+  "includePlatforms": ["Editor"],
+  "autoReferenced": true
+}

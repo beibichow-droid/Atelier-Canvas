@@ -1,0 +1,44 @@
+.lc-stage { position: relative; flex: 1; min-height: 380px; margin-top: 20px; border: 1px solid var(--studio-border, #ffffff14); border-radius: 12px; overflow: hidden; touch-action: none; }
+.lc-stage:has(> .tool-generation-progress) { display: grid; place-items: center; }
+.lc-stage:focus-visible { outline: 1px solid var(--studio-text-3, #888); outline-offset: 2px; }
+.lc-frame { position: absolute; top: 50%; left: 50%; pointer-events: auto; }
+.lc-frame canvas { width: 100%; height: 100%; display: block; image-rendering: pixelated; }
+.lc-tool-pan { cursor: grab; }
+.lc-tool-weapon, .lc-tool-effect { cursor: move; }
+.lc-tool-rect, .lc-tool-brush { cursor: crosshair; }
+.lc-stage-tools { position: absolute; top: 10px; left: 10px; display: flex; flex-wrap: wrap; gap: 3px; max-width: calc(100% - 20px); padding: 4px; border: 1px solid var(--studio-border, #ffffff14); border-radius: 10px; background: var(--studio-surface, #1a1a1d); cursor: default; }
+.lc-stage-tools button { padding: 6px; border-color: transparent; background: transparent; }
+.lc-stage-tools button[aria-pressed=true] { border-color: var(--studio-text-3, #888); background: var(--studio-surface-2, #29292e); }
+.lc-stage-tools i { width: 1px; align-self: stretch; margin: 4px; background: var(--studio-border, #ffffff14); }
+.lc-stage-bottom { position: absolute; bottom: 10px; left: 12px; right: 12px; display: flex; align-items: center; flex-wrap: wrap; gap: 12px; color: var(--studio-text-3, #888); font-size: 10px; cursor: default; }
+.lc-stage-bottom label { display: inline-flex; align-items: center; gap: 5px; }
+.lc-stage-bottom span { margin-left: auto; }
+.lc-stage-bottom input[type=number] { width: 48px; padding: 3px; background: var(--studio-bg, #101012); border: 1px solid var(--studio-border, #ffffff14); border-radius: 4px; }
+.lc-empty { position: absolute; inset: 0; width: 100%; height: 100%; display: flex !important; flex-direction: column; gap: 18px !important; background: transparent !important; border: 0 !important; color: var(--studio-text-3, #888) !important; }
+.lc-empty strong { color: var(--studio-text-2, #bbb); font-weight: 500; }
+.lc-loading { position: absolute; inset: 40% 15% auto; text-align: center; color: var(--studio-text-3, #888); }
+.lc-playback { display: flex; align-items: center; gap: 5px; margin-top: 12px; }
+.lc-playback button { padding: 6px; }
+.lc-playback input { flex: 1; min-width: 30px; margin: 0 9px; height: 4px; accent-color: var(--studio-text-2, #bbb); }
+.lc-playback output, .lc-playback small { font-size: 10px; color: var(--studio-text-3, #888); white-space: nowrap; }
+.lc-layer-tabs { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 12px; }
+.lc-layer-tabs button { font-size: 10px; }
+.lc-layer-tabs button[aria-pressed=true] { border-color: var(--studio-text-2, #bbb); }
+.lc-result-preview img { image-rendering: pixelated; }
+.lc-dimensions { flex: 1; margin: 0; font-size: 10px; color: var(--studio-text-3, #888); }
+.lc-workspace .im-toolbar button { font-size: 10px; padding: 7px 9px; }
+.lc-workspace .im-input { margin-top: 15px; }
+.lc-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 13px; }
+.lc-fields label { display: flex; flex-direction: column; gap: 6px; color: var(--studio-text-2, #bbb); font-size: 10px; min-width: 0; }
+.lc-fields input, .lc-workspace .ed-field .node-dropdown-button { width: 100%; min-width: 0; padding: 7px 8px; border: 1px solid var(--studio-border, #ffffff14); border-radius: 7px; background: var(--studio-bg, #101012); }
+.lc-workspace .ed-field > div { max-width: 180px; }
+.lc-dot { width: 4px; height: 4px; border-radius: 50%; background: var(--studio-text-2, #bbb); }
+.lc-pivot { margin-top: 13px; font-size: 10px; color: var(--studio-text-3, #888); }
+.lc-pivot summary { cursor: pointer; }
+.lc-pivot button { margin-top: 9px; font-size: 10px; }
+.lc-mask-actions { display: flex; align-items: center; gap: 5px; margin-top: 18px; font-size: 10px; color: var(--studio-text-3, #888); }
+.lc-mask-actions span { flex: 1; }
+.lc-mask-actions button { padding: 5px 7px; font-size: 10px; }
+.lc-output { display: flex; justify-content: space-between; margin-bottom: 12px; font-size: 10px; color: var(--studio-text-3, #888); }
+.lc-output span { color: var(--studio-text-2, #bbb); }
+@container (max-width: 740px) { .lc-stage { flex: none; height: 380px; } .lc-stage-bottom span { display: none; } .lc-workspace .ed-header { flex-wrap: wrap; } }

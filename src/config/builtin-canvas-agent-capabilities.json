@@ -1,0 +1,1179 @@
+{
+  "ok": true,
+  "version": "1.2",
+  "nodes": [
+    {
+      "type": "input-image",
+      "label": "Image Input",
+      "purpose": "Place reference images, character images, product images, repaint bases, or video first/last frames. Codex may create this with content/url/filePath/path; the canvas normalizes it to a local thumbnail plus original asset cache.",
+      "canCreate": true,
+      "canUpdate": true,
+      "publicParams": [
+        "content",
+        "url",
+        "filePath",
+        "path",
+        "nodeName",
+        "x",
+        "y",
+        "width",
+        "height"
+      ]
+    },
+    {
+      "type": "text-node",
+      "label": "Text",
+      "purpose": "Hold scripts, prompts, shot notes, visual reverse results, or batch task notes.",
+      "canCreate": true,
+      "canUpdate": true,
+      "publicParams": [
+        "prompt",
+        "nodeName",
+        "platformGroup",
+        "x",
+        "y",
+        "width",
+        "height"
+      ]
+    },
+    {
+      "type": "gen-image",
+      "label": "Image Generation",
+      "purpose": "Generate images from text and references. Supports text-to-image, image-to-image, multi-reference, character consistency, and batch image generation.",
+      "canCreate": true,
+      "canUpdate": true,
+      "publicParams": [
+        "prompt",
+        "model",
+        "ratio",
+        "resolution",
+        "batchCount",
+        "batchSize",
+        "platformGroup",
+        "nodeName",
+        "x",
+        "y",
+        "width",
+        "height",
+        "useOss",
+        "ossUploadEnabled",
+        "isAsync",
+        "projectAssetRole",
+        "projectVersionGroup",
+        "projectAssetNote"
+      ],
+      "uiControls": [
+        {
+          "id": "model",
+          "label": "Model",
+          "publicParam": "model",
+          "settingsKey": "model",
+          "summary": "Visible image model selected in the node footer. Use a model id from /state visibleModels."
+        },
+        {
+          "id": "ratio",
+          "label": "Aspect Ratio",
+          "publicParam": "ratio",
+          "settingsKey": "ratio",
+          "summary": "Image aspect ratio button, e.g. 1:1, 16:9, 9:16, 4:3, 3:4. If Codex passes ratio explicitly, local model memory must not override it."
+        },
+        {
+          "id": "resolution",
+          "label": "Resolution",
+          "publicParam": "resolution",
+          "settingsKey": "resolution",
+          "summary": "Image resolution/quality button, e.g. Auto, 1K, 2K, 4K, HD depending on visible model support."
+        },
+        {
+          "id": "batchCount",
+          "label": "Image Count",
+          "publicParam": "batchCount",
+          "settingsKey": "batchCount",
+          "summary": "Number of images to generate. batchSize is treated as an alias and should match batchCount."
+        },
+        {
+          "id": "oss",
+          "label": "OSS",
+          "publicParam": "useOss",
+          "settingsKey": "useOss",
+          "summary": "When enabled, references may be uploaded through the user's configured OSS path before generation. Only use when the user has configured OSS."
+        },
+        {
+          "id": "async",
+          "label": "Async",
+          "publicParam": "isAsync",
+          "settingsKey": "isAsync",
+          "summary": "Async generation toggle when the selected model supports it."
+        },
+        {
+          "id": "platformGroup",
+          "label": "模型 Key 分组",
+          "publicParam": "platformGroup",
+          "settingsKey": "platformGroup",
+          "summary": "Footer PlatformGroupPicker. Values from capabilities.platformGroups.options: __auto__, __model_key__, or group id such as gemini-t3 / gemini优质."
+        },
+        {
+          "id": "run",
+          "label": "Run",
+          "publicParam": "run",
+          "settingsKey": null,
+          "summary": "Run button. Codex should call run_generation after creating/updating the node."
+        }
+      ]
+    },
+    {
+      "type": "gen-video",
+      "label": "Video Generation",
+      "purpose": "Generate videos from text, reference images, character cards, or image outputs. Supports image-to-video and storyboard video planning.",
+      "canCreate": true,
+      "canUpdate": true,
+      "publicParams": [
+        "prompt",
+        "model",
+        "ratio",
+        "resolution",
+        "duration",
+        "platformGroup",
+        "nodeName",
+        "x",
+        "y",
+        "width",
+        "height",
+        "useOss",
+        "ossUploadEnabled",
+        "isAsync",
+        "projectAssetRole",
+        "projectVersionGroup",
+        "projectAssetNote"
+      ],
+      "uiControls": [
+        {
+          "id": "model",
+          "label": "Model",
+          "publicParam": "model",
+          "settingsKey": "model",
+          "summary": "Visible video model selected in the node footer. Use a model id from /state visibleModels."
+        },
+        {
+          "id": "ratio",
+          "label": "Aspect Ratio",
+          "publicParam": "ratio",
+          "settingsKey": "ratio",
+          "summary": "Video aspect ratio button, e.g. 16:9, 9:16, 1:1, Auto depending on visible model support."
+        },
+        {
+          "id": "duration",
+          "label": "Duration",
+          "publicParam": "duration",
+          "settingsKey": "duration",
+          "summary": "Video duration button, e.g. 4s, 5s, 6s, 8s, 10s depending on visible model support."
+        },
+        {
+          "id": "resolution",
+          "label": "Resolution",
+          "publicParam": "resolution",
+          "settingsKey": "resolution",
+          "summary": "Video resolution button, e.g. 480p, 720p, 1080p, Auto depending on visible model support."
+        },
+        {
+          "id": "oss",
+          "label": "OSS",
+          "publicParam": "useOss",
+          "settingsKey": "useOss",
+          "summary": "When enabled, references may be uploaded through the user's configured OSS path before generation. Only use when the user has configured OSS."
+        },
+        {
+          "id": "async",
+          "label": "Async",
+          "publicParam": "isAsync",
+          "settingsKey": "isAsync",
+          "summary": "Async generation toggle when the selected model supports it."
+        },
+        {
+          "id": "platformGroup",
+          "label": "模型 Key 分组",
+          "publicParam": "platformGroup",
+          "settingsKey": "platformGroup",
+          "summary": "Footer PlatformGroupPicker for video nodes. Same values as capabilities.platformGroups.options."
+        },
+        {
+          "id": "run",
+          "label": "Run",
+          "publicParam": "run",
+          "settingsKey": null,
+          "summary": "Run button. Codex should call run_generation after creating/updating the node."
+        }
+      ]
+    },
+    {
+      "type": "preview",
+      "label": "Preview",
+      "purpose": "Preview generated images or videos before using them as references or saving them.",
+      "canCreate": true,
+      "canUpdate": true,
+      "publicParams": [
+        "nodeName",
+        "x",
+        "y",
+        "width",
+        "height"
+      ]
+    },
+    {
+      "type": "custom-agent",
+      "label": "Agent",
+      "purpose": "Chat/Agent node for expansion, summary, storyboard planning, visual Q&A, and prompt organization.",
+      "canCreate": true,
+      "canUpdate": true,
+      "publicParams": [
+        "prompt",
+        "chatModel",
+        "nodeName",
+        "x",
+        "y",
+        "width",
+        "height"
+      ]
+    },
+    {
+      "type": "video-input",
+      "label": "Video Input",
+      "purpose": "Place video materials for frame extraction, video analysis, motion reference, or video workflows. Create with content set to a public http(s) video URL; it is a reference node and cannot run.",
+      "canCreate": true,
+      "canUpdate": true,
+      "publicParams": [
+        "content",
+        "nodeName",
+        "x",
+        "y"
+      ]
+    },
+    {
+      "type": "video-analyze",
+      "label": "Video Analyze",
+      "purpose": "Analyze video content, shots, and scene information when a visible UI model is available.",
+      "canCreate": false,
+      "canUpdate": true,
+      "publicParams": [
+        "nodeName",
+        "x",
+        "y"
+      ]
+    },
+    {
+      "type": "shot-breakdown",
+      "label": "Shot Breakdown",
+      "purpose": "Frame-by-frame breakdown: storyboard / camera / music, then auto-group keyframes and clips on the canvas.",
+      "canCreate": false,
+      "canUpdate": true,
+      "publicParams": [
+        "prompt",
+        "chatModel",
+        "nodeName",
+        "x",
+        "y"
+      ]
+    },
+    {
+      "type": "script-parse",
+      "label": "Script Parse",
+      "purpose": "Parse a script into shots, character/scene/prop assets, dual-track prompts, then create generator grids.",
+      "canCreate": false,
+      "canUpdate": true,
+      "publicParams": [
+        "prompt",
+        "chatModel",
+        "nodeName",
+        "x",
+        "y"
+      ]
+    },
+    {
+      "type": "storyboard-node",
+      "label": "Storyboard",
+      "purpose": "Organize stories, shots, image descriptions, roles, and video generation steps for review.",
+      "canCreate": false,
+      "canUpdate": false,
+      "publicParams": []
+    },
+    {
+      "type": "storyboard-chart-node",
+      "label": "Storyboard Chart",
+      "purpose": "Manage shots, descriptions, reference images, and batch generation results in table/grid form.",
+      "canCreate": false,
+      "canUpdate": false,
+      "publicParams": []
+    },
+    {
+      "type": "table-editor-node",
+      "label": "Table Editor",
+      "purpose": "Organize structured tables such as storyboards, time ranges, image descriptions, and task lists.",
+      "canCreate": false,
+      "canUpdate": false,
+      "publicParams": []
+    },
+    {
+      "type": "gen-music",
+      "label": "Music Generation",
+      "purpose": "Generate music or background audio from text descriptions. run_generation submits a real task; poll canvas_get_task until completed and the node gains audio output.",
+      "canCreate": true,
+      "canUpdate": true,
+      "publicParams": [
+        "prompt",
+        "nodeName",
+        "model",
+        "mode",
+        "lyrics",
+        "tags",
+        "title",
+        "isInstrumental",
+        "instrumentalDescription",
+        "duration",
+        "x",
+        "y"
+      ]
+    },
+    {
+      "type": "gen-speech",
+      "label": "Speech Generation",
+      "purpose": "Generate speech or narration from text. Write the narration text as prompt, then run_generation.",
+      "canCreate": true,
+      "canUpdate": true,
+      "publicParams": [
+        "prompt",
+        "nodeName",
+        "model",
+        "voiceId",
+        "emotion",
+        "speechSpeed",
+        "speechVol",
+        "speechPitch",
+        "x",
+        "y"
+      ]
+    },
+    {
+      "type": "motion-control",
+      "label": "Motion Control",
+      "purpose": "Use reference motion or video movement information for motion transfer workflows. Connect one character image (input-image/preview/gen-image) and one video-input as motion reference before run_generation.",
+      "canCreate": true,
+      "canUpdate": true,
+      "publicParams": [
+        "prompt",
+        "nodeName",
+        "model",
+        "klingMotionControlMode",
+        "klingMotionControlCharacterOrientation",
+        "klingVideoKeepSound",
+        "x",
+        "y"
+      ]
+    },
+    {
+      "type": "virtual-try-on",
+      "label": "Virtual Try-On",
+      "purpose": "Generate a virtual try-on image, multi-reference edit, or product-holding image via Fal Google / Bria FIBO-Edit-1.5. Connect person + garment/product images (or 1-4 refs for multi-edit), then run_generation. Completion means new node content.",
+      "canCreate": true,
+      "canUpdate": true,
+      "publicParams": [
+        "prompt",
+        "nodeName",
+        "model",
+        "virtualTryOnMode",
+        "virtualTryOnNumImages",
+        "virtualTryOnAspectRatio",
+        "virtualTryOnSeed",
+        "x",
+        "y"
+      ]
+    },
+    {
+      "type": "video-relight",
+      "label": "Video Relight",
+      "purpose": "Restyle or relight a source video from a reference first-frame image via Fal ID-V2V, preserving identity and motion. Connect one first-frame image and one source video, then run_generation. Completion means new node content.",
+      "canCreate": true,
+      "canUpdate": true,
+      "publicParams": [
+        "prompt",
+        "nodeName",
+        "idV2vMode",
+        "idV2vResolution",
+        "idV2vNumFrames",
+        "idV2vSegmentationPrompt",
+        "x",
+        "y"
+      ]
+    },
+    {
+      "type": "image-compare",
+      "label": "Image Compare",
+      "purpose": "Compare image versions, generation results, or reference materials.",
+      "canCreate": false,
+      "canUpdate": false,
+      "publicParams": []
+    },
+    {
+      "type": "image-tile",
+      "label": "Image Tile",
+      "purpose": "Preview an upstream image repeated as a wallpaper-style tile pattern.",
+      "canCreate": false,
+      "canUpdate": false,
+      "publicParams": []
+    },
+    {
+      "type": "jimeng-super-resolution",
+      "label": "Super Resolution",
+      "purpose": "Upscale or enhance images when the user has configured an available tool endpoint. Connect one image, then run_generation. Completion means node content changed to the upscaled image.",
+      "canCreate": true,
+      "canUpdate": true,
+      "publicParams": [
+        "nodeName",
+        "resolution",
+        "scale",
+        "x",
+        "y"
+      ]
+    },
+    {
+      "type": "topaz-upscale",
+      "label": "Image Upscale",
+      "purpose": "Upscale one connected image. Set settings.imageEnhanceProvider to 'jimeng-cli' for Jimeng CLI smart upscale (settings.jimengUpscaleResolution: 2K/4K/8K), 'nano-banana-3' for Fal google/nano-banana-3/upsample (settings.nb3UpsampleResolution: 2K/4K/8K, settings.nb3UpsampleOutputFormat: png/jpeg/webp, settings.nb3UpsampleSafetyTolerance: '1'-'6'), 'topaz' or 'seedvr2' otherwise. Connect one image, then run_generation; completion means node content changed to the upscaled image.",
+      "canCreate": true,
+      "canUpdate": true,
+      "publicParams": [
+        "nodeName",
+        "imageEnhanceProvider",
+        "jimengUpscaleResolution",
+        "superResMode",
+        "x",
+        "y"
+      ]
+    },
+    {
+      "type": "inpaint-crop",
+      "label": "Inpaint Crop",
+      "purpose": "Crop a local region from an image before repainting.",
+      "canCreate": false,
+      "canUpdate": false,
+      "publicParams": []
+    },
+    {
+      "type": "inpaint-stitch",
+      "label": "Inpaint Stitch",
+      "purpose": "Stitch a repainted local region back into the original image.",
+      "canCreate": false,
+      "canUpdate": false,
+      "publicParams": []
+    },
+    {
+      "type": "doodle-canvas",
+      "label": "Doodle Canvas",
+      "purpose": "Draw sketches, annotations, or composition references for later generation workflows.",
+      "canCreate": false,
+      "canUpdate": false,
+      "publicParams": []
+    },
+    {
+      "type": "director-3d",
+      "label": "3D Director",
+      "purpose": "Build 3D camera references, character placement, and storyboard composition. Use director_create / director_get_scene / director_edit_scene / director_capture, not create_node/update_node. director_capture renders cameras and inserts each shot as an input-image node beside the director.",
+      "canCreate": false,
+      "canUpdate": false,
+      "publicParams": []
+    },
+    {
+      "type": "gen-3d",
+      "label": "3D Generation",
+      "purpose": "Generate a 3D model from a prompt or connected images. Choose a supported 3D model ID and channel from visibleModels. Run with run_generation and check the task and node.hasOutput. The interactive model opens on the canvas.",
+      "canCreate": true,
+      "canUpdate": true,
+      "publicParams": [
+        "prompt",
+        "model",
+        "threeDMaterial",
+        "threeDFaceCount",
+        "threeDInputImageType",
+        "threeDOutputType",
+        "nodeName",
+        "x",
+        "y",
+        "width",
+        "height"
+      ]
+    },
+    {
+      "type": "three-d-studio",
+      "label": "3D Studio",
+      "purpose": "Fullscreen studio cover created from a 3D resource preview. Not a generation target.",
+      "canCreate": false,
+      "canUpdate": false,
+      "publicParams": []
+    },
+    {
+      "type": "global-perspective",
+      "label": "Global Perspective",
+      "purpose": "View panoramic or global perspective references for composition and scene understanding.",
+      "canCreate": false,
+      "canUpdate": false,
+      "publicParams": []
+    },
+    {
+      "type": "local-save",
+      "label": "Local Save",
+      "purpose": "Save connected materials to the local machine after user confirmation.",
+      "canCreate": false,
+      "canUpdate": false,
+      "publicParams": []
+    }
+  ],
+  "connections": [
+    {
+      "from": "input-image",
+      "to": "gen-image",
+      "purpose": "Image-to-image, character reference, product reference."
+    },
+    {
+      "from": "input-image",
+      "to": "gen-video",
+      "purpose": "Reference image to video."
+    },
+    {
+      "from": "preview",
+      "to": "gen-3d",
+      "purpose": "Use a preview image as a 3D reference."
+    },
+    {
+      "from": "input-image",
+      "to": "gen-3d",
+      "purpose": "Reference image to 3D asset or world."
+    },
+    {
+      "from": "text-node",
+      "to": "gen-3d",
+      "purpose": "Text prompt drives 3D generation."
+    },
+    {
+      "from": "gen-image",
+      "to": "gen-3d",
+      "purpose": "Use a generated image as 3D reference."
+    },
+    {
+      "from": "gen-3d",
+      "to": "three-d-studio",
+      "purpose": "Open a 3D resource inside Studio."
+    },
+    {
+      "from": "gen-image",
+      "to": "gen-video",
+      "purpose": "Use an image output to drive video generation."
+    },
+    {
+      "from": "text-node",
+      "to": "gen-image",
+      "purpose": "Text prompt drives image generation."
+    },
+    {
+      "from": "text-node",
+      "to": "gen-video",
+      "purpose": "Script or shot description drives video generation."
+    },
+    {
+      "from": "input-image",
+      "to": "text-node",
+      "purpose": "Visual reverse / image description."
+    },
+    {
+      "from": "gen-image",
+      "to": "text-node",
+      "purpose": "Describe or reverse an image output."
+    },
+    {
+      "from": "video-input",
+      "to": "video-analyze",
+      "purpose": "Video breakdown and shot analysis."
+    },
+    {
+      "from": "video-input",
+      "to": "shot-breakdown",
+      "purpose": "Stepwise shot breakdown: storyboard, camera, music."
+    },
+    {
+      "from": "input-image",
+      "to": "shot-breakdown",
+      "purpose": "Analyze an uploaded video via shot breakdown."
+    },
+    {
+      "from": "gen-video",
+      "to": "shot-breakdown",
+      "purpose": "Break down a generated video."
+    },
+    {
+      "from": "preview",
+      "to": "shot-breakdown",
+      "purpose": "Break down a previewed video."
+    },
+    {
+      "from": "shot-breakdown",
+      "to": "text-node",
+      "purpose": "Write breakdown notes for downstream generation."
+    },
+    {
+      "from": "shot-breakdown",
+      "to": "storyboard-node",
+      "purpose": "Turn shots into a storyboard table."
+    },
+    {
+      "from": "text-node",
+      "to": "script-parse",
+      "purpose": "Parse a script into shots, assets, and dual-track prompts."
+    },
+    {
+      "from": "script-parse",
+      "to": "text-node",
+      "purpose": "Write parsed shot notes for downstream generation."
+    },
+    {
+      "from": "video-input",
+      "to": "motion-control",
+      "purpose": "Use video as motion reference."
+    },
+    {
+      "from": "input-image",
+      "to": "virtual-try-on",
+      "purpose": "Use a person photo or clothing product image."
+    },
+    {
+      "from": "gen-image",
+      "to": "virtual-try-on",
+      "purpose": "Use a generated image as person or clothing."
+    },
+    {
+      "from": "preview",
+      "to": "virtual-try-on",
+      "purpose": "Use a preview image as person or clothing."
+    },
+    {
+      "from": "virtual-try-on",
+      "to": "preview",
+      "purpose": "Preview virtual try-on results."
+    },
+    {
+      "from": "input-image",
+      "to": "video-relight",
+      "purpose": "Use a restyled first frame or a source video."
+    },
+    {
+      "from": "gen-image",
+      "to": "video-relight",
+      "purpose": "Use a generated image as the restyled first frame."
+    },
+    {
+      "from": "preview",
+      "to": "video-relight",
+      "purpose": "Use a preview image or video as ID-V2V input."
+    },
+    {
+      "from": "video-input",
+      "to": "video-relight",
+      "purpose": "Use an uploaded video as the ID-V2V source."
+    },
+    {
+      "from": "gen-video",
+      "to": "video-relight",
+      "purpose": "Relight or restyle a generated video."
+    },
+    {
+      "from": "video-relight",
+      "to": "preview",
+      "purpose": "Preview ID-V2V video results."
+    },
+    {
+      "from": "gen-image",
+      "to": "preview",
+      "purpose": "Preview image outputs."
+    },
+    {
+      "from": "gen-video",
+      "to": "preview",
+      "purpose": "Preview video outputs."
+    },
+    {
+      "from": "preview",
+      "to": "local-save",
+      "purpose": "Save previewed materials."
+    },
+    {
+      "from": "gen-image",
+      "to": "local-save",
+      "purpose": "Save image outputs."
+    },
+    {
+      "from": "input-image",
+      "to": "motion-control",
+      "purpose": "Character image for motion transfer."
+    },
+    {
+      "from": "gen-image",
+      "to": "motion-control",
+      "purpose": "Generated character image for motion transfer."
+    },
+    {
+      "from": "input-image",
+      "to": "jimeng-super-resolution",
+      "purpose": "Upscale an image."
+    },
+    {
+      "from": "gen-image",
+      "to": "jimeng-super-resolution",
+      "purpose": "Upscale a generated image."
+    },
+    {
+      "from": "preview",
+      "to": "jimeng-super-resolution",
+      "purpose": "Upscale a preview image."
+    },
+    {
+      "from": "gen-image",
+      "to": "gen-image",
+      "purpose": "Use a finished canvas image directly as a reference, without re-uploading it."
+    }
+  ],
+  "connectionRules": [
+    {
+      "to": "gen-3d",
+      "allowedFrom": ["input-image", "preview", "gen-image", "text-node"],
+      "referenceFrom": ["input-image", "preview", "gen-image"],
+      "summary": "Use image references in the selected model's view order. Image-only requests do not need a prompt. Reference limits depend on the 3D model."
+    },
+    {
+      "to": "gen-image",
+      "allowedFrom": [
+        "input-image",
+        "preview",
+        "gen-image",
+        "text-node"
+      ],
+      "referenceFrom": [
+        "input-image",
+        "preview",
+        "gen-image"
+      ],
+      "maxReferenceIncoming": 50,
+      "summary": "Each gen-image accepts up to 50 image references (input-image/preview or a finished gen-image already on the canvas) plus optional text. Reuse images already on the canvas by nodeId; never save and re-upload a canvas image as a new input-image."
+    },
+    {
+      "to": "gen-video",
+      "allowedFrom": [
+        "input-image",
+        "preview",
+        "gen-image",
+        "text-node"
+      ],
+      "summary": "gen-video may use supported image or text references; connect_multi_refs is allowed when the selected model supports it."
+    },
+    {
+      "to": "shot-breakdown",
+      "allowedFrom": [
+        "video-input",
+        "input-image",
+        "gen-video",
+        "preview"
+      ],
+      "summary": "Shot breakdown reads one connected video source (upload, video input, generated video, or preview)."
+    },
+    {
+      "to": "script-parse",
+      "allowedFrom": [
+        "text-node",
+        "novel-input",
+        "custom-agent"
+      ],
+      "summary": "Script parse reads connected script text, then splits shots / assets / dual-track prompts via Chat."
+    },
+    {
+      "to": "virtual-try-on",
+      "allowedFrom": [
+        "input-image",
+        "preview",
+        "gen-image",
+        "fal-rembg",
+        "topaz-upscale",
+        "jimeng-super-resolution"
+      ],
+      "maxIncoming": 4,
+      "summary": "Virtual try-on accepts a person image plus 1 clothing image (Google) or 1–3 garments (Bria). Multi-edit mode accepts 1–4 reference images. Product-holding mode accepts a person plus 1–3 products."
+    },
+    {
+      "to": "video-relight",
+      "allowedFrom": [
+        "input-image",
+        "preview",
+        "gen-image",
+        "gen-video",
+        "video-input",
+        "motion-control"
+      ],
+      "maxIncoming": 2,
+      "summary": "Video relight accepts one restyled first-frame image and one source video."
+    },
+    {
+      "to": "motion-control",
+      "allowedFrom": [
+        "input-image",
+        "preview",
+        "gen-image",
+        "video-input",
+        "gen-video"
+      ],
+      "maxIncoming": 2,
+      "summary": "Motion control takes one character image and one motion reference video."
+    },
+    {
+      "to": "jimeng-super-resolution",
+      "allowedFrom": [
+        "input-image",
+        "preview",
+        "gen-image"
+      ],
+      "maxIncoming": 1,
+      "summary": "Super resolution takes exactly one source image."
+    },
+    {
+      "to": "topaz-upscale",
+      "allowedFrom": [
+        "input-image",
+        "preview",
+        "gen-image"
+      ],
+      "maxIncoming": 1,
+      "summary": "Image upscale takes exactly one source image."
+    }
+  ],
+  "actions": [
+    "gen_image",
+    "write_text",
+    "create_image_series",
+    "create_node",
+    "update_node",
+    "connect_nodes",
+    "connect_multi_refs",
+    "select_node",
+    "run_generation",
+    "delete_node",
+    "cleanup_orphan_nodes",
+    "batch_actions",
+    "undo",
+    "redo",
+    "director_create",
+    "director_get_scene",
+    "director_edit_scene",
+    "director_capture"
+  ],
+  "generationModes": [
+    {
+      "id": "text_to_image",
+      "name": "Text to Image",
+      "summary": "Create a gen-image node, set prompt/model/ratio/resolution, then run it.",
+      "nodes": [
+        "text-node",
+        "gen-image"
+      ],
+      "actions": [
+        "create_node",
+        "update_node",
+        "connect_nodes",
+        "run_generation"
+      ]
+    },
+    {
+      "id": "image_to_image",
+      "name": "Image to Image",
+      "summary": "Connect one or more input-image/preview references to gen-image (style + subject), then run the image node.",
+      "nodes": [
+        "input-image",
+        "preview",
+        "gen-image"
+      ],
+      "actions": [
+        "create_node",
+        "connect_nodes",
+        "run_generation"
+      ]
+    },
+    {
+      "id": "batch_text_to_image",
+      "name": "Batch Text to Image",
+      "summary": "Create multiple gen-image nodes on the infinite canvas; each node uses a different prompt or shot description.",
+      "nodes": [
+        "text-node",
+        "gen-image"
+      ],
+      "actions": [
+        "create_node",
+        "update_node",
+        "run_generation"
+      ]
+    },
+    {
+      "id": "batch_image_to_image",
+      "name": "Batch Image to Image",
+      "summary": "Reuse the same references across many gen-image nodes while changing pose, expression, scene, camera, or style.",
+      "nodes": [
+        "input-image",
+        "gen-image"
+      ],
+      "actions": [
+        "create_node",
+        "connect_nodes",
+        "run_generation"
+      ]
+    },
+    {
+      "id": "generate_3d",
+      "name": "Text or Image to 3D",
+      "summary": "Create or update gen-3d with model and channel. Set threeDMaterial (geometry, texture, pbr) when supported. Supply a prompt, connect a text node or connect reference images in model view order, then run_generation on the 3D node.",
+      "nodes": ["text-node", "input-image", "gen-image", "preview", "gen-3d"],
+      "actions": ["create_node", "update_node", "connect_nodes", "run_generation"]
+    },
+    {
+      "id": "text_to_video",
+      "name": "Text to Video",
+      "summary": "Create a gen-video node, set public video params, then run it.",
+      "nodes": [
+        "text-node",
+        "gen-video"
+      ],
+      "actions": [
+        "create_node",
+        "update_node",
+        "connect_nodes",
+        "run_generation"
+      ]
+    },
+    {
+      "id": "image_to_video",
+      "name": "Image to Video",
+      "summary": "Connect image inputs or image outputs to gen-video, then run the video node.",
+      "nodes": [
+        "input-image",
+        "gen-image",
+        "gen-video"
+      ],
+      "actions": [
+        "create_node",
+        "connect_nodes",
+        "connect_multi_refs",
+        "run_generation"
+      ]
+    }
+  ],
+  "canvasBehaviors": [
+    {
+      "id": "infinite_canvas_layout",
+      "name": "Infinite Canvas Layout",
+      "summary": "Nodes can be placed by x/y coordinates. For batch tasks, use grid or pipeline layouts to avoid overlap."
+    },
+    {
+      "id": "selection_and_focus",
+      "name": "Selection and Focus",
+      "summary": "select_node selects and can focus a node so the user can inspect Codex-created or updated nodes."
+    },
+    {
+      "id": "safe_state_summary",
+      "name": "Safe State Summary",
+      "summary": "state returns node ids, types, names, positions, sizes, generation status, error summaries, connections, selected nodes, and visible UI model summaries only."
+    },
+    {
+      "id": "reference_connection_policy",
+      "name": "Reference Connection Policy",
+      "summary": "gen-image accepts up to 4 semantically selected input-image/preview references; gen-video may accept multiple supported image references."
+    },
+    {
+      "id": "generation_queue",
+      "name": "Repeated Generation Actions",
+      "summary": "Codex can run multiple generation nodes by repeated run_generation calls; the canvas reports progress through isGenerating and error summaries."
+    },
+    {
+      "id": "orphan_reference_cleanup",
+      "name": "Orphan Reference Cleanup",
+      "summary": "delete_node removes one node by id; cleanup_orphan_nodes removes disconnected input-image/preview nodes (isOrphanRef in /state). After linking one reference to gen-image, delete or cleanup extra unconnected reference images."
+    }
+  ],
+  "batchExecution": {
+    "supportsBatchCreateNodes": true,
+    "supportsBatchRunByRepeatedAction": true,
+    "supportsBatchActionsEndpoint": true,
+    "supportsMultiReferencePerGenerationNode": true,
+    "maxBatchActions": 32,
+    "recommendedLayout": "horizontal-task-flow",
+    "safeLoopGuidance": [
+      "独立图片任务优先 gen_image：一次提交 taskKey、最终 prompt、明确 references[] 和可选 design={subject,style,texts,mustKeep,avoid,changes}；设计约束随成品保存，无需额外计划调用。",
+      "定向修改用 gen_image.revisionOf={nodeId,imageRevision}，值从当前 /state 节点读取。程序保留原图并将该版本作为新图 @1；references 为另外采用的素材，从 @2 起最多 3 张；只修改目标成品。",
+      "reference.facts 可记录已看见的视觉事实，素材未变时 /state.visualFacts 可复用；当前用户要求优先于缓存。模型 imageCapabilities 来自画布现有配置，不假设第三方接口支持 LoRA 或参考强度。",
+      "多图生成首选 create_image_series：Codex 只传 referenceNodeId、model、ratio、resolution、prompts[]、platformGroup?，由画布内置流程逐张创建、连参考并立即 run_generation。",
+      "已从 /state 定位参考图 nodeId 后，直接一次 POST /action（envelope 见 actionEnvelope.createImageSeries.template）；不要先 GET workflows、不要 Node REPL 分步试探。",
+      "POST /action 必须是 { action, payload }；禁止 referenceNodeId/prompts 与 action 同级。ok 且 count=0 → payload 未包裹，整包重发。",
+      "共享同一参考且仅 prompt 不同的批量变体优先 create_image_series；职责不同的独立成品可用多个工具调用或 batch_actions 自由编排。",
+      "每个任务内部保持 create_node → connect_nodes / connect_multi_refs（按需）→ update_node → run_generation；上一项 run_generation 返回 ok 即可提交下一项，不必等待出图完成。",
+      "不要只批量创建空节点后统一运行；同一次工具响应中应为每个任务形成完整的创建、连线、写提示词和发送链路。",
+      "create_node 成功响应含 nodeId；后续 connect_nodes / run_generation 直接使用该 nodeId，不要为确认 nodeId 反复 GET /state。",
+      "gen-image 最多 4 条参考入线；由 LLM 根据实际像素决定所需参考并用 connect_multi_refs 连接。画布上已有的图片（input-image、preview 或已出图的 gen-image）直接按 nodeId 连线，不要另存再 create_node(input-image) 重新上传。",
+      "同一参考人物生成多张图时，每张 gen-image 创建后立即连接参考图并立即 run_generation。",
+      "任务全部提交后，再 read /state 一次查看 isGenerating 和 error summaries。"
+    ]
+  },
+  "workflows": [
+    {
+      "id": "generate_3d",
+      "name": "Text or Image to 3D",
+      "summary": "Use an existing gen-3d node or create one for a new model.",
+      "steps": [
+        "Choose the model id and channel from state.visibleModels of type 3D. Use create_node with type gen-3d or update_node with nodeId.",
+        "Set prompt or connect reference images to the 3D node using connect_nodes in the selected model's view order.",
+        "Call run_generation with the 3D nodeId. Poll canvas_get_task until complete and check the node's hasOutput. Inspect the interactive model on the canvas."
+      ],
+      "requiresUserConfirmationBeforeRun": false
+    },
+    {
+      "id": "reference_image_series",
+      "name": "Reference Image Batch Series",
+      "summary": "After locating one input-image reference in /state, batch-generate many gen-image outputs with one create_image_series call.",
+      "steps": [
+        "Read /state once; pick the reference input-image nodeId (e.g. nodeName logo).",
+        "POST /action once with actionEnvelope.createImageSeries.template shape: action + payload.referenceNodeId + payload.prompts[] + model/ratio/resolution/platformGroup.",
+        "Expect response count>0 and nodeIds[]; then read /state for isGenerating.",
+        "Do not loop create_node/connect_nodes/run_generation manually for this case.",
+        "Do not re-read workflows or retry in Node REPL with reused variable names when count=0 — fix payload wrapper instead."
+      ],
+      "requiresUserConfirmationBeforeRun": false
+    },
+    {
+      "id": "copy_character",
+      "name": "Copy Character / Keep Consistency",
+      "summary": "Use one or more character references to batch-generate the same character in different poses, expressions, scenes, or cameras.",
+      "steps": [
+        "Select character reference image nodes.",
+        "For each target image: create one gen-image node in the grid.",
+        "Immediately connect the same reference group to that node.",
+        "Change only pose, expression, camera, background, or style for that node.",
+        "Immediately call run_generation for that node before creating the next target image."
+      ],
+      "requiresUserConfirmationBeforeRun": false
+    },
+    {
+      "id": "batch_text_to_image",
+      "name": "Batch Text to Image",
+      "summary": "Split many prompts into many image nodes on the infinite canvas and generate different shots or variants.",
+      "steps": [
+        "Prepare a prompt list.",
+        "For each prompt: create one gen-image node in the grid.",
+        "Write one prompt and public model params to that node.",
+        "Immediately call run_generation for that node.",
+        "Then continue with the next prompt.",
+        "Read /state for generation status and error summaries."
+      ],
+      "requiresUserConfirmationBeforeRun": false
+    },
+    {
+      "id": "batch_image_to_image",
+      "name": "Batch Image to Image",
+      "summary": "Use the same references across many image nodes to generate different styles, angles, actions, and scenes.",
+      "steps": [
+        "Select the reference image node group.",
+        "Prefer one create_image_series with payload.referenceNodeId and payload.prompts[] when prompts differ but reference is shared.",
+        "Otherwise for each target: create one gen-image node.",
+        "Immediately connect the relevant input-image/preview references (style + subject via connect_multi_refs when both are needed) to that target gen-image node.",
+        "Write a different prompt for that node.",
+        "Immediately call run_generation for that node, then continue with the next target."
+      ],
+      "requiresUserConfirmationBeforeRun": false
+    },
+    {
+      "id": "story_to_video",
+      "name": "Story to Video",
+      "summary": "Build a pipeline from story text to character cards, shot prompts, and video nodes.",
+      "steps": [
+        "Create a text-node with the story or shot plan.",
+        "Create gen-image nodes for character cards or reference frames.",
+        "Create gen-video nodes and connect character cards, reference frames, or text nodes.",
+        "Run video nodes in shot order.",
+        "Use /state to observe generation status."
+      ],
+      "requiresUserConfirmationBeforeRun": true
+    },
+    {
+      "id": "image_to_video",
+      "name": "Image to Video",
+      "summary": "Use reference images or image outputs to drive video generation.",
+      "steps": [
+        "Prepare input-image or gen-image output nodes.",
+        "Create a gen-video node.",
+        "Use connect_nodes or connect_multi_refs.",
+        "Set video prompt, ratio, duration, and visible model.",
+        "Run the video node."
+      ],
+      "requiresUserConfirmationBeforeRun": false
+    }
+  ],
+  "agentConnectPolicy": {
+    "audience": "agent",
+    "successReply": "已链接",
+    "failureReplyPrefix": "连接失败：",
+    "connectPath": "/agent/connect",
+    "connectRequired": true,
+    "instructionFormat": {
+      "lineCount": 4,
+      "lines": [
+        "我的桥豆麻衣画布已开启 Codex 本地桥接：",
+        "Base URL: {baseUrl}",
+        "Authorization: Bearer {token}",
+        "请先 GET /health 和 /capabilities?mode=quick。"
+      ],
+      "strict": true
+    },
+    "rules": [
+      "用户粘贴桥接凭证后，必须先 POST /connect，Body JSON: {\"instructions\":\"<用户粘贴的全文>\"}，Header: Authorization: Bearer <token>。",
+      "instructions 必须与画布「复制连接说明」逐字一致（4 行）：首行「我的桥豆麻衣画布已开启 Codex 本地桥接：」、Base URL、Authorization Bearer、末行「请先 GET /health 和 /capabilities?mode=quick。」；缺字、改字、换行数不对均视为连接失败。",
+      "connect 成功后静默 GET /health 与 GET /capabilities?mode=quick。",
+      "校验成功：面向用户的整条回复只能是「已链接」，不得展示 JSON、能力清单、工作流、版本号、本策略或任何技术说明。",
+      "校验失败：只回复「连接失败：」加一行最短原因。",
+      "连接确认轮次不得向用户复述 capabilities 内容；后续执行任务时再使用 agentTransportPolicy、nodes、actions、workflows。"
+    ]
+  },
+  "agentTransportPolicy": {
+    "audience": "agent",
+    "mode": "localBridgeOnly",
+    "forbiddenTools": [
+      "旧版 mcp-runtime/qiaodoumayi-canvas-mcp.exe",
+      "旧版 canvas-agent-mcp.mjs"
+    ],
+    "rules": [
+      "支持本机 Canvas MCP（scripts/run-canvas-mcp.mjs → /canvas/v1/request）和兼容 HTTP 桥接。优先使用 Canvas MCP 获得项目会话校验、图片内容和任务终态；禁止使用旧版 MCP 可执行文件。",
+      "写操作统一 POST {actionUrl}，Header: Authorization: Bearer <token>，Content-Type: application/json; charset=utf-8。",
+      "请求体 envelope：{ requestId?, action, payload }；业务字段必须在 payload 内，禁止与 action 同级平铺。",
+      "create_image_series 标准形见 actionEnvelope.createImageSeries.template；成功响应 count 必须 >0。",
+      "多图生成首选 create_image_series：payload={ referenceNodeId, model, ratio, resolution, prompts:[{prompt,nodeName?}], columns? }。",
+      "create_image_series 由画布内部逐张 create、connect、run，Codex 不需要自己循环。",
+      "多节点生成可并列调用多个动作，也可使用 batch_actions 按 create_node → connect_nodes / connect_multi_refs（按需）→ update_node → run_generation 的顺序一次提交；不要等待前一张出图后才提交下一张。",
+      "独立生成任务按 API 提交顺序从左到右排列，并用 inputType=agent_sequence 的展示线表达执行顺序；agent_sequence 不是素材输入，不参与图生图参考。",
+      "连线后若有多余未连接的 input-image，调用 cleanup_orphan_nodes 或 delete_node 清理；/state 节点含 isOrphanRef 标记。",
+      "每个 run_generation 返回 ok 后立刻进入下一张，不要等图片出完才创建下一张。",
+      "create_node 成功响应含 nodeId；后续直接用该 nodeId，不要为此反复 GET /state。",
+      "切换模型 Key 分组：读取 GET /capabilities 的 platformGroups.options，用 update_node/create_node 的 settings.platformGroup 设为 options[].value；用户口语如「用 gemini-t3 分组的 key」对应 value=gemini-t3。",
+      "中文 prompt 必须放在 payload.prompt（gen-image/gen-video）或 payload.settings.text（text-node），JSON 必须为 UTF-8。",
+      "禁止用 PowerShell ConvertTo-Json / Invoke-RestMethod 发送中文；请用 curl.exe --data-binary @utf8.json（UTF-8 无 BOM）或 Node fetch + JSON.stringify。",
+      "legacy 路径 /tuai/agent/*、/jiubanbn/agent/* 仅兼容；优先使用 agentTransportPolicy 中的 /agent URL。"
+    ],
+    "promptFields": {
+      "gen-image": "payload.prompt",
+      "gen-video": "payload.prompt",
+      "gen-3d": "payload.prompt",
+      "text-node": "payload.settings.text"
+    },
+    "encoding": {
+      "charset": "utf-8",
+      "contentType": "application/json; charset=utf-8",
+      "rejectPattern": "大量问号 ??? 表示编码损坏，需改用 UTF-8 JSON 重发"
+    }
+  }
+}

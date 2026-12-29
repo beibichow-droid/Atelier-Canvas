@@ -1,0 +1,12 @@
+.ft-slots { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.ft-slots .ed-upload { height: 92px; margin-top: 8px; }
+.ft-strip { display: flex; gap: 8px; align-items: stretch; width: min(100%, 760px); overflow-x: auto; padding-bottom: 4px; }
+.ed-workspace .ft-strip button,
+.ed-workspace .ft-strip .ft-anchor { display: grid; gap: 6px; flex: 0 0 132px; min-height: 148px; padding: 8px; border-radius: 10px; }
+.ed-workspace .ft-strip img,
+.ed-workspace .ft-strip .sg-media { width: 100%; height: 96px; object-fit: contain; }
+.ed-workspace .ft-strip.is-hard img,
+.ed-workspace .ft-strip.is-hard .sg-media { image-rendering: pixelated; }
+.ed-workspace .ft-strip span,
+.ed-workspace .ft-anchor small { overflow: hidden; font-size: 10px; text-overflow: ellipsis; white-space: nowrap; }
+.ed-workspace .ft-anchor { border: 1px dashed var(--studio-border, #ffffff22); color: var(--studio-text-3, #888); }

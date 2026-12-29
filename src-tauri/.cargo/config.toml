@@ -1,0 +1,14 @@
+# Cargo 配置文件
+# 用于配置 macOS 通用二进制构建
+
+[build]
+# macOS 通用二进制需要同时编译 x86_64 和 aarch64 目标
+# Tauri CLI 会自动处理这个过程，这里只是确保配置正确
+
+[target.x86_64-apple-darwin]
+# Intel 芯片 (x86_64) 配置
+rustflags = ["-C", "link-arg=-mmacosx-version-min=10.15"]
+
+[target.aarch64-apple-darwin]
+# Apple Silicon (M系列芯片) 配置
+rustflags = ["-C", "link-arg=-mmacosx-version-min=11.0"]

@@ -1,0 +1,7 @@
+{
+  "repository": "https://github.com/ZyFou/ProceduralTerrains",
+  "commit": "19be21b72e210851a822cd2b5725b40744206cc0",
+  "version": "2.0.1",
+  "license": "MIT",
+  "integration": "Full local studio; original shaders, world modes, editor panels and exporters. Atelier adds parent-window project/artifact bridge, packaged asset paths, embedded local-account mode and hidden-view suspension."
+}

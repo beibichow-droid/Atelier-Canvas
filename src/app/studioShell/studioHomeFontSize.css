@@ -1,0 +1,20 @@
+.studio-page .studio-home-font-trigger { display: inline-flex; align-items: center; justify-content: center; flex: none; gap: 5px; padding: 6px; border: 0; border-radius: 6px; background: transparent; color: var(--studio-text-3); font: inherit; font-size: 12px; cursor: pointer; }
+.studio-page .studio-home-font-trigger:hover, .studio-page .studio-home-font-trigger[aria-expanded=true] { color: var(--studio-text-1); background: color-mix(in srgb, var(--studio-text-1) 6%, transparent); }
+.studio-page:not(.is-local-skill) .studio-composer-dock .studio-home-mode { flex-shrink: 0; white-space: nowrap; }
+@media (max-width: 900px) { .studio-page .studio-home-font-trigger > span { display: none; } }
+.studio-home-font-menu { --font-ink: #333; --font-muted: #777; --font-line: #dedede; width: 224px; padding: 14px 16px 10px; border: 1px solid #00000012; border-radius: 12px; background: #fafafa; color: var(--font-muted); box-shadow: none !important; font-size: 12px; }
+.studio-home-font-menu.is-dark { --font-ink: #d8d8d8; --font-muted: #959595; --font-line: #414141; border-color: #ffffff12; background: #202020; box-shadow: none !important; }
+.studio-home-font-menu header, .studio-home-font-stepper { display: flex; align-items: center; justify-content: space-between; }
+.studio-home-font-menu button { display: grid; place-items: center; min-width: 24px; padding: 4px; border: 0; border-radius: 5px; background: transparent; color: var(--font-muted); font: inherit; cursor: pointer; }
+.studio-home-font-menu button:hover { color: var(--font-ink); background: color-mix(in srgb, var(--font-ink) 7%, transparent); }
+.studio-home-font-menu button:disabled { opacity: .35; cursor: default; }
+.studio-home-font-stepper { margin-top: 10px; }
+.studio-home-font-stepper output { color: var(--font-ink); font-variant-numeric: tabular-nums; }
+.studio-home-font-menu input[type=range] { display: block; appearance: none; -webkit-appearance: none; width: 100%; height: 28px; margin: 2px 0 0; border: 0; padding: 0; outline: none; cursor: pointer; background: transparent; accent-color: var(--font-ink); }
+.studio-home-font-menu input[type=range]::-webkit-slider-runnable-track { height: 2px; border: 0; border-radius: 2px; background: linear-gradient(to right, var(--font-ink) var(--font-progress), var(--font-line) var(--font-progress)); }
+.studio-home-font-menu input[type=range]::-webkit-slider-thumb { appearance: none; -webkit-appearance: none; width: 12px; height: 12px; margin-top: -5px; border: 0; border-radius: 50%; background: var(--font-ink); box-shadow: 0 1px 4px #0003; transition: box-shadow .15s; }
+.studio-home-font-menu input[type=range]:hover::-webkit-slider-thumb, .studio-home-font-menu input[type=range]:active::-webkit-slider-thumb { box-shadow: 0 0 0 4px color-mix(in srgb, var(--font-ink) 9%, transparent); }
+.studio-home-font-menu input[type=range]::-moz-range-track { height: 2px; border-radius: 2px; background: var(--font-line); }
+.studio-home-font-menu input[type=range]::-moz-range-progress { height: 2px; background: var(--font-ink); }
+.studio-home-font-menu input[type=range]::-moz-range-thumb { width: 12px; height: 12px; border: 0; border-radius: 50%; background: var(--font-ink); }
+.studio-home-font-menu :is(button, input):focus-visible, .studio-page .studio-home-font-trigger:focus-visible { outline: 2px solid #8daecf; outline-offset: 3px; }

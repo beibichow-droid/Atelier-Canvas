@@ -1,0 +1,7 @@
+{
+  "id": "null-signal",
+  "displayName": "Null Signal · 静默信号",
+  "description": "安静陪伴的黑色小机器人。",
+  "spriteVersionNumber": 2,
+  "spritesheetPath": "spritesheet.webp"
+}

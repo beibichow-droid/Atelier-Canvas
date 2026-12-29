@@ -1,0 +1,19 @@
+.pt-workspace { position: relative; height: 100%; min-height: 0; display: flex; flex-direction: column; overflow: hidden; }
+.pt-workspace[hidden], .pt-content > [hidden] { display: none; }
+.pt-header { display: flex; align-items: center; gap: 10px; flex-shrink: 0; height: 44px; min-height: 44px; padding: 0 16px; border-bottom: 1px solid var(--studio-border, #ffffff14); }
+.pt-title { display: flex; flex-direction: row; align-items: baseline; gap: 8px; min-width: 0; flex-shrink: 0; }
+.pt-title h1 { margin: 0; font-size: 13px; font-weight: 550; white-space: nowrap; }
+.pt-title small { color: var(--studio-text-3, #888891); font-size: 11px; white-space: nowrap; }
+.pt-header > .github-source-link { height: 32px; padding: 0 10px; }
+.pt-actions { display: flex; align-items: center; justify-content: flex-end; flex: 1; gap: 6px; flex-wrap: nowrap; min-width: 0; overflow-x: auto; }
+.pt-actions button { font-size: 11px; padding: 6px 9px; white-space: nowrap; }
+.pt-content { position: relative; flex: 1; min-height: 0; }
+.pt-resource-state { height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; padding: 24px; color: var(--studio-text-2); text-align: center; }
+.pt-resource-state p { margin: 0; }
+.pt-resource-state small { color: var(--studio-text-3); }
+.pt-operation-blocker { position: absolute; inset: 0; cursor: wait; background: #0001; }
+.pt-content > iframe, .pt-legacy { width: 100%; height: 100%; min-height: 0; border: 0; display: block; background: #101113; }
+.pt-status { display: none; }
+.pt-status.has-retry { position: absolute; left: 0; right: 0; bottom: 0; z-index: 2; display: flex; align-items: center; justify-content: flex-end; gap: 10px; height: 26px; padding: 0 14px; border: 0; background: transparent; color: var(--studio-text-2, #bbb); font-size: 10px; pointer-events: none; }
+.pt-status.has-retry button { pointer-events: auto; padding: 2px 8px; }
+@media (max-width: 850px) { .pt-header { padding: 0 10px; gap: 8px; } .pt-title small { display: none; } }

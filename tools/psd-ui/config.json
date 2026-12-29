@@ -1,0 +1,30 @@
+{
+ "referenceResolution": [750, 1334],
+ "matchMode": "width",
+ "exportScaleMode": "reference",
+ "align4": true,
+ "maxAtlasSize": 512,
+ "bigTextureSize": 1024,
+ "minTouchSize": 44,
+ "minFontSize": 18,
+ "autoNineSlice": true,
+ "solidColorOpt": true,
+ "fontMap": {
+  "*": "Assets/GameMain/Fonts/SourceHanSansCN-Heavy-subset SDF.asset"
+ },
+ "bakeMaxLayers": 12,
+ "nineSlice": {
+  "minSize": 44,
+  "minSaving": 0.25,
+  "tolerance": 4,
+  "keepCenter": 4,
+  "shrinkManual": true,
+  "exportDetect": true
+ },
+ "mirrorHalf": {"enabled": true, "minSize": 128, "tolerance": 8},
+ "opaqueFormat": "jpg",
+ "opaqueMinSize": 512,
+ "jpgQuality": 92,
+ "iconSetUnify": {"enabled": true, "maxRatio": 1.35},
+ "photoshopExe": "C:/Program Files/Adobe/Adobe Photoshop 2026/Photoshop.exe"
+}

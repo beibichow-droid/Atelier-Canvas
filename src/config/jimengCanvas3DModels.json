@@ -1,0 +1,6 @@
+[
+    {"id":"jimeng-cli-3d-rodin-gen-2.5","model":"hyper3d_gen2_5","provider":"即梦 CLI Hyper Rodin Gen-2.5","type":"3D","maxImages":1,"maxChars":1024,"textures":["none","standard"],"qualities":["low","medium"]},
+    {"id":"jimeng-cli-3d-seed3d-3.0","model":"seed3d_3_0","provider":"即梦 CLI Seed3D 3.0","type":"3D","maxImages":6,"maxChars":0,"textures":["none","standard","detailed"],"qualities":["low","medium","high"],"smoothness":["smooth","micro"],"viewSlots":["front","back","left","right","top","bottom"],"addTexture":true,"addTextureTextures":["standard","detailed"]},
+    {"id":"jimeng-cli-3d-tripo-p2","model":"tripo_p2","provider":"即梦 CLI Tripo P2","type":"3D","maxImages":1,"maxChars":1024,"textures":["none","standard","detailed"],"qualities":["low","medium"]},
+    {"id":"jimeng-cli-3d-tripo-v3.1","model":"tripo_v3_1","provider":"即梦 CLI Tripo V3.1","type":"3D","maxImages":1,"maxChars":1024,"textures":["none","standard","detailed"],"qualities":["low","medium","high"]}
+]

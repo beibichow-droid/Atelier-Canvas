@@ -1,0 +1,1321 @@
+{
+ "lang": "cn",
+ "updatedAt": "2026-12-05T18:45:05.204Z",
+ "items": [
+  {
+   "id": "Nr-a000070",
+   "slug": "nr-a000070",
+   "kind": "person",
+   "kindLabel": "人物",
+   "country": "中国",
+   "gender": "男性",
+   "style": "写实",
+   "face_style": "大众脸",
+   "prompt": "Photorealistic character turnaround sheet, 16:9 landscape, one image, pure white seamless background, even soft studio flat lighting, realistic commercial casting photography.\n\nThe same original fictional 20-year-old East Asian man, diamond-shaped face, a short chestnut brown textured crop, deep-set dark eyes, natural straight eyebrows, a rounded nose, thin lips, slim build, light skin, light stubble, shown three times in a row, from left to right: front view, left side profile view, and back view. Neutral identity only, no name, no occupation. Ordinary relatable face, average features, minimal grooming, visible skin texture, unremarkable but pleasant. Wearing only a light gray crew-neck shirt, dark gray straight trousers, barefoot, no shoes, no socks, no footwear. Identical face, hair, body, and clothing across all three views. Full body visible from head to toe, feet included and not cropped. Arms relaxed at sides, neutral expression, standing straight. Pure white seamless background with no scene, no props, no furniture, no extra people. Gray clothes stay clearly separate from the white background.\n\nReal human facial anatomy, natural semi-matte skin, visible pores and fine skin texture, minimal retouching, neutral white balance, very low facial specular reflection, no waxy skin, no plastic skin, no oily forehead, no porcelain skin, no beauty-filter face, no generic AI face. Sharp focus, clean lens rendering, believable fabric texture.",
+   "negative": "real celebrity likeness, real person likeness, name, occupation, occupation uniform, costume, official insignia, shoes, socks, footwear, sandals, heels, white clothing, pure white outfit, different outfit between views, different face between views, inconsistent body proportions, cropped feet, cropped body, extra person, scene, props, furniture, logo, badge, readable text, watermark, cartoon, anime, waxy skin, plastic skin, oily skin, porcelain skin, beauty-filter face",
+   "image": "https://img.nopree.com/assets/nr-a000070.jpg?eo-img.resize=w/960&eo-img.format=webp",
+   "original": "https://img.nopree.com/assets/nr-a000070.jpg",
+   "tags": [
+    "短发",
+    "胡茬",
+    "清瘦"
+   ]
+  },
+  {
+   "id": "Nr-a000069",
+   "slug": "nr-a000069",
+   "kind": "person",
+   "kindLabel": "人物",
+   "country": "中国",
+   "gender": "女性",
+   "style": "写实",
+   "face_style": "普通脸",
+   "prompt": "Photorealistic character turnaround sheet, 16:9 landscape, one image, pure white seamless background, even soft studio flat lighting, realistic commercial casting photography.\n\nThe same original fictional 35-year-old East Asian woman, round face, a cropped dark blonde pixie cut, narrow dark eyes, gently curved eyebrows, a rounded nose, medium full lips, slim build, tan skin, shown three times in a row, from left to right: front view, left side profile view, and back view. Neutral identity only, no name, no occupation. Natural everyday face, slightly asymmetric features, minimal or no makeup, visible pores and fine skin texture, ordinary realistic attractiveness. Wearing only a light gray crew-neck shirt, dark gray straight trousers, barefoot, no shoes, no socks, no footwear. Identical face, hair, body, and clothing across all three views. Full body visible from head to toe, feet included and not cropped. Arms relaxed at sides, neutral expression, standing straight. Pure white seamless background with no scene, no props, no furniture, no extra people. Gray clothes stay clearly separate from the white background.\n\nReal human facial anatomy, natural semi-matte skin, subtle pores and fine skin texture, restrained retouching, neutral white balance, very low facial specular reflection, no waxy skin, no plastic skin, no oily forehead, no porcelain skin, no beauty-filter face, no generic AI face. Sharp focus, clean lens rendering, believable fabric texture.",
+   "negative": "real celebrity likeness, real person likeness, name, occupation, occupation uniform, costume, official insignia, shoes, socks, footwear, sandals, heels, white clothing, pure white outfit, different outfit between views, different face between views, inconsistent body proportions, cropped feet, cropped body, extra person, scene, props, furniture, logo, badge, readable text, watermark, cartoon, anime, waxy skin, plastic skin, oily skin, porcelain skin, beauty-filter face",
+   "image": "https://img.nopree.com/assets/nr-a000069.jpg?eo-img.resize=w/960&eo-img.format=webp",
+   "original": "https://img.nopree.com/assets/nr-a000069.jpg",
+   "tags": [
+    "短发",
+    "清瘦",
+    "自然肤质"
+   ]
+  },
+  {
+   "id": "Nr-a000068",
+   "slug": "nr-a000068",
+   "kind": "person",
+   "kindLabel": "人物",
+   "country": "中国",
+   "gender": "男性",
+   "style": "写实",
+   "face_style": "模特脸",
+   "prompt": "Photorealistic character turnaround sheet, 16:9 landscape, one image, pure white seamless background, even soft studio flat lighting, realistic commercial casting photography.\n\nThe same original fictional 54-year-old Chinese man, oval face, shoulder-length dark blonde hair tied back, hazel eyes, thick natural eyebrows, a straight nose, thin lips, average build, fair skin, a short, neatly trimmed beard, shown three times in a row, from left to right: front view, left side profile view, and back view. Neutral identity only, no name, no occupation. High-fashion editorial model features, striking bone structure, minimal polished makeup, healthy realistic skin with subtle texture, photogenic. Wearing only a light gray crew-neck shirt, dark gray straight trousers, barefoot, no shoes, no socks, no footwear. Identical face, hair, body, and clothing across all three views. Full body visible from head to toe, feet included and not cropped. Arms relaxed at sides, neutral expression, standing straight. Pure white seamless background with no scene, no props, no furniture, no extra people. Gray clothes stay clearly separate from the white background.\n\nReal human facial anatomy, high-fashion editorial beauty, healthy realistic skin with subtle texture, controlled minimal makeup, neutral white balance, very low facial specular reflection, no waxy skin, no plastic skin, no oily forehead, no generic AI face. Sharp focus, clean lens rendering, believable fabric texture.",
+   "negative": "real celebrity likeness, real person likeness, name, occupation, occupation uniform, costume, official insignia, shoes, socks, footwear, sandals, heels, white clothing, pure white outfit, different outfit between views, different face between views, inconsistent body proportions, cropped feet, cropped body, extra person, scene, props, furniture, logo, badge, readable text, watermark, cartoon, anime, waxy skin, plastic skin, oily skin, porcelain skin, beauty-filter face",
+   "image": "https://img.nopree.com/assets/nr-a000068.jpg?eo-img.resize=w/960&eo-img.format=webp",
+   "original": "https://img.nopree.com/assets/nr-a000068.jpg",
+   "tags": [
+    "长发",
+    "胡茬"
+   ]
+  },
+  {
+   "id": "Nr-a000067",
+   "slug": "nr-a000067",
+   "kind": "person",
+   "kindLabel": "人物",
+   "country": "中国",
+   "gender": "男性",
+   "style": "写实",
+   "face_style": "网红脸",
+   "prompt": "Photorealistic character turnaround sheet, 16:9 landscape, one image, pure white seamless background, even soft studio flat lighting, realistic commercial casting photography.\n\nThe same original fictional 28-year-old Chinese man, long face, natural wavy gray hair, narrow dark eyes, gently curved eyebrows, a rounded nose, full lips, stocky build, tan skin, shown three times in a row, from left to right: front view, left side profile view, and back view. Neutral identity only, no name, no occupation. Polished commercial influencer beauty, refined symmetrical features, soft professional makeup, healthy realistic skin with subtle texture, photogenic. Wearing only a light gray crew-neck shirt, dark gray straight trousers, barefoot, no shoes, no socks, no footwear. Identical face, hair, body, and clothing across all three views. Full body visible from head to toe, feet included and not cropped. Arms relaxed at sides, neutral expression, standing straight. Pure white seamless background with no scene, no props, no furniture, no extra people. Gray clothes stay clearly separate from the white background.\n\nReal human facial anatomy, polished commercial beauty, healthy realistic skin with subtle texture, controlled professional makeup, neutral white balance, very low facial specular reflection, no waxy skin, no plastic skin, no oily forehead, no generic AI face. Sharp focus, clean lens rendering, believable fabric texture.",
+   "negative": "real celebrity likeness, real person likeness, name, occupation, occupation uniform, costume, official insignia, shoes, socks, footwear, sandals, heels, white clothing, pure white outfit, different outfit between views, different face between views, inconsistent body proportions, cropped feet, cropped body, extra person, scene, props, furniture, logo, badge, readable text, watermark, cartoon, anime, waxy skin, plastic skin, oily skin, porcelain skin, beauty-filter face",
+   "image": "https://img.nopree.com/assets/nr-a000067.jpg?eo-img.resize=w/960&eo-img.format=webp",
+   "original": "https://img.nopree.com/assets/nr-a000067.jpg",
+   "tags": [
+    "壮实"
+   ]
+  },
+  {
+   "id": "Nr-a000066",
+   "slug": "nr-a000066",
+   "kind": "person",
+   "kindLabel": "人物",
+   "country": "中国",
+   "gender": "男性",
+   "style": "写实",
+   "face_style": "普通脸",
+   "prompt": "Photorealistic character turnaround sheet, 16:9 landscape, one image, pure white seamless background, even soft studio flat lighting, realistic commercial casting photography.\n\nThe same original fictional 44-year-old East Asian man, long face, a short medium brown textured crop, warm brown eyes, thick natural eyebrows, a prominent nose, a defined cupid's bow, broad-shouldered build, light skin, shown three times in a row, from left to right: front view, left side profile view, and back view. Neutral identity only, no name, no occupation. Natural everyday face, slightly asymmetric features, minimal or no makeup, visible pores and fine skin texture, ordinary realistic attractiveness. Wearing only a light gray crew-neck shirt, dark gray straight trousers, barefoot, no shoes, no socks, no footwear. Identical face, hair, body, and clothing across all three views. Full body visible from head to toe, feet included and not cropped. Arms relaxed at sides, neutral expression, standing straight. Pure white seamless background with no scene, no props, no furniture, no extra people. Gray clothes stay clearly separate from the white background.\n\nReal human facial anatomy, natural semi-matte skin, subtle pores and fine skin texture, restrained retouching, neutral white balance, very low facial specular reflection, no waxy skin, no plastic skin, no oily forehead, no porcelain skin, no beauty-filter face, no generic AI face. Sharp focus, clean lens rendering, believable fabric texture.",
+   "negative": "real celebrity likeness, real person likeness, name, occupation, occupation uniform, costume, official insignia, shoes, socks, footwear, sandals, heels, white clothing, pure white outfit, different outfit between views, different face between views, inconsistent body proportions, cropped feet, cropped body, extra person, scene, props, furniture, logo, badge, readable text, watermark, cartoon, anime, waxy skin, plastic skin, oily skin, porcelain skin, beauty-filter face",
+   "image": "https://img.nopree.com/assets/nr-a000066.jpg?eo-img.resize=w/960&eo-img.format=webp",
+   "original": "https://img.nopree.com/assets/nr-a000066.jpg",
+   "tags": [
+    "短发",
+    "壮实",
+    "自然肤质"
+   ]
+  },
+  {
+   "id": "Nr-a000065",
+   "slug": "nr-a000065",
+   "kind": "person",
+   "kindLabel": "人物",
+   "country": "中国",
+   "gender": "女性",
+   "style": "写实",
+   "face_style": "普通脸",
+   "prompt": "Photorealistic character turnaround sheet, 16:9 landscape, one image, pure white seamless background, even soft studio flat lighting, realistic commercial casting photography.\n\nThe same original fictional 37-year-old East Asian woman, heart-shaped face, long loose black waves, warm brown eyes, softly arched eyebrows, a slightly broad nose, thin lips, curvy build, light skin, shown three times in a row, from left to right: front view, left side profile view, and back view. Neutral identity only, no name, no occupation. Natural everyday face, slightly asymmetric features, minimal or no makeup, visible pores and fine skin texture, ordinary realistic attractiveness. Wearing only a light gray crew-neck shirt, dark gray straight trousers, barefoot, no shoes, no socks, no footwear. Identical face, hair, body, and clothing across all three views. Full body visible from head to toe, feet included and not cropped. Arms relaxed at sides, neutral expression, standing straight. Pure white seamless background with no scene, no props, no furniture, no extra people. Gray clothes stay clearly separate from the white background.\n\nReal human facial anatomy, natural semi-matte skin, subtle pores and fine skin texture, restrained retouching, neutral white balance, very low facial specular reflection, no waxy skin, no plastic skin, no oily forehead, no porcelain skin, no beauty-filter face, no generic AI face. Sharp focus, clean lens rendering, believable fabric texture.",
+   "negative": "real celebrity likeness, real person likeness, name, occupation, occupation uniform, costume, official insignia, shoes, socks, footwear, sandals, heels, white clothing, pure white outfit, different outfit between views, different face between views, inconsistent body proportions, cropped feet, cropped body, extra person, scene, props, furniture, logo, badge, readable text, watermark, cartoon, anime, waxy skin, plastic skin, oily skin, porcelain skin, beauty-filter face",
+   "image": "https://img.nopree.com/assets/nr-a000065.jpg?eo-img.resize=w/960&eo-img.format=webp",
+   "original": "https://img.nopree.com/assets/nr-a000065.jpg",
+   "tags": [
+    "长发",
+    "卷发",
+    "自然肤质"
+   ]
+  },
+  {
+   "id": "Nr-a000064",
+   "slug": "nr-a000064",
+   "kind": "person",
+   "kindLabel": "人物",
+   "country": "中国",
+   "gender": "男性",
+   "style": "写实",
+   "face_style": "模特脸",
+   "prompt": "Photorealistic character turnaround sheet, 16:9 landscape, one image, pure white seamless background, even soft studio flat lighting, realistic commercial casting photography.\n\nThe same original fictional 61-year-old East Asian man, oval face, a short black textured crop, slightly hooded eyes, thick natural eyebrows, a rounded nose, full lips, stocky build, tan skin, a short, neatly trimmed beard, shown three times in a row, from left to right: front view, left side profile view, and back view. Neutral identity only, no name, no occupation. High-fashion editorial model features, striking bone structure, minimal polished makeup, healthy realistic skin with subtle texture, photogenic. Wearing only a light gray crew-neck shirt, dark gray straight trousers, barefoot, no shoes, no socks, no footwear. Identical face, hair, body, and clothing across all three views. Full body visible from head to toe, feet included and not cropped. Arms relaxed at sides, neutral expression, standing straight. Pure white seamless background with no scene, no props, no furniture, no extra people. Gray clothes stay clearly separate from the white background.\n\nReal human facial anatomy, high-fashion editorial beauty, healthy realistic skin with subtle texture, controlled minimal makeup, neutral white balance, very low facial specular reflection, no waxy skin, no plastic skin, no oily forehead, no generic AI face. Sharp focus, clean lens rendering, believable fabric texture.",
+   "negative": "real celebrity likeness, real person likeness, name, occupation, occupation uniform, costume, official insignia, shoes, socks, footwear, sandals, heels, white clothing, pure white outfit, different outfit between views, different face between views, inconsistent body proportions, cropped feet, cropped body, extra person, scene, props, furniture, logo, badge, readable text, watermark, cartoon, anime, waxy skin, plastic skin, oily skin, porcelain skin, beauty-filter face",
+   "image": "https://img.nopree.com/assets/nr-a000064.jpg?eo-img.resize=w/960&eo-img.format=webp",
+   "original": "https://img.nopree.com/assets/nr-a000064.jpg",
+   "tags": [
+    "短发",
+    "胡茬",
+    "壮实"
+   ]
+  },
+  {
+   "id": "Nr-a000063",
+   "slug": "nr-a000063",
+   "kind": "person",
+   "kindLabel": "人物",
+   "country": "中国",
+   "gender": "男性",
+   "style": "写实",
+   "face_style": "模特脸",
+   "prompt": "Photorealistic character turnaround sheet, 16:9 landscape, one image, pure white seamless background, even soft studio flat lighting, realistic commercial casting photography.\n\nThe same original fictional 58-year-old East Asian man, long face, medium-length swept-back black hair, narrow dark eyes, softly arched eyebrows, a straight nose, a defined cupid's bow, stocky build, fair skin, a small mole near the cheek, shown three times in a row, from left to right: front view, left side profile view, and back view. Neutral identity only, no name, no occupation. High-fashion editorial model features, striking bone structure, minimal polished makeup, healthy realistic skin with subtle texture, photogenic. Wearing only a light gray crew-neck shirt, dark gray straight trousers, barefoot, no shoes, no socks, no footwear. Identical face, hair, body, and clothing across all three views. Full body visible from head to toe, feet included and not cropped. Arms relaxed at sides, neutral expression, standing straight. Pure white seamless background with no scene, no props, no furniture, no extra people. Gray clothes stay clearly separate from the white background.\n\nReal human facial anatomy, high-fashion editorial beauty, healthy realistic skin with subtle texture, controlled minimal makeup, neutral white balance, very low facial specular reflection, no waxy skin, no plastic skin, no oily forehead, no generic AI face. Sharp focus, clean lens rendering, believable fabric texture.",
+   "negative": "real celebrity likeness, real person likeness, name, occupation, occupation uniform, costume, official insignia, shoes, socks, footwear, sandals, heels, white clothing, pure white outfit, different outfit between views, different face between views, inconsistent body proportions, cropped feet, cropped body, extra person, scene, props, furniture, logo, badge, readable text, watermark, cartoon, anime, waxy skin, plastic skin, oily skin, porcelain skin, beauty-filter face",
+   "image": "https://img.nopree.com/assets/nr-a000063.jpg?eo-img.resize=w/960&eo-img.format=webp",
+   "original": "https://img.nopree.com/assets/nr-a000063.jpg",
+   "tags": [
+    "壮实"
+   ]
+  },
+  {
+   "id": "Nr-a000062",
+   "slug": "nr-a000062",
+   "kind": "person",
+   "kindLabel": "人物",
+   "country": "中国",
+   "gender": "男性",
+   "style": "写实",
+   "face_style": "网红脸",
+   "prompt": "Photorealistic character turnaround sheet, 16:9 landscape, one image, pure white seamless background, even soft studio flat lighting, realistic commercial casting photography.\n\nThe same original fictional 55-year-old East Asian man, long face, a close dark blonde buzz cut, narrow dark eyes, natural straight eyebrows, a rounded nose, thin lips, stocky build, medium skin, a short, neatly trimmed beard, shown three times in a row, from left to right: front view, left side profile view, and back view. Neutral identity only, no name, no occupation. Polished commercial influencer beauty, refined symmetrical features, soft professional makeup, healthy realistic skin with subtle texture, photogenic. Wearing only a light gray crew-neck shirt, dark gray straight trousers, barefoot, no shoes, no socks, no footwear. Identical face, hair, body, and clothing across all three views. Full body visible from head to toe, feet included and not cropped. Arms relaxed at sides, neutral expression, standing straight. Pure white seamless background with no scene, no props, no furniture, no extra people. Gray clothes stay clearly separate from the white background.\n\nReal human facial anatomy, polished commercial beauty, healthy realistic skin with subtle texture, controlled professional makeup, neutral white balance, very low facial specular reflection, no waxy skin, no plastic skin, no oily forehead, no generic AI face. Sharp focus, clean lens rendering, believable fabric texture.",
+   "negative": "real celebrity likeness, real person likeness, name, occupation, occupation uniform, costume, official insignia, shoes, socks, footwear, sandals, heels, white clothing, pure white outfit, different outfit between views, different face between views, inconsistent body proportions, cropped feet, cropped body, extra person, scene, props, furniture, logo, badge, readable text, watermark, cartoon, anime, waxy skin, plastic skin, oily skin, porcelain skin, beauty-filter face",
+   "image": "https://img.nopree.com/assets/nr-a000062.jpg?eo-img.resize=w/960&eo-img.format=webp",
+   "original": "https://img.nopree.com/assets/nr-a000062.jpg",
+   "tags": [
+    "短发",
+    "胡茬",
+    "壮实"
+   ]
+  },
+  {
+   "id": "Nr-a000061",
+   "slug": "nr-a000061",
+   "kind": "person",
+   "kindLabel": "人物",
+   "country": "中国",
+   "gender": "女性",
+   "style": "写实",
+   "face_style": "大众脸",
+   "prompt": "Photorealistic character turnaround sheet, 16:9 landscape, one image, pure white seamless background, even soft studio flat lighting, realistic commercial casting photography.\n\nThe same original fictional 48-year-old Chinese woman, round face, a cropped black pixie cut, deep-set dark eyes, thick natural eyebrows, a prominent nose, full lips, athletic build, tan skin, shown three times in a row, from left to right: front view, left side profile view, and back view. Neutral identity only, no name, no occupation. Ordinary relatable face, average features, minimal grooming, visible skin texture, unremarkable but pleasant. Wearing only a light gray crew-neck shirt, dark gray straight trousers, barefoot, no shoes, no socks, no footwear. Identical face, hair, body, and clothing across all three views. Full body visible from head to toe, feet included and not cropped. Arms relaxed at sides, neutral expression, standing straight. Pure white seamless background with no scene, no props, no furniture, no extra people. Gray clothes stay clearly separate from the white background.\n\nReal human facial anatomy, natural semi-matte skin, visible pores and fine skin texture, minimal retouching, neutral white balance, very low facial specular reflection, no waxy skin, no plastic skin, no oily forehead, no porcelain skin, no beauty-filter face, no generic AI face. Sharp focus, clean lens rendering, believable fabric texture.",
+   "negative": "real celebrity likeness, real person likeness, name, occupation, occupation uniform, costume, official insignia, shoes, socks, footwear, sandals, heels, white clothing, pure white outfit, different outfit between views, different face between views, inconsistent body proportions, cropped feet, cropped body, extra person, scene, props, furniture, logo, badge, readable text, watermark, cartoon, anime, waxy skin, plastic skin, oily skin, porcelain skin, beauty-filter face",
+   "image": "https://img.nopree.com/assets/nr-a000061.jpg?eo-img.resize=w/960&eo-img.format=webp",
+   "original": "https://img.nopree.com/assets/nr-a000061.jpg",
+   "tags": [
+    "短发",
+    "自然肤质"
+   ]
+  },
+  {
+   "id": "Nr-a000060",
+   "slug": "nr-a000060",
+   "kind": "person",
+   "kindLabel": "人物",
+   "country": "中国",
+   "gender": "男性",
+   "style": "写实",
+   "face_style": "大众脸",
+   "prompt": "Photorealistic character turnaround sheet, 16:9 landscape, one image, pure white seamless background, even soft studio flat lighting, realistic commercial casting photography.\n\nThe same original fictional 54-year-old Chinese man, long face, short chestnut brown sides with a receding hairline, slightly hooded eyes, gently curved eyebrows, a prominent nose, full lips, average build, tan skin, a short, neatly trimmed beard, shown three times in a row, from left to right: front view, left side profile view, and back view. Neutral identity only, no name, no occupation. Ordinary relatable face, average features, minimal grooming, visible skin texture, unremarkable but pleasant. Wearing only a light gray crew-neck shirt, dark gray straight trousers, barefoot, no shoes, no socks, no footwear. Identical face, hair, body, and clothing across all three views. Full body visible from head to toe, feet included and not cropped. Arms relaxed at sides, neutral expression, standing straight. Pure white seamless background with no scene, no props, no furniture, no extra people. Gray clothes stay clearly separate from the white background.\n\nReal human facial anatomy, natural semi-matte skin, visible pores and fine skin texture, minimal retouching, neutral white balance, very low facial specular reflection, no waxy skin, no plastic skin, no oily forehead, no porcelain skin, no beauty-filter face, no generic AI face. Sharp focus, clean lens rendering, believable fabric texture.",
+   "negative": "real celebrity likeness, real person likeness, name, occupation, occupation uniform, costume, official insignia, shoes, socks, footwear, sandals, heels, white clothing, pure white outfit, different outfit between views, different face between views, inconsistent body proportions, cropped feet, cropped body, extra person, scene, props, furniture, logo, badge, readable text, watermark, cartoon, anime, waxy skin, plastic skin, oily skin, porcelain skin, beauty-filter face",
+   "image": "https://img.nopree.com/assets/nr-a000060.jpg?eo-img.resize=w/960&eo-img.format=webp",
+   "original": "https://img.nopree.com/assets/nr-a000060.jpg",
+   "tags": [
+    "短发",
+    "胡茬",
+    "自然肤质"
+   ]
+  },
+  {
+   "id": "Nr-a000059",
+   "slug": "nr-a000059",
+   "kind": "person",
+   "kindLabel": "人物",
+   "country": "中国",
+   "gender": "男性",
+   "style": "写实",
+   "face_style": "网红脸",
+   "prompt": "Photorealistic character turnaround sheet, 16:9 landscape, one image, pure white seamless background, even soft studio flat lighting, realistic commercial casting photography.\n\nThe same original fictional 40-year-old Chinese man, oval face, natural wavy dark brown hair, hazel eyes, softly arched eyebrows, a prominent nose, thin lips, stocky build, tan skin, a short, neatly trimmed beard, shown three times in a row, from left to right: front view, left side profile view, and back view. Neutral identity only, no name, no occupation. Polished commercial influencer beauty, refined symmetrical features, soft professional makeup, healthy realistic skin with subtle texture, photogenic. Wearing only a light gray crew-neck shirt, dark gray straight trousers, barefoot, no shoes, no socks, no footwear. Identical face, hair, body, and clothing across all three views. Full body visible from head to toe, feet included and not cropped. Arms relaxed at sides, neutral expression, standing straight. Pure white seamless background with no scene, no props, no furniture, no extra people. Gray clothes stay clearly separate from the white background.\n\nReal human facial anatomy, polished commercial beauty, healthy realistic skin with subtle texture, controlled professional makeup, neutral white balance, very low facial specular reflection, no waxy skin, no plastic skin, no oily forehead, no generic AI face. Sharp focus, clean lens rendering, believable fabric texture.",
+   "negative": "real celebrity likeness, real person likeness, name, occupation, occupation uniform, costume, official insignia, shoes, socks, footwear, sandals, heels, white clothing, pure white outfit, different outfit between views, different face between views, inconsistent body proportions, cropped feet, cropped body, extra person, scene, props, furniture, logo, badge, readable text, watermark, cartoon, anime, waxy skin, plastic skin, oily skin, porcelain skin, beauty-filter face",
+   "image": "https://img.nopree.com/assets/nr-a000059.jpg?eo-img.resize=w/960&eo-img.format=webp",
+   "original": "https://img.nopree.com/assets/nr-a000059.jpg",
+   "tags": [
+    "胡茬",
+    "壮实"
+   ]
+  },
+  {
+   "id": "Nr-a000058",
+   "slug": "nr-a000058",
+   "kind": "person",
+   "kindLabel": "人物",
+   "country": "中国",
+   "gender": "男性",
+   "style": "写实",
+   "face_style": "大众脸",
+   "prompt": "Photorealistic character turnaround sheet, 16:9 landscape, one image, pure white seamless background, even soft studio flat lighting, realistic commercial casting photography.\n\nThe same original fictional 55-year-old East Asian man, long face, a short gray textured crop, round dark eyes, softly arched eyebrows, a slightly broad nose, thin lips, slim build, fair skin, a slightly uneven jawline, shown three times in a row, from left to right: front view, left side profile view, and back view. Neutral identity only, no name, no occupation. Ordinary relatable face, average features, minimal grooming, visible skin texture, unremarkable but pleasant. Wearing only a light gray crew-neck shirt, dark gray straight trousers, barefoot, no shoes, no socks, no footwear. Identical face, hair, body, and clothing across all three views. Full body visible from head to toe, feet included and not cropped. Arms relaxed at sides, neutral expression, standing straight. Pure white seamless background with no scene, no props, no furniture, no extra people. Gray clothes stay clearly separate from the white background.\n\nReal human facial anatomy, natural semi-matte skin, visible pores and fine skin texture, minimal retouching, neutral white balance, very low facial specular reflection, no waxy skin, no plastic skin, no oily forehead, no porcelain skin, no beauty-filter face, no generic AI face. Sharp focus, clean lens rendering, believable fabric texture.",
+   "negative": "real celebrity likeness, real person likeness, name, occupation, occupation uniform, costume, official insignia, shoes, socks, footwear, sandals, heels, white clothing, pure white outfit, different outfit between views, different face between views, inconsistent body proportions, cropped feet, cropped body, extra person, scene, props, furniture, logo, badge, readable text, watermark, cartoon, anime, waxy skin, plastic skin, oily skin, porcelain skin, beauty-filter face",
+   "image": "https://img.nopree.com/assets/nr-a000058.jpg?eo-img.resize=w/960&eo-img.format=webp",
+   "original": "https://img.nopree.com/assets/nr-a000058.jpg",
+   "tags": [
+    "短发",
+    "清瘦",
+    "自然肤质"
+   ]
+  },
+  {
+   "id": "Nr-a000057",
+   "slug": "nr-a000057",
+   "kind": "person",
+   "kindLabel": "人物",
+   "country": "中国",
+   "gender": "男性",
+   "style": "写实",
+   "face_style": "普通脸",
+   "prompt": "Photorealistic character turnaround sheet, 16:9 landscape, one image, pure white seamless background, even soft studio flat lighting, realistic commercial casting photography.\n\nThe same original fictional 32-year-old East Asian man, heart-shaped face, shoulder-length gray hair tied back, dark brown eyes, softly arched eyebrows, a rounded nose, medium full lips, stocky build, olive skin, shown three times in a row, from left to right: front view, left side profile view, and back view. Neutral identity only, no name, no occupation. Natural everyday face, slightly asymmetric features, minimal or no makeup, visible pores and fine skin texture, ordinary realistic attractiveness. Wearing only a light gray crew-neck shirt, dark gray straight trousers, barefoot, no shoes, no socks, no footwear. Identical face, hair, body, and clothing across all three views. Full body visible from head to toe, feet included and not cropped. Arms relaxed at sides, neutral expression, standing straight. Pure white seamless background with no scene, no props, no furniture, no extra people. Gray clothes stay clearly separate from the white background.\n\nReal human facial anatomy, natural semi-matte skin, subtle pores and fine skin texture, restrained retouching, neutral white balance, very low facial specular reflection, no waxy skin, no plastic skin, no oily forehead, no porcelain skin, no beauty-filter face, no generic AI face. Sharp focus, clean lens rendering, believable fabric texture.",
+   "negative": "real celebrity likeness, real person likeness, name, occupation, occupation uniform, costume, official insignia, shoes, socks, footwear, sandals, heels, white clothing, pure white outfit, different outfit between views, different face between views, inconsistent body proportions, cropped feet, cropped body, extra person, scene, props, furniture, logo, badge, readable text, watermark, cartoon, anime, waxy skin, plastic skin, oily skin, porcelain skin, beauty-filter face",
+   "image": "https://img.nopree.com/assets/nr-a000057.jpg?eo-img.resize=w/960&eo-img.format=webp",
+   "original": "https://img.nopree.com/assets/nr-a000057.jpg",
+   "tags": [
+    "长发",
+    "壮实",
+    "自然肤质"
+   ]
+  },
+  {
+   "id": "Nr-a000056",
+   "slug": "nr-a000056",
+   "kind": "person",
+   "kindLabel": "人物",
+   "country": "中国",
+   "gender": "女性",
+   "style": "写实",
+   "face_style": "网红脸",
+   "prompt": "Photorealistic character turnaround sheet, 16:9 landscape, one image, pure white seamless background, even soft studio flat lighting, realistic commercial casting photography.\n\nThe same original fictional 63-year-old East Asian woman, heart-shaped face, a cropped chestnut brown pixie cut, slightly hooded eyes, natural straight eyebrows, a rounded nose, medium full lips, slim build, light skin, sun-weathered skin, shown three times in a row, from left to right: front view, left side profile view, and back view. Neutral identity only, no name, no occupation. Polished commercial influencer beauty, refined symmetrical features, soft professional makeup, healthy realistic skin with subtle texture, photogenic. Wearing only a light gray crew-neck shirt, dark gray straight trousers, barefoot, no shoes, no socks, no footwear. Identical face, hair, body, and clothing across all three views. Full body visible from head to toe, feet included and not cropped. Arms relaxed at sides, neutral expression, standing straight. Pure white seamless background with no scene, no props, no furniture, no extra people. Gray clothes stay clearly separate from the white background.\n\nReal human facial anatomy, polished commercial beauty, healthy realistic skin with subtle texture, controlled professional makeup, neutral white balance, very low facial specular reflection, no waxy skin, no plastic skin, no oily forehead, no generic AI face. Sharp focus, clean lens rendering, believable fabric texture.",
+   "negative": "real celebrity likeness, real person likeness, name, occupation, occupation uniform, costume, official insignia, shoes, socks, footwear, sandals, heels, white clothing, pure white outfit, different outfit between views, different face between views, inconsistent body proportions, cropped feet, cropped body, extra person, scene, props, furniture, logo, badge, readable text, watermark, cartoon, anime, waxy skin, plastic skin, oily skin, porcelain skin, beauty-filter face",
+   "image": "https://img.nopree.com/assets/nr-a000056.jpg?eo-img.resize=w/960&eo-img.format=webp",
+   "original": "https://img.nopree.com/assets/nr-a000056.jpg",
+   "tags": [
+    "短发",
+    "清瘦"
+   ]
+  },
+  {
+   "id": "Nr-a000055",
+   "slug": "nr-a000055",
+   "kind": "person",
+   "kindLabel": "人物",
+   "country": "中国",
+   "gender": "男性",
+   "style": "写实",
+   "face_style": "普通脸",
+   "prompt": "Photorealistic character turnaround sheet, 16:9 landscape, one image, pure white seamless background, even soft studio flat lighting, realistic commercial casting photography.\n\nThe same original fictional 49-year-old East Asian man, square face, natural wavy ash brown hair, slightly hooded eyes, softly arched eyebrows, a prominent nose, a defined cupid's bow, stocky build, fair skin, subtle acne marks on the cheeks, shown three times in a row, from left to right: front view, left side profile view, and back view. Neutral identity only, no name, no occupation. Natural everyday face, slightly asymmetric features, minimal or no makeup, visible pores and fine skin texture, ordinary realistic attractiveness. Wearing only a light gray crew-neck shirt, dark gray straight trousers, barefoot, no shoes, no socks, no footwear. Identical face, hair, body, and clothing across all three views. Full body visible from head to toe, feet included and not cropped. Arms relaxed at sides, neutral expression, standing straight. Pure white seamless background with no scene, no props, no furniture, no extra people. Gray clothes stay clearly separate from the white background.\n\nReal human facial anatomy, natural semi-matte skin, subtle pores and fine skin texture, restrained retouching, neutral white balance, very low facial specular reflection, no waxy skin, no plastic skin, no oily forehead, no porcelain skin, no beauty-filter face, no generic AI face. Sharp focus, clean lens rendering, believable fabric texture.",
+   "negative": "real celebrity likeness, real person likeness, name, occupation, occupation uniform, costume, official insignia, shoes, socks, footwear, sandals, heels, white clothing, pure white outfit, different outfit between views, different face between views, inconsistent body proportions, cropped feet, cropped body, extra person, scene, props, furniture, logo, badge, readable text, watermark, cartoon, anime, waxy skin, plastic skin, oily skin, porcelain skin, beauty-filter face",
+   "image": "https://img.nopree.com/assets/nr-a000055.jpg?eo-img.resize=w/960&eo-img.format=webp",
+   "original": "https://img.nopree.com/assets/nr-a000055.jpg",
+   "tags": [
+    "壮实",
+    "自然肤质"
+   ]
+  },
+  {
+   "id": "Nr-a000054",
+   "slug": "nr-a000054",
+   "kind": "person",
+   "kindLabel": "人物",
+   "country": "中国",
+   "gender": "女性",
+   "style": "写实",
+   "face_style": "普通脸",
+   "prompt": "Photorealistic character turnaround sheet, 16:9 landscape, one image, pure white seamless background, even soft studio flat lighting, realistic commercial casting photography.\n\nThe same original fictional 25-year-old East Asian woman, oval face, a neat low ash brown bun, slightly hooded eyes, gently curved eyebrows, a prominent nose, thin lips, average build, olive skin, a few faint freckles across the nose, shown three times in a row, from left to right: front view, left side profile view, and back view. Neutral identity only, no name, no occupation. Natural everyday face, slightly asymmetric features, minimal or no makeup, visible pores and fine skin texture, ordinary realistic attractiveness. Wearing only a light gray crew-neck shirt, dark gray straight trousers, barefoot, no shoes, no socks, no footwear. Identical face, hair, body, and clothing across all three views. Full body visible from head to toe, feet included and not cropped. Arms relaxed at sides, neutral expression, standing straight. Pure white seamless background with no scene, no props, no furniture, no extra people. Gray clothes stay clearly separate from the white background.\n\nReal human facial anatomy, natural semi-matte skin, subtle pores and fine skin texture, restrained retouching, neutral white balance, very low facial specular reflection, no waxy skin, no plastic skin, no oily forehead, no porcelain skin, no beauty-filter face, no generic AI face. Sharp focus, clean lens rendering, believable fabric texture.",
+   "negative": "real celebrity likeness, real person likeness, name, occupation, occupation uniform, costume, official insignia, shoes, socks, footwear, sandals, heels, white clothing, pure white outfit, different outfit between views, different face between views, inconsistent body proportions, cropped feet, cropped body, extra person, scene, props, furniture, logo, badge, readable text, watermark, cartoon, anime, waxy skin, plastic skin, oily skin, porcelain skin, beauty-filter face",
+   "image": "https://img.nopree.com/assets/nr-a000054.jpg?eo-img.resize=w/960&eo-img.format=webp",
+   "original": "https://img.nopree.com/assets/nr-a000054.jpg",
+   "tags": [
+    "长发",
+    "发髻",
+    "雀斑"
+   ]
+  },
+  {
+   "id": "Nr-a000053",
+   "slug": "nr-a000053",
+   "kind": "person",
+   "kindLabel": "人物",
+   "country": "中国",
+   "gender": "女性",
+   "style": "写实",
+   "face_style": "模特脸",
+   "prompt": "Photorealistic character turnaround sheet, 16:9 landscape, one image, pure white seamless background, even soft studio flat lighting, realistic commercial casting photography.\n\nThe same original fictional 52-year-old East Asian woman, oval face, a high black ponytail, warm brown eyes, softly arched eyebrows, a rounded nose, full lips, curvy build, fair skin, shown three times in a row, from left to right: front view, left side profile view, and back view. Neutral identity only, no name, no occupation. High-fashion editorial model features, striking bone structure, minimal polished makeup, healthy realistic skin with subtle texture, photogenic. Wearing only a light gray crew-neck shirt, dark gray straight trousers, barefoot, no shoes, no socks, no footwear. Identical face, hair, body, and clothing across all three views. Full body visible from head to toe, feet included and not cropped. Arms relaxed at sides, neutral expression, standing straight. Pure white seamless background with no scene, no props, no furniture, no extra people. Gray clothes stay clearly separate from the white background.\n\nReal human facial anatomy, high-fashion editorial beauty, healthy realistic skin with subtle texture, controlled minimal makeup, neutral white balance, very low facial specular reflection, no waxy skin, no plastic skin, no oily forehead, no generic AI face. Sharp focus, clean lens rendering, believable fabric texture.",
+   "negative": "real celebrity likeness, real person likeness, name, occupation, occupation uniform, costume, official insignia, shoes, socks, footwear, sandals, heels, white clothing, pure white outfit, different outfit between views, different face between views, inconsistent body proportions, cropped feet, cropped body, extra person, scene, props, furniture, logo, badge, readable text, watermark, cartoon, anime, waxy skin, plastic skin, oily skin, porcelain skin, beauty-filter face",
+   "image": "https://img.nopree.com/assets/nr-a000053.jpg?eo-img.resize=w/960&eo-img.format=webp",
+   "original": "https://img.nopree.com/assets/nr-a000053.jpg",
+   "tags": [
+    "长发",
+    "马尾"
+   ]
+  },
+  {
+   "id": "Nr-a000052",
+   "slug": "nr-a000052",
+   "kind": "person",
+   "kindLabel": "人物",
+   "country": "中国",
+   "gender": "女性",
+   "style": "写实",
+   "face_style": "普通脸",
+   "prompt": "Photorealistic character turnaround sheet, 16:9 landscape, one image, pure white seamless background, even soft studio flat lighting, realistic commercial casting photography.\n\nThe same original fictional 53-year-old Chinese woman, round face, a short ash brown textured bob, deep-set dark eyes, softly arched eyebrows, a narrow nose, thin lips, stocky build, olive skin, a few faint freckles across the nose, shown three times in a row, from left to right: front view, left side profile view, and back view. Neutral identity only, no name, no occupation. Natural everyday face, slightly asymmetric features, minimal or no makeup, visible pores and fine skin texture, ordinary realistic attractiveness. Wearing only a light gray crew-neck shirt, dark gray straight trousers, barefoot, no shoes, no socks, no footwear. Identical face, hair, body, and clothing across all three views. Full body visible from head to toe, feet included and not cropped. Arms relaxed at sides, neutral expression, standing straight. Pure white seamless background with no scene, no props, no furniture, no extra people. Gray clothes stay clearly separate from the white background.\n\nReal human facial anatomy, natural semi-matte skin, subtle pores and fine skin texture, restrained retouching, neutral white balance, very low facial specular reflection, no waxy skin, no plastic skin, no oily forehead, no porcelain skin, no beauty-filter face, no generic AI face. Sharp focus, clean lens rendering, believable fabric texture.",
+   "negative": "real celebrity likeness, real person likeness, name, occupation, occupation uniform, costume, official insignia, shoes, socks, footwear, sandals, heels, white clothing, pure white outfit, different outfit between views, different face between views, inconsistent body proportions, cropped feet, cropped body, extra person, scene, props, furniture, logo, badge, readable text, watermark, cartoon, anime, waxy skin, plastic skin, oily skin, porcelain skin, beauty-filter face",
+   "image": "https://img.nopree.com/assets/nr-a000052.jpg?eo-img.resize=w/960&eo-img.format=webp",
+   "original": "https://img.nopree.com/assets/nr-a000052.jpg",
+   "tags": [
+    "短发",
+    "雀斑",
+    "壮实"
+   ]
+  },
+  {
+   "id": "Nr-a000051",
+   "slug": "nr-a000051",
+   "kind": "person",
+   "kindLabel": "人物",
+   "country": "中国",
+   "gender": "男性",
+   "style": "写实",
+   "face_style": "普通脸",
+   "prompt": "Photorealistic character turnaround sheet, 16:9 landscape, one image, pure white seamless background, even soft studio flat lighting, realistic commercial casting photography.\n\nThe same original fictional 24-year-old Chinese man, round face, natural wavy chestnut brown hair, dark brown eyes, gently curved eyebrows, a slightly broad nose, a defined cupid's bow, broad-shouldered build, tan skin, a faint scar on one eyebrow, shown three times in a row, from left to right: front view, left side profile view, and back view. Neutral identity only, no name, no occupation. Natural everyday face, slightly asymmetric features, minimal or no makeup, visible pores and fine skin texture, ordinary realistic attractiveness. Wearing only a light gray crew-neck shirt, dark gray straight trousers, barefoot, no shoes, no socks, no footwear. Identical face, hair, body, and clothing across all three views. Full body visible from head to toe, feet included and not cropped. Arms relaxed at sides, neutral expression, standing straight. Pure white seamless background with no scene, no props, no furniture, no extra people. Gray clothes stay clearly separate from the white background.\n\nReal human facial anatomy, natural semi-matte skin, subtle pores and fine skin texture, restrained retouching, neutral white balance, very low facial specular reflection, no waxy skin, no plastic skin, no oily forehead, no porcelain skin, no beauty-filter face, no generic AI face. Sharp focus, clean lens rendering, believable fabric texture.",
+   "negative": "real celebrity likeness, real person likeness, name, occupation, occupation uniform, costume, official insignia, shoes, socks, footwear, sandals, heels, white clothing, pure white outfit, different outfit between views, different face between views, inconsistent body proportions, cropped feet, cropped body, extra person, scene, props, furniture, logo, badge, readable text, watermark, cartoon, anime, waxy skin, plastic skin, oily skin, porcelain skin, beauty-filter face",
+   "image": "https://img.nopree.com/assets/nr-a000051.jpg?eo-img.resize=w/960&eo-img.format=webp",
+   "original": "https://img.nopree.com/assets/nr-a000051.jpg",
+   "tags": [
+    "壮实",
+    "自然肤质"
+   ]
+  },
+  {
+   "id": "Nr-a000050",
+   "slug": "nr-a000050",
+   "kind": "person",
+   "kindLabel": "人物",
+   "country": "中国",
+   "gender": "男性",
+   "style": "写实",
+   "face_style": "普通脸",
+   "prompt": "Photorealistic character turnaround sheet, 16:9 landscape, one image, pure white seamless background, even soft studio flat lighting, realistic commercial casting photography.\n\nThe same original fictional 23-year-old East Asian man, long face, shoulder-length black hair tied back, deep-set dark eyes, thin sparse eyebrows, a prominent nose, a defined cupid's bow, stocky build, medium skin, shown three times in a row, from left to right: front view, left side profile view, and back view. Neutral identity only, no name, no occupation. Natural everyday face, slightly asymmetric features, minimal or no makeup, visible pores and fine skin texture, ordinary realistic attractiveness. Wearing only a light gray crew-neck shirt, dark gray straight trousers, barefoot, no shoes, no socks, no footwear. Identical face, hair, body, and clothing across all three views. Full body visible from head to toe, feet included and not cropped. Arms relaxed at sides, neutral expression, standing straight. Pure white seamless background with no scene, no props, no furniture, no extra people. Gray clothes stay clearly separate from the white background.\n\nReal human facial anatomy, natural semi-matte skin, subtle pores and fine skin texture, restrained retouching, neutral white balance, very low facial specular reflection, no waxy skin, no plastic skin, no oily forehead, no porcelain skin, no beauty-filter face, no generic AI face. Sharp focus, clean lens rendering, believable fabric texture.",
+   "negative": "real celebrity likeness, real person likeness, name, occupation, occupation uniform, costume, official insignia, shoes, socks, footwear, sandals, heels, white clothing, pure white outfit, different outfit between views, different face between views, inconsistent body proportions, cropped feet, cropped body, extra person, scene, props, furniture, logo, badge, readable text, watermark, cartoon, anime, waxy skin, plastic skin, oily skin, porcelain skin, beauty-filter face",
+   "image": "https://img.nopree.com/assets/nr-a000050.jpg?eo-img.resize=w/960&eo-img.format=webp",
+   "original": "https://img.nopree.com/assets/nr-a000050.jpg",
+   "tags": [
+    "长发",
+    "壮实",
+    "自然肤质"
+   ]
+  },
+  {
+   "id": "Nr-a000049",
+   "slug": "nr-a000049",
+   "kind": "person",
+   "kindLabel": "人物",
+   "country": "中国",
+   "gender": "男性",
+   "style": "写实",
+   "face_style": "普通脸",
+   "prompt": "Photorealistic character turnaround sheet, 16:9 landscape, one image, pure white seamless background, even soft studio flat lighting, realistic commercial casting photography.\n\nThe same original fictional 30-year-old East Asian man, long face, shoulder-length dark brown hair tied back, warm brown eyes, thin sparse eyebrows, a slightly broad nose, medium full lips, stocky build, fair skin, light stubble, shown three times in a row, from left to right: front view, left side profile view, and back view. Neutral identity only, no name, no occupation. Natural everyday face, slightly asymmetric features, minimal or no makeup, visible pores and fine skin texture, ordinary realistic attractiveness. Wearing only a light gray crew-neck shirt, dark gray straight trousers, barefoot, no shoes, no socks, no footwear. Identical face, hair, body, and clothing across all three views. Full body visible from head to toe, feet included and not cropped. Arms relaxed at sides, neutral expression, standing straight. Pure white seamless background with no scene, no props, no furniture, no extra people. Gray clothes stay clearly separate from the white background.\n\nReal human facial anatomy, natural semi-matte skin, subtle pores and fine skin texture, restrained retouching, neutral white balance, very low facial specular reflection, no waxy skin, no plastic skin, no oily forehead, no porcelain skin, no beauty-filter face, no generic AI face. Sharp focus, clean lens rendering, believable fabric texture.",
+   "negative": "real celebrity likeness, real person likeness, name, occupation, occupation uniform, costume, official insignia, shoes, socks, footwear, sandals, heels, white clothing, pure white outfit, different outfit between views, different face between views, inconsistent body proportions, cropped feet, cropped body, extra person, scene, props, furniture, logo, badge, readable text, watermark, cartoon, anime, waxy skin, plastic skin, oily skin, porcelain skin, beauty-filter face",
+   "image": "https://img.nopree.com/assets/nr-a000049.jpg?eo-img.resize=w/960&eo-img.format=webp",
+   "original": "https://img.nopree.com/assets/nr-a000049.jpg",
+   "tags": [
+    "长发",
+    "胡茬",
+    "壮实"
+   ]
+  },
+  {
+   "id": "Nr-a000048",
+   "slug": "nr-a000048",
+   "kind": "person",
+   "kindLabel": "人物",
+   "country": "中国",
+   "gender": "男性",
+   "style": "写实",
+   "face_style": "大众脸",
+   "prompt": "Photorealistic character turnaround sheet, 16:9 landscape, one image, pure white seamless background, even soft studio flat lighting, realistic commercial casting photography.\n\nThe same original fictional 26-year-old Chinese man, long face, a close auburn buzz cut, slightly hooded eyes, natural straight eyebrows, a straight nose, a defined cupid's bow, broad-shouldered build, olive skin, shown three times in a row, from left to right: front view, left side profile view, and back view. Neutral identity only, no name, no occupation. Ordinary relatable face, average features, minimal grooming, visible skin texture, unremarkable but pleasant. Wearing only a light gray crew-neck shirt, dark gray straight trousers, barefoot, no shoes, no socks, no footwear. Identical face, hair, body, and clothing across all three views. Full body visible from head to toe, feet included and not cropped. Arms relaxed at sides, neutral expression, standing straight. Pure white seamless background with no scene, no props, no furniture, no extra people. Gray clothes stay clearly separate from the white background.\n\nReal human facial anatomy, natural semi-matte skin, visible pores and fine skin texture, minimal retouching, neutral white balance, very low facial specular reflection, no waxy skin, no plastic skin, no oily forehead, no porcelain skin, no beauty-filter face, no generic AI face. Sharp focus, clean lens rendering, believable fabric texture.",
+   "negative": "real celebrity likeness, real person likeness, name, occupation, occupation uniform, costume, official insignia, shoes, socks, footwear, sandals, heels, white clothing, pure white outfit, different outfit between views, different face between views, inconsistent body proportions, cropped feet, cropped body, extra person, scene, props, furniture, logo, badge, readable text, watermark, cartoon, anime, waxy skin, plastic skin, oily skin, porcelain skin, beauty-filter face",
+   "image": "https://img.nopree.com/assets/nr-a000048.jpg?eo-img.resize=w/960&eo-img.format=webp",
+   "original": "https://img.nopree.com/assets/nr-a000048.jpg",
+   "tags": [
+    "短发",
+    "壮实",
+    "自然肤质"
+   ]
+  },
+  {
+   "id": "Nr-a000047",
+   "slug": "nr-a000047",
+   "kind": "person",
+   "kindLabel": "人物",
+   "country": "中国",
+   "gender": "女性",
+   "style": "写实",
+   "face_style": "大众脸",
+   "prompt": "Photorealistic character turnaround sheet, 16:9 landscape, one image, pure white seamless background, even soft studio flat lighting, realistic commercial casting photography.\n\nThe same original fictional 58-year-old East Asian woman, heart-shaped face, long straight black hair, deep-set dark eyes, thick natural eyebrows, a straight nose, full lips, curvy build, medium skin, subtle acne marks on the cheeks, shown three times in a row, from left to right: front view, left side profile view, and back view. Neutral identity only, no name, no occupation. Ordinary relatable face, average features, minimal grooming, visible skin texture, unremarkable but pleasant. Wearing only a light gray crew-neck shirt, dark gray straight trousers, barefoot, no shoes, no socks, no footwear. Identical face, hair, body, and clothing across all three views. Full body visible from head to toe, feet included and not cropped. Arms relaxed at sides, neutral expression, standing straight. Pure white seamless background with no scene, no props, no furniture, no extra people. Gray clothes stay clearly separate from the white background.\n\nReal human facial anatomy, natural semi-matte skin, visible pores and fine skin texture, minimal retouching, neutral white balance, very low facial specular reflection, no waxy skin, no plastic skin, no oily forehead, no porcelain skin, no beauty-filter face, no generic AI face. Sharp focus, clean lens rendering, believable fabric texture.",
+   "negative": "real celebrity likeness, real person likeness, name, occupation, occupation uniform, costume, official insignia, shoes, socks, footwear, sandals, heels, white clothing, pure white outfit, different outfit between views, different face between views, inconsistent body proportions, cropped feet, cropped body, extra person, scene, props, furniture, logo, badge, readable text, watermark, cartoon, anime, waxy skin, plastic skin, oily skin, porcelain skin, beauty-filter face",
+   "image": "https://img.nopree.com/assets/nr-a000047.jpg?eo-img.resize=w/960&eo-img.format=webp",
+   "original": "https://img.nopree.com/assets/nr-a000047.jpg",
+   "tags": [
+    "长发",
+    "自然肤质"
+   ]
+  },
+  {
+   "id": "Nr-a000046",
+   "slug": "nr-a000046",
+   "kind": "person",
+   "kindLabel": "人物",
+   "country": "中国",
+   "gender": "男性",
+   "style": "写实",
+   "face_style": "网红脸",
+   "prompt": "Photorealistic character turnaround sheet, 16:9 landscape, one image, pure white seamless background, even soft studio flat lighting, realistic commercial casting photography.\n\nThe same original fictional 19-year-old East Asian man, heart-shaped face, short auburn sides with a receding hairline, warm brown eyes, natural straight eyebrows, a slightly broad nose, medium full lips, slim build, medium skin, light stubble, shown three times in a row, from left to right: front view, left side profile view, and back view. Neutral identity only, no name, no occupation. Polished commercial influencer beauty, refined symmetrical features, soft professional makeup, healthy realistic skin with subtle texture, photogenic. Wearing only a light gray crew-neck shirt, dark gray straight trousers, barefoot, no shoes, no socks, no footwear. Identical face, hair, body, and clothing across all three views. Full body visible from head to toe, feet included and not cropped. Arms relaxed at sides, neutral expression, standing straight. Pure white seamless background with no scene, no props, no furniture, no extra people. Gray clothes stay clearly separate from the white background.\n\nReal human facial anatomy, polished commercial beauty, healthy realistic skin with subtle texture, controlled professional makeup, neutral white balance, very low facial specular reflection, no waxy skin, no plastic skin, no oily forehead, no generic AI face. Sharp focus, clean lens rendering, believable fabric texture.",
+   "negative": "real celebrity likeness, real person likeness, name, occupation, occupation uniform, costume, official insignia, shoes, socks, footwear, sandals, heels, white clothing, pure white outfit, different outfit between views, different face between views, inconsistent body proportions, cropped feet, cropped body, extra person, scene, props, furniture, logo, badge, readable text, watermark, cartoon, anime, waxy skin, plastic skin, oily skin, porcelain skin, beauty-filter face",
+   "image": "https://img.nopree.com/assets/nr-a000046.jpg?eo-img.resize=w/960&eo-img.format=webp",
+   "original": "https://img.nopree.com/assets/nr-a000046.jpg",
+   "tags": [
+    "短发",
+    "胡茬",
+    "清瘦"
+   ]
+  },
+  {
+   "id": "Nr-a000045",
+   "slug": "nr-a000045",
+   "kind": "person",
+   "kindLabel": "人物",
+   "country": "中国",
+   "gender": "男性",
+   "style": "写实",
+   "face_style": "网红脸",
+   "prompt": "Photorealistic character turnaround sheet, 16:9 landscape, one image, pure white seamless background, even soft studio flat lighting, realistic commercial casting photography.\n\nThe same original fictional 26-year-old Chinese man, long face, natural wavy chestnut brown hair, dark brown eyes, natural straight eyebrows, a slightly broad nose, medium full lips, slim build, light skin, a few faint freckles across the nose, shown three times in a row, from left to right: front view, left side profile view, and back view. Neutral identity only, no name, no occupation. Polished commercial influencer beauty, refined symmetrical features, soft professional makeup, healthy realistic skin with subtle texture, photogenic. Wearing only a light gray crew-neck shirt, dark gray straight trousers, barefoot, no shoes, no socks, no footwear. Identical face, hair, body, and clothing across all three views. Full body visible from head to toe, feet included and not cropped. Arms relaxed at sides, neutral expression, standing straight. Pure white seamless background with no scene, no props, no furniture, no extra people. Gray clothes stay clearly separate from the white background.\n\nReal human facial anatomy, polished commercial beauty, healthy realistic skin with subtle texture, controlled professional makeup, neutral white balance, very low facial specular reflection, no waxy skin, no plastic skin, no oily forehead, no generic AI face. Sharp focus, clean lens rendering, believable fabric texture.",
+   "negative": "real celebrity likeness, real person likeness, name, occupation, occupation uniform, costume, official insignia, shoes, socks, footwear, sandals, heels, white clothing, pure white outfit, different outfit between views, different face between views, inconsistent body proportions, cropped feet, cropped body, extra person, scene, props, furniture, logo, badge, readable text, watermark, cartoon, anime, waxy skin, plastic skin, oily skin, porcelain skin, beauty-filter face",
+   "image": "https://img.nopree.com/assets/nr-a000045.jpg?eo-img.resize=w/960&eo-img.format=webp",
+   "original": "https://img.nopree.com/assets/nr-a000045.jpg",
+   "tags": [
+    "雀斑",
+    "清瘦"
+   ]
+  },
+  {
+   "id": "Nr-a000044",
+   "slug": "nr-a000044",
+   "kind": "person",
+   "kindLabel": "人物",
+   "country": "中国",
+   "gender": "男性",
+   "style": "写实",
+   "face_style": "普通脸",
+   "prompt": "Photorealistic character turnaround sheet, 16:9 landscape, one image, pure white seamless background, even soft studio flat lighting, realistic commercial casting photography.\n\nThe same original fictional 58-year-old East Asian man, square face, a classic auburn side part, deep-set dark eyes, gently curved eyebrows, a straight nose, medium full lips, broad-shouldered build, fair skin, a small mole near the cheek, shown three times in a row, from left to right: front view, left side profile view, and back view. Neutral identity only, no name, no occupation. Natural everyday face, slightly asymmetric features, minimal or no makeup, visible pores and fine skin texture, ordinary realistic attractiveness. Wearing only a light gray crew-neck shirt, dark gray straight trousers, barefoot, no shoes, no socks, no footwear. Identical face, hair, body, and clothing across all three views. Full body visible from head to toe, feet included and not cropped. Arms relaxed at sides, neutral expression, standing straight. Pure white seamless background with no scene, no props, no furniture, no extra people. Gray clothes stay clearly separate from the white background.\n\nReal human facial anatomy, natural semi-matte skin, subtle pores and fine skin texture, restrained retouching, neutral white balance, very low facial specular reflection, no waxy skin, no plastic skin, no oily forehead, no porcelain skin, no beauty-filter face, no generic AI face. Sharp focus, clean lens rendering, believable fabric texture.",
+   "negative": "real celebrity likeness, real person likeness, name, occupation, occupation uniform, costume, official insignia, shoes, socks, footwear, sandals, heels, white clothing, pure white outfit, different outfit between views, different face between views, inconsistent body proportions, cropped feet, cropped body, extra person, scene, props, furniture, logo, badge, readable text, watermark, cartoon, anime, waxy skin, plastic skin, oily skin, porcelain skin, beauty-filter face",
+   "image": "https://img.nopree.com/assets/nr-a000044.jpg?eo-img.resize=w/960&eo-img.format=webp",
+   "original": "https://img.nopree.com/assets/nr-a000044.jpg",
+   "tags": [
+    "短发",
+    "壮实",
+    "自然肤质"
+   ]
+  },
+  {
+   "id": "Nr-a000043",
+   "slug": "nr-a000043",
+   "kind": "person",
+   "kindLabel": "人物",
+   "country": "中国",
+   "gender": "女性",
+   "style": "写实",
+   "face_style": "普通脸",
+   "prompt": "Photorealistic character turnaround sheet, 16:9 landscape, one image, pure white seamless background, even soft studio flat lighting, realistic commercial casting photography.\n\nThe same original fictional 65-year-old East Asian woman, oval face, a high gray ponytail, dark brown eyes, thick natural eyebrows, a straight nose, medium full lips, stocky build, fair skin, subtle acne marks on the cheeks, shown three times in a row, from left to right: front view, left side profile view, and back view. Neutral identity only, no name, no occupation. Natural everyday face, slightly asymmetric features, minimal or no makeup, visible pores and fine skin texture, ordinary realistic attractiveness. Wearing only a light gray crew-neck shirt, dark gray straight trousers, barefoot, no shoes, no socks, no footwear. Identical face, hair, body, and clothing across all three views. Full body visible from head to toe, feet included and not cropped. Arms relaxed at sides, neutral expression, standing straight. Pure white seamless background with no scene, no props, no furniture, no extra people. Gray clothes stay clearly separate from the white background.\n\nReal human facial anatomy, natural semi-matte skin, subtle pores and fine skin texture, restrained retouching, neutral white balance, very low facial specular reflection, no waxy skin, no plastic skin, no oily forehead, no porcelain skin, no beauty-filter face, no generic AI face. Sharp focus, clean lens rendering, believable fabric texture.",
+   "negative": "real celebrity likeness, real person likeness, name, occupation, occupation uniform, costume, official insignia, shoes, socks, footwear, sandals, heels, white clothing, pure white outfit, different outfit between views, different face between views, inconsistent body proportions, cropped feet, cropped body, extra person, scene, props, furniture, logo, badge, readable text, watermark, cartoon, anime, waxy skin, plastic skin, oily skin, porcelain skin, beauty-filter face",
+   "image": "https://img.nopree.com/assets/nr-a000043.jpg?eo-img.resize=w/960&eo-img.format=webp",
+   "original": "https://img.nopree.com/assets/nr-a000043.jpg",
+   "tags": [
+    "长发",
+    "马尾",
+    "壮实"
+   ]
+  },
+  {
+   "id": "Nr-a000042",
+   "slug": "nr-a000042",
+   "kind": "person",
+   "kindLabel": "人物",
+   "country": "中国",
+   "gender": "男性",
+   "style": "写实",
+   "face_style": "大众脸",
+   "prompt": "Photorealistic character turnaround sheet, 16:9 landscape, one image, pure white seamless background, even soft studio flat lighting, realistic commercial casting photography.\n\nThe same original fictional 49-year-old East Asian man, oval face, shoulder-length dark brown hair tied back, dark brown eyes, gently curved eyebrows, a prominent nose, thin lips, broad-shouldered build, light skin, a short, neatly trimmed beard, shown three times in a row, from left to right: front view, left side profile view, and back view. Neutral identity only, no name, no occupation. Ordinary relatable face, average features, minimal grooming, visible skin texture, unremarkable but pleasant. Wearing only a light gray crew-neck shirt, dark gray straight trousers, barefoot, no shoes, no socks, no footwear. Identical face, hair, body, and clothing across all three views. Full body visible from head to toe, feet included and not cropped. Arms relaxed at sides, neutral expression, standing straight. Pure white seamless background with no scene, no props, no furniture, no extra people. Gray clothes stay clearly separate from the white background.\n\nReal human facial anatomy, natural semi-matte skin, visible pores and fine skin texture, minimal retouching, neutral white balance, very low facial specular reflection, no waxy skin, no plastic skin, no oily forehead, no porcelain skin, no beauty-filter face, no generic AI face. Sharp focus, clean lens rendering, believable fabric texture.",
+   "negative": "real celebrity likeness, real person likeness, name, occupation, occupation uniform, costume, official insignia, shoes, socks, footwear, sandals, heels, white clothing, pure white outfit, different outfit between views, different face between views, inconsistent body proportions, cropped feet, cropped body, extra person, scene, props, furniture, logo, badge, readable text, watermark, cartoon, anime, waxy skin, plastic skin, oily skin, porcelain skin, beauty-filter face",
+   "image": "https://img.nopree.com/assets/nr-a000042.jpg?eo-img.resize=w/960&eo-img.format=webp",
+   "original": "https://img.nopree.com/assets/nr-a000042.jpg",
+   "tags": [
+    "长发",
+    "胡茬",
+    "壮实"
+   ]
+  },
+  {
+   "id": "Nr-a000041",
+   "slug": "nr-a000041",
+   "kind": "person",
+   "kindLabel": "人物",
+   "country": "中国",
+   "gender": "女性",
+   "style": "写实",
+   "face_style": "普通脸",
+   "prompt": "Photorealistic character turnaround sheet, 16:9 landscape, one image, pure white seamless background, even soft studio flat lighting, realistic commercial casting photography.\n\nThe same original fictional 54-year-old East Asian woman, heart-shaped face, a high medium brown ponytail, dark brown eyes, softly arched eyebrows, a rounded nose, medium full lips, athletic build, fair skin, a small mole near the cheek, shown three times in a row, from left to right: front view, left side profile view, and back view. Neutral identity only, no name, no occupation. Natural everyday face, slightly asymmetric features, minimal or no makeup, visible pores and fine skin texture, ordinary realistic attractiveness. Wearing only a light gray crew-neck shirt, dark gray straight trousers, barefoot, no shoes, no socks, no footwear. Identical face, hair, body, and clothing across all three views. Full body visible from head to toe, feet included and not cropped. Arms relaxed at sides, neutral expression, standing straight. Pure white seamless background with no scene, no props, no furniture, no extra people. Gray clothes stay clearly separate from the white background.\n\nReal human facial anatomy, natural semi-matte skin, subtle pores and fine skin texture, restrained retouching, neutral white balance, very low facial specular reflection, no waxy skin, no plastic skin, no oily forehead, no porcelain skin, no beauty-filter face, no generic AI face. Sharp focus, clean lens rendering, believable fabric texture.",
+   "negative": "real celebrity likeness, real person likeness, name, occupation, occupation uniform, costume, official insignia, shoes, socks, footwear, sandals, heels, white clothing, pure white outfit, different outfit between views, different face between views, inconsistent body proportions, cropped feet, cropped body, extra person, scene, props, furniture, logo, badge, readable text, watermark, cartoon, anime, waxy skin, plastic skin, oily skin, porcelain skin, beauty-filter face",
+   "image": "https://img.nopree.com/assets/nr-a000041.jpg?eo-img.resize=w/960&eo-img.format=webp",
+   "original": "https://img.nopree.com/assets/nr-a000041.jpg",
+   "tags": [
+    "长发",
+    "马尾",
+    "自然肤质"
+   ]
+  },
+  {
+   "id": "Nr-a000040",
+   "slug": "nr-a000040",
+   "kind": "person",
+   "kindLabel": "人物",
+   "country": "中国",
+   "gender": "男性",
+   "style": "写实",
+   "face_style": "普通脸",
+   "prompt": "Photorealistic character turnaround sheet, 16:9 landscape, one image, pure white seamless background, even soft studio flat lighting, realistic commercial casting photography.\n\nThe same original fictional 25-year-old East Asian man, long face, a classic gray side part, hazel eyes, gently curved eyebrows, a straight nose, a defined cupid's bow, athletic build, light skin, light stubble, shown three times in a row, from left to right: front view, left side profile view, and back view. Neutral identity only, no name, no occupation. Natural everyday face, slightly asymmetric features, minimal or no makeup, visible pores and fine skin texture, ordinary realistic attractiveness. Wearing only a light gray crew-neck shirt, dark gray straight trousers, barefoot, no shoes, no socks, no footwear. Identical face, hair, body, and clothing across all three views. Full body visible from head to toe, feet included and not cropped. Arms relaxed at sides, neutral expression, standing straight. Pure white seamless background with no scene, no props, no furniture, no extra people. Gray clothes stay clearly separate from the white background.\n\nReal human facial anatomy, natural semi-matte skin, subtle pores and fine skin texture, restrained retouching, neutral white balance, very low facial specular reflection, no waxy skin, no plastic skin, no oily forehead, no porcelain skin, no beauty-filter face, no generic AI face. Sharp focus, clean lens rendering, believable fabric texture.",
+   "negative": "real celebrity likeness, real person likeness, name, occupation, occupation uniform, costume, official insignia, shoes, socks, footwear, sandals, heels, white clothing, pure white outfit, different outfit between views, different face between views, inconsistent body proportions, cropped feet, cropped body, extra person, scene, props, furniture, logo, badge, readable text, watermark, cartoon, anime, waxy skin, plastic skin, oily skin, porcelain skin, beauty-filter face",
+   "image": "https://img.nopree.com/assets/nr-a000040.jpg?eo-img.resize=w/960&eo-img.format=webp",
+   "original": "https://img.nopree.com/assets/nr-a000040.jpg",
+   "tags": [
+    "短发",
+    "胡茬",
+    "自然肤质"
+   ]
+  },
+  {
+   "id": "Nr-a000039",
+   "slug": "nr-a000039",
+   "kind": "person",
+   "kindLabel": "人物",
+   "country": "中国",
+   "gender": "女性",
+   "style": "写实",
+   "face_style": "网红脸",
+   "prompt": "Photorealistic character turnaround sheet, 16:9 landscape, one image, pure white seamless background, even soft studio flat lighting, realistic commercial casting photography.\n\nThe same original fictional 63-year-old Chinese woman, oval face, natural curly gray hair, deep-set dark eyes, natural straight eyebrows, a rounded nose, medium full lips, curvy build, fair skin, sun-weathered skin, shown three times in a row, from left to right: front view, left side profile view, and back view. Neutral identity only, no name, no occupation. Polished commercial influencer beauty, refined symmetrical features, soft professional makeup, healthy realistic skin with subtle texture, photogenic. Wearing only a light gray crew-neck shirt, dark gray straight trousers, barefoot, no shoes, no socks, no footwear. Identical face, hair, body, and clothing across all three views. Full body visible from head to toe, feet included and not cropped. Arms relaxed at sides, neutral expression, standing straight. Pure white seamless background with no scene, no props, no furniture, no extra people. Gray clothes stay clearly separate from the white background.\n\nReal human facial anatomy, polished commercial beauty, healthy realistic skin with subtle texture, controlled professional makeup, neutral white balance, very low facial specular reflection, no waxy skin, no plastic skin, no oily forehead, no generic AI face. Sharp focus, clean lens rendering, believable fabric texture.",
+   "negative": "real celebrity likeness, real person likeness, name, occupation, occupation uniform, costume, official insignia, shoes, socks, footwear, sandals, heels, white clothing, pure white outfit, different outfit between views, different face between views, inconsistent body proportions, cropped feet, cropped body, extra person, scene, props, furniture, logo, badge, readable text, watermark, cartoon, anime, waxy skin, plastic skin, oily skin, porcelain skin, beauty-filter face",
+   "image": "https://img.nopree.com/assets/nr-a000039.jpg?eo-img.resize=w/960&eo-img.format=webp",
+   "original": "https://img.nopree.com/assets/nr-a000039.jpg",
+   "tags": [
+    "卷发"
+   ]
+  },
+  {
+   "id": "Nr-a000038",
+   "slug": "nr-a000038",
+   "kind": "person",
+   "kindLabel": "人物",
+   "country": "中国",
+   "gender": "男性",
+   "style": "写实",
+   "face_style": "普通脸",
+   "prompt": "Photorealistic character turnaround sheet, 16:9 landscape, one image, pure white seamless background, even soft studio flat lighting, realistic commercial casting photography.\n\nThe same original fictional 63-year-old Chinese man, long face, natural wavy black hair, narrow dark eyes, natural straight eyebrows, a narrow nose, a defined cupid's bow, broad-shouldered build, medium skin, shown three times in a row, from left to right: front view, left side profile view, and back view. Neutral identity only, no name, no occupation. Natural everyday face, slightly asymmetric features, minimal or no makeup, visible pores and fine skin texture, ordinary realistic attractiveness. Wearing only a light gray crew-neck shirt, dark gray straight trousers, barefoot, no shoes, no socks, no footwear. Identical face, hair, body, and clothing across all three views. Full body visible from head to toe, feet included and not cropped. Arms relaxed at sides, neutral expression, standing straight. Pure white seamless background with no scene, no props, no furniture, no extra people. Gray clothes stay clearly separate from the white background.\n\nReal human facial anatomy, natural semi-matte skin, subtle pores and fine skin texture, restrained retouching, neutral white balance, very low facial specular reflection, no waxy skin, no plastic skin, no oily forehead, no porcelain skin, no beauty-filter face, no generic AI face. Sharp focus, clean lens rendering, believable fabric texture.",
+   "negative": "real celebrity likeness, real person likeness, name, occupation, occupation uniform, costume, official insignia, shoes, socks, footwear, sandals, heels, white clothing, pure white outfit, different outfit between views, different face between views, inconsistent body proportions, cropped feet, cropped body, extra person, scene, props, furniture, logo, badge, readable text, watermark, cartoon, anime, waxy skin, plastic skin, oily skin, porcelain skin, beauty-filter face",
+   "image": "https://img.nopree.com/assets/nr-a000038.jpg?eo-img.resize=w/960&eo-img.format=webp",
+   "original": "https://img.nopree.com/assets/nr-a000038.jpg",
+   "tags": [
+    "壮实",
+    "自然肤质"
+   ]
+  },
+  {
+   "id": "Nr-a000037",
+   "slug": "nr-a000037",
+   "kind": "person",
+   "kindLabel": "人物",
+   "country": "中国",
+   "gender": "女性",
+   "style": "写实",
+   "face_style": "普通脸",
+   "prompt": "Photorealistic character turnaround sheet, 16:9 landscape, one image, pure white seamless background, even soft studio flat lighting, realistic commercial casting photography.\n\nThe same original fictional 59-year-old East Asian woman, square face, a cropped dark blonde pixie cut, hazel eyes, natural straight eyebrows, a slightly broad nose, full lips, slim build, olive skin, sun-weathered skin, shown three times in a row, from left to right: front view, left side profile view, and back view. Neutral identity only, no name, no occupation. Natural everyday face, slightly asymmetric features, minimal or no makeup, visible pores and fine skin texture, ordinary realistic attractiveness. Wearing only a light gray crew-neck shirt, dark gray straight trousers, barefoot, no shoes, no socks, no footwear. Identical face, hair, body, and clothing across all three views. Full body visible from head to toe, feet included and not cropped. Arms relaxed at sides, neutral expression, standing straight. Pure white seamless background with no scene, no props, no furniture, no extra people. Gray clothes stay clearly separate from the white background.\n\nReal human facial anatomy, natural semi-matte skin, subtle pores and fine skin texture, restrained retouching, neutral white balance, very low facial specular reflection, no waxy skin, no plastic skin, no oily forehead, no porcelain skin, no beauty-filter face, no generic AI face. Sharp focus, clean lens rendering, believable fabric texture.",
+   "negative": "real celebrity likeness, real person likeness, name, occupation, occupation uniform, costume, official insignia, shoes, socks, footwear, sandals, heels, white clothing, pure white outfit, different outfit between views, different face between views, inconsistent body proportions, cropped feet, cropped body, extra person, scene, props, furniture, logo, badge, readable text, watermark, cartoon, anime, waxy skin, plastic skin, oily skin, porcelain skin, beauty-filter face",
+   "image": "https://img.nopree.com/assets/nr-a000037.jpg?eo-img.resize=w/960&eo-img.format=webp",
+   "original": "https://img.nopree.com/assets/nr-a000037.jpg",
+   "tags": [
+    "短发",
+    "清瘦",
+    "自然肤质"
+   ]
+  },
+  {
+   "id": "Nr-a000036",
+   "slug": "nr-a000036",
+   "kind": "person",
+   "kindLabel": "人物",
+   "country": "中国",
+   "gender": "女性",
+   "style": "写实",
+   "face_style": "模特脸",
+   "prompt": "Photorealistic character turnaround sheet, 16:9 landscape, one image, pure white seamless background, even soft studio flat lighting, realistic commercial casting photography.\n\nThe same original fictional 46-year-old East Asian woman, oval face, a low auburn ponytail, round dark eyes, thin sparse eyebrows, a straight nose, a defined cupid's bow, slim build, light skin, a slightly uneven jawline, shown three times in a row, from left to right: front view, left side profile view, and back view. Neutral identity only, no name, no occupation. High-fashion editorial model features, striking bone structure, minimal polished makeup, healthy realistic skin with subtle texture, photogenic. Wearing only a light gray crew-neck shirt, dark gray straight trousers, barefoot, no shoes, no socks, no footwear. Identical face, hair, body, and clothing across all three views. Full body visible from head to toe, feet included and not cropped. Arms relaxed at sides, neutral expression, standing straight. Pure white seamless background with no scene, no props, no furniture, no extra people. Gray clothes stay clearly separate from the white background.\n\nReal human facial anatomy, high-fashion editorial beauty, healthy realistic skin with subtle texture, controlled minimal makeup, neutral white balance, very low facial specular reflection, no waxy skin, no plastic skin, no oily forehead, no generic AI face. Sharp focus, clean lens rendering, believable fabric texture.",
+   "negative": "real celebrity likeness, real person likeness, name, occupation, occupation uniform, costume, official insignia, shoes, socks, footwear, sandals, heels, white clothing, pure white outfit, different outfit between views, different face between views, inconsistent body proportions, cropped feet, cropped body, extra person, scene, props, furniture, logo, badge, readable text, watermark, cartoon, anime, waxy skin, plastic skin, oily skin, porcelain skin, beauty-filter face",
+   "image": "https://img.nopree.com/assets/nr-a000036.jpg?eo-img.resize=w/960&eo-img.format=webp",
+   "original": "https://img.nopree.com/assets/nr-a000036.jpg",
+   "tags": [
+    "长发",
+    "马尾",
+    "清瘦"
+   ]
+  },
+  {
+   "id": "Nr-a000035",
+   "slug": "nr-a000035",
+   "kind": "person",
+   "kindLabel": "人物",
+   "country": "中国",
+   "gender": "女性",
+   "style": "写实",
+   "face_style": "网红脸",
+   "prompt": "Photorealistic character turnaround sheet, 16:9 landscape, one image, pure white seamless background, even soft studio flat lighting, realistic commercial casting photography.\n\nThe same original fictional 42-year-old East Asian woman, square face, natural curly gray hair, dark brown eyes, thin sparse eyebrows, a prominent nose, medium full lips, stocky build, fair skin, a few faint freckles across the nose, shown three times in a row, from left to right: front view, left side profile view, and back view. Neutral identity only, no name, no occupation. Polished commercial influencer beauty, refined symmetrical features, soft professional makeup, healthy realistic skin with subtle texture, photogenic. Wearing only a light gray crew-neck shirt, dark gray straight trousers, barefoot, no shoes, no socks, no footwear. Identical face, hair, body, and clothing across all three views. Full body visible from head to toe, feet included and not cropped. Arms relaxed at sides, neutral expression, standing straight. Pure white seamless background with no scene, no props, no furniture, no extra people. Gray clothes stay clearly separate from the white background.\n\nReal human facial anatomy, polished commercial beauty, healthy realistic skin with subtle texture, controlled professional makeup, neutral white balance, very low facial specular reflection, no waxy skin, no plastic skin, no oily forehead, no generic AI face. Sharp focus, clean lens rendering, believable fabric texture.",
+   "negative": "real celebrity likeness, real person likeness, name, occupation, occupation uniform, costume, official insignia, shoes, socks, footwear, sandals, heels, white clothing, pure white outfit, different outfit between views, different face between views, inconsistent body proportions, cropped feet, cropped body, extra person, scene, props, furniture, logo, badge, readable text, watermark, cartoon, anime, waxy skin, plastic skin, oily skin, porcelain skin, beauty-filter face",
+   "image": "https://img.nopree.com/assets/nr-a000035.jpg?eo-img.resize=w/960&eo-img.format=webp",
+   "original": "https://img.nopree.com/assets/nr-a000035.jpg",
+   "tags": [
+    "卷发",
+    "雀斑",
+    "壮实"
+   ]
+  },
+  {
+   "id": "Nr-a000034",
+   "slug": "nr-a000034",
+   "kind": "person",
+   "kindLabel": "人物",
+   "country": "中国",
+   "gender": "女性",
+   "style": "写实",
+   "face_style": "普通脸",
+   "prompt": "Photorealistic character turnaround sheet, 16:9 landscape, one image, pure white seamless background, even soft studio flat lighting, realistic commercial casting photography.\n\nThe same original fictional 38-year-old East Asian woman, oval face, a high dark blonde ponytail, hazel eyes, thick natural eyebrows, a narrow nose, a defined cupid's bow, stocky build, tan skin, shown three times in a row, from left to right: front view, left side profile view, and back view. Neutral identity only, no name, no occupation. Natural everyday face, slightly asymmetric features, minimal or no makeup, visible pores and fine skin texture, ordinary realistic attractiveness. Wearing only a light gray crew-neck shirt, dark gray straight trousers, barefoot, no shoes, no socks, no footwear. Identical face, hair, body, and clothing across all three views. Full body visible from head to toe, feet included and not cropped. Arms relaxed at sides, neutral expression, standing straight. Pure white seamless background with no scene, no props, no furniture, no extra people. Gray clothes stay clearly separate from the white background.\n\nReal human facial anatomy, natural semi-matte skin, subtle pores and fine skin texture, restrained retouching, neutral white balance, very low facial specular reflection, no waxy skin, no plastic skin, no oily forehead, no porcelain skin, no beauty-filter face, no generic AI face. Sharp focus, clean lens rendering, believable fabric texture.",
+   "negative": "real celebrity likeness, real person likeness, name, occupation, occupation uniform, costume, official insignia, shoes, socks, footwear, sandals, heels, white clothing, pure white outfit, different outfit between views, different face between views, inconsistent body proportions, cropped feet, cropped body, extra person, scene, props, furniture, logo, badge, readable text, watermark, cartoon, anime, waxy skin, plastic skin, oily skin, porcelain skin, beauty-filter face",
+   "image": "https://img.nopree.com/assets/nr-a000034.jpg?eo-img.resize=w/960&eo-img.format=webp",
+   "original": "https://img.nopree.com/assets/nr-a000034.jpg",
+   "tags": [
+    "长发",
+    "马尾",
+    "壮实"
+   ]
+  },
+  {
+   "id": "Nr-a000033",
+   "slug": "nr-a000033",
+   "kind": "person",
+   "kindLabel": "人物",
+   "country": "中国",
+   "gender": "女性",
+   "style": "写实",
+   "face_style": "网红脸",
+   "prompt": "Photorealistic character turnaround sheet, 16:9 landscape, one image, pure white seamless background, even soft studio flat lighting, realistic commercial casting photography.\n\nThe same original fictional 19-year-old Chinese woman, long face, shoulder-length layered ash brown hair, narrow dark eyes, gently curved eyebrows, a narrow nose, full lips, slim build, olive skin, a faint scar on one eyebrow, shown three times in a row, from left to right: front view, left side profile view, and back view. Neutral identity only, no name, no occupation. Polished commercial influencer beauty, refined symmetrical features, soft professional makeup, healthy realistic skin with subtle texture, photogenic. Wearing only a light gray crew-neck shirt, dark gray straight trousers, barefoot, no shoes, no socks, no footwear. Identical face, hair, body, and clothing across all three views. Full body visible from head to toe, feet included and not cropped. Arms relaxed at sides, neutral expression, standing straight. Pure white seamless background with no scene, no props, no furniture, no extra people. Gray clothes stay clearly separate from the white background.\n\nReal human facial anatomy, polished commercial beauty, healthy realistic skin with subtle texture, controlled professional makeup, neutral white balance, very low facial specular reflection, no waxy skin, no plastic skin, no oily forehead, no generic AI face. Sharp focus, clean lens rendering, believable fabric texture.",
+   "negative": "real celebrity likeness, real person likeness, name, occupation, occupation uniform, costume, official insignia, shoes, socks, footwear, sandals, heels, white clothing, pure white outfit, different outfit between views, different face between views, inconsistent body proportions, cropped feet, cropped body, extra person, scene, props, furniture, logo, badge, readable text, watermark, cartoon, anime, waxy skin, plastic skin, oily skin, porcelain skin, beauty-filter face",
+   "image": "https://img.nopree.com/assets/nr-a000033.jpg?eo-img.resize=w/960&eo-img.format=webp",
+   "original": "https://img.nopree.com/assets/nr-a000033.jpg",
+   "tags": [
+    "清瘦"
+   ]
+  },
+  {
+   "id": "Nr-a000032",
+   "slug": "nr-a000032",
+   "kind": "person",
+   "kindLabel": "人物",
+   "country": "中国",
+   "gender": "女性",
+   "style": "写实",
+   "face_style": "模特脸",
+   "prompt": "Photorealistic character turnaround sheet, 16:9 landscape, one image, pure white seamless background, even soft studio flat lighting, realistic commercial casting photography.\n\nThe same original fictional 37-year-old Chinese woman, round face, long loose chestnut brown waves, deep-set dark eyes, gently curved eyebrows, a straight nose, thin lips, stocky build, olive skin, a slightly uneven jawline, shown three times in a row, from left to right: front view, left side profile view, and back view. Neutral identity only, no name, no occupation. High-fashion editorial model features, striking bone structure, minimal polished makeup, healthy realistic skin with subtle texture, photogenic. Wearing only a light gray crew-neck shirt, dark gray straight trousers, barefoot, no shoes, no socks, no footwear. Identical face, hair, body, and clothing across all three views. Full body visible from head to toe, feet included and not cropped. Arms relaxed at sides, neutral expression, standing straight. Pure white seamless background with no scene, no props, no furniture, no extra people. Gray clothes stay clearly separate from the white background.\n\nReal human facial anatomy, high-fashion editorial beauty, healthy realistic skin with subtle texture, controlled minimal makeup, neutral white balance, very low facial specular reflection, no waxy skin, no plastic skin, no oily forehead, no generic AI face. Sharp focus, clean lens rendering, believable fabric texture.",
+   "negative": "real celebrity likeness, real person likeness, name, occupation, occupation uniform, costume, official insignia, shoes, socks, footwear, sandals, heels, white clothing, pure white outfit, different outfit between views, different face between views, inconsistent body proportions, cropped feet, cropped body, extra person, scene, props, furniture, logo, badge, readable text, watermark, cartoon, anime, waxy skin, plastic skin, oily skin, porcelain skin, beauty-filter face",
+   "image": "https://img.nopree.com/assets/nr-a000032.jpg?eo-img.resize=w/960&eo-img.format=webp",
+   "original": "https://img.nopree.com/assets/nr-a000032.jpg",
+   "tags": [
+    "长发",
+    "卷发",
+    "壮实"
+   ]
+  },
+  {
+   "id": "Nr-a000031",
+   "slug": "nr-a000031",
+   "kind": "person",
+   "kindLabel": "人物",
+   "country": "中国",
+   "gender": "男性",
+   "style": "写实",
+   "face_style": "普通脸",
+   "prompt": "Photorealistic character turnaround sheet, 16:9 landscape, one image, pure white seamless background, even soft studio flat lighting, realistic commercial casting photography.\n\nThe same original fictional 42-year-old East Asian man, oval face, natural wavy dark brown hair, narrow dark eyes, natural straight eyebrows, a narrow nose, thin lips, stocky build, medium skin, shown three times in a row, from left to right: front view, left side profile view, and back view. Neutral identity only, no name, no occupation. Natural everyday face, slightly asymmetric features, minimal or no makeup, visible pores and fine skin texture, ordinary realistic attractiveness. Wearing only a light gray crew-neck shirt, dark gray straight trousers, barefoot, no shoes, no socks, no footwear. Identical face, hair, body, and clothing across all three views. Full body visible from head to toe, feet included and not cropped. Arms relaxed at sides, neutral expression, standing straight. Pure white seamless background with no scene, no props, no furniture, no extra people. Gray clothes stay clearly separate from the white background.\n\nReal human facial anatomy, natural semi-matte skin, subtle pores and fine skin texture, restrained retouching, neutral white balance, very low facial specular reflection, no waxy skin, no plastic skin, no oily forehead, no porcelain skin, no beauty-filter face, no generic AI face. Sharp focus, clean lens rendering, believable fabric texture.",
+   "negative": "real celebrity likeness, real person likeness, name, occupation, occupation uniform, costume, official insignia, shoes, socks, footwear, sandals, heels, white clothing, pure white outfit, different outfit between views, different face between views, inconsistent body proportions, cropped feet, cropped body, extra person, scene, props, furniture, logo, badge, readable text, watermark, cartoon, anime, waxy skin, plastic skin, oily skin, porcelain skin, beauty-filter face",
+   "image": "https://img.nopree.com/assets/nr-a000031.jpg?eo-img.resize=w/960&eo-img.format=webp",
+   "original": "https://img.nopree.com/assets/nr-a000031.jpg",
+   "tags": [
+    "壮实",
+    "自然肤质"
+   ]
+  },
+  {
+   "id": "Nr-a000030",
+   "slug": "nr-a000030",
+   "kind": "person",
+   "kindLabel": "人物",
+   "country": "中国",
+   "gender": "女性",
+   "style": "写实",
+   "face_style": "普通脸",
+   "prompt": "Photorealistic character turnaround sheet, 16:9 landscape, one image, pure white seamless background, even soft studio flat lighting, realistic commercial casting photography.\n\nThe same original fictional 48-year-old Chinese woman, diamond-shaped face, natural curly gray hair, narrow dark eyes, thick natural eyebrows, a narrow nose, thin lips, stocky build, tan skin, subtle acne marks on the cheeks, shown three times in a row, from left to right: front view, left side profile view, and back view. Neutral identity only, no name, no occupation. Natural everyday face, slightly asymmetric features, minimal or no makeup, visible pores and fine skin texture, ordinary realistic attractiveness. Wearing only a light gray crew-neck shirt, dark gray straight trousers, barefoot, no shoes, no socks, no footwear. Identical face, hair, body, and clothing across all three views. Full body visible from head to toe, feet included and not cropped. Arms relaxed at sides, neutral expression, standing straight. Pure white seamless background with no scene, no props, no furniture, no extra people. Gray clothes stay clearly separate from the white background.\n\nReal human facial anatomy, natural semi-matte skin, subtle pores and fine skin texture, restrained retouching, neutral white balance, very low facial specular reflection, no waxy skin, no plastic skin, no oily forehead, no porcelain skin, no beauty-filter face, no generic AI face. Sharp focus, clean lens rendering, believable fabric texture.",
+   "negative": "real celebrity likeness, real person likeness, name, occupation, occupation uniform, costume, official insignia, shoes, socks, footwear, sandals, heels, white clothing, pure white outfit, different outfit between views, different face between views, inconsistent body proportions, cropped feet, cropped body, extra person, scene, props, furniture, logo, badge, readable text, watermark, cartoon, anime, waxy skin, plastic skin, oily skin, porcelain skin, beauty-filter face",
+   "image": "https://img.nopree.com/assets/nr-a000030.jpg?eo-img.resize=w/960&eo-img.format=webp",
+   "original": "https://img.nopree.com/assets/nr-a000030.jpg",
+   "tags": [
+    "卷发",
+    "壮实",
+    "自然肤质"
+   ]
+  },
+  {
+   "id": "Nr-a000029",
+   "slug": "nr-a000029",
+   "kind": "person",
+   "kindLabel": "人物",
+   "country": "中国",
+   "gender": "女性",
+   "style": "写实",
+   "face_style": "大众脸",
+   "prompt": "Photorealistic character turnaround sheet, 16:9 landscape, one image, pure white seamless background, even soft studio flat lighting, realistic commercial casting photography.\n\nThe same original fictional 26-year-old Chinese woman, oval face, a short ash brown textured bob, warm brown eyes, thick natural eyebrows, a prominent nose, medium full lips, athletic build, tan skin, shown three times in a row, from left to right: front view, left side profile view, and back view. Neutral identity only, no name, no occupation. Ordinary relatable face, average features, minimal grooming, visible skin texture, unremarkable but pleasant. Wearing only a light gray crew-neck shirt, dark gray straight trousers, barefoot, no shoes, no socks, no footwear. Identical face, hair, body, and clothing across all three views. Full body visible from head to toe, feet included and not cropped. Arms relaxed at sides, neutral expression, standing straight. Pure white seamless background with no scene, no props, no furniture, no extra people. Gray clothes stay clearly separate from the white background.\n\nReal human facial anatomy, natural semi-matte skin, visible pores and fine skin texture, minimal retouching, neutral white balance, very low facial specular reflection, no waxy skin, no plastic skin, no oily forehead, no porcelain skin, no beauty-filter face, no generic AI face. Sharp focus, clean lens rendering, believable fabric texture.",
+   "negative": "real celebrity likeness, real person likeness, name, occupation, occupation uniform, costume, official insignia, shoes, socks, footwear, sandals, heels, white clothing, pure white outfit, different outfit between views, different face between views, inconsistent body proportions, cropped feet, cropped body, extra person, scene, props, furniture, logo, badge, readable text, watermark, cartoon, anime, waxy skin, plastic skin, oily skin, porcelain skin, beauty-filter face",
+   "image": "https://img.nopree.com/assets/nr-a000029.jpg?eo-img.resize=w/960&eo-img.format=webp",
+   "original": "https://img.nopree.com/assets/nr-a000029.jpg",
+   "tags": [
+    "短发",
+    "自然肤质"
+   ]
+  },
+  {
+   "id": "Nr-a000028",
+   "slug": "nr-a000028",
+   "kind": "person",
+   "kindLabel": "人物",
+   "country": "中国",
+   "gender": "男性",
+   "style": "写实",
+   "face_style": "网红脸",
+   "prompt": "Photorealistic character turnaround sheet, 16:9 landscape, one image, pure white seamless background, even soft studio flat lighting, realistic commercial casting photography.\n\nThe same original fictional 19-year-old Chinese man, round face, a classic dark brown side part, narrow dark eyes, gently curved eyebrows, a narrow nose, a defined cupid's bow, slim build, tan skin, light stubble, shown three times in a row, from left to right: front view, left side profile view, and back view. Neutral identity only, no name, no occupation. Polished commercial influencer beauty, refined symmetrical features, soft professional makeup, healthy realistic skin with subtle texture, photogenic. Wearing only a light gray crew-neck shirt, dark gray straight trousers, barefoot, no shoes, no socks, no footwear. Identical face, hair, body, and clothing across all three views. Full body visible from head to toe, feet included and not cropped. Arms relaxed at sides, neutral expression, standing straight. Pure white seamless background with no scene, no props, no furniture, no extra people. Gray clothes stay clearly separate from the white background.\n\nReal human facial anatomy, polished commercial beauty, healthy realistic skin with subtle texture, controlled professional makeup, neutral white balance, very low facial specular reflection, no waxy skin, no plastic skin, no oily forehead, no generic AI face. Sharp focus, clean lens rendering, believable fabric texture.",
+   "negative": "real celebrity likeness, real person likeness, name, occupation, occupation uniform, costume, official insignia, shoes, socks, footwear, sandals, heels, white clothing, pure white outfit, different outfit between views, different face between views, inconsistent body proportions, cropped feet, cropped body, extra person, scene, props, furniture, logo, badge, readable text, watermark, cartoon, anime, waxy skin, plastic skin, oily skin, porcelain skin, beauty-filter face",
+   "image": "https://img.nopree.com/assets/nr-a000028.jpg?eo-img.resize=w/960&eo-img.format=webp",
+   "original": "https://img.nopree.com/assets/nr-a000028.jpg",
+   "tags": [
+    "短发",
+    "胡茬",
+    "清瘦"
+   ]
+  },
+  {
+   "id": "Nr-a000027",
+   "slug": "nr-a000027",
+   "kind": "person",
+   "kindLabel": "人物",
+   "country": "中国",
+   "gender": "男性",
+   "style": "写实",
+   "face_style": "普通脸",
+   "prompt": "Photorealistic character turnaround sheet, 16:9 landscape, one image, pure white seamless background, even soft studio flat lighting, realistic commercial casting photography.\n\nThe same original fictional 19-year-old East Asian man, oval face, medium-length swept-back auburn hair, dark brown eyes, gently curved eyebrows, a narrow nose, full lips, stocky build, tan skin, light stubble, shown three times in a row, from left to right: front view, left side profile view, and back view. Neutral identity only, no name, no occupation. Natural everyday face, slightly asymmetric features, minimal or no makeup, visible pores and fine skin texture, ordinary realistic attractiveness. Wearing only a light gray crew-neck shirt, dark gray straight trousers, barefoot, no shoes, no socks, no footwear. Identical face, hair, body, and clothing across all three views. Full body visible from head to toe, feet included and not cropped. Arms relaxed at sides, neutral expression, standing straight. Pure white seamless background with no scene, no props, no furniture, no extra people. Gray clothes stay clearly separate from the white background.\n\nReal human facial anatomy, natural semi-matte skin, subtle pores and fine skin texture, restrained retouching, neutral white balance, very low facial specular reflection, no waxy skin, no plastic skin, no oily forehead, no porcelain skin, no beauty-filter face, no generic AI face. Sharp focus, clean lens rendering, believable fabric texture.",
+   "negative": "real celebrity likeness, real person likeness, name, occupation, occupation uniform, costume, official insignia, shoes, socks, footwear, sandals, heels, white clothing, pure white outfit, different outfit between views, different face between views, inconsistent body proportions, cropped feet, cropped body, extra person, scene, props, furniture, logo, badge, readable text, watermark, cartoon, anime, waxy skin, plastic skin, oily skin, porcelain skin, beauty-filter face",
+   "image": "https://img.nopree.com/assets/nr-a000027.jpg?eo-img.resize=w/960&eo-img.format=webp",
+   "original": "https://img.nopree.com/assets/nr-a000027.jpg",
+   "tags": [
+    "胡茬",
+    "壮实",
+    "自然肤质"
+   ]
+  },
+  {
+   "id": "Nr-a000026",
+   "slug": "nr-a000026",
+   "kind": "person",
+   "kindLabel": "人物",
+   "country": "中国",
+   "gender": "男性",
+   "style": "写实",
+   "face_style": "网红脸",
+   "prompt": "Photorealistic character turnaround sheet, 16:9 landscape, one image, pure white seamless background, even soft studio flat lighting, realistic commercial casting photography.\n\nThe same original fictional 58-year-old East Asian man, round face, shoulder-length dark brown hair tied back, dark brown eyes, natural straight eyebrows, a rounded nose, a defined cupid's bow, stocky build, tan skin, a short, neatly trimmed beard, shown three times in a row, from left to right: front view, left side profile view, and back view. Neutral identity only, no name, no occupation. Polished commercial influencer beauty, refined symmetrical features, soft professional makeup, healthy realistic skin with subtle texture, photogenic. Wearing only a light gray crew-neck shirt, dark gray straight trousers, barefoot, no shoes, no socks, no footwear. Identical face, hair, body, and clothing across all three views. Full body visible from head to toe, feet included and not cropped. Arms relaxed at sides, neutral expression, standing straight. Pure white seamless background with no scene, no props, no furniture, no extra people. Gray clothes stay clearly separate from the white background.\n\nReal human facial anatomy, polished commercial beauty, healthy realistic skin with subtle texture, controlled professional makeup, neutral white balance, very low facial specular reflection, no waxy skin, no plastic skin, no oily forehead, no generic AI face. Sharp focus, clean lens rendering, believable fabric texture.",
+   "negative": "real celebrity likeness, real person likeness, name, occupation, occupation uniform, costume, official insignia, shoes, socks, footwear, sandals, heels, white clothing, pure white outfit, different outfit between views, different face between views, inconsistent body proportions, cropped feet, cropped body, extra person, scene, props, furniture, logo, badge, readable text, watermark, cartoon, anime, waxy skin, plastic skin, oily skin, porcelain skin, beauty-filter face",
+   "image": "https://img.nopree.com/assets/nr-a000026.jpg?eo-img.resize=w/960&eo-img.format=webp",
+   "original": "https://img.nopree.com/assets/nr-a000026.jpg",
+   "tags": [
+    "长发",
+    "胡茬",
+    "壮实"
+   ]
+  },
+  {
+   "id": "Nr-a000025",
+   "slug": "nr-a000025",
+   "kind": "person",
+   "kindLabel": "人物",
+   "country": "中国",
+   "gender": "男性",
+   "style": "写实",
+   "face_style": "大众脸",
+   "prompt": "Photorealistic character turnaround sheet, 16:9 landscape, one image, pure white seamless background, even soft studio flat lighting, realistic commercial casting photography.\n\nThe same original fictional 22-year-old East Asian man, heart-shaped face, a classic gray side part, deep-set dark eyes, softly arched eyebrows, a straight nose, a defined cupid's bow, average build, medium skin, sun-weathered skin, shown three times in a row, from left to right: front view, left side profile view, and back view. Neutral identity only, no name, no occupation. Ordinary relatable face, average features, minimal grooming, visible skin texture, unremarkable but pleasant. Wearing only a light gray crew-neck shirt, dark gray straight trousers, barefoot, no shoes, no socks, no footwear. Identical face, hair, body, and clothing across all three views. Full body visible from head to toe, feet included and not cropped. Arms relaxed at sides, neutral expression, standing straight. Pure white seamless background with no scene, no props, no furniture, no extra people. Gray clothes stay clearly separate from the white background.\n\nReal human facial anatomy, natural semi-matte skin, visible pores and fine skin texture, minimal retouching, neutral white balance, very low facial specular reflection, no waxy skin, no plastic skin, no oily forehead, no porcelain skin, no beauty-filter face, no generic AI face. Sharp focus, clean lens rendering, believable fabric texture.",
+   "negative": "real celebrity likeness, real person likeness, name, occupation, occupation uniform, costume, official insignia, shoes, socks, footwear, sandals, heels, white clothing, pure white outfit, different outfit between views, different face between views, inconsistent body proportions, cropped feet, cropped body, extra person, scene, props, furniture, logo, badge, readable text, watermark, cartoon, anime, waxy skin, plastic skin, oily skin, porcelain skin, beauty-filter face",
+   "image": "https://img.nopree.com/assets/nr-a000025.jpg?eo-img.resize=w/960&eo-img.format=webp",
+   "original": "https://img.nopree.com/assets/nr-a000025.jpg",
+   "tags": [
+    "短发",
+    "自然肤质"
+   ]
+  },
+  {
+   "id": "Nr-a000024",
+   "slug": "nr-a000024",
+   "kind": "person",
+   "kindLabel": "人物",
+   "country": "中国",
+   "gender": "男性",
+   "style": "写实",
+   "face_style": "大众脸",
+   "prompt": "Photorealistic character turnaround sheet, 16:9 landscape, one image, pure white seamless background, even soft studio flat lighting, realistic commercial casting photography.\n\nThe same original fictional 58-year-old East Asian man, diamond-shaped face, a short gray textured crop, round dark eyes, gently curved eyebrows, a prominent nose, a defined cupid's bow, stocky build, olive skin, shown three times in a row, from left to right: front view, left side profile view, and back view. Neutral identity only, no name, no occupation. Ordinary relatable face, average features, minimal grooming, visible skin texture, unremarkable but pleasant. Wearing only a light gray crew-neck shirt, dark gray straight trousers, barefoot, no shoes, no socks, no footwear. Identical face, hair, body, and clothing across all three views. Full body visible from head to toe, feet included and not cropped. Arms relaxed at sides, neutral expression, standing straight. Pure white seamless background with no scene, no props, no furniture, no extra people. Gray clothes stay clearly separate from the white background.\n\nReal human facial anatomy, natural semi-matte skin, visible pores and fine skin texture, minimal retouching, neutral white balance, very low facial specular reflection, no waxy skin, no plastic skin, no oily forehead, no porcelain skin, no beauty-filter face, no generic AI face. Sharp focus, clean lens rendering, believable fabric texture.",
+   "negative": "real celebrity likeness, real person likeness, name, occupation, occupation uniform, costume, official insignia, shoes, socks, footwear, sandals, heels, white clothing, pure white outfit, different outfit between views, different face between views, inconsistent body proportions, cropped feet, cropped body, extra person, scene, props, furniture, logo, badge, readable text, watermark, cartoon, anime, waxy skin, plastic skin, oily skin, porcelain skin, beauty-filter face",
+   "image": "https://img.nopree.com/assets/nr-a000024.jpg?eo-img.resize=w/960&eo-img.format=webp",
+   "original": "https://img.nopree.com/assets/nr-a000024.jpg",
+   "tags": [
+    "短发",
+    "壮实",
+    "自然肤质"
+   ]
+  },
+  {
+   "id": "Nr-a000023",
+   "slug": "nr-a000023",
+   "kind": "person",
+   "kindLabel": "人物",
+   "country": "中国",
+   "gender": "男性",
+   "style": "写实",
+   "face_style": "普通脸",
+   "prompt": "Photorealistic character turnaround sheet, 16:9 landscape, one image, pure white seamless background, even soft studio flat lighting, realistic commercial casting photography.\n\nThe same original fictional 34-year-old Chinese man, oval face, short auburn sides with a receding hairline, narrow dark eyes, thick natural eyebrows, a rounded nose, a defined cupid's bow, slim build, light skin, light stubble, shown three times in a row, from left to right: front view, left side profile view, and back view. Neutral identity only, no name, no occupation. Natural everyday face, slightly asymmetric features, minimal or no makeup, visible pores and fine skin texture, ordinary realistic attractiveness. Wearing only a light gray crew-neck shirt, dark gray straight trousers, barefoot, no shoes, no socks, no footwear. Identical face, hair, body, and clothing across all three views. Full body visible from head to toe, feet included and not cropped. Arms relaxed at sides, neutral expression, standing straight. Pure white seamless background with no scene, no props, no furniture, no extra people. Gray clothes stay clearly separate from the white background.\n\nReal human facial anatomy, natural semi-matte skin, subtle pores and fine skin texture, restrained retouching, neutral white balance, very low facial specular reflection, no waxy skin, no plastic skin, no oily forehead, no porcelain skin, no beauty-filter face, no generic AI face. Sharp focus, clean lens rendering, believable fabric texture.",
+   "negative": "real celebrity likeness, real person likeness, name, occupation, occupation uniform, costume, official insignia, shoes, socks, footwear, sandals, heels, white clothing, pure white outfit, different outfit between views, different face between views, inconsistent body proportions, cropped feet, cropped body, extra person, scene, props, furniture, logo, badge, readable text, watermark, cartoon, anime, waxy skin, plastic skin, oily skin, porcelain skin, beauty-filter face",
+   "image": "https://img.nopree.com/assets/nr-a000023.jpg?eo-img.resize=w/960&eo-img.format=webp",
+   "original": "https://img.nopree.com/assets/nr-a000023.jpg",
+   "tags": [
+    "短发",
+    "胡茬",
+    "清瘦"
+   ]
+  },
+  {
+   "id": "Nr-a000022",
+   "slug": "nr-a000022",
+   "kind": "person",
+   "kindLabel": "人物",
+   "country": "中国",
+   "gender": "女性",
+   "style": "写实",
+   "face_style": "大众脸",
+   "prompt": "Photorealistic character turnaround sheet, 16:9 landscape, one image, pure white seamless background, even soft studio flat lighting, realistic commercial casting photography.\n\nThe same original fictional 57-year-old East Asian woman, diamond-shaped face, long loose gray waves, hazel eyes, softly arched eyebrows, a rounded nose, medium full lips, curvy build, olive skin, shown three times in a row, from left to right: front view, left side profile view, and back view. Neutral identity only, no name, no occupation. Ordinary relatable face, average features, minimal grooming, visible skin texture, unremarkable but pleasant. Wearing only a light gray crew-neck shirt, dark gray straight trousers, barefoot, no shoes, no socks, no footwear. Identical face, hair, body, and clothing across all three views. Full body visible from head to toe, feet included and not cropped. Arms relaxed at sides, neutral expression, standing straight. Pure white seamless background with no scene, no props, no furniture, no extra people. Gray clothes stay clearly separate from the white background.\n\nReal human facial anatomy, natural semi-matte skin, visible pores and fine skin texture, minimal retouching, neutral white balance, very low facial specular reflection, no waxy skin, no plastic skin, no oily forehead, no porcelain skin, no beauty-filter face, no generic AI face. Sharp focus, clean lens rendering, believable fabric texture.",
+   "negative": "real celebrity likeness, real person likeness, name, occupation, occupation uniform, costume, official insignia, shoes, socks, footwear, sandals, heels, white clothing, pure white outfit, different outfit between views, different face between views, inconsistent body proportions, cropped feet, cropped body, extra person, scene, props, furniture, logo, badge, readable text, watermark, cartoon, anime, waxy skin, plastic skin, oily skin, porcelain skin, beauty-filter face",
+   "image": "https://img.nopree.com/assets/nr-a000022.jpg?eo-img.resize=w/960&eo-img.format=webp",
+   "original": "https://img.nopree.com/assets/nr-a000022.jpg",
+   "tags": [
+    "长发",
+    "卷发",
+    "自然肤质"
+   ]
+  },
+  {
+   "id": "Nr-a000021",
+   "slug": "nr-a000021",
+   "kind": "person",
+   "kindLabel": "人物",
+   "country": "中国",
+   "gender": "男性",
+   "style": "写实",
+   "face_style": "普通脸",
+   "prompt": "Photorealistic character turnaround sheet, 16:9 landscape, one image, pure white seamless background, even soft studio flat lighting, realistic commercial casting photography.\n\nThe same original fictional 62-year-old East Asian man, round face, short chestnut brown sides with a receding hairline, deep-set dark eyes, thick natural eyebrows, a prominent nose, medium full lips, broad-shouldered build, olive skin, a short, neatly trimmed beard, shown three times in a row, from left to right: front view, left side profile view, and back view. Neutral identity only, no name, no occupation. Natural everyday face, slightly asymmetric features, minimal or no makeup, visible pores and fine skin texture, ordinary realistic attractiveness. Wearing only a light gray crew-neck shirt, dark gray straight trousers, barefoot, no shoes, no socks, no footwear. Identical face, hair, body, and clothing across all three views. Full body visible from head to toe, feet included and not cropped. Arms relaxed at sides, neutral expression, standing straight. Pure white seamless background with no scene, no props, no furniture, no extra people. Gray clothes stay clearly separate from the white background.\n\nReal human facial anatomy, natural semi-matte skin, subtle pores and fine skin texture, restrained retouching, neutral white balance, very low facial specular reflection, no waxy skin, no plastic skin, no oily forehead, no porcelain skin, no beauty-filter face, no generic AI face. Sharp focus, clean lens rendering, believable fabric texture.",
+   "negative": "real celebrity likeness, real person likeness, name, occupation, occupation uniform, costume, official insignia, shoes, socks, footwear, sandals, heels, white clothing, pure white outfit, different outfit between views, different face between views, inconsistent body proportions, cropped feet, cropped body, extra person, scene, props, furniture, logo, badge, readable text, watermark, cartoon, anime, waxy skin, plastic skin, oily skin, porcelain skin, beauty-filter face",
+   "image": "https://img.nopree.com/assets/nr-a000021.jpg?eo-img.resize=w/960&eo-img.format=webp",
+   "original": "https://img.nopree.com/assets/nr-a000021.jpg",
+   "tags": [
+    "短发",
+    "胡茬",
+    "壮实"
+   ]
+  },
+  {
+   "id": "Nr-a000020",
+   "slug": "nr-a000020",
+   "kind": "person",
+   "kindLabel": "人物",
+   "country": "中国",
+   "gender": "男性",
+   "style": "写实",
+   "face_style": "模特脸",
+   "prompt": "Photorealistic character turnaround sheet, 16:9 landscape, one image, pure white seamless background, even soft studio flat lighting, realistic commercial casting photography.\n\nThe same original fictional 30-year-old Chinese man, diamond-shaped face, medium-length swept-back ash brown hair, hazel eyes, softly arched eyebrows, a narrow nose, medium full lips, broad-shouldered build, olive skin, light stubble, shown three times in a row, from left to right: front view, left side profile view, and back view. Neutral identity only, no name, no occupation. High-fashion editorial model features, striking bone structure, minimal polished makeup, healthy realistic skin with subtle texture, photogenic. Wearing only a light gray crew-neck shirt, dark gray straight trousers, barefoot, no shoes, no socks, no footwear. Identical face, hair, body, and clothing across all three views. Full body visible from head to toe, feet included and not cropped. Arms relaxed at sides, neutral expression, standing straight. Pure white seamless background with no scene, no props, no furniture, no extra people. Gray clothes stay clearly separate from the white background.\n\nReal human facial anatomy, high-fashion editorial beauty, healthy realistic skin with subtle texture, controlled minimal makeup, neutral white balance, very low facial specular reflection, no waxy skin, no plastic skin, no oily forehead, no generic AI face. Sharp focus, clean lens rendering, believable fabric texture.",
+   "negative": "real celebrity likeness, real person likeness, name, occupation, occupation uniform, costume, official insignia, shoes, socks, footwear, sandals, heels, white clothing, pure white outfit, different outfit between views, different face between views, inconsistent body proportions, cropped feet, cropped body, extra person, scene, props, furniture, logo, badge, readable text, watermark, cartoon, anime, waxy skin, plastic skin, oily skin, porcelain skin, beauty-filter face",
+   "image": "https://img.nopree.com/assets/nr-a000020.jpg?eo-img.resize=w/960&eo-img.format=webp",
+   "original": "https://img.nopree.com/assets/nr-a000020.jpg",
+   "tags": [
+    "胡茬",
+    "壮实"
+   ]
+  },
+  {
+   "id": "Nr-a000019",
+   "slug": "nr-a000019",
+   "kind": "person",
+   "kindLabel": "人物",
+   "country": "中国",
+   "gender": "女性",
+   "style": "写实",
+   "face_style": "大众脸",
+   "prompt": "Photorealistic character turnaround sheet, 16:9 landscape, one image, pure white seamless background, even soft studio flat lighting, realistic commercial casting photography.\n\nThe same original fictional 42-year-old East Asian woman, square face, a low medium brown ponytail, dark brown eyes, gently curved eyebrows, a narrow nose, medium full lips, athletic build, medium skin, a small mole near the cheek, shown three times in a row, from left to right: front view, left side profile view, and back view. Neutral identity only, no name, no occupation. Ordinary relatable face, average features, minimal grooming, visible skin texture, unremarkable but pleasant. Wearing only a light gray crew-neck shirt, dark gray straight trousers, barefoot, no shoes, no socks, no footwear. Identical face, hair, body, and clothing across all three views. Full body visible from head to toe, feet included and not cropped. Arms relaxed at sides, neutral expression, standing straight. Pure white seamless background with no scene, no props, no furniture, no extra people. Gray clothes stay clearly separate from the white background.\n\nReal human facial anatomy, natural semi-matte skin, visible pores and fine skin texture, minimal retouching, neutral white balance, very low facial specular reflection, no waxy skin, no plastic skin, no oily forehead, no porcelain skin, no beauty-filter face, no generic AI face. Sharp focus, clean lens rendering, believable fabric texture.",
+   "negative": "real celebrity likeness, real person likeness, name, occupation, occupation uniform, costume, official insignia, shoes, socks, footwear, sandals, heels, white clothing, pure white outfit, different outfit between views, different face between views, inconsistent body proportions, cropped feet, cropped body, extra person, scene, props, furniture, logo, badge, readable text, watermark, cartoon, anime, waxy skin, plastic skin, oily skin, porcelain skin, beauty-filter face",
+   "image": "https://img.nopree.com/assets/nr-a000019.jpg?eo-img.resize=w/960&eo-img.format=webp",
+   "original": "https://img.nopree.com/assets/nr-a000019.jpg",
+   "tags": [
+    "长发",
+    "马尾",
+    "自然肤质"
+   ]
+  },
+  {
+   "id": "Nr-a000018",
+   "slug": "nr-a000018",
+   "kind": "person",
+   "kindLabel": "人物",
+   "country": "中国",
+   "gender": "女性",
+   "style": "写实",
+   "face_style": "大众脸",
+   "prompt": "Photorealistic character turnaround sheet, 16:9 landscape, one image, pure white seamless background, even soft studio flat lighting, realistic commercial casting photography.\n\nThe same original fictional 57-year-old East Asian woman, diamond-shaped face, a short dark blonde textured bob, dark brown eyes, gently curved eyebrows, a rounded nose, medium full lips, stocky build, fair skin, a faint scar on one eyebrow, shown three times in a row, from left to right: front view, left side profile view, and back view. Neutral identity only, no name, no occupation. Ordinary relatable face, average features, minimal grooming, visible skin texture, unremarkable but pleasant. Wearing only a light gray crew-neck shirt, dark gray straight trousers, barefoot, no shoes, no socks, no footwear. Identical face, hair, body, and clothing across all three views. Full body visible from head to toe, feet included and not cropped. Arms relaxed at sides, neutral expression, standing straight. Pure white seamless background with no scene, no props, no furniture, no extra people. Gray clothes stay clearly separate from the white background.\n\nReal human facial anatomy, natural semi-matte skin, visible pores and fine skin texture, minimal retouching, neutral white balance, very low facial specular reflection, no waxy skin, no plastic skin, no oily forehead, no porcelain skin, no beauty-filter face, no generic AI face. Sharp focus, clean lens rendering, believable fabric texture.",
+   "negative": "real celebrity likeness, real person likeness, name, occupation, occupation uniform, costume, official insignia, shoes, socks, footwear, sandals, heels, white clothing, pure white outfit, different outfit between views, different face between views, inconsistent body proportions, cropped feet, cropped body, extra person, scene, props, furniture, logo, badge, readable text, watermark, cartoon, anime, waxy skin, plastic skin, oily skin, porcelain skin, beauty-filter face",
+   "image": "https://img.nopree.com/assets/nr-a000018.jpg?eo-img.resize=w/960&eo-img.format=webp",
+   "original": "https://img.nopree.com/assets/nr-a000018.jpg",
+   "tags": [
+    "短发",
+    "壮实",
+    "自然肤质"
+   ]
+  },
+  {
+   "id": "Nr-a000017",
+   "slug": "nr-a000017",
+   "kind": "person",
+   "kindLabel": "人物",
+   "country": "中国",
+   "gender": "女性",
+   "style": "写实",
+   "face_style": "模特脸",
+   "prompt": "Photorealistic character turnaround sheet, 16:9 landscape, one image, pure white seamless background, even soft studio flat lighting, realistic commercial casting photography.\n\nThe same original fictional 42-year-old East Asian woman, square face, shoulder-length layered auburn hair, dark brown eyes, thick natural eyebrows, a narrow nose, full lips, slim build, olive skin, shown three times in a row, from left to right: front view, left side profile view, and back view. Neutral identity only, no name, no occupation. High-fashion editorial model features, striking bone structure, minimal polished makeup, healthy realistic skin with subtle texture, photogenic. Wearing only a light gray crew-neck shirt, dark gray straight trousers, barefoot, no shoes, no socks, no footwear. Identical face, hair, body, and clothing across all three views. Full body visible from head to toe, feet included and not cropped. Arms relaxed at sides, neutral expression, standing straight. Pure white seamless background with no scene, no props, no furniture, no extra people. Gray clothes stay clearly separate from the white background.\n\nReal human facial anatomy, high-fashion editorial beauty, healthy realistic skin with subtle texture, controlled minimal makeup, neutral white balance, very low facial specular reflection, no waxy skin, no plastic skin, no oily forehead, no generic AI face. Sharp focus, clean lens rendering, believable fabric texture.",
+   "negative": "real celebrity likeness, real person likeness, name, occupation, occupation uniform, costume, official insignia, shoes, socks, footwear, sandals, heels, white clothing, pure white outfit, different outfit between views, different face between views, inconsistent body proportions, cropped feet, cropped body, extra person, scene, props, furniture, logo, badge, readable text, watermark, cartoon, anime, waxy skin, plastic skin, oily skin, porcelain skin, beauty-filter face",
+   "image": "https://img.nopree.com/assets/nr-a000017.jpg?eo-img.resize=w/960&eo-img.format=webp",
+   "original": "https://img.nopree.com/assets/nr-a000017.jpg",
+   "tags": [
+    "清瘦"
+   ]
+  },
+  {
+   "id": "Nr-a000016",
+   "slug": "nr-a000016",
+   "kind": "person",
+   "kindLabel": "人物",
+   "country": "中国",
+   "gender": "男性",
+   "style": "写实",
+   "face_style": "大众脸",
+   "prompt": "Photorealistic character turnaround sheet, 16:9 landscape, one image, pure white seamless background, even soft studio flat lighting, realistic commercial casting photography.\n\nThe same original fictional 31-year-old East Asian man, square face, natural wavy black hair, warm brown eyes, natural straight eyebrows, a narrow nose, full lips, broad-shouldered build, tan skin, shown three times in a row, from left to right: front view, left side profile view, and back view. Neutral identity only, no name, no occupation. Ordinary relatable face, average features, minimal grooming, visible skin texture, unremarkable but pleasant. Wearing only a light gray crew-neck shirt, dark gray straight trousers, barefoot, no shoes, no socks, no footwear. Identical face, hair, body, and clothing across all three views. Full body visible from head to toe, feet included and not cropped. Arms relaxed at sides, neutral expression, standing straight. Pure white seamless background with no scene, no props, no furniture, no extra people. Gray clothes stay clearly separate from the white background.\n\nReal human facial anatomy, natural semi-matte skin, visible pores and fine skin texture, minimal retouching, neutral white balance, very low facial specular reflection, no waxy skin, no plastic skin, no oily forehead, no porcelain skin, no beauty-filter face, no generic AI face. Sharp focus, clean lens rendering, believable fabric texture.",
+   "negative": "real celebrity likeness, real person likeness, name, occupation, occupation uniform, costume, official insignia, shoes, socks, footwear, sandals, heels, white clothing, pure white outfit, different outfit between views, different face between views, inconsistent body proportions, cropped feet, cropped body, extra person, scene, props, furniture, logo, badge, readable text, watermark, cartoon, anime, waxy skin, plastic skin, oily skin, porcelain skin, beauty-filter face",
+   "image": "https://img.nopree.com/assets/nr-a000016.jpg?eo-img.resize=w/960&eo-img.format=webp",
+   "original": "https://img.nopree.com/assets/nr-a000016.jpg",
+   "tags": [
+    "壮实",
+    "自然肤质"
+   ]
+  },
+  {
+   "id": "Nr-a000015",
+   "slug": "nr-a000015",
+   "kind": "person",
+   "kindLabel": "人物",
+   "country": "中国",
+   "gender": "女性",
+   "style": "写实",
+   "face_style": "普通脸",
+   "prompt": "Photorealistic character turnaround sheet, 16:9 landscape, one image, pure white seamless background, even soft studio flat lighting, realistic commercial casting photography.\n\nThe same original fictional 49-year-old East Asian woman, long face, a neat low chestnut brown bun, narrow dark eyes, softly arched eyebrows, a narrow nose, medium full lips, curvy build, fair skin, subtle acne marks on the cheeks, shown three times in a row, from left to right: front view, left side profile view, and back view. Neutral identity only, no name, no occupation. Natural everyday face, slightly asymmetric features, minimal or no makeup, visible pores and fine skin texture, ordinary realistic attractiveness. Wearing only a light gray crew-neck shirt, dark gray straight trousers, barefoot, no shoes, no socks, no footwear. Identical face, hair, body, and clothing across all three views. Full body visible from head to toe, feet included and not cropped. Arms relaxed at sides, neutral expression, standing straight. Pure white seamless background with no scene, no props, no furniture, no extra people. Gray clothes stay clearly separate from the white background.\n\nReal human facial anatomy, natural semi-matte skin, subtle pores and fine skin texture, restrained retouching, neutral white balance, very low facial specular reflection, no waxy skin, no plastic skin, no oily forehead, no porcelain skin, no beauty-filter face, no generic AI face. Sharp focus, clean lens rendering, believable fabric texture.",
+   "negative": "real celebrity likeness, real person likeness, name, occupation, occupation uniform, costume, official insignia, shoes, socks, footwear, sandals, heels, white clothing, pure white outfit, different outfit between views, different face between views, inconsistent body proportions, cropped feet, cropped body, extra person, scene, props, furniture, logo, badge, readable text, watermark, cartoon, anime, waxy skin, plastic skin, oily skin, porcelain skin, beauty-filter face",
+   "image": "https://img.nopree.com/assets/nr-a000015.jpg?eo-img.resize=w/960&eo-img.format=webp",
+   "original": "https://img.nopree.com/assets/nr-a000015.jpg",
+   "tags": [
+    "长发",
+    "发髻",
+    "自然肤质"
+   ]
+  },
+  {
+   "id": "Nr-a000014",
+   "slug": "nr-a000014",
+   "kind": "person",
+   "kindLabel": "人物",
+   "country": "中国",
+   "gender": "女性",
+   "style": "写实",
+   "face_style": "模特脸",
+   "prompt": "Photorealistic character turnaround sheet, 16:9 landscape, one image, pure white seamless background, even soft studio flat lighting, realistic commercial casting photography.\n\nThe same original fictional 53-year-old Chinese woman, heart-shaped face, natural curly black hair, narrow dark eyes, thin sparse eyebrows, a rounded nose, thin lips, slim build, tan skin, shown three times in a row, from left to right: front view, left side profile view, and back view. Neutral identity only, no name, no occupation. High-fashion editorial model features, striking bone structure, minimal polished makeup, healthy realistic skin with subtle texture, photogenic. Wearing only a light gray crew-neck shirt, dark gray straight trousers, barefoot, no shoes, no socks, no footwear. Identical face, hair, body, and clothing across all three views. Full body visible from head to toe, feet included and not cropped. Arms relaxed at sides, neutral expression, standing straight. Pure white seamless background with no scene, no props, no furniture, no extra people. Gray clothes stay clearly separate from the white background.\n\nReal human facial anatomy, high-fashion editorial beauty, healthy realistic skin with subtle texture, controlled minimal makeup, neutral white balance, very low facial specular reflection, no waxy skin, no plastic skin, no oily forehead, no generic AI face. Sharp focus, clean lens rendering, believable fabric texture.",
+   "negative": "real celebrity likeness, real person likeness, name, occupation, occupation uniform, costume, official insignia, shoes, socks, footwear, sandals, heels, white clothing, pure white outfit, different outfit between views, different face between views, inconsistent body proportions, cropped feet, cropped body, extra person, scene, props, furniture, logo, badge, readable text, watermark, cartoon, anime, waxy skin, plastic skin, oily skin, porcelain skin, beauty-filter face",
+   "image": "https://img.nopree.com/assets/nr-a000014.jpg?eo-img.resize=w/960&eo-img.format=webp",
+   "original": "https://img.nopree.com/assets/nr-a000014.jpg",
+   "tags": [
+    "卷发",
+    "清瘦"
+   ]
+  },
+  {
+   "id": "Nr-a000013",
+   "slug": "nr-a000013",
+   "kind": "person",
+   "kindLabel": "人物",
+   "country": "中国",
+   "gender": "男性",
+   "style": "写实",
+   "face_style": "大众脸",
+   "prompt": "Photorealistic character turnaround sheet, 16:9 landscape, one image, pure white seamless background, even soft studio flat lighting, realistic commercial casting photography.\n\nThe same original fictional 29-year-old East Asian man, diamond-shaped face, short ash brown sides with a receding hairline, hazel eyes, thin sparse eyebrows, a rounded nose, thin lips, stocky build, tan skin, a faint scar on one eyebrow, shown three times in a row, from left to right: front view, left side profile view, and back view. Neutral identity only, no name, no occupation. Ordinary relatable face, average features, minimal grooming, visible skin texture, unremarkable but pleasant. Wearing only a light gray crew-neck shirt, dark gray straight trousers, barefoot, no shoes, no socks, no footwear. Identical face, hair, body, and clothing across all three views. Full body visible from head to toe, feet included and not cropped. Arms relaxed at sides, neutral expression, standing straight. Pure white seamless background with no scene, no props, no furniture, no extra people. Gray clothes stay clearly separate from the white background.\n\nReal human facial anatomy, natural semi-matte skin, visible pores and fine skin texture, minimal retouching, neutral white balance, very low facial specular reflection, no waxy skin, no plastic skin, no oily forehead, no porcelain skin, no beauty-filter face, no generic AI face. Sharp focus, clean lens rendering, believable fabric texture.",
+   "negative": "real celebrity likeness, real person likeness, name, occupation, occupation uniform, costume, official insignia, shoes, socks, footwear, sandals, heels, white clothing, pure white outfit, different outfit between views, different face between views, inconsistent body proportions, cropped feet, cropped body, extra person, scene, props, furniture, logo, badge, readable text, watermark, cartoon, anime, waxy skin, plastic skin, oily skin, porcelain skin, beauty-filter face",
+   "image": "https://img.nopree.com/assets/nr-a000013.jpg?eo-img.resize=w/960&eo-img.format=webp",
+   "original": "https://img.nopree.com/assets/nr-a000013.jpg",
+   "tags": [
+    "短发",
+    "壮实",
+    "自然肤质"
+   ]
+  },
+  {
+   "id": "Nr-a000012",
+   "slug": "nr-a000012",
+   "kind": "person",
+   "kindLabel": "人物",
+   "country": "中国",
+   "gender": "男性",
+   "style": "写实",
+   "face_style": "大众脸",
+   "prompt": "Photorealistic character turnaround sheet, 16:9 landscape, one image, pure white seamless background, even soft studio flat lighting, realistic commercial casting photography.\n\nThe same original fictional 46-year-old East Asian man, oval face, medium-length swept-back gray hair, dark brown eyes, gently curved eyebrows, a straight nose, medium full lips, slim build, tan skin, a short, neatly trimmed beard, shown three times in a row, from left to right: front view, left side profile view, and back view. Neutral identity only, no name, no occupation. Ordinary relatable face, average features, minimal grooming, visible skin texture, unremarkable but pleasant. Wearing only a light gray crew-neck shirt, dark gray straight trousers, barefoot, no shoes, no socks, no footwear. Identical face, hair, body, and clothing across all three views. Full body visible from head to toe, feet included and not cropped. Arms relaxed at sides, neutral expression, standing straight. Pure white seamless background with no scene, no props, no furniture, no extra people. Gray clothes stay clearly separate from the white background.\n\nReal human facial anatomy, natural semi-matte skin, visible pores and fine skin texture, minimal retouching, neutral white balance, very low facial specular reflection, no waxy skin, no plastic skin, no oily forehead, no porcelain skin, no beauty-filter face, no generic AI face. Sharp focus, clean lens rendering, believable fabric texture.",
+   "negative": "real celebrity likeness, real person likeness, name, occupation, occupation uniform, costume, official insignia, shoes, socks, footwear, sandals, heels, white clothing, pure white outfit, different outfit between views, different face between views, inconsistent body proportions, cropped feet, cropped body, extra person, scene, props, furniture, logo, badge, readable text, watermark, cartoon, anime, waxy skin, plastic skin, oily skin, porcelain skin, beauty-filter face",
+   "image": "https://img.nopree.com/assets/nr-a000012.jpg?eo-img.resize=w/960&eo-img.format=webp",
+   "original": "https://img.nopree.com/assets/nr-a000012.jpg",
+   "tags": [
+    "胡茬",
+    "清瘦",
+    "自然肤质"
+   ]
+  },
+  {
+   "id": "Nr-a000011",
+   "slug": "nr-a000011",
+   "kind": "person",
+   "kindLabel": "人物",
+   "country": "中国",
+   "gender": "男性",
+   "style": "写实",
+   "face_style": "大众脸",
+   "prompt": "Photorealistic character turnaround sheet, 16:9 landscape, one image, pure white seamless background, even soft studio flat lighting, realistic commercial casting photography.\n\nThe same original fictional 56-year-old East Asian man, diamond-shaped face, natural wavy dark blonde hair, hazel eyes, natural straight eyebrows, a rounded nose, thin lips, slim build, tan skin, a faint scar on one eyebrow, shown three times in a row, from left to right: front view, left side profile view, and back view. Neutral identity only, no name, no occupation. Ordinary relatable face, average features, minimal grooming, visible skin texture, unremarkable but pleasant. Wearing only a light gray crew-neck shirt, dark gray straight trousers, barefoot, no shoes, no socks, no footwear. Identical face, hair, body, and clothing across all three views. Full body visible from head to toe, feet included and not cropped. Arms relaxed at sides, neutral expression, standing straight. Pure white seamless background with no scene, no props, no furniture, no extra people. Gray clothes stay clearly separate from the white background.\n\nReal human facial anatomy, natural semi-matte skin, visible pores and fine skin texture, minimal retouching, neutral white balance, very low facial specular reflection, no waxy skin, no plastic skin, no oily forehead, no porcelain skin, no beauty-filter face, no generic AI face. Sharp focus, clean lens rendering, believable fabric texture.",
+   "negative": "real celebrity likeness, real person likeness, name, occupation, occupation uniform, costume, official insignia, shoes, socks, footwear, sandals, heels, white clothing, pure white outfit, different outfit between views, different face between views, inconsistent body proportions, cropped feet, cropped body, extra person, scene, props, furniture, logo, badge, readable text, watermark, cartoon, anime, waxy skin, plastic skin, oily skin, porcelain skin, beauty-filter face",
+   "image": "https://img.nopree.com/assets/nr-a000011.jpg?eo-img.resize=w/960&eo-img.format=webp",
+   "original": "https://img.nopree.com/assets/nr-a000011.jpg",
+   "tags": [
+    "清瘦",
+    "自然肤质"
+   ]
+  },
+  {
+   "id": "Nr-a000010",
+   "slug": "nr-a000010",
+   "kind": "person",
+   "kindLabel": "人物",
+   "country": "中国",
+   "gender": "男性",
+   "style": "写实",
+   "face_style": "网红脸",
+   "prompt": "Photorealistic character turnaround sheet, 16:9 landscape, one image, pure white seamless background, even soft studio flat lighting, realistic commercial casting photography.\n\nThe same original fictional 21-year-old East Asian man, round face, shoulder-length medium brown hair tied back, round dark eyes, softly arched eyebrows, a prominent nose, medium full lips, slim build, medium skin, sun-weathered skin, shown three times in a row, from left to right: front view, left side profile view, and back view. Neutral identity only, no name, no occupation. Polished commercial influencer beauty, refined symmetrical features, soft professional makeup, healthy realistic skin with subtle texture, photogenic. Wearing only a light gray crew-neck shirt, dark gray straight trousers, barefoot, no shoes, no socks, no footwear. Identical face, hair, body, and clothing across all three views. Full body visible from head to toe, feet included and not cropped. Arms relaxed at sides, neutral expression, standing straight. Pure white seamless background with no scene, no props, no furniture, no extra people. Gray clothes stay clearly separate from the white background.\n\nReal human facial anatomy, polished commercial beauty, healthy realistic skin with subtle texture, controlled professional makeup, neutral white balance, very low facial specular reflection, no waxy skin, no plastic skin, no oily forehead, no generic AI face. Sharp focus, clean lens rendering, believable fabric texture.",
+   "negative": "real celebrity likeness, real person likeness, name, occupation, occupation uniform, costume, official insignia, shoes, socks, footwear, sandals, heels, white clothing, pure white outfit, different outfit between views, different face between views, inconsistent body proportions, cropped feet, cropped body, extra person, scene, props, furniture, logo, badge, readable text, watermark, cartoon, anime, waxy skin, plastic skin, oily skin, porcelain skin, beauty-filter face",
+   "image": "https://img.nopree.com/assets/nr-a000010.jpg?eo-img.resize=w/960&eo-img.format=webp",
+   "original": "https://img.nopree.com/assets/nr-a000010.jpg",
+   "tags": [
+    "长发",
+    "清瘦"
+   ]
+  },
+  {
+   "id": "Nr-a000009",
+   "slug": "nr-a000009",
+   "kind": "person",
+   "kindLabel": "人物",
+   "country": "中国",
+   "gender": "女性",
+   "style": "写实",
+   "face_style": "大众脸",
+   "prompt": "Photorealistic character turnaround sheet, 16:9 landscape, one image, pure white seamless background, even soft studio flat lighting, realistic commercial casting photography.\n\nThe same original fictional 58-year-old East Asian woman, round face, a neat low gray bun, narrow dark eyes, thin sparse eyebrows, a straight nose, full lips, stocky build, fair skin, subtle acne marks on the cheeks, shown three times in a row, from left to right: front view, left side profile view, and back view. Neutral identity only, no name, no occupation. Ordinary relatable face, average features, minimal grooming, visible skin texture, unremarkable but pleasant. Wearing only a light gray crew-neck shirt, dark gray straight trousers, barefoot, no shoes, no socks, no footwear. Identical face, hair, body, and clothing across all three views. Full body visible from head to toe, feet included and not cropped. Arms relaxed at sides, neutral expression, standing straight. Pure white seamless background with no scene, no props, no furniture, no extra people. Gray clothes stay clearly separate from the white background.\n\nReal human facial anatomy, natural semi-matte skin, visible pores and fine skin texture, minimal retouching, neutral white balance, very low facial specular reflection, no waxy skin, no plastic skin, no oily forehead, no porcelain skin, no beauty-filter face, no generic AI face. Sharp focus, clean lens rendering, believable fabric texture.",
+   "negative": "real celebrity likeness, real person likeness, name, occupation, occupation uniform, costume, official insignia, shoes, socks, footwear, sandals, heels, white clothing, pure white outfit, different outfit between views, different face between views, inconsistent body proportions, cropped feet, cropped body, extra person, scene, props, furniture, logo, badge, readable text, watermark, cartoon, anime, waxy skin, plastic skin, oily skin, porcelain skin, beauty-filter face",
+   "image": "https://img.nopree.com/assets/nr-a000009.jpg?eo-img.resize=w/960&eo-img.format=webp",
+   "original": "https://img.nopree.com/assets/nr-a000009.jpg",
+   "tags": [
+    "长发",
+    "发髻",
+    "壮实"
+   ]
+  },
+  {
+   "id": "Nr-a000008",
+   "slug": "nr-a000008",
+   "kind": "person",
+   "kindLabel": "人物",
+   "country": "中国",
+   "gender": "男性",
+   "style": "写实",
+   "face_style": "模特脸",
+   "prompt": "Photorealistic character turnaround sheet, 16:9 landscape, one image, pure white seamless background, even soft studio flat lighting, realistic commercial casting photography.\n\nThe same original fictional 63-year-old East Asian man, heart-shaped face, shoulder-length ash brown hair tied back, deep-set dark eyes, softly arched eyebrows, a straight nose, medium full lips, average build, fair skin, a few faint freckles across the nose, shown three times in a row, from left to right: front view, left side profile view, and back view. Neutral identity only, no name, no occupation. High-fashion editorial model features, striking bone structure, minimal polished makeup, healthy realistic skin with subtle texture, photogenic. Wearing only a light gray crew-neck shirt, dark gray straight trousers, barefoot, no shoes, no socks, no footwear. Identical face, hair, body, and clothing across all three views. Full body visible from head to toe, feet included and not cropped. Arms relaxed at sides, neutral expression, standing straight. Pure white seamless background with no scene, no props, no furniture, no extra people. Gray clothes stay clearly separate from the white background.\n\nReal human facial anatomy, high-fashion editorial beauty, healthy realistic skin with subtle texture, controlled minimal makeup, neutral white balance, very low facial specular reflection, no waxy skin, no plastic skin, no oily forehead, no generic AI face. Sharp focus, clean lens rendering, believable fabric texture.",
+   "negative": "real celebrity likeness, real person likeness, name, occupation, occupation uniform, costume, official insignia, shoes, socks, footwear, sandals, heels, white clothing, pure white outfit, different outfit between views, different face between views, inconsistent body proportions, cropped feet, cropped body, extra person, scene, props, furniture, logo, badge, readable text, watermark, cartoon, anime, waxy skin, plastic skin, oily skin, porcelain skin, beauty-filter face",
+   "image": "https://img.nopree.com/assets/nr-a000008.jpg?eo-img.resize=w/960&eo-img.format=webp",
+   "original": "https://img.nopree.com/assets/nr-a000008.jpg",
+   "tags": [
+    "长发",
+    "雀斑"
+   ]
+  },
+  {
+   "id": "Nr-a000007",
+   "slug": "nr-a000007",
+   "kind": "person",
+   "kindLabel": "人物",
+   "country": "中国",
+   "gender": "女性",
+   "style": "写实",
+   "face_style": "模特脸",
+   "prompt": "Photorealistic character turnaround sheet, 16:9 landscape, one image, pure white seamless background, even soft studio flat lighting, realistic commercial casting photography.\n\nThe same original fictional 64-year-old Chinese woman, heart-shaped face, a cropped dark brown pixie cut, hazel eyes, softly arched eyebrows, a narrow nose, thin lips, average build, fair skin, a faint scar on one eyebrow, shown three times in a row, from left to right: front view, left side profile view, and back view. Neutral identity only, no name, no occupation. High-fashion editorial model features, striking bone structure, minimal polished makeup, healthy realistic skin with subtle texture, photogenic. Wearing only a light gray crew-neck shirt, dark gray straight trousers, barefoot, no shoes, no socks, no footwear. Identical face, hair, body, and clothing across all three views. Full body visible from head to toe, feet included and not cropped. Arms relaxed at sides, neutral expression, standing straight. Pure white seamless background with no scene, no props, no furniture, no extra people. Gray clothes stay clearly separate from the white background.\n\nReal human facial anatomy, high-fashion editorial beauty, healthy realistic skin with subtle texture, controlled minimal makeup, neutral white balance, very low facial specular reflection, no waxy skin, no plastic skin, no oily forehead, no generic AI face. Sharp focus, clean lens rendering, believable fabric texture.",
+   "negative": "real celebrity likeness, real person likeness, name, occupation, occupation uniform, costume, official insignia, shoes, socks, footwear, sandals, heels, white clothing, pure white outfit, different outfit between views, different face between views, inconsistent body proportions, cropped feet, cropped body, extra person, scene, props, furniture, logo, badge, readable text, watermark, cartoon, anime, waxy skin, plastic skin, oily skin, porcelain skin, beauty-filter face",
+   "image": "https://img.nopree.com/assets/nr-a000007.jpg?eo-img.resize=w/960&eo-img.format=webp",
+   "original": "https://img.nopree.com/assets/nr-a000007.jpg",
+   "tags": [
+    "短发"
+   ]
+  },
+  {
+   "id": "Nr-a000006",
+   "slug": "nr-a000006",
+   "kind": "person",
+   "kindLabel": "人物",
+   "country": "中国",
+   "gender": "男性",
+   "style": "写实",
+   "face_style": "模特脸",
+   "prompt": "Photorealistic character turnaround sheet, 16:9 landscape, one image, pure white seamless background, even soft studio flat lighting, realistic commercial casting photography.\n\nThe same original fictional 37-year-old East Asian man, long face, a short medium brown textured crop, slightly hooded eyes, softly arched eyebrows, a slightly broad nose, a defined cupid's bow, broad-shouldered build, tan skin, light stubble, shown three times in a row, from left to right: front view, left side profile view, and back view. Neutral identity only, no name, no occupation. High-fashion editorial model features, striking bone structure, minimal polished makeup, healthy realistic skin with subtle texture, photogenic. Wearing only a light gray crew-neck shirt, dark gray straight trousers, barefoot, no shoes, no socks, no footwear. Identical face, hair, body, and clothing across all three views. Full body visible from head to toe, feet included and not cropped. Arms relaxed at sides, neutral expression, standing straight. Pure white seamless background with no scene, no props, no furniture, no extra people. Gray clothes stay clearly separate from the white background.\n\nReal human facial anatomy, high-fashion editorial beauty, healthy realistic skin with subtle texture, controlled minimal makeup, neutral white balance, very low facial specular reflection, no waxy skin, no plastic skin, no oily forehead, no generic AI face. Sharp focus, clean lens rendering, believable fabric texture.",
+   "negative": "real celebrity likeness, real person likeness, name, occupation, occupation uniform, costume, official insignia, shoes, socks, footwear, sandals, heels, white clothing, pure white outfit, different outfit between views, different face between views, inconsistent body proportions, cropped feet, cropped body, extra person, scene, props, furniture, logo, badge, readable text, watermark, cartoon, anime, waxy skin, plastic skin, oily skin, porcelain skin, beauty-filter face",
+   "image": "https://img.nopree.com/assets/nr-a000006.jpg?eo-img.resize=w/960&eo-img.format=webp",
+   "original": "https://img.nopree.com/assets/nr-a000006.jpg",
+   "tags": [
+    "短发",
+    "胡茬",
+    "壮实"
+   ]
+  },
+  {
+   "id": "Nr-a000005",
+   "slug": "nr-a000005",
+   "kind": "person",
+   "kindLabel": "人物",
+   "country": "中国",
+   "gender": "女性",
+   "style": "写实",
+   "face_style": "普通脸",
+   "prompt": "Photorealistic character turnaround sheet, 16:9 landscape, one image, pure white seamless background, even soft studio flat lighting, realistic commercial casting photography.\n\nThe same original fictional 27-year-old Chinese woman, square face, a cropped chestnut brown pixie cut, deep-set dark eyes, softly arched eyebrows, a prominent nose, medium full lips, average build, fair skin, shown three times in a row, from left to right: front view, left side profile view, and back view. Neutral identity only, no name, no occupation. Natural everyday face, slightly asymmetric features, minimal or no makeup, visible pores and fine skin texture, ordinary realistic attractiveness. Wearing only a light gray crew-neck shirt, dark gray straight trousers, barefoot, no shoes, no socks, no footwear. Identical face, hair, body, and clothing across all three views. Full body visible from head to toe, feet included and not cropped. Arms relaxed at sides, neutral expression, standing straight. Pure white seamless background with no scene, no props, no furniture, no extra people. Gray clothes stay clearly separate from the white background.\n\nReal human facial anatomy, natural semi-matte skin, subtle pores and fine skin texture, restrained retouching, neutral white balance, very low facial specular reflection, no waxy skin, no plastic skin, no oily forehead, no porcelain skin, no beauty-filter face, no generic AI face. Sharp focus, clean lens rendering, believable fabric texture.",
+   "negative": "real celebrity likeness, real person likeness, name, occupation, occupation uniform, costume, official insignia, shoes, socks, footwear, sandals, heels, white clothing, pure white outfit, different outfit between views, different face between views, inconsistent body proportions, cropped feet, cropped body, extra person, scene, props, furniture, logo, badge, readable text, watermark, cartoon, anime, waxy skin, plastic skin, oily skin, porcelain skin, beauty-filter face",
+   "image": "https://img.nopree.com/assets/nr-a000005.jpg?eo-img.resize=w/960&eo-img.format=webp",
+   "original": "https://img.nopree.com/assets/nr-a000005.jpg",
+   "tags": [
+    "短发",
+    "自然肤质"
+   ]
+  },
+  {
+   "id": "Nr-a000004",
+   "slug": "nr-a000004",
+   "kind": "person",
+   "kindLabel": "人物",
+   "country": "中国",
+   "gender": "男性",
+   "style": "写实",
+   "face_style": "普通脸",
+   "prompt": "Photorealistic character turnaround sheet, 16:9 landscape, one image, pure white seamless background, even soft studio flat lighting, realistic commercial casting photography.\n\nThe same original fictional 22-year-old East Asian man, square face, natural wavy dark brown hair, warm brown eyes, softly arched eyebrows, a rounded nose, full lips, broad-shouldered build, fair skin, light stubble, shown three times in a row, from left to right: front view, left side profile view, and back view. Neutral identity only, no name, no occupation. Natural everyday face, slightly asymmetric features, minimal or no makeup, visible pores and fine skin texture, ordinary realistic attractiveness. Wearing only a light gray crew-neck shirt, dark gray straight trousers, barefoot, no shoes, no socks, no footwear. Identical face, hair, body, and clothing across all three views. Full body visible from head to toe, feet included and not cropped. Arms relaxed at sides, neutral expression, standing straight. Pure white seamless background with no scene, no props, no furniture, no extra people. Gray clothes stay clearly separate from the white background.\n\nReal human facial anatomy, natural semi-matte skin, subtle pores and fine skin texture, restrained retouching, neutral white balance, very low facial specular reflection, no waxy skin, no plastic skin, no oily forehead, no porcelain skin, no beauty-filter face, no generic AI face. Sharp focus, clean lens rendering, believable fabric texture.",
+   "negative": "real celebrity likeness, real person likeness, name, occupation, occupation uniform, costume, official insignia, shoes, socks, footwear, sandals, heels, white clothing, pure white outfit, different outfit between views, different face between views, inconsistent body proportions, cropped feet, cropped body, extra person, scene, props, furniture, logo, badge, readable text, watermark, cartoon, anime, waxy skin, plastic skin, oily skin, porcelain skin, beauty-filter face",
+   "image": "https://img.nopree.com/assets/nr-a000004.jpg?eo-img.resize=w/960&eo-img.format=webp",
+   "original": "https://img.nopree.com/assets/nr-a000004.jpg",
+   "tags": [
+    "胡茬",
+    "壮实",
+    "自然肤质"
+   ]
+  },
+  {
+   "id": "Nr-a000003",
+   "slug": "nr-a000003",
+   "kind": "person",
+   "kindLabel": "人物",
+   "country": "中国",
+   "gender": "男性",
+   "style": "写实",
+   "face_style": "大众脸",
+   "prompt": "Photorealistic character turnaround sheet, 16:9 landscape, one image, pure white seamless background, even soft studio flat lighting, realistic commercial casting photography.\n\nThe same original fictional 49-year-old Chinese man, diamond-shaped face, natural wavy black hair, hazel eyes, gently curved eyebrows, a prominent nose, a defined cupid's bow, broad-shouldered build, tan skin, a short, neatly trimmed beard, shown three times in a row, from left to right: front view, left side profile view, and back view. Neutral identity only, no name, no occupation. Ordinary relatable face, average features, minimal grooming, visible skin texture, unremarkable but pleasant. Wearing only a light gray crew-neck shirt, dark gray straight trousers, barefoot, no shoes, no socks, no footwear. Identical face, hair, body, and clothing across all three views. Full body visible from head to toe, feet included and not cropped. Arms relaxed at sides, neutral expression, standing straight. Pure white seamless background with no scene, no props, no furniture, no extra people. Gray clothes stay clearly separate from the white background.\n\nReal human facial anatomy, natural semi-matte skin, visible pores and fine skin texture, minimal retouching, neutral white balance, very low facial specular reflection, no waxy skin, no plastic skin, no oily forehead, no porcelain skin, no beauty-filter face, no generic AI face. Sharp focus, clean lens rendering, believable fabric texture.",
+   "negative": "real celebrity likeness, real person likeness, name, occupation, occupation uniform, costume, official insignia, shoes, socks, footwear, sandals, heels, white clothing, pure white outfit, different outfit between views, different face between views, inconsistent body proportions, cropped feet, cropped body, extra person, scene, props, furniture, logo, badge, readable text, watermark, cartoon, anime, waxy skin, plastic skin, oily skin, porcelain skin, beauty-filter face",
+   "image": "https://img.nopree.com/assets/nr-a000003.jpg?eo-img.resize=w/960&eo-img.format=webp",
+   "original": "https://img.nopree.com/assets/nr-a000003.jpg",
+   "tags": [
+    "胡茬",
+    "壮实",
+    "自然肤质"
+   ]
+  },
+  {
+   "id": "Nr-a000002",
+   "slug": "nr-a000002",
+   "kind": "person",
+   "kindLabel": "人物",
+   "country": "中国",
+   "gender": "女性",
+   "style": "写实",
+   "face_style": "普通脸",
+   "prompt": "Photorealistic character turnaround sheet, 16:9 landscape, one image, pure white seamless background, even soft studio flat lighting, realistic commercial casting photography.\n\nThe same original fictional 44-year-old Chinese woman, round face, a low dark brown ponytail, narrow dark eyes, thick natural eyebrows, a narrow nose, thin lips, slim build, light skin, a slightly uneven jawline, shown three times in a row, from left to right: front view, left side profile view, and back view. Neutral identity only, no name, no occupation. Natural everyday face, slightly asymmetric features, minimal or no makeup, visible pores and fine skin texture, ordinary realistic attractiveness. Wearing only a light gray crew-neck shirt, dark gray straight trousers, barefoot, no shoes, no socks, no footwear. Identical face, hair, body, and clothing across all three views. Full body visible from head to toe, feet included and not cropped. Arms relaxed at sides, neutral expression, standing straight. Pure white seamless background with no scene, no props, no furniture, no extra people. Gray clothes stay clearly separate from the white background.\n\nReal human facial anatomy, natural semi-matte skin, subtle pores and fine skin texture, restrained retouching, neutral white balance, very low facial specular reflection, no waxy skin, no plastic skin, no oily forehead, no porcelain skin, no beauty-filter face, no generic AI face. Sharp focus, clean lens rendering, believable fabric texture.",
+   "negative": "real celebrity likeness, real person likeness, name, occupation, occupation uniform, costume, official insignia, shoes, socks, footwear, sandals, heels, white clothing, pure white outfit, different outfit between views, different face between views, inconsistent body proportions, cropped feet, cropped body, extra person, scene, props, furniture, logo, badge, readable text, watermark, cartoon, anime, waxy skin, plastic skin, oily skin, porcelain skin, beauty-filter face",
+   "image": "https://img.nopree.com/assets/nr-a000002.jpg?eo-img.resize=w/960&eo-img.format=webp",
+   "original": "https://img.nopree.com/assets/nr-a000002.jpg",
+   "tags": [
+    "长发",
+    "马尾",
+    "清瘦"
+   ]
+  },
+  {
+   "id": "Nr-a000001",
+   "slug": "nr-a000001",
+   "kind": "person",
+   "kindLabel": "人物",
+   "country": "中国",
+   "gender": "女性",
+   "style": "写实",
+   "face_style": "大众脸",
+   "prompt": "Photorealistic character turnaround sheet, 16:9 landscape, one image, pure white seamless background, even soft studio flat lighting, realistic commercial casting photography.\n\nThe same original fictional 58-year-old East Asian woman, diamond-shaped face, a neat low gray bun, round dark eyes, natural straight eyebrows, a narrow nose, thin lips, stocky build, olive skin, a slightly uneven jawline, shown three times in a row, from left to right: front view, left side profile view, and back view. Neutral identity only, no name, no occupation. Ordinary relatable face, average features, minimal grooming, visible skin texture, unremarkable but pleasant. Wearing only a light gray crew-neck shirt, dark gray straight trousers, barefoot, no shoes, no socks, no footwear. Identical face, hair, body, and clothing across all three views. Full body visible from head to toe, feet included and not cropped. Arms relaxed at sides, neutral expression, standing straight. Pure white seamless background with no scene, no props, no furniture, no extra people. Gray clothes stay clearly separate from the white background.\n\nReal human facial anatomy, natural semi-matte skin, visible pores and fine skin texture, minimal retouching, neutral white balance, very low facial specular reflection, no waxy skin, no plastic skin, no oily forehead, no porcelain skin, no beauty-filter face, no generic AI face. Sharp focus, clean lens rendering, believable fabric texture.",
+   "negative": "real celebrity likeness, real person likeness, name, occupation, occupation uniform, costume, official insignia, shoes, socks, footwear, sandals, heels, white clothing, pure white outfit, different outfit between views, different face between views, inconsistent body proportions, cropped feet, cropped body, extra person, scene, props, furniture, logo, badge, readable text, watermark, cartoon, anime, waxy skin, plastic skin, oily skin, porcelain skin, beauty-filter face",
+   "image": "https://img.nopree.com/assets/nr-a000001.jpg?eo-img.resize=w/960&eo-img.format=webp",
+   "original": "https://img.nopree.com/assets/nr-a000001.jpg",
+   "tags": [
+    "长发",
+    "发髻",
+    "壮实"
+   ]
+  },
+  {
+   "id": "Nr-a000000",
+   "slug": "nr-a000000",
+   "kind": "person",
+   "kindLabel": "人物",
+   "country": "中国",
+   "gender": "男性",
+   "style": "写实",
+   "face_style": "大众脸",
+   "prompt": "Photorealistic character turnaround sheet, 16:9 landscape, one image, pure white seamless background, even soft studio flat lighting, realistic commercial casting photography.\n\nThe same original fictional 59-year-old East Asian man, round face, natural wavy chestnut brown hair, round dark eyes, thick natural eyebrows, a straight nose, full lips, athletic build, tan skin, shown three times in a row, from left to right: front view, left side profile view, and back view. Neutral identity only, no name, no occupation. Ordinary relatable face, average features, minimal grooming, visible skin texture, unremarkable but pleasant. Wearing only a light gray crew-neck shirt, dark gray straight trousers, barefoot, no shoes, no socks, no footwear. Identical face, hair, body, and clothing across all three views. Full body visible from head to toe, feet included and not cropped. Arms relaxed at sides, neutral expression, standing straight. Pure white seamless background with no scene, no props, no furniture, no extra people. Gray clothes stay clearly separate from the white background.\n\nReal human facial anatomy, natural semi-matte skin, visible pores and fine skin texture, minimal retouching, neutral white balance, very low facial specular reflection, no waxy skin, no plastic skin, no oily forehead, no porcelain skin, no beauty-filter face, no generic AI face. Sharp focus, clean lens rendering, believable fabric texture.",
+   "negative": "real celebrity likeness, real person likeness, name, occupation, occupation uniform, costume, official insignia, shoes, socks, footwear, sandals, heels, white clothing, pure white outfit, different outfit between views, different face between views, inconsistent body proportions, cropped feet, cropped body, extra person, scene, props, furniture, logo, badge, readable text, watermark, cartoon, anime, waxy skin, plastic skin, oily skin, porcelain skin, beauty-filter face",
+   "image": "https://img.nopree.com/assets/nr-a000000.jpg?eo-img.resize=w/960&eo-img.format=webp",
+   "original": "https://img.nopree.com/assets/nr-a000000.jpg",
+   "tags": [
+    "自然肤质"
+   ]
+  }
+ ]
+}

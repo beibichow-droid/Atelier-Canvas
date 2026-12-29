@@ -1,0 +1,33 @@
+import 'fake-indexeddb/auto';
+import { expect, it, vi } from 'vitest';
+vi.hoisted(() => vi.stubGlobal('localStorage', { getItem: () => null, setItem: () => {} }));
+vi.mock('../../utils/localSkillWorkspaceRecord', () => ({ persistLocalSkillWorkspaceMarker: async () => {}, schedulePersistLocalSkillWorkspaceSessions: vi.fn() }));
+vi.mock('../../services/localSkillAgent.service', () => ({ runLocalSkillAgentLoop: vi.fn(async () => ({ content: '已读附件', edits: [], toolSteps: [] })) }));
+vi.mock('../../utils/promptEnhance', () => ({ resolveEnhanceChatModelId: (id: string) => id }));
+vi.mock('./studioHomeChat', () => ({ listStudioHomeChatModels: () => [{ id: 'codex-chat:doc-test' }, { id: 'api-doc-test' }], getStudioHomeChat: () => ({ effort: 'medium' }), resolveStudioHomeApiKey: () => 'test' }));
+import { runLocalSkillAgentLoop } from '../../services/localSkillAgent.service';
+import { appendChatAttachmentFiles, type ChatPanelAttachmentFile } from '../../components/panels/chatAttachmentFiles';
+import { bindStudioHomeLocalSkillRoot, getStudioHomeLocalSkill, sendStudioHomeLocalSkill, setStudioHomeLocalSkillModel } from './studioHomeLocalSkill';
+import { persistableLocalSkillMessages } from './studioHomeLocalSkillMessages';
+import { readChatDocumentSource } from '../../utils/chatDocumentPreview';
+import { chatWordFixture } from '../../../tests/fixtures/chatDocuments';
+
+it.each(['codex-chat:doc-test', 'api-doc-test'])('Local Skill %s retains the document and supplies its text in the current turn and history', async modelId => {
+    const file = await chatWordFixture();
+    let files: ChatPanelAttachmentFile[] = [];
+    await appendChatAttachmentFiles([file], 0, update => { files = typeof update === 'function' ? update(files) : update; });
+    expect(files[0]._documentAssetId).toMatch(/^chat_document_/);
+    const original = await readChatDocumentSource(files[0]);
+    expect(await original!.arrayBuffer()).toEqual(await file.arrayBuffer());
+    await bindStudioHomeLocalSkillRoot('C:/fixture-documents', modelId);
+    setStudioHomeLocalSkillModel(modelId);
+    await sendStudioHomeLocalSkill('阅读附件', files);
+    const request = vi.mocked(runLocalSkillAgentLoop).mock.calls.at(-1)![0];
+    expect(request.userText).toContain('服务期限为三个月');
+    expect(JSON.stringify(request.userParts)).toContain('服务期限为三个月');
+    const saved = JSON.parse(JSON.stringify(persistableLocalSkillMessages(getStudioHomeLocalSkill().messages)));
+    expect(saved[0].files[0]).toMatchObject({ name: file.name, size: file.size, _documentAssetId: files[0]._documentAssetId });
+    await sendStudioHomeLocalSkill('再概括一下');
+    const followup = vi.mocked(runLocalSkillAgentLoop).mock.calls.at(-1)![0];
+    expect(followup.historyMessages[0].files?.[0].content).toContain('服务期限为三个月');
+});

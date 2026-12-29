@@ -1,0 +1,20 @@
+.fs-stage { display: flex; align-items: center; justify-content: center; flex: 1; min-height: 280px; margin-top: 18px; border: 1px solid var(--studio-border, #ffffff14); border-radius: 12px; overflow: hidden; }
+.fs-stage .sg-media { width: 100%; height: 100%; min-height: 280px; max-height: 55vh; }
+.fs-stage .sg-media img { width: 100%; height: 100%; object-fit: contain; padding: 20px; image-rendering: pixelated; }
+.fs-pose { width: min(100%, 360px); height: 320px; object-fit: contain; image-rendering: pixelated; padding: 24px; }
+.fs-playback, .fs-export { display: flex; align-items: center; flex-wrap: wrap; gap: 7px; margin-top: 12px; }
+.fs-playback > span { font-size: 10px; color: var(--studio-text-3, #888); }
+.fs-playback .im-backgrounds { justify-content: flex-end; }
+.fs-playback input[type="color"] { width: 26px; height: 26px; border: 1px solid var(--studio-border, #ffffff14); border-radius: 6px; padding: 2px; background: transparent; }
+.fs-workspace .fs-playback button, .fs-workspace .fs-export button { padding: 6px 8px; font-size: 10px; }
+.fs-filmstrip { display: flex; gap: 6px; padding: 12px 0 4px; overflow: auto; flex-shrink: 0; }
+.fs-workspace .fs-filmstrip button { flex: 0 0 68px; flex-direction: column; gap: 4px; padding: 5px; }
+.fs-filmstrip img { width: 56px; height: 56px; object-fit: contain; image-rendering: pixelated; }
+.fs-filmstrip small { font-size: 9px; color: var(--studio-text-3, #888); }
+.fs-filmstrip button[aria-pressed="true"] { border-color: var(--studio-text-2, #bbb); }
+.fs-export .ed-hint { flex: 1 0 100%; margin: 0 0 3px; }
+.fs-workspace .ed-upload .sg-media { width: 100%; height: 100%; object-fit: contain; }
+.fs-workspace .ed-textarea { margin-top: 12px; }
+.fs-workspace .ed-field :is(.node-dropdown-button, input[type="number"]) { width: 112px; min-width: 0; padding: 6px; border: 1px solid var(--studio-border, #ffffff14); border-radius: 7px; background: var(--studio-bg, #101012); }
+.fs-workspace .sg-parameter-summary { width: 100%; margin: 0 0 10px; }
+@container (max-width: 740px) { .fs-stage { flex: none; height: 320px; } .fs-workspace .ed-stage-head { flex-wrap: wrap; } .fs-playback .im-backgrounds { flex: 1 0 auto; } }

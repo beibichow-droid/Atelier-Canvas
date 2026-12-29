@@ -1,0 +1,46 @@
+.gf-workspace { --gf-border: var(--studio-border, #303035); --gf-surface: var(--studio-surface, #19191c); --gf-muted: var(--studio-text-3, #99999f); }
+.gf-workspace .ed-main { gap: 13px; }
+.gf-undo { display: flex; gap: 6px; }
+.gf-workspace button:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+.gf-stage { position: relative; display: grid; place-items: center; flex: 1 0 300px; min-height: 260px; overflow: hidden; border: 1px solid var(--gf-border); border-radius: 13px; background-color: var(--gf-surface); background-image: conic-gradient(var(--studio-border, #ffffff0b) 25%,transparent 0 50%,var(--studio-border, #ffffff0b) 0 75%,transparent 0); background-size: 20px 20px; }
+.gf-animation { position: relative; height: min(330px, 38vh); max-height: 100%; max-width: calc(100% - 36px); }
+.gf-animation img { position: absolute; left: 0; top: 0; object-fit: fill; image-rendering: pixelated; }
+.gf-animation > span { display: grid; place-items: center; height: 100%; font-size: 11px; color: var(--gf-muted); }
+.gf-saved { position: absolute; inset: 18px; display: grid; place-items: center; }
+.gf-saved img { width: 100%; height: 100%; max-height: 100%; object-fit: contain; image-rendering: pixelated; }
+.gf-empty { display: flex; align-items: center; flex-direction: column; gap: 12px; padding: 24px; text-align: center; color: var(--gf-muted); }
+.gf-empty strong { color: var(--studio-text-2, #bbb); font-size: 14px; font-weight: 500; }
+.gf-empty p { margin: 0; font-size: 11px; }
+.gf-progress { position: absolute; bottom: 14px; left: 16px; right: 16px; pointer-events: none; }
+.gf-playbar, .gf-sortbar, .gf-export, .gf-source-actions, .gf-current-actions { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.gf-playbar > button:last-child { margin-left: auto; }
+.gf-playbar span, .gf-sortbar span { color: var(--gf-muted); font-size: 11px; }
+.gf-sortbar strong { font-weight: 500; }
+.gf-sortbar > button:first-of-type { margin-left: auto; }
+.gf-workspace .gf-sortbar button { padding: 5px 9px; font-size: 10px; background: transparent; }
+.gf-frame-list { flex: 0 0 auto; max-height: 300px; overflow: auto; padding: 3px 2px; }
+.gf-frame-row { display: flex; gap: 6px; align-items: center; margin-bottom: 7px; min-width: max-content; }
+.gf-workspace .gf-remove-row { flex: 0 0 23px; width: 23px; padding: 7px 3px; border: 0; background: transparent; color: var(--gf-muted); }
+.gf-frame-grid { flex: 1; display: grid; gap: 7px; }
+.gf-frame { position: relative; min-width: 72px; border: 1px solid var(--gf-border); border-radius: 8px; background: var(--gf-surface); overflow: hidden; }
+.gf-frame.is-active { border-color: var(--studio-text-2, #bcbcc6); }
+.gf-frame.is-dragging { opacity: .4; }
+.gf-frame.is-over { outline: 2px solid var(--studio-text-2, #bcbcc6); outline-offset: -2px; }
+.gf-workspace .gf-remove-frame { position: absolute; top: 3px; right: 3px; padding: 3px; border: 0; background: var(--gf-surface); color: var(--gf-muted); z-index: 1; border-radius: 5px; }
+.gf-workspace .gf-frame-select { display: flex; width: 100%; flex-direction: column; gap: 5px; padding: 10px 5px 6px; border: 0; border-radius: 0; background: transparent; cursor: grab; }
+.gf-frame-select img { width: 64px; height: 64px; object-fit: contain; image-rendering: pixelated; }
+.gf-frame-select > svg { height: 64px; color: var(--gf-muted); }
+.gf-frame-select span { font-size: 10px; color: var(--gf-muted); white-space: nowrap; }
+.gf-export { justify-content: flex-end; }
+.gf-workspace .ed-settings section > strong { display: block; margin-bottom: 13px; }
+.gf-workspace .ed-settings section > small { display: block; color: var(--gf-muted); font-size: 11px; }
+.gf-source-actions, .gf-current-actions { margin: 10px 0; }
+.gf-workspace .gf-rebuild { padding: 7px 0; border: 0; background: transparent; font-size: 10px; color: var(--gf-muted); }
+.gf-workspace .ed-field { align-items: stretch; flex-direction: column; gap: 7px; }
+.gf-workspace .ed-field > div { max-width: none; }
+.gf-workspace .ed-field input, .gf-workspace .ed-field .node-dropdown-button { width: 100%; min-width: 0; padding: 8px; border: 1px solid var(--gf-border); border-radius: 7px; background: var(--studio-bg, #101012); }
+.gf-timing { display: flex; }
+.gf-timing > button { flex: 1; }
+.gf-output-size { margin-bottom: 11px; text-align: center; font-size: 11px; color: var(--gf-muted); }
+@container (max-width: 1000px) { .gf-workspace .ed-sidebar { width: 300px; } }
+@container (max-width: 740px) { .gf-workspace .ed-body { display: block; overflow: auto; } .gf-workspace .ed-main { overflow: visible; } .gf-workspace .ed-sidebar { width: 100%; border-left: 0; border-top: 1px solid var(--gf-border); } .gf-workspace .ed-settings { overflow: visible; } .gf-stage { flex-basis: auto; height: 320px; } .gf-frame-list { max-height: 230px; } }

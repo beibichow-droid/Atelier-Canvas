@@ -1,0 +1,759 @@
+.cl-root {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    background: var(--studio-canvas-bg, #0d0e11);
+    color: var(--studio-text, #f4f4f6);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+    user-select: none;
+}
+
+.cl-root.is-light {
+    background: #f5f5f7;
+    color: #18181b;
+}
+
+/* 单行顶栏（注入到 #studio-tools-nav-slot） */
+.cl-nav-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    width: 100%;
+    min-width: 0;
+    color: var(--studio-text, #f4f4f6);
+}
+
+.cl-nav-bar.is-light {
+    color: #18181b;
+}
+
+.cl-nav-group {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    min-width: 0;
+    flex-wrap: nowrap;
+}
+
+.cl-btn {
+    height: 30px;
+    padding: 0 10px;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    background: rgba(255, 255, 255, 0.05);
+    color: inherit;
+    font-size: 12px;
+    font-weight: 500;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background 0.15s ease, border-color 0.15s ease, opacity 0.15s ease;
+}
+
+.cl-btn:hover:not(:disabled) {
+    background: rgba(255, 255, 255, 0.11);
+    border-color: rgba(255, 255, 255, 0.22);
+}
+
+.cl-btn:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+.cl-btn.is-active {
+    background: rgba(245, 158, 11, 0.2);
+    border-color: rgba(245, 158, 11, 0.55);
+    color: #fde68a;
+}
+
+.cl-btn-primary {
+    background: #ffffff;
+    color: #111113;
+    border-color: transparent;
+    font-weight: 600;
+}
+
+.cl-btn-primary:hover:not(:disabled) {
+    background: #e9e9ee;
+}
+
+.is-light .cl-btn {
+    border-color: rgba(0, 0, 0, 0.12);
+    background: rgba(0, 0, 0, 0.04);
+}
+
+.is-light .cl-btn.is-active {
+    background: rgba(245, 158, 11, 0.16);
+    color: #b45309;
+}
+
+.is-light .cl-btn-primary {
+    background: #18181b;
+    color: #ffffff;
+}
+
+.cl-pill {
+    height: 32px;
+    padding: 0 9px;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    background: rgba(255, 255, 255, 0.04);
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 12px;
+    line-height: 1;
+}
+
+.cl-pill > *:not(.cl-flow-dot):not(.cl-color-dot) {
+    display: inline-flex;
+    align-items: center;
+    height: 26px;
+    line-height: 1;
+}
+
+.is-light .cl-pill {
+    border-color: rgba(0, 0, 0, 0.12);
+    background: rgba(0, 0, 0, 0.03);
+}
+
+.cl-pill-label {
+    font-size: 11px;
+    opacity: 0.58;
+    white-space: nowrap;
+}
+
+.cl-model-dd,
+.cl-model-dd > button,
+.cl-model-dd button,
+.cl-dd,
+.cl-dd button {
+    border: none !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    padding-top: 0 !important;
+    padding-bottom: 0 !important;
+    height: 26px !important;
+    min-height: 26px !important;
+    line-height: 1 !important;
+}
+
+.cl-flow-dot {
+    width: 7px;
+    height: 7px;
+    min-width: 7px;
+    min-height: 7px;
+    max-width: 7px;
+    max-height: 7px;
+    border-radius: 50%;
+    flex-shrink: 0;
+    align-self: center;
+    display: inline-block;
+    background: #6b7280;
+}
+
+.cl-flow-dot.is-ok {
+    background: #22c55e;
+    box-shadow: 0 0 6px rgba(34, 197, 94, 0.55);
+}
+
+.cl-flow-dot.is-warn {
+    background: #f59e0b;
+}
+
+.cl-color-dot {
+    width: 16px;
+    height: 16px;
+    min-width: 16px;
+    min-height: 16px;
+    border-radius: 50%;
+    border: 1.5px solid rgba(255, 255, 255, 0.35);
+    cursor: pointer;
+    flex-shrink: 0;
+    align-self: center;
+    position: relative;
+    overflow: hidden;
+    display: inline-block;
+}
+
+/* 主体布局 */
+.cl-body {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    overflow: hidden;
+    position: relative;
+}
+
+/* 左侧可折叠素材抽屉 */
+.cl-left-pane {
+    width: 280px;
+    flex-shrink: 0;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    border-right: 1px solid rgba(255, 255, 255, 0.08);
+    background: rgba(20, 21, 26, 0.94);
+    overflow-y: auto;
+}
+
+.is-light .cl-left-pane {
+    background: #ffffff;
+    border-color: rgba(0, 0, 0, 0.08);
+}
+
+.cl-acc-section {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+.is-light .cl-acc-section {
+    border-color: rgba(0, 0, 0, 0.07);
+}
+
+.cl-acc-head {
+    width: 100%;
+    padding: 11px 14px;
+    background: transparent;
+    border: none;
+    color: inherit;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.cl-acc-head:hover {
+    background: rgba(255, 255, 255, 0.03);
+}
+
+.cl-acc-body {
+    padding: 0 12px 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.cl-row-btns {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px;
+}
+
+.cl-chip-btn {
+    height: 28px;
+    border-radius: 9px;
+    border: 1px solid rgba(255, 255, 255, 0.11);
+    background: rgba(255, 255, 255, 0.04);
+    color: inherit;
+    font-size: 11.5px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    cursor: pointer;
+}
+
+.cl-chip-btn:hover {
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.is-light .cl-chip-btn {
+    border-color: rgba(0, 0, 0, 0.1);
+    background: rgba(0, 0, 0, 0.03);
+}
+
+.cl-thumb-grid-3 {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px;
+}
+
+.cl-thumb-card {
+    position: relative;
+    aspect-ratio: 1 / 1;
+    border-radius: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    overflow: hidden;
+    background: rgba(255, 255, 255, 0.03);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.cl-thumb-card.is-checker {
+    padding: 5px;
+    background: repeating-conic-gradient(rgba(255, 255, 255, 0.06) 0% 25%, transparent 0% 50%) 50% / 10px 10px;
+}
+
+.cl-thumb-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    pointer-events: none;
+}
+
+.cl-thumb-card.is-checker img {
+    object-fit: contain;
+}
+
+.cl-thumb-card:hover {
+    border-color: rgba(245, 158, 11, 0.7);
+}
+
+.cl-thumb-del {
+    position: absolute;
+    top: 3px;
+    right: 3px;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    border: none;
+    background: rgba(0, 0, 0, 0.72);
+    color: #fff;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    cursor: pointer;
+}
+
+.cl-thumb-card:hover .cl-thumb-del {
+    opacity: 1;
+}
+
+.cl-kit-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px;
+}
+
+.cl-kit-card {
+    height: 54px;
+    border-radius: 10px;
+    border: 1px solid rgba(0, 0, 0, 0.08);
+    background: #F4F1EA;
+    padding: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+
+.cl-kit-card:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+}
+
+.cl-kit-card img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+    pointer-events: none;
+}
+
+/* 中央拼贴舞台 */
+.cl-stage {
+    flex: 1;
+    min-width: 0;
+    min-height: 0;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background:
+        radial-gradient(circle at 50% 45%, rgba(255, 255, 255, 0.03), transparent 65%),
+        var(--studio-canvas-bg, #0d0e11);
+}
+
+.is-light .cl-stage {
+    background: #eceef2;
+}
+
+.cl-board-viewport {
+    position: relative;
+    transform-origin: center center;
+    box-shadow: 0 24px 68px rgba(0, 0, 0, 0.48), 0 0 0 1px rgba(255, 255, 255, 0.1);
+    border-radius: 6px;
+    overflow: hidden;
+    touch-action: none;
+}
+
+.cl-board-bg-canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+
+.cl-item-node {
+    position: absolute;
+    transform-origin: center center;
+    pointer-events: none;
+}
+
+.cl-item-node img {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: fill;
+    pointer-events: none;
+}
+
+.cl-selection-box {
+    position: absolute;
+    transform-origin: center center;
+    border: 1.5px solid #f59e0b;
+    box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.35);
+    pointer-events: none;
+    z-index: 999;
+}
+
+.cl-handle-corner {
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #ffffff;
+    border: 2px solid #f59e0b;
+    transform: translate(-50%, -50%);
+    pointer-events: auto;
+    cursor: nwse-resize;
+}
+
+.cl-handle-rotate {
+    position: absolute;
+    top: -26px;
+    left: 50%;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: #ffffff;
+    color: #18181b;
+    border: 1.5px solid #f59e0b;
+    transform: translateX(-50%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    pointer-events: auto;
+    cursor: grab;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+}
+
+.cl-split-overlay {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1200;
+    cursor: crosshair;
+}
+
+/* 顶部悬浮提示 / 分割模式横幅 */
+.cl-floating-top {
+    position: absolute;
+    top: 12px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 25;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 12px;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    background: rgba(18, 19, 24, 0.92);
+    backdrop-filter: blur(12px);
+    color: #f4f4f6;
+    font-size: 12px;
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.38);
+    white-space: nowrap;
+}
+
+/* 底部悬浮检查器 */
+.cl-floating-bottom {
+    position: absolute;
+    bottom: 14px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 25;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 10px;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    background: rgba(18, 19, 24, 0.92);
+    backdrop-filter: blur(12px);
+    color: #f4f4f6;
+    font-size: 12px;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+}
+
+.is-light .cl-floating-bottom {
+    background: rgba(255, 255, 255, 0.94);
+    color: #18181b;
+    border-color: rgba(0, 0, 0, 0.12);
+}
+
+.cl-icon-pill {
+    height: 28px;
+    padding: 0 8px;
+    border-radius: 999px;
+    border: none;
+    background: transparent;
+    color: inherit;
+    font-size: 11.5px;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    cursor: pointer;
+}
+
+.cl-icon-pill:hover {
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.cl-icon-pill.is-active {
+    background: rgba(245, 158, 11, 0.22);
+    color: #fde68a;
+}
+
+.is-light .cl-icon-pill:hover {
+    background: rgba(0, 0, 0, 0.07);
+}
+
+.is-light .cl-icon-pill.is-active {
+    background: rgba(245, 158, 11, 0.18);
+    color: #b45309;
+}
+
+.cl-divider {
+    width: 1px;
+    height: 16px;
+    background: rgba(255, 255, 255, 0.14);
+    margin: 0 2px;
+}
+
+.is-light .cl-divider {
+    background: rgba(0, 0, 0, 0.12);
+}
+
+/* 简约细轨滑块 */
+.cl-slider {
+    -webkit-appearance: none;
+    appearance: none;
+    height: 2px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.22);
+    outline: none;
+    cursor: pointer;
+}
+
+.is-light .cl-slider {
+    background: rgba(0, 0, 0, 0.18);
+}
+
+.cl-slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #ffffff;
+    border: 1px solid rgba(0, 0, 0, 0.25);
+    cursor: pointer;
+}
+
+.is-light .cl-slider::-webkit-slider-thumb {
+    background: #18181b;
+}
+
+/* 右侧动画抽屉 */
+.cl-anim-pane {
+    width: 268px;
+    flex-shrink: 0;
+    border-left: 1px solid rgba(255, 255, 255, 0.08);
+    background: rgba(20, 21, 26, 0.94);
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+    padding: 12px 14px 18px;
+    gap: 14px;
+}
+
+.is-light .cl-anim-pane {
+    background: #ffffff;
+    border-color: rgba(0, 0, 0, 0.08);
+}
+
+.cl-seg-row {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 5px;
+}
+
+.cl-seg-btn {
+    height: 28px;
+    border-radius: 8px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    background: rgba(255, 255, 255, 0.04);
+    color: inherit;
+    font-size: 11.5px;
+    cursor: pointer;
+}
+
+.cl-seg-btn.is-active {
+    background: #ffffff;
+    color: #111113;
+    border-color: transparent;
+    font-weight: 600;
+}
+
+.is-light .cl-seg-btn {
+    border-color: rgba(0, 0, 0, 0.1);
+    background: rgba(0, 0, 0, 0.03);
+}
+
+.is-light .cl-seg-btn.is-active {
+    background: #18181b;
+    color: #ffffff;
+}
+
+.cl-color-popover {
+    position: absolute;
+    top: 10px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 35;
+    padding: 10px 12px;
+    border-radius: 14px;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    background: rgba(22, 23, 28, 0.96);
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.5);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.is-light .cl-color-popover {
+    background: #ffffff;
+    border-color: rgba(0, 0, 0, 0.12);
+}
+
+/* 弹窗（抠图 / 选图，限定在 .cl-root 内） */
+.cl-modal-backdrop {
+    position: absolute;
+    inset: 0;
+    z-index: 45;
+    background: rgba(8, 9, 12, 0.76);
+    backdrop-filter: blur(8px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.cl-modal {
+    width: min(860px, 100%);
+    max-height: 100%;
+    border-radius: 18px;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    background: #16171d;
+    color: #f4f4f6;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    box-shadow: 0 24px 64px rgba(0, 0, 0, 0.55);
+}
+
+.is-light .cl-modal {
+    background: #ffffff;
+    color: #18181b;
+    border-color: rgba(0, 0, 0, 0.12);
+}
+
+.cl-modal-head {
+    padding: 12px 16px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.cl-modal-body {
+    flex: 1;
+    min-height: 0;
+    padding: 14px 16px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    overflow-y: auto;
+}
+
+.cl-cutout-stage {
+    position: relative;
+    max-width: 100%;
+    max-height: 410px;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    background: repeating-conic-gradient(rgba(255, 255, 255, 0.06) 0% 25%, transparent 0% 50%) 50% / 14px 14px;
+    touch-action: none;
+    cursor: crosshair;
+}
+
+.cl-cutout-stage img {
+    display: block;
+    max-width: 100%;
+    max-height: 410px;
+    object-fit: contain;
+    pointer-events: none;
+}
+
+.cl-cutout-stage canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.cl-modal-foot {
+    padding: 10px 16px 12px;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.cl-input {
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    background: rgba(0, 0, 0, 0.25);
+    color: inherit;
+    font-size: 12px;
+    padding: 6px 12px;
+    outline: none;
+    min-width: 200px;
+}
+
+.is-light .cl-input {
+    background: #f4f4f5;
+    border-color: rgba(0, 0, 0, 0.14);
+}

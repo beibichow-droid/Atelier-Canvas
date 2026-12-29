@@ -1,0 +1,601 @@
+/* 预演片场：深色唯一主题，尺寸与色板对齐参考规范（面板 300 / 行高 40 / 工具条 38 / PiP 312）。
+   .previs-stage 渲染在 AppModalStack 内，被 .studio-main 的 clip-path: inset(0 round 18px) 裁切，
+   效果与 3D 导演台一致，不需要自带圆角或 portal。 */
+.previs-stage {
+    --ps-background: #181818;
+    --ps-card: #161616;
+    --ps-popover: #1f1f1f;
+    --ps-sidebar: #1a1a1a;
+    --ps-foreground: #e0e0e0;
+    --ps-muted: #ffffff99;
+    --ps-tertiary: #ffffff6b;
+    --ps-border-soft: #ffffff0d;
+    --ps-border: #ffffff1a;
+    --ps-border-strong: #ffffff24;
+    --ps-ring: #ffffff4d;
+    --ps-accent: #8b8aff;
+    --ps-danger: #f87171;
+    --ps-hover: color-mix(in srgb, var(--ps-foreground) 5%, transparent);
+    --ps-selected: color-mix(in srgb, var(--ps-foreground) 10%, transparent);
+    position: absolute;
+    inset: 0;
+    z-index: 9999;
+    display: flex;
+    overflow: hidden;
+    background: var(--ps-card);
+    color: var(--ps-foreground);
+    font-size: 13px;
+    line-height: 20px;
+}
+
+.previs-stage button { font: inherit; color: inherit; }
+.previs-stage button:focus-visible,
+.previs-stage textarea:focus-visible,
+.previs-stage input:focus-visible { outline: 2px solid var(--ps-ring); outline-offset: 1px; }
+
+.previs-stage-main {
+    position: relative;
+    min-width: 0;
+    flex: 1;
+    margin: 3px 0 6px 6px;
+    overflow: hidden;
+    isolation: isolate;
+    border-radius: 18px;
+    background: var(--ps-background);
+    clip-path: inset(0 round 18px);
+}
+.previs-stage-main::after {
+    position: absolute;
+    inset: 0;
+    z-index: 80;
+    border: 1px solid #ffffff17;
+    border-radius: inherit;
+    content: '';
+    pointer-events: none;
+}
+/* 对话栏收起时，卡片右侧也留出同样的边距。 */
+.previs-stage-main:last-child { margin-right: 6px; }
+.previs-stage-viewport { position: absolute; inset: 0; display: flex; }
+
+.previs-icon-btn {
+    display: grid;
+    flex-shrink: 0;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    border: 0;
+    border-radius: 8px;
+    background: transparent;
+    color: var(--ps-muted);
+    cursor: pointer;
+    transition: background-color .15s, color .15s;
+}
+.previs-icon-btn:hover { background: var(--ps-hover); color: var(--ps-foreground); }
+.previs-icon-btn[aria-pressed='true'] { background: var(--ps-foreground); color: var(--ps-background); }
+.previs-icon-btn:disabled { opacity: .4; cursor: default; }
+.previs-icon-btn.is-sm { width: 24px; height: 24px; border-radius: 6px; }
+
+/* 顶部胶囊工具条 */
+.previs-stage-header {
+    position: absolute;
+    left: 16px;
+    top: 12px;
+    z-index: 30;
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    padding: 2px;
+    border: 1px solid var(--ps-border-strong);
+    border-radius: 9999px;
+    background: var(--ps-popover);
+    box-shadow: 0 1px 2px 0 #0000000d;
+}
+.previs-stage-header > button { border-radius: 9999px; }
+.previs-stage-header-divider { width: 1px; height: 16px; margin: 0 2px; background: var(--ps-border); }
+.previs-stage-scene-name {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    width: 176px;
+    height: 32px;
+    padding: 0 10px;
+    border: 0;
+    border-radius: 9999px;
+    background: transparent;
+    font-weight: 500;
+    cursor: text;
+}
+.previs-stage-scene-name:hover { background: var(--ps-hover); }
+.previs-stage-scene-name span { min-width: 0; flex: 1; overflow: hidden; text-align: left; text-overflow: ellipsis; white-space: nowrap; }
+.previs-stage-scene-name input {
+    width: 100%;
+    min-width: 0;
+    border: 0;
+    background: transparent;
+    color: var(--ps-foreground);
+    font: inherit;
+    outline: none;
+}
+.previs-stage-save-dot { width: 6px; height: 6px; flex-shrink: 0; border-radius: 9999px; background: var(--ps-tertiary); }
+.previs-stage-save-dot[data-state='saving'] { background: var(--ps-accent); }
+
+/* 浮层面板（大纲 / 灯光 / 导出） */
+.previs-stage-panel {
+    position: absolute;
+    z-index: 60;
+    display: flex;
+    flex-direction: column;
+    width: 300px;
+    max-width: calc(100vw - 32px);
+    overflow: hidden;
+    border: 1px solid var(--ps-border-soft);
+    border-radius: 16px;
+    background: var(--ps-card);
+    box-shadow: 0 10px 15px -3px #0000001a, 0 4px 6px -4px #0000001a;
+}
+.previs-stage-panel-head { display: flex; align-items: center; gap: 12px; padding: 12px 12px 8px; }
+.previs-stage-panel-title { min-width: 0; flex: 1; overflow: hidden; font-weight: 500; text-overflow: ellipsis; white-space: nowrap; }
+.previs-stage-panel-section { flex-shrink: 0; padding: 4px 12px 8px; border-bottom: 1px solid var(--ps-border-soft); }
+
+.previs-tabs {
+    display: grid;
+    grid-auto-columns: 1fr;
+    grid-auto-flow: column;
+    gap: 2px;
+    height: 32px;
+    padding: 2px;
+    border-radius: 9999px;
+    background: var(--ps-hover);
+}
+.previs-tab {
+    height: 28px;
+    padding: 0 8px;
+    border: 0;
+    border-radius: 9999px;
+    background: transparent;
+    color: var(--ps-muted);
+    font-size: 11px !important;
+    font-weight: 500;
+    letter-spacing: .44px;
+    cursor: pointer;
+    transition: background-color .15s, color .15s;
+}
+.previs-tab:hover { color: var(--ps-foreground); }
+.previs-tab[aria-selected='true'] { background: var(--ps-selected); color: var(--ps-foreground); }
+
+.previs-tree { min-height: 0; flex: 1; overflow-y: auto; overscroll-behavior: contain; padding: 4px 8px 12px; }
+.previs-row {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    height: 40px;
+    padding: 4px 10px;
+    border-radius: 8px;
+    color: var(--ps-muted);
+    cursor: pointer;
+    transition: background-color .15s, color .15s;
+}
+.previs-row:hover { background: var(--ps-hover); color: var(--ps-foreground); }
+.previs-row[aria-selected='true'] { background: var(--ps-selected); color: var(--ps-foreground); font-weight: 500; }
+.previs-row[data-hidden='true'] .previs-row-label { opacity: .45; }
+.previs-row-swatch { width: 10px; height: 10px; flex-shrink: 0; border-radius: 3px; }
+.previs-row-label { min-width: 0; flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.previs-row-meta { flex-shrink: 0; color: var(--ps-tertiary); font-size: 11px; }
+.previs-row-actions { display: flex; gap: 2px; opacity: 0; pointer-events: none; transition: opacity .15s; }
+.previs-row:hover .previs-row-actions,
+.previs-row:focus-within .previs-row-actions,
+.previs-row-actions[data-pinned='true'] { opacity: 1; pointer-events: auto; }
+.previs-row-actions button[data-danger]:hover { color: var(--ps-danger); }
+.previs-empty { padding: 24px 12px; color: var(--ps-tertiary); font-size: 12px; text-align: center; }
+
+.previs-field { display: grid; grid-template-columns: 72px 1fr 44px; align-items: center; gap: 8px; padding: 6px 12px; font-size: 12px; color: var(--ps-muted); }
+.previs-field input[type='range'] { width: 100%; accent-color: var(--ps-foreground); }
+.previs-field output { color: var(--ps-foreground); font-variant-numeric: tabular-nums; text-align: right; }
+.previs-field input[type='color'] { width: 28px; height: 20px; border: 1px solid var(--ps-border); border-radius: 6px; background: none; padding: 0; }
+
+.previs-menu-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+    height: 34px;
+    padding: 0 10px;
+    border: 0;
+    border-radius: 8px;
+    background: transparent;
+    color: var(--ps-foreground);
+    font-size: 12.5px !important;
+    text-align: left;
+    cursor: pointer;
+}
+.previs-menu-item:hover { background: var(--ps-hover); }
+.previs-menu-item:disabled { opacity: .4; cursor: default; }
+.previs-menu-item small { margin-left: auto; color: var(--ps-tertiary); font-size: 11px; }
+
+/* 相机监视器 PiP */
+.previs-pip {
+    position: absolute;
+    left: 16px;
+    z-index: 20;
+    overflow: hidden;
+    border: 2px solid #ffffff2e;
+    border-radius: 12px;
+    background: var(--ps-background);
+    box-shadow: 0 10px 15px -3px #0000001a, 0 4px 6px -4px #0000001a;
+    cursor: grab;
+    touch-action: none;
+}
+.previs-pip[data-dragging='true'] { cursor: grabbing; }
+.previs-pip canvas { display: block; width: 100%; height: 100%; object-fit: cover; }
+.previs-pip-label {
+    position: absolute;
+    left: 8px;
+    top: 6px;
+    padding: 0 6px;
+    border-radius: 6px;
+    background: #000000a0;
+    color: var(--ps-foreground);
+    font-size: 11px;
+    line-height: 18px;
+    pointer-events: none;
+}
+.previs-pip-resize { position: absolute; right: -3px; top: -3px; width: 16px; height: 16px; cursor: nesw-resize; }
+
+/* 底部时间线 */
+.previs-timeline {
+    position: absolute;
+    right: 12px;
+    bottom: 12px;
+    left: 12px;
+    z-index: 50;
+    display: flex;
+    flex-direction: column;
+    border: 1px solid var(--ps-border);
+    border-radius: 16px;
+    background: var(--ps-sidebar);
+    box-shadow: 0 10px 15px -3px #0000001a, 0 4px 6px -4px #0000001a;
+    user-select: none;
+}
+.previs-timeline-bar { position: relative; display: flex; align-items: center; gap: 6px; height: 52px; padding: 0 12px; }
+.previs-timeline-bar-center { position: absolute; left: 50%; display: flex; align-items: center; gap: 8px; transform: translateX(-50%); }
+.previs-timeline-chip {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    height: 32px;
+    padding: 0 10px;
+    border: 1px solid var(--ps-border-soft);
+    border-radius: 8px;
+    background: transparent;
+    color: var(--ps-foreground);
+    font-size: 12px !important;
+    cursor: pointer;
+}
+.previs-timeline-chip:hover { background: var(--ps-hover); }
+.previs-timeline-chip[aria-pressed='true'] { border-color: var(--ps-border-strong); background: var(--ps-selected); }
+.previs-play {
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    border: 0;
+    border-radius: 10px;
+    background: var(--ps-selected);
+    cursor: pointer;
+}
+.previs-play:hover { background: #ffffff26; }
+.previs-timecode { min-width: 96px; color: var(--ps-foreground); font-size: 13px; font-variant-numeric: tabular-nums; }
+.previs-timecode span { color: var(--ps-tertiary); }
+.previs-zoom { display: flex; align-items: center; gap: 6px; color: var(--ps-muted); }
+.previs-zoom input { width: 64px; accent-color: var(--ps-foreground); }
+
+.previs-timeline-body { position: relative; display: grid; grid-template-columns: 120px 1fr; padding: 0 0 12px; }
+.previs-timeline-names { display: grid; grid-template-rows: 28px 72px 32px; }
+.previs-timeline-name { display: flex; flex-direction: column; justify-content: center; padding-left: 16px; font-size: 12px; font-weight: 500; }
+.previs-timeline-name small { color: var(--ps-tertiary); font-size: 10px; font-weight: 400; line-height: 14px; }
+.previs-timeline-scroll { position: relative; min-width: 0; overflow-x: auto; overflow-y: hidden; padding-right: 12px; }
+.previs-timeline-track { position: relative; display: grid; grid-template-rows: 28px 72px 32px; }
+.previs-ruler { position: relative; cursor: pointer; }
+.previs-ruler-tick { position: absolute; bottom: 4px; color: var(--ps-tertiary); font-size: 10px; transform: translateX(-50%); }
+.previs-ruler-tick::after { position: absolute; left: 50%; top: 16px; width: 1px; height: 5px; background: var(--ps-border-strong); content: ''; }
+.previs-shot-row { position: relative; padding: 6px 0; }
+.previs-shot {
+    position: absolute;
+    top: 6px;
+    bottom: 6px;
+    display: flex;
+    overflow: hidden;
+    border: 1px solid var(--ps-border-soft);
+    border-radius: 8px;
+    background: #0d0d0d;
+    cursor: pointer;
+}
+.previs-shot[aria-selected='true'] { border-color: var(--ps-foreground); }
+.previs-shot img { height: 100%; min-width: 0; flex: 1; object-fit: cover; pointer-events: none; }
+.previs-shot-tag {
+    position: absolute;
+    left: 6px;
+    bottom: 6px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    max-width: calc(100% - 12px);
+    height: 22px;
+    padding: 0 8px;
+    border-radius: 6px;
+    background: #000000c0;
+    font-size: 11px;
+    font-weight: 500;
+    white-space: nowrap;
+}
+.previs-shot-tag b { color: var(--ps-muted); font-weight: 600; }
+.previs-shot-tag span { overflow: hidden; text-overflow: ellipsis; }
+.previs-key-row { position: relative; margin: 4px 0; border-radius: 6px; background: #ffffff0a; }
+.previs-key {
+    position: absolute;
+    top: 50%;
+    width: 10px;
+    height: 10px;
+    padding: 0;
+    border: 0;
+    background: var(--ps-foreground);
+    transform: translate(-50%, -50%) rotate(45deg);
+    cursor: ew-resize;
+}
+.previs-key[data-other='true'] { background: #ffffff59; width: 8px; height: 8px; border-radius: 9999px; transform: translate(-50%, -50%); }
+.previs-key[aria-selected='true'] { outline: 2px solid var(--ps-accent); outline-offset: 1px; }
+.previs-playhead { position: absolute; top: 0; bottom: 0; z-index: 25; width: 1px; margin-left: -.5px; background: var(--ps-foreground); pointer-events: none; }
+.previs-playhead::before {
+    position: absolute;
+    left: 50%;
+    top: 6px;
+    width: 10px;
+    height: 16px;
+    border-radius: 5px;
+    background: var(--ps-foreground);
+    transform: translateX(-50%);
+    content: '';
+    pointer-events: auto;
+    cursor: ew-resize;
+}
+
+/* 右侧对话 */
+.previs-chat {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    width: 400px;
+    flex-shrink: 0;
+    background: var(--ps-card);
+}
+.previs-chat-head { display: flex; align-items: center; gap: 8px; height: 48px; padding: 0 12px 0 16px; border-bottom: 1px solid var(--ps-border-soft); }
+.previs-chat-head h2 { flex: 1; margin: 0; font-size: 13px; font-weight: 500; }
+.previs-chat-scroll { min-height: 0; flex: 1; overflow-y: auto; padding: 16px; }
+.previs-chat-hello h3 { margin: 8px 0 2px; font-size: 20px; line-height: 28px; font-weight: 600; }
+.previs-chat-hello p { margin: 0 0 16px; color: var(--ps-muted); font-size: 12px; }
+.previs-chat-card {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    margin-bottom: 8px;
+    padding: 10px 12px;
+    border: 1px solid var(--ps-border-soft);
+    border-radius: 12px;
+    background: transparent;
+    text-align: left;
+    cursor: pointer;
+}
+.previs-chat-card:hover { background: var(--ps-hover); }
+.previs-chat-card i { display: grid; place-items: center; width: 40px; height: 40px; flex-shrink: 0; border-radius: 10px; background: var(--ps-hover); color: var(--ps-muted); }
+.previs-chat-card b { display: block; font-size: 13px; font-weight: 500; }
+.previs-chat-card small { display: block; color: var(--ps-tertiary); font-size: 11px; line-height: 16px; }
+.previs-msg { margin-bottom: 14px; }
+.previs-msg[data-role='user'] { display: flex; justify-content: flex-end; }
+.previs-msg[data-role='user'] > div { max-width: 85%; padding: 8px 12px; border-radius: 12px; background: var(--ps-selected); white-space: pre-wrap; word-break: break-word; }
+.previs-msg[data-role='assistant'] > div { color: var(--ps-foreground); white-space: pre-wrap; word-break: break-word; }
+.previs-msg-meta { margin-top: 6px; color: var(--ps-tertiary); font-size: 11px; }
+.previs-msg-error { color: var(--ps-danger) !important; }
+.previs-msg img { display: block; width: 100%; margin-top: 8px; border: 1px solid var(--ps-border-soft); border-radius: 8px; }
+.previs-msg-actions { display: flex; gap: 6px; margin-top: 6px; }
+.previs-msg-actions button { height: 24px; padding: 0 8px; border: 1px solid var(--ps-border-soft); border-radius: 6px; background: transparent; color: var(--ps-muted); font-size: 11px !important; cursor: pointer; }
+.previs-msg-actions button:hover { color: var(--ps-foreground); background: var(--ps-hover); }
+.previs-chat-status { margin-bottom: 14px; padding: 10px 12px; border: 1px solid var(--ps-border-soft); border-radius: 12px; color: var(--ps-muted); font-size: 12px; }
+.previs-chat-status pre { max-height: 96px; margin: 6px 0 0; overflow-y: auto; color: var(--ps-tertiary); font: 11px/16px inherit; white-space: pre-wrap; }
+.previs-composer { position: relative; margin: 0 12px 12px; padding: 10px 12px 8px; border: 1px solid var(--ps-border); border-radius: 16px; background: var(--ps-popover); transition: border-color .15s; }
+.previs-composer:focus-within { border-color: var(--ps-border-strong); }
+.previs-composer textarea {
+    display: block;
+    width: 100%;
+    min-height: 56px;
+    max-height: none;
+    border: 0;
+    background: transparent;
+    color: var(--ps-foreground);
+    font: inherit;
+    resize: none;
+    outline: none;
+}
+.previs-composer textarea::placeholder { color: var(--ps-tertiary); }
+.previs-composer-bar { display: flex; align-items: center; gap: 6px; margin-top: 6px; }
+.previs-send {
+    display: grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    margin-left: auto;
+    flex-shrink: 0;
+    border: 0;
+    border-radius: 9999px;
+    background: var(--ps-foreground);
+    color: var(--ps-background) !important;
+    cursor: pointer;
+}
+.previs-send:disabled { opacity: .35; cursor: default; }
+.previs-chat-foot { padding: 0 12px 10px; color: var(--ps-tertiary); font-size: 10px; text-align: center; }
+
+.previs-loading { position: absolute; inset: 0; z-index: 100; display: grid; place-items: center; background: var(--ps-background); color: var(--ps-tertiary); font-size: 12px; }
+
+.previs-toast {
+    position: absolute;
+    left: 50%;
+    top: 16px;
+    z-index: 70;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    max-width: min(480px, calc(100% - 32px));
+    padding: 8px 14px;
+    border: 1px solid var(--ps-border);
+    border-radius: 9999px;
+    background: var(--ps-popover);
+    font-size: 12px;
+    transform: translateX(-50%);
+    box-shadow: 0 10px 15px -3px #0000001a;
+}
+.previs-toast[data-kind='error'] { color: var(--ps-danger); }
+.previs-timeline-reopen { position: absolute; left: 50%; bottom: 12px; z-index: 50; transform: translateX(-50%); }
+.previs-shortcuts { padding: 4px 12px 12px; font-size: 12px; color: var(--ps-muted); }
+.previs-shortcuts div { display: flex; justify-content: space-between; padding: 4px 0; }
+.previs-shortcuts kbd { padding: 0 6px; border: 1px solid var(--ps-border); border-radius: 4px; color: var(--ps-foreground); font: 11px/18px inherit; }
+
+/* 输入框本身不画聚焦框，由外层容器提示聚焦（全局样式会给 textarea 加描边，这里显式清掉）。 */
+.previs-stage .previs-composer textarea,
+.previs-stage .previs-composer textarea:focus,
+.previs-stage .previs-composer textarea:focus-visible { border: 0 !important; outline: none !important; box-shadow: none !important; }
+
+/* 对话栏宽度、输入框高度的拖动手柄 */
+.previs-chat-resize { position: absolute; left: -4px; top: 0; bottom: 0; z-index: 5; width: 8px; cursor: col-resize; touch-action: none; }
+/* 拖动线只画在 3D 卡片的直边段，不越过上下 18px 圆角。 */
+.previs-chat-resize::after { position: absolute; left: 3px; top: 21px; bottom: 24px; width: 2px; background: transparent; content: ''; transition: background-color .15s; }
+.previs-chat-resize:hover::after,
+.previs-chat-resize[data-active]::after { background: var(--ps-border-strong); }
+.previs-composer-resize { position: absolute; left: 16px; right: 16px; top: -5px; z-index: 2; height: 10px; cursor: row-resize; touch-action: none; }
+.previs-composer-resize::after { position: absolute; left: 50%; top: 3px; width: 32px; height: 4px; border-radius: 9999px; background: transparent; content: ''; transform: translateX(-50%); transition: background-color .15s; }
+.previs-composer:hover .previs-composer-resize::after,
+.previs-composer-resize[data-active]::after { background: var(--ps-border-strong); }
+.previs-chat[data-resizing] { user-select: none; }
+.previs-chat[data-resizing] * { cursor: inherit; }
+
+/* 选中物体时视口底部的变换条 */
+.previs-transform-bar {
+    position: absolute;
+    left: 50%;
+    z-index: 30;
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    max-width: calc(100% - 32px);
+    padding: 3px;
+    border: 1px solid var(--ps-border-strong);
+    border-radius: 14px;
+    background: var(--ps-popover);
+    box-shadow: 0 10px 15px -3px #0000001a, 0 4px 6px -4px #0000001a;
+    transform: translateX(-50%);
+}
+.previs-transform-text {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    height: 32px;
+    padding: 0 10px;
+    border: 0;
+    border-radius: 10px;
+    background: transparent;
+    color: var(--ps-foreground);
+    white-space: nowrap;
+    cursor: pointer;
+    transition: background-color .15s;
+}
+.previs-transform-text:hover { background: var(--ps-hover); }
+.previs-transform-text:disabled { opacity: .4; cursor: default; }
+.previs-transform-text.is-primary { background: var(--ps-foreground); color: var(--ps-background); }
+.previs-transform-text.is-primary:hover:not(:disabled) { background: #fff; }
+.previs-transform-hint { min-width: 0; max-width: 420px; padding: 0 8px 0 10px; overflow: hidden; color: var(--ps-muted); font-size: 12px; text-overflow: ellipsis; white-space: nowrap; }
+
+/* 左侧属性面板：300 宽，选中机位时 480 高，其余 400 */
+.previs-prop-panel { width: 300px; max-height: calc(100% - 80px); z-index: 40; }
+.previs-prop-body { min-height: 0; flex: 1; overflow-y: auto; overscroll-behavior: contain; padding: 0 12px 12px; }
+.previs-prop-fields { min-width: 0; margin: 0; padding: 0; border: 0; }
+.previs-prop-fields:disabled { opacity: .5; }
+.previs-prop-name {
+    width: 100%;
+    height: 40px;
+    margin-bottom: 12px;
+    padding: 0 12px;
+    border: 1px solid var(--ps-border-soft);
+    border-radius: 10px;
+    background: var(--ps-hover);
+    color: var(--ps-foreground);
+    font: inherit;
+    font-weight: 500;
+    outline: none;
+}
+.previs-prop-name:focus { border-color: var(--ps-border-strong); }
+.previs-prop-note { margin: -4px 0 10px; color: var(--ps-tertiary); font-size: 11px; }
+.previs-prop-group { margin-bottom: 12px; }
+.previs-prop-inline { display: flex; align-items: center; justify-content: space-between; }
+.previs-prop-inline .previs-prop-label { margin: 0; }
+.previs-prop-label { margin-bottom: 6px; color: var(--ps-muted); font-size: 12px; }
+.previs-vec { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+.previs-num {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    height: 32px;
+    min-width: 0;
+    padding: 0 8px;
+    border: 1px solid var(--ps-border-soft);
+    border-radius: 8px;
+    background: var(--ps-hover);
+}
+.previs-num:focus-within { border-color: var(--ps-border-strong); }
+.previs-num span { color: var(--ps-tertiary); font-size: 11px; }
+.previs-num span:empty { display: none; }
+.previs-num input { width: 100%; min-width: 0; border: 0; background: transparent; color: var(--ps-foreground); font: inherit; font-size: 12px; font-variant-numeric: tabular-nums; outline: none; }
+.previs-slider-row { display: grid; grid-template-columns: 1fr 56px; align-items: center; gap: 10px; }
+.previs-slider-row input[type='range'] { width: 100%; accent-color: var(--ps-foreground); }
+.previs-prop-select {
+    width: 100%;
+    height: 36px;
+    padding: 0 10px;
+    border: 1px solid var(--ps-border-soft);
+    border-radius: 10px;
+    background: var(--ps-hover);
+    color: var(--ps-foreground);
+    font: inherit;
+    outline: none;
+}
+.previs-prop-select option, .previs-prop-select optgroup { background: var(--ps-popover); }
+.previs-prop-preview { position: relative; overflow: hidden; border: 1px solid var(--ps-border-soft); border-radius: 10px; background: #000; }
+.previs-prop-preview canvas { display: block; width: 100%; height: 100%; }
+.previs-pose-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; }
+.previs-pose-grid button {
+    height: 28px;
+    padding: 0 4px;
+    border: 0;
+    border-radius: 6px;
+    background: var(--ps-hover);
+    color: var(--ps-muted);
+    font-size: 11px !important;
+    cursor: pointer;
+    transition: background-color .15s, color .15s;
+}
+.previs-pose-grid button:hover { color: var(--ps-foreground); }
+.previs-pose-grid button[aria-pressed='true'] { background: var(--ps-foreground); color: var(--ps-background); }
+.previs-prop-inline input[type='color'] { width: 32px; height: 22px; border: 1px solid var(--ps-border); border-radius: 6px; background: none; padding: 0; }
+
+/* 镜头片段两端的拖动柄：拉动改镜头入点 / 出点 */
+.previs-shot-edge { position: absolute; top: 0; bottom: 0; z-index: 2; width: 8px; cursor: ew-resize; touch-action: none; }
+.previs-shot-edge.is-start { left: 0; }
+.previs-shot-edge.is-end { right: 0; }
+.previs-shot-edge::after { position: absolute; top: 4px; bottom: 4px; left: 3px; width: 2px; border-radius: 2px; background: transparent; content: ''; transition: background-color .15s; }
+.previs-shot:hover .previs-shot-edge::after,
+.previs-shot-edge:hover::after { background: var(--ps-foreground); }
+
+/* 白模明暗：4 档灰色块 */
+.previs-tone-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+.previs-tone-row button { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 6px 2px 5px; border: 1px solid var(--ps-border); border-radius: 8px; background: transparent; color: var(--ps-muted); font-size: 11px; cursor: pointer; }
+.previs-tone-row button:hover { color: var(--ps-foreground); background: var(--ps-hover); }
+.previs-tone-row button.is-active { border-color: var(--ps-ring); background: var(--ps-selected); color: var(--ps-foreground); }
+.previs-tone-row i { width: 22px; height: 14px; border-radius: 4px; box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.25); }

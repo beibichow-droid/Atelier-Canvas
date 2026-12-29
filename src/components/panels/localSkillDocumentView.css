@@ -1,0 +1,16 @@
+.local-skill-document-view { display: flex; flex: 1; flex-direction: column; min-height: 0; min-width: 0; background: #171717; color: #bdbdbd; }
+.local-skill-document-toolbar { display: flex; align-items: center; gap: 12px; padding: 8px 14px; border-bottom: 1px solid #ffffff0d; flex-shrink: 0; font-size: 12px; }
+.local-skill-document-tabs { display: flex; gap: 2px; padding: 2px; border-radius: 7px; background: #ffffff06; }
+.local-skill-document-toolbar button { font: inherit; border: 0; background: transparent; color: #888; padding: 4px 9px; border-radius: 5px; cursor: pointer; }
+.local-skill-document-tabs button[aria-selected=true] { color: #e3e3e3; background: #ffffff0d; }
+.local-skill-document-toolbar button:focus-visible { outline: 1px solid #888; }
+.local-skill-document-info { color: #777; font-size: 11px; margin-left: auto; white-space: nowrap; }
+.local-skill-document-toolbar .local-skill-document-wrap[aria-pressed=true] { background: #ffffff10; color: #ddd; }
+.local-skill-document-frame { flex: 1; width: 100%; min-height: 0; border: 0; background: #171717; }
+.local-skill-document-view > .local-skill-code-view { flex: 1; min-height: 0; }
+.sketch-chat-memory-files-drawer.is-code-workspace { background: #171717; color: #ccc; }
+.is-code-workspace .sketch-chat-local-skill-pathbar { background: transparent; border-radius: 0; padding: 7px 14px; margin: 0; min-height: 34px; border-bottom: 1px solid #ffffff0a; color: #888; }
+.sketch-chat-memory-files-drawer.is-code-workspace:not(.dark), .local-skill-document-view.is-light { background: #fafafa; color: #444; }
+.local-skill-document-view.is-light .local-skill-document-toolbar { border-bottom-color: #00000012; }
+.local-skill-document-view.is-light .local-skill-document-tabs { background: #00000006; }
+.local-skill-document-view.is-light button[aria-selected=true], .local-skill-document-view.is-light button[aria-pressed=true] { color: #333; background: #0000000b; }

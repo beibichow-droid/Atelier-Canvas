@@ -1,0 +1,3082 @@
+{
+  "schemaVersion": 1,
+  "effects": [
+    {
+      "id": "vfx-draft-01-46515b",
+      "title": "火焰命中",
+      "element": "fire",
+      "usages": [
+        "hit"
+      ],
+      "description": "短促亮起的紧凑火苗，适合火属性受击与命中反馈。",
+      "styles": [
+        {
+          "id": "77bdc67ccbd6",
+          "label": "V20",
+          "version": 20,
+          "assets": [
+            {
+              "id": "dc173c97e23e",
+              "templateId": "fire-hit-v20-user-finalized",
+              "width": 64,
+              "height": 64,
+              "frames": 39,
+              "gif": "effects/dc173c97e23e.gif",
+              "poster": "effects/dc173c97e23e.png",
+              "bytes": 21106,
+              "blackGif": "effects/dc173c97e23e-black.gif",
+              "sequence": "effects/dc173c97e23e-sequence.png",
+              "blackSequence": "effects/dc173c97e23e-sequence-black.png",
+              "sequenceColumns": 6,
+              "godot": "effects/dc173c97e23e-godot.zip"
+            },
+            {
+              "id": "a5cf9df57fd8",
+              "templateId": "fire-hit-v20-user-finalized",
+              "width": 128,
+              "height": 128,
+              "frames": 39,
+              "gif": "effects/a5cf9df57fd8.gif",
+              "poster": "effects/a5cf9df57fd8.png",
+              "bytes": 40675,
+              "blackGif": "effects/a5cf9df57fd8-black.gif",
+              "sequence": "effects/a5cf9df57fd8-sequence.png",
+              "blackSequence": "effects/a5cf9df57fd8-sequence-black.png",
+              "sequenceColumns": 6,
+              "godot": "effects/a5cf9df57fd8-godot.zip"
+            },
+            {
+              "id": "510a474e2854",
+              "templateId": "fire-hit-v20-user-finalized",
+              "width": 256,
+              "height": 256,
+              "frames": 39,
+              "gif": "effects/510a474e2854.gif",
+              "poster": "effects/510a474e2854.png",
+              "bytes": 92171,
+              "blackGif": "effects/510a474e2854-black.gif",
+              "sequence": "effects/510a474e2854-sequence.png",
+              "blackSequence": "effects/510a474e2854-sequence-black.png",
+              "sequenceColumns": 6,
+              "godot": "effects/510a474e2854-godot.zip"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "vfx-draft-12-ab4c72",
+      "title": "双层水纹",
+      "element": "water",
+      "usages": [
+        "ground",
+        "burst"
+      ],
+      "description": "两道独立的椭圆水纹向外展开，随后轻轻消散。",
+      "styles": [
+        {
+          "id": "cb1ba456f785",
+          "label": "V33",
+          "version": 33,
+          "assets": [
+            {
+              "id": "997c6d440737",
+              "templateId": "vfx-draft-12-v33-user-finalized",
+              "width": 64,
+              "height": 64,
+              "frames": 24,
+              "gif": "effects/997c6d440737.gif",
+              "poster": "effects/997c6d440737.png",
+              "bytes": 5819,
+              "blackGif": "effects/997c6d440737-black.gif",
+              "sequence": "effects/997c6d440737-sequence.png",
+              "blackSequence": "effects/997c6d440737-sequence-black.png",
+              "sequenceColumns": 6,
+              "godot": "effects/997c6d440737-godot.zip"
+            },
+            {
+              "id": "fc302fe3b2b4",
+              "templateId": "vfx-draft-12-v33-user-finalized",
+              "width": 128,
+              "height": 128,
+              "frames": 24,
+              "gif": "effects/fc302fe3b2b4.gif",
+              "poster": "effects/fc302fe3b2b4.png",
+              "bytes": 16439,
+              "blackGif": "effects/fc302fe3b2b4-black.gif",
+              "sequence": "effects/fc302fe3b2b4-sequence.png",
+              "blackSequence": "effects/fc302fe3b2b4-sequence-black.png",
+              "sequenceColumns": 6,
+              "godot": "effects/fc302fe3b2b4-godot.zip"
+            },
+            {
+              "id": "fd8065258a02",
+              "templateId": "vfx-draft-12-v33-user-finalized",
+              "width": 256,
+              "height": 256,
+              "frames": 24,
+              "gif": "effects/fd8065258a02.gif",
+              "poster": "effects/fd8065258a02.png",
+              "bytes": 31810,
+              "blackGif": "effects/fd8065258a02-black.gif",
+              "sequence": "effects/fd8065258a02-sequence.png",
+              "blackSequence": "effects/fd8065258a02-sequence-black.png",
+              "sequenceColumns": 6,
+              "godot": "effects/fd8065258a02-godot.zip"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "vfx-draft-31-ec1820",
+      "title": "冰块掉落砸击",
+      "element": "ice",
+      "usages": [
+        "hit",
+        "ground"
+      ],
+      "description": "冰块落下并撞碎，带来清楚的重量与落点反馈。",
+      "styles": [
+        {
+          "id": "e6da8b52ed43",
+          "label": "V6",
+          "version": 6,
+          "assets": [
+            {
+              "id": "675341d7bc47",
+              "templateId": "vfx-draft-31-v6-user-finalized",
+              "width": 64,
+              "height": 64,
+              "frames": 39,
+              "gif": "effects/675341d7bc47.gif",
+              "poster": "effects/675341d7bc47.png",
+              "bytes": 30121,
+              "blackGif": "effects/675341d7bc47-black.gif",
+              "sequence": "effects/675341d7bc47-sequence.png",
+              "blackSequence": "effects/675341d7bc47-sequence-black.png",
+              "sequenceColumns": 6,
+              "godot": "effects/675341d7bc47-godot.zip"
+            },
+            {
+              "id": "31f60dcac636",
+              "templateId": "vfx-draft-31-v6-user-finalized",
+              "width": 128,
+              "height": 128,
+              "frames": 39,
+              "gif": "effects/31f60dcac636.gif",
+              "poster": "effects/31f60dcac636.png",
+              "bytes": 67352,
+              "blackGif": "effects/31f60dcac636-black.gif",
+              "sequence": "effects/31f60dcac636-sequence.png",
+              "blackSequence": "effects/31f60dcac636-sequence-black.png",
+              "sequenceColumns": 6,
+              "godot": "effects/31f60dcac636-godot.zip"
+            },
+            {
+              "id": "b83579b9f837",
+              "templateId": "vfx-draft-31-v6-user-finalized",
+              "width": 256,
+              "height": 256,
+              "frames": 39,
+              "gif": "effects/b83579b9f837.gif",
+              "poster": "effects/b83579b9f837.png",
+              "bytes": 159526,
+              "blackGif": "effects/b83579b9f837-black.gif",
+              "sequence": "effects/b83579b9f837-sequence.png",
+              "blackSequence": "effects/b83579b9f837-sequence-black.png",
+              "sequenceColumns": 6,
+              "godot": "effects/b83579b9f837-godot.zip"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "vfx-draft-34-0d0268",
+      "title": "冰墙",
+      "element": "ice",
+      "usages": [
+        "ground",
+        "burst"
+      ],
+      "description": "冰墙从地面升起，用于阻挡、冰霜技能与环境表现。",
+      "styles": [
+        {
+          "id": "4cb89e4ab3f1",
+          "label": "V10",
+          "version": 10,
+          "assets": [
+            {
+              "id": "659cac40ffd0",
+              "templateId": "vfx-draft-34-v10-user-finalized",
+              "width": 64,
+              "height": 64,
+              "frames": 39,
+              "gif": "effects/659cac40ffd0.gif",
+              "poster": "effects/659cac40ffd0.png",
+              "bytes": 39904,
+              "blackGif": "effects/659cac40ffd0-black.gif",
+              "sequence": "effects/659cac40ffd0-sequence.png",
+              "blackSequence": "effects/659cac40ffd0-sequence-black.png",
+              "sequenceColumns": 6,
+              "godot": "effects/659cac40ffd0-godot.zip"
+            },
+            {
+              "id": "e51b4f127e4a",
+              "templateId": "vfx-draft-34-v10-user-finalized",
+              "width": 128,
+              "height": 128,
+              "frames": 39,
+              "gif": "effects/e51b4f127e4a.gif",
+              "poster": "effects/e51b4f127e4a.png",
+              "bytes": 88060,
+              "blackGif": "effects/e51b4f127e4a-black.gif",
+              "sequence": "effects/e51b4f127e4a-sequence.png",
+              "blackSequence": "effects/e51b4f127e4a-sequence-black.png",
+              "sequenceColumns": 6,
+              "godot": "effects/e51b4f127e4a-godot.zip"
+            },
+            {
+              "id": "67572834d46b",
+              "templateId": "vfx-draft-34-v10-user-finalized",
+              "width": 256,
+              "height": 256,
+              "frames": 39,
+              "gif": "effects/67572834d46b.gif",
+              "poster": "effects/67572834d46b.png",
+              "bytes": 243511,
+              "blackGif": "effects/67572834d46b-black.gif",
+              "sequence": "effects/67572834d46b-sequence.png",
+              "blackSequence": "effects/67572834d46b-sequence-black.png",
+              "sequenceColumns": 6,
+              "godot": "effects/67572834d46b-godot.zip"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "vfx-draft-30-672c29",
+      "title": "冰晶脉冲",
+      "element": "ice",
+      "usages": [
+        "charge",
+        "burst"
+      ],
+      "description": "集中的冰晶能量脉冲，适合短促的冰系释放。",
+      "styles": [
+        {
+          "id": "f2ae62286804",
+          "label": "V4",
+          "version": 4,
+          "assets": [
+            {
+              "id": "4986adea674b",
+              "templateId": "vfx-draft-30-v4-user-finalized",
+              "width": 64,
+              "height": 64,
+              "frames": 39,
+              "gif": "effects/4986adea674b.gif",
+              "poster": "effects/4986adea674b.png",
+              "bytes": 28833,
+              "blackGif": "effects/4986adea674b-black.gif",
+              "sequence": "effects/4986adea674b-sequence.png",
+              "blackSequence": "effects/4986adea674b-sequence-black.png",
+              "sequenceColumns": 6,
+              "godot": "effects/4986adea674b-godot.zip"
+            },
+            {
+              "id": "0172877cb5ad",
+              "templateId": "vfx-draft-30-v4-user-finalized",
+              "width": 128,
+              "height": 128,
+              "frames": 39,
+              "gif": "effects/0172877cb5ad.gif",
+              "poster": "effects/0172877cb5ad.png",
+              "bytes": 64515,
+              "blackGif": "effects/0172877cb5ad-black.gif",
+              "sequence": "effects/0172877cb5ad-sequence.png",
+              "blackSequence": "effects/0172877cb5ad-sequence-black.png",
+              "sequenceColumns": 6,
+              "godot": "effects/0172877cb5ad-godot.zip"
+            },
+            {
+              "id": "4346a36f6ad3",
+              "templateId": "vfx-draft-30-v4-user-finalized",
+              "width": 256,
+              "height": 256,
+              "frames": 39,
+              "gif": "effects/4346a36f6ad3.gif",
+              "poster": "effects/4346a36f6ad3.png",
+              "bytes": 175377,
+              "blackGif": "effects/4346a36f6ad3-black.gif",
+              "sequence": "effects/4346a36f6ad3-sequence.png",
+              "blackSequence": "effects/4346a36f6ad3-sequence-black.png",
+              "sequenceColumns": 6,
+              "godot": "effects/4346a36f6ad3-godot.zip"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "vfx-draft-28-d9b534",
+      "title": "冰冻地裂",
+      "element": "ice",
+      "usages": [
+        "ground",
+        "burst"
+      ],
+      "description": "向地面扩散的冰霜裂隙，表现冻结与范围冲击。",
+      "styles": [
+        {
+          "id": "dbf8d3862793",
+          "label": "V12",
+          "version": 12,
+          "assets": [
+            {
+              "id": "09f47fcec970",
+              "templateId": "vfx-draft-28-v12-user-finalized",
+              "width": 64,
+              "height": 64,
+              "frames": 39,
+              "gif": "effects/09f47fcec970.gif",
+              "poster": "effects/09f47fcec970.png",
+              "bytes": 51218,
+              "blackGif": "effects/09f47fcec970-black.gif",
+              "sequence": "effects/09f47fcec970-sequence.png",
+              "blackSequence": "effects/09f47fcec970-sequence-black.png",
+              "sequenceColumns": 6,
+              "godot": "effects/09f47fcec970-godot.zip"
+            },
+            {
+              "id": "17b77c229802",
+              "templateId": "vfx-draft-28-v12-user-finalized",
+              "width": 128,
+              "height": 128,
+              "frames": 39,
+              "gif": "effects/17b77c229802.gif",
+              "poster": "effects/17b77c229802.png",
+              "bytes": 116044,
+              "blackGif": "effects/17b77c229802-black.gif",
+              "sequence": "effects/17b77c229802-sequence.png",
+              "blackSequence": "effects/17b77c229802-sequence-black.png",
+              "sequenceColumns": 6,
+              "godot": "effects/17b77c229802-godot.zip"
+            },
+            {
+              "id": "c83f1229bb0a",
+              "templateId": "vfx-draft-28-v12-user-finalized",
+              "width": 256,
+              "height": 256,
+              "frames": 39,
+              "gif": "effects/c83f1229bb0a.gif",
+              "poster": "effects/c83f1229bb0a.png",
+              "bytes": 321071,
+              "blackGif": "effects/c83f1229bb0a-black.gif",
+              "sequence": "effects/c83f1229bb0a-sequence.png",
+              "blackSequence": "effects/c83f1229bb0a-sequence-black.png",
+              "sequenceColumns": 6,
+              "godot": "effects/c83f1229bb0a-godot.zip"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "vfx-draft-06-1cd854",
+      "title": "六向冰晶爆裂",
+      "element": "ice",
+      "usages": [
+        "hit",
+        "burst"
+      ],
+      "description": "冰晶从中心向六个方向炸开，轮廓清晰利落。",
+      "styles": [
+        {
+          "id": "c8e53280467e",
+          "label": "V35",
+          "version": 35,
+          "assets": [
+            {
+              "id": "1e79c24ee239",
+              "templateId": "vfx-draft-06-v35-user-finalized",
+              "width": 64,
+              "height": 64,
+              "frames": 39,
+              "gif": "effects/1e79c24ee239.gif",
+              "poster": "effects/1e79c24ee239.png",
+              "bytes": 11097,
+              "blackGif": "effects/1e79c24ee239-black.gif",
+              "sequence": "effects/1e79c24ee239-sequence.png",
+              "blackSequence": "effects/1e79c24ee239-sequence-black.png",
+              "sequenceColumns": 6,
+              "godot": "effects/1e79c24ee239-godot.zip"
+            },
+            {
+              "id": "e4e24d303210",
+              "templateId": "vfx-draft-06-final-e4e24d30321004bc",
+              "width": 128,
+              "height": 128,
+              "frames": 39,
+              "gif": "effects/e4e24d303210.gif",
+              "poster": "effects/e4e24d303210.png",
+              "bytes": 26848,
+              "blackGif": "effects/e4e24d303210-black.gif",
+              "sequence": "effects/e4e24d303210-sequence.png",
+              "blackSequence": "effects/e4e24d303210-sequence-black.png",
+              "sequenceColumns": 6,
+              "godot": "effects/e4e24d303210-godot.zip"
+            },
+            {
+              "id": "62a3cac5d3e6",
+              "templateId": "vfx-draft-06-final-62a3cac5d3e6d9a0",
+              "width": 256,
+              "height": 256,
+              "frames": 39,
+              "gif": "effects/62a3cac5d3e6.gif",
+              "poster": "effects/62a3cac5d3e6.png",
+              "bytes": 59126,
+              "blackGif": "effects/62a3cac5d3e6-black.gif",
+              "sequence": "effects/62a3cac5d3e6-sequence.png",
+              "blackSequence": "effects/62a3cac5d3e6-sequence-black.png",
+              "sequenceColumns": 6,
+              "godot": "effects/62a3cac5d3e6-godot.zip"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "vfx-draft-10-c0ef2b",
+      "title": "烟团消散",
+      "element": "neutral",
+      "usages": [
+        "ambient",
+        "burst"
+      ],
+      "description": "短暂出现后散开的烟团，可搭配消失与切换动作。",
+      "styles": [
+        {
+          "id": "7302f2234b59",
+          "label": "V20",
+          "version": 20,
+          "assets": [
+            {
+              "id": "4f50929f0a47",
+              "templateId": "vfx-draft-10-final-4f50929f0a473d20",
+              "width": 64,
+              "height": 64,
+              "frames": 24,
+              "gif": "effects/4f50929f0a47.gif",
+              "poster": "effects/4f50929f0a47.png",
+              "bytes": 15655,
+              "blackGif": "effects/4f50929f0a47-black.gif",
+              "sequence": "effects/4f50929f0a47-sequence.png",
+              "blackSequence": "effects/4f50929f0a47-sequence-black.png",
+              "sequenceColumns": 6,
+              "godot": "effects/4f50929f0a47-godot.zip"
+            },
+            {
+              "id": "03639946c3c8",
+              "templateId": "vfx-draft-10-final-03639946c3c839e6",
+              "width": 128,
+              "height": 128,
+              "frames": 24,
+              "gif": "effects/03639946c3c8.gif",
+              "poster": "effects/03639946c3c8.png",
+              "bytes": 30654,
+              "blackGif": "effects/03639946c3c8-black.gif",
+              "sequence": "effects/03639946c3c8-sequence.png",
+              "blackSequence": "effects/03639946c3c8-sequence-black.png",
+              "sequenceColumns": 6,
+              "godot": "effects/03639946c3c8-godot.zip"
+            },
+            {
+              "id": "baef9797088a",
+              "templateId": "vfx-draft-10-final-baef9797088a1de8",
+              "width": 256,
+              "height": 256,
+              "frames": 24,
+              "gif": "effects/baef9797088a.gif",
+              "poster": "effects/baef9797088a.png",
+              "bytes": 76207,
+              "blackGif": "effects/baef9797088a-black.gif",
+              "sequence": "effects/baef9797088a-sequence.png",
+              "blackSequence": "effects/baef9797088a-sequence-black.png",
+              "sequenceColumns": 6,
+              "godot": "effects/baef9797088a-godot.zip"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "vfx-draft-27-ed4dd5",
+      "title": "冰盾碎裂",
+      "element": "ice",
+      "usages": [
+        "hit",
+        "burst"
+      ],
+      "description": "冰盾破碎并散出冰片，用于护盾破裂与防御反馈。",
+      "styles": [
+        {
+          "id": "62b92a8968a1",
+          "label": "V1",
+          "version": 1,
+          "assets": [
+            {
+              "id": "9d714aaefdcf",
+              "templateId": "vfx-draft-27-final-9d714aaefdcfcbe5",
+              "width": 64,
+              "height": 64,
+              "frames": 39,
+              "gif": "effects/9d714aaefdcf.gif",
+              "poster": "effects/9d714aaefdcf.png",
+              "bytes": 22937,
+              "blackGif": "effects/9d714aaefdcf-black.gif",
+              "sequence": "effects/9d714aaefdcf-sequence.png",
+              "blackSequence": "effects/9d714aaefdcf-sequence-black.png",
+              "sequenceColumns": 6,
+              "godot": "effects/9d714aaefdcf-godot.zip"
+            },
+            {
+              "id": "9185bb8097e2",
+              "templateId": "vfx-draft-27-final-9185bb8097e22af9",
+              "width": 128,
+              "height": 128,
+              "frames": 39,
+              "gif": "effects/9185bb8097e2.gif",
+              "poster": "effects/9185bb8097e2.png",
+              "bytes": 39348,
+              "blackGif": "effects/9185bb8097e2-black.gif",
+              "sequence": "effects/9185bb8097e2-sequence.png",
+              "blackSequence": "effects/9185bb8097e2-sequence-black.png",
+              "sequenceColumns": 6,
+              "godot": "effects/9185bb8097e2-godot.zip"
+            },
+            {
+              "id": "f082bcdea493",
+              "templateId": "vfx-draft-27-final-f082bcdea493691e",
+              "width": 256,
+              "height": 256,
+              "frames": 39,
+              "gif": "effects/f082bcdea493.gif",
+              "poster": "effects/f082bcdea493.png",
+              "bytes": 93639,
+              "blackGif": "effects/f082bcdea493-black.gif",
+              "sequence": "effects/f082bcdea493-sequence.png",
+              "blackSequence": "effects/f082bcdea493-sequence-black.png",
+              "sequenceColumns": 6,
+              "godot": "effects/f082bcdea493-godot.zip"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "vfx-draft-36-713fff",
+      "title": "三道寒冰爪痕",
+      "element": "ice",
+      "usages": [
+        "hit"
+      ],
+      "description": "三道冰蓝爪痕依次划过，适合近战冰属性攻击。",
+      "styles": [
+        {
+          "id": "14082a4b0eb8",
+          "label": "V1",
+          "version": 1,
+          "assets": [
+            {
+              "id": "01d0ade12264",
+              "templateId": "vfx-draft-36-final-01d0ade12264131d",
+              "width": 64,
+              "height": 64,
+              "frames": 39,
+              "gif": "effects/01d0ade12264.gif",
+              "poster": "effects/01d0ade12264.png",
+              "bytes": 19266,
+              "blackGif": "effects/01d0ade12264-black.gif",
+              "sequence": "effects/01d0ade12264-sequence.png",
+              "blackSequence": "effects/01d0ade12264-sequence-black.png",
+              "sequenceColumns": 6,
+              "godot": "effects/01d0ade12264-godot.zip"
+            },
+            {
+              "id": "9dcb2cecafb6",
+              "templateId": "vfx-draft-36-final-9dcb2cecafb6387b",
+              "width": 128,
+              "height": 128,
+              "frames": 39,
+              "gif": "effects/9dcb2cecafb6.gif",
+              "poster": "effects/9dcb2cecafb6.png",
+              "bytes": 40198,
+              "blackGif": "effects/9dcb2cecafb6-black.gif",
+              "sequence": "effects/9dcb2cecafb6-sequence.png",
+              "blackSequence": "effects/9dcb2cecafb6-sequence-black.png",
+              "sequenceColumns": 6,
+              "godot": "effects/9dcb2cecafb6-godot.zip"
+            },
+            {
+              "id": "5eb67d3f1922",
+              "templateId": "vfx-draft-36-final-5eb67d3f1922ce9c",
+              "width": 256,
+              "height": 256,
+              "frames": 39,
+              "gif": "effects/5eb67d3f1922.gif",
+              "poster": "effects/5eb67d3f1922.png",
+              "bytes": 107197,
+              "blackGif": "effects/5eb67d3f1922-black.gif",
+              "sequence": "effects/5eb67d3f1922-sequence.png",
+              "blackSequence": "effects/5eb67d3f1922-sequence-black.png",
+              "sequenceColumns": 6,
+              "godot": "effects/5eb67d3f1922-godot.zip"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "vfx-draft-37-407601",
+      "title": "五枚碎冰短落",
+      "element": "ice",
+      "usages": [
+        "ground",
+        "hit"
+      ],
+      "description": "几枚碎冰短促下落，组成小范围冰系打击。",
+      "styles": [
+        {
+          "id": "bfcfdaef6397",
+          "label": "V4",
+          "version": 4,
+          "assets": [
+            {
+              "id": "9d6e2e0967fb",
+              "templateId": "vfx-draft-37-final-9d6e2e0967fb7d12",
+              "width": 64,
+              "height": 64,
+              "frames": 39,
+              "gif": "effects/9d6e2e0967fb.gif",
+              "poster": "effects/9d6e2e0967fb.png",
+              "bytes": 31486,
+              "blackGif": "effects/9d6e2e0967fb-black.gif",
+              "sequence": "effects/9d6e2e0967fb-sequence.png",
+              "blackSequence": "effects/9d6e2e0967fb-sequence-black.png",
+              "sequenceColumns": 6,
+              "godot": "effects/9d6e2e0967fb-godot.zip"
+            },
+            {
+              "id": "8d1954572abd",
+              "templateId": "vfx-draft-37-final-8d1954572abd8844",
+              "width": 128,
+              "height": 128,
+              "frames": 39,
+              "gif": "effects/8d1954572abd.gif",
+              "poster": "effects/8d1954572abd.png",
+              "bytes": 60370,
+              "blackGif": "effects/8d1954572abd-black.gif",
+              "sequence": "effects/8d1954572abd-sequence.png",
+              "blackSequence": "effects/8d1954572abd-sequence-black.png",
+              "sequenceColumns": 6,
+              "godot": "effects/8d1954572abd-godot.zip"
+            },
+            {
+              "id": "843490f45434",
+              "templateId": "vfx-draft-37-final-843490f45434bf91",
+              "width": 256,
+              "height": 256,
+              "frames": 39,
+              "gif": "effects/843490f45434.gif",
+              "poster": "effects/843490f45434.png",
+              "bytes": 146446,
+              "blackGif": "effects/843490f45434-black.gif",
+              "sequence": "effects/843490f45434-sequence.png",
+              "blackSequence": "effects/843490f45434-sequence-black.png",
+              "sequenceColumns": 6,
+              "godot": "effects/843490f45434-godot.zip"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "vfx-draft-39-aa7dd6",
+      "title": "火球凝聚发射",
+      "element": "fire",
+      "usages": [
+        "projectile",
+        "charge"
+      ],
+      "description": "火焰聚成能量球，再释放出一次有力的投射。",
+      "styles": [
+        {
+          "id": "3ee24314adf3",
+          "label": "V7",
+          "version": 7,
+          "assets": [
+            {
+              "id": "ce7bb4a9b6ad",
+              "templateId": "vfx-draft-39-final-ce7bb4a9b6ad615f",
+              "width": 64,
+              "height": 64,
+              "frames": 39,
+              "gif": "effects/ce7bb4a9b6ad.gif",
+              "poster": "effects/ce7bb4a9b6ad.png",
+              "bytes": 15294,
+              "blackGif": "effects/ce7bb4a9b6ad-black.gif",
+              "sequence": "effects/ce7bb4a9b6ad-sequence.png",
+              "blackSequence": "effects/ce7bb4a9b6ad-sequence-black.png",
+              "sequenceColumns": 6,
+              "godot": "effects/ce7bb4a9b6ad-godot.zip"
+            },
+            {
+              "id": "8689927149ee",
+              "templateId": "vfx-draft-39-final-8689927149eeae7f",
+              "width": 128,
+              "height": 128,
+              "frames": 39,
+              "gif": "effects/8689927149ee.gif",
+              "poster": "effects/8689927149ee.png",
+              "bytes": 33113,
+              "blackGif": "effects/8689927149ee-black.gif",
+              "sequence": "effects/8689927149ee-sequence.png",
+              "blackSequence": "effects/8689927149ee-sequence-black.png",
+              "sequenceColumns": 6,
+              "godot": "effects/8689927149ee-godot.zip"
+            },
+            {
+              "id": "153b4eaaacce",
+              "templateId": "vfx-draft-39-final-153b4eaaacce0a21",
+              "width": 256,
+              "height": 256,
+              "frames": 39,
+              "gif": "effects/153b4eaaacce.gif",
+              "poster": "effects/153b4eaaacce.png",
+              "bytes": 67610,
+              "blackGif": "effects/153b4eaaacce-black.gif",
+              "sequence": "effects/153b4eaaacce-sequence.png",
+              "blackSequence": "effects/153b4eaaacce-sequence-black.png",
+              "sequenceColumns": 6,
+              "godot": "effects/153b4eaaacce-godot.zip"
+            }
+          ]
+        },
+        {
+          "id": "14816a660adb",
+          "label": "V22",
+          "version": 22,
+          "assets": [
+            {
+              "id": "57fdd6810531",
+              "templateId": "vfx-draft-39-final-4160e1302d3ac1ac",
+              "width": 64,
+              "height": 64,
+              "frames": 39,
+              "gif": "effects/57fdd6810531.gif",
+              "poster": "effects/57fdd6810531.png",
+              "bytes": 31487,
+              "blackGif": "effects/57fdd6810531-black.gif",
+              "sequence": "effects/57fdd6810531-sequence.png",
+              "blackSequence": "effects/57fdd6810531-sequence-black.png",
+              "sequenceColumns": 6,
+              "godot": "effects/57fdd6810531-godot.zip"
+            },
+            {
+              "id": "d556cae4855d",
+              "templateId": "vfx-draft-39-final-4160e1302d3ac1ac",
+              "width": 128,
+              "height": 128,
+              "frames": 39,
+              "gif": "effects/d556cae4855d.gif",
+              "poster": "effects/d556cae4855d.png",
+              "bytes": 70422,
+              "blackGif": "effects/d556cae4855d-black.gif",
+              "sequence": "effects/d556cae4855d-sequence.png",
+              "blackSequence": "effects/d556cae4855d-sequence-black.png",
+              "sequenceColumns": 6,
+              "godot": "effects/d556cae4855d-godot.zip"
+            },
+            {
+              "id": "1d3327f8616a",
+              "templateId": "vfx-draft-39-final-4160e1302d3ac1ac",
+              "width": 256,
+              "height": 256,
+              "frames": 39,
+              "gif": "effects/1d3327f8616a.gif",
+              "poster": "effects/1d3327f8616a.png",
+              "bytes": 187276,
+              "blackGif": "effects/1d3327f8616a-black.gif",
+              "sequence": "effects/1d3327f8616a-sequence.png",
+              "blackSequence": "effects/1d3327f8616a-sequence-black.png",
+              "sequenceColumns": 6,
+              "godot": "effects/1d3327f8616a-godot.zip"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "vfx-draft-44-cc9904",
+      "title": "火焰能量聚集",
+      "element": "fire",
+      "usages": [
+        "charge"
+      ],
+      "description": "火焰向中心汇聚，形成鲜明的蓄力与能量集中感。",
+      "styles": [
+        {
+          "id": "876ce1202a7a",
+          "label": "V21",
+          "version": 21,
+          "assets": [
+            {
+              "id": "36bdb4938b7b",
+              "templateId": "vfx-draft-44-final-36bdb4938b7bcbf7",
+              "width": 128,
+              "height": 128,
+              "frames": 57,
+              "gif": "effects/36bdb4938b7b.gif",
+              "poster": "effects/36bdb4938b7b.png",
+              "bytes": 203304,
+              "blackGif": "effects/36bdb4938b7b-black.gif",
+              "sequence": "effects/36bdb4938b7b-sequence.png",
+              "blackSequence": "effects/36bdb4938b7b-sequence-black.png",
+              "sequenceColumns": 6,
+              "godot": "effects/36bdb4938b7b-godot.zip"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "vfx-draft-41-384048",
+      "title": "火墙升起消退",
+      "element": "fire",
+      "usages": [
+        "ground",
+        "burst"
+      ],
+      "description": "火墙升起后逐渐退场，适合区域技能与地面阻挡。",
+      "styles": [
+        {
+          "id": "10289ab1ae04",
+          "label": "V2",
+          "version": 2,
+          "assets": [
+            {
+              "id": "6eeef9aa3363",
+              "templateId": "vfx-draft-41-final-6eeef9aa336353c7",
+              "width": 128,
+              "height": 128,
+              "frames": 39,
+              "gif": "effects/6eeef9aa3363.gif",
+              "poster": "effects/6eeef9aa3363.png",
+              "bytes": 91505,
+              "blackGif": "effects/6eeef9aa3363-black.gif",
+              "sequence": "effects/6eeef9aa3363-sequence.png",
+              "blackSequence": "effects/6eeef9aa3363-sequence-black.png",
+              "sequenceColumns": 6,
+              "godot": "effects/6eeef9aa3363-godot.zip"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "vfx-draft-43-63cb5f",
+      "title": "陨火砸落",
+      "element": "fire",
+      "usages": [
+        "hit",
+        "ground"
+      ],
+      "description": "陨火下落并撞击地面，呈现炽热的落点爆发。",
+      "styles": [
+        {
+          "id": "74c8aea71709",
+          "label": "V4",
+          "version": 4,
+          "assets": [
+            {
+              "id": "187d961d3d9c",
+              "templateId": "vfx-draft-43-final-187d961d3d9cf8b3",
+              "width": 128,
+              "height": 128,
+              "frames": 39,
+              "gif": "effects/187d961d3d9c.gif",
+              "poster": "effects/187d961d3d9c.png",
+              "bytes": 36179,
+              "blackGif": "effects/187d961d3d9c-black.gif",
+              "sequence": "effects/187d961d3d9c-sequence.png",
+              "blackSequence": "effects/187d961d3d9c-sequence-black.png",
+              "sequenceColumns": 6,
+              "godot": "effects/187d961d3d9c-godot.zip"
+            }
+          ]
+        },
+        {
+          "id": "2f1e431937c2",
+          "label": "V5",
+          "version": 5,
+          "assets": [
+            {
+              "id": "758597273474",
+              "templateId": "vfx-draft-43-final-8ccd68d8f0b088e3",
+              "width": 64,
+              "height": 64,
+              "frames": 39,
+              "gif": "effects/758597273474.gif",
+              "poster": "effects/758597273474.png",
+              "bytes": 27524,
+              "blackGif": "effects/758597273474-black.gif",
+              "sequence": "effects/758597273474-sequence.png",
+              "blackSequence": "effects/758597273474-sequence-black.png",
+              "sequenceColumns": 6,
+              "godot": "effects/758597273474-godot.zip"
+            },
+            {
+              "id": "045b13a0f8a2",
+              "templateId": "vfx-draft-43-final-8ccd68d8f0b088e3",
+              "width": 128,
+              "height": 128,
+              "frames": 39,
+              "gif": "effects/045b13a0f8a2.gif",
+              "poster": "effects/045b13a0f8a2.png",
+              "bytes": 56981,
+              "blackGif": "effects/045b13a0f8a2-black.gif",
+              "sequence": "effects/045b13a0f8a2-sequence.png",
+              "blackSequence": "effects/045b13a0f8a2-sequence-black.png",
+              "sequenceColumns": 6,
+              "godot": "effects/045b13a0f8a2-godot.zip"
+            },
+            {
+              "id": "9940f9736a71",
+              "templateId": "vfx-draft-43-final-8ccd68d8f0b088e3",
+              "width": 256,
+              "height": 256,
+              "frames": 39,
+              "gif": "effects/9940f9736a71.gif",
+              "poster": "effects/9940f9736a71.png",
+              "bytes": 118782,
+              "blackGif": "effects/9940f9736a71-black.gif",
+              "sequence": "effects/9940f9736a71-sequence.png",
+              "blackSequence": "effects/9940f9736a71-sequence-black.png",
+              "sequenceColumns": 6,
+              "godot": "effects/9940f9736a71-godot.zip"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "vfx-draft-07-aa3f2d",
+      "title": "定点落雷",
+      "element": "lightning",
+      "usages": [
+        "hit",
+        "ground"
+      ],
+      "description": "雷电击中固定落点，用于闪电打击与瞬时反馈。",
+      "styles": [
+        {
+          "id": "165e58519ff6",
+          "label": "V2",
+          "version": 2,
+          "assets": [
+            {
+              "id": "6ff29725cd36",
+              "templateId": "vfx-draft-07-final-6ff29725cd363749",
+              "width": 128,
+              "height": 128,
+              "frames": 24,
+              "gif": "effects/6ff29725cd36.gif",
+              "poster": "effects/6ff29725cd36.png",
+              "bytes": 39828,
+              "blackGif": "effects/6ff29725cd36-black.gif",
+              "sequence": "effects/6ff29725cd36-sequence.png",
+              "blackSequence": "effects/6ff29725cd36-sequence-black.png",
+              "sequenceColumns": 6,
+              "godot": "effects/6ff29725cd36-godot.zip"
+            }
+          ]
+        },
+        {
+          "id": "4fae5b23fef9",
+          "label": "V9",
+          "version": 9,
+          "assets": [
+            {
+              "id": "1b332677f923",
+              "templateId": "vfx-draft-07-final-1b332677f9231932",
+              "width": 128,
+              "height": 128,
+              "frames": 24,
+              "gif": "effects/1b332677f923.gif",
+              "poster": "effects/1b332677f923.png",
+              "bytes": 34475,
+              "blackGif": "effects/1b332677f923-black.gif",
+              "sequence": "effects/1b332677f923-sequence.png",
+              "blackSequence": "effects/1b332677f923-sequence-black.png",
+              "sequenceColumns": 6,
+              "godot": "effects/1b332677f923-godot.zip"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "vfx-draft-03-90d78c",
+      "title": "电弧命中",
+      "element": "lightning",
+      "usages": [
+        "hit"
+      ],
+      "description": "紧凑跳跃的电弧，用于雷属性受击与电击命中。",
+      "styles": [
+        {
+          "id": "95da4bfae6ae",
+          "label": "V18",
+          "version": 18,
+          "assets": [
+            {
+              "id": "1599885e111a",
+              "templateId": "vfx-draft-03-final-1599885e111acdfd",
+              "width": 128,
+              "height": 128,
+              "frames": 24,
+              "gif": "effects/1599885e111a.gif",
+              "poster": "effects/1599885e111a.png",
+              "bytes": 23238,
+              "blackGif": "effects/1599885e111a-black.gif",
+              "sequence": "effects/1599885e111a-sequence.png",
+              "blackSequence": "effects/1599885e111a-sequence-black.png",
+              "sequenceColumns": 6,
+              "godot": "effects/1599885e111a-godot.zip"
+            }
+          ]
+        },
+        {
+          "id": "7c4689b4e22b",
+          "label": "V17",
+          "version": 17,
+          "assets": [
+            {
+              "id": "d9d242033ede",
+              "templateId": "vfx-draft-03-final-d9d242033edeefd9",
+              "width": 128,
+              "height": 128,
+              "frames": 24,
+              "gif": "effects/d9d242033ede.gif",
+              "poster": "effects/d9d242033ede.png",
+              "bytes": 17955,
+              "blackGif": "effects/d9d242033ede-black.gif",
+              "sequence": "effects/d9d242033ede-sequence.png",
+              "blackSequence": "effects/d9d242033ede-sequence-black.png",
+              "sequenceColumns": 6,
+              "godot": "effects/d9d242033ede-godot.zip"
+            }
+          ]
+        },
+        {
+          "id": "f2384aff697c",
+          "label": "V5",
+          "version": 5,
+          "assets": [
+            {
+              "id": "d30f0aa8ce4c",
+              "templateId": "vfx-draft-03-final-d30f0aa8ce4c67c4",
+              "width": 128,
+              "height": 128,
+              "frames": 24,
+              "gif": "effects/d30f0aa8ce4c.gif",
+              "poster": "effects/d30f0aa8ce4c.png",
+              "bytes": 28095,
+              "blackGif": "effects/d30f0aa8ce4c-black.gif",
+              "sequence": "effects/d30f0aa8ce4c-sequence.png",
+              "blackSequence": "effects/d30f0aa8ce4c-sequence-black.png",
+              "sequenceColumns": 6,
+              "godot": "effects/d30f0aa8ce4c-godot.zip"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "vfx-draft-46-6ced5e",
+      "title": "电光冲刺拖尾",
+      "element": "lightning",
+      "usages": [
+        "projectile",
+        "ambient"
+      ],
+      "description": "沿移动方向拉出的电光，适合冲刺与快速位移。",
+      "styles": [
+        {
+          "id": "61c4243a3f4c",
+          "label": "V38",
+          "version": 38,
+          "assets": [
+            {
+              "id": "097d39245713",
+              "templateId": "vfx-draft-46-final-097d392457139f72",
+              "width": 128,
+              "height": 128,
+              "frames": 24,
+              "gif": "effects/097d39245713.gif",
+              "poster": "effects/097d39245713.png",
+              "bytes": 9615,
+              "blackGif": "effects/097d39245713-black.gif",
+              "sequence": "effects/097d39245713-sequence.png",
+              "blackSequence": "effects/097d39245713-sequence-black.png",
+              "sequenceColumns": 6,
+              "godot": "effects/097d39245713-godot.zip"
+            }
+          ]
+        },
+        {
+          "id": "5da3b3a0ab66",
+          "label": "V30",
+          "version": 30,
+          "assets": [
+            {
+              "id": "a52c4802f0a6",
+              "templateId": "vfx-draft-46-final-a52c4802f0a6084e",
+              "width": 128,
+              "height": 128,
+              "frames": 24,
+              "gif": "effects/a52c4802f0a6.gif",
+              "poster": "effects/a52c4802f0a6.png",
+              "bytes": 7443,
+              "blackGif": "effects/a52c4802f0a6-black.gif",
+              "sequence": "effects/a52c4802f0a6-sequence.png",
+              "blackSequence": "effects/a52c4802f0a6-sequence-black.png",
+              "sequenceColumns": 6,
+              "godot": "effects/a52c4802f0a6-godot.zip"
+            }
+          ]
+        },
+        {
+          "id": "3b2915c1ca1d",
+          "label": "V3",
+          "version": 3,
+          "assets": [
+            {
+              "id": "c06951d0c7e2",
+              "templateId": "vfx-draft-46-final-c06951d0c7e2b524",
+              "width": 128,
+              "height": 128,
+              "frames": 24,
+              "gif": "effects/c06951d0c7e2.gif",
+              "poster": "effects/c06951d0c7e2.png",
+              "bytes": 24628,
+              "blackGif": "effects/c06951d0c7e2-black.gif",
+              "sequence": "effects/c06951d0c7e2-sequence.png",
+              "blackSequence": "effects/c06951d0c7e2-sequence-black.png",
+              "sequenceColumns": 6,
+              "godot": "effects/c06951d0c7e2-godot.zip"
+            }
+          ]
+        },
+        {
+          "id": "bcc1f4757c31",
+          "label": "V2",
+          "version": 2,
+          "assets": [
+            {
+              "id": "cb8e7c47ad09",
+              "templateId": "vfx-draft-46-final-cb8e7c47ad0983c5",
+              "width": 128,
+              "height": 128,
+              "frames": 24,
+              "gif": "effects/cb8e7c47ad09.gif",
+              "poster": "effects/cb8e7c47ad09.png",
+              "bytes": 27587,
+              "blackGif": "effects/cb8e7c47ad09-black.gif",
+              "sequence": "effects/cb8e7c47ad09-sequence.png",
+              "blackSequence": "effects/cb8e7c47ad09-sequence-black.png",
+              "sequenceColumns": 6,
+              "godot": "effects/cb8e7c47ad09-godot.zip"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "vfx-draft-47-a46ec0",
+      "title": "地面静电跳弧",
+      "element": "lightning",
+      "usages": [
+        "ground",
+        "ambient"
+      ],
+      "description": "贴近地面的电弧跳动，表现静电与局部带电区域。",
+      "styles": [
+        {
+          "id": "d0295c71f23d",
+          "label": "V26",
+          "version": 26,
+          "assets": [
+            {
+              "id": "3d92c45c9532",
+              "templateId": "vfx-draft-47-final-3d92c45c95323257",
+              "width": 128,
+              "height": 128,
+              "frames": 24,
+              "gif": "effects/3d92c45c9532.gif",
+              "poster": "effects/3d92c45c9532.png",
+              "bytes": 29034,
+              "blackGif": "effects/3d92c45c9532-black.gif",
+              "sequence": "effects/3d92c45c9532-sequence.png",
+              "blackSequence": "effects/3d92c45c9532-sequence-black.png",
+              "sequenceColumns": 6,
+              "godot": "effects/3d92c45c9532-godot.zip"
+            }
+          ]
+        },
+        {
+          "id": "73f74d55ca78",
+          "label": "V3 · A",
+          "version": 3,
+          "assets": [
+            {
+              "id": "19b373ebb67f",
+              "templateId": "vfx-draft-47-final-19b373ebb67f15a0",
+              "width": 128,
+              "height": 128,
+              "frames": 24,
+              "gif": "effects/19b373ebb67f.gif",
+              "poster": "effects/19b373ebb67f.png",
+              "bytes": 29073,
+              "blackGif": "effects/19b373ebb67f-black.gif",
+              "sequence": "effects/19b373ebb67f-sequence.png",
+              "blackSequence": "effects/19b373ebb67f-sequence-black.png",
+              "sequenceColumns": 6,
+              "godot": "effects/19b373ebb67f-godot.zip"
+            }
+          ]
+        },
+        {
+          "id": "7f142add7062",
+          "label": "V8",
+          "version": 8,
+          "assets": [
+            {
+              "id": "5690f7d2e5ef",
+              "templateId": "vfx-draft-47-final-5690f7d2e5ef2b1a",
+              "width": 128,
+              "height": 128,
+              "frames": 24,
+              "gif": "effects/5690f7d2e5ef.gif",
+              "poster": "effects/5690f7d2e5ef.png",
+              "bytes": 21720,
+              "blackGif": "effects/5690f7d2e5ef-black.gif",
+              "sequence": "effects/5690f7d2e5ef-sequence.png",
+              "blackSequence": "effects/5690f7d2e5ef-sequence-black.png",
+              "sequenceColumns": 6,
+              "godot": "effects/5690f7d2e5ef-godot.zip"
+            }
+          ]
+        },
+        {
+          "id": "06717310843e",
+          "label": "V3 · B",
+          "version": 3,
+          "assets": [
+            {
+              "id": "e855cfc79935",
+              "templateId": "vfx-draft-47-final-e855cfc7993594fe",
+              "width": 128,
+              "height": 128,
+              "frames": 24,
+              "gif": "effects/e855cfc79935.gif",
+              "poster": "effects/e855cfc79935.png",
+              "bytes": 29890,
+              "blackGif": "effects/e855cfc79935-black.gif",
+              "sequence": "effects/e855cfc79935-sequence.png",
+              "blackSequence": "effects/e855cfc79935-sequence-black.png",
+              "sequenceColumns": 6,
+              "godot": "effects/e855cfc79935-godot.zip"
+            }
+          ]
+        },
+        {
+          "id": "bbfc80577505",
+          "label": "V1",
+          "version": 1,
+          "assets": [
+            {
+              "id": "4935913d9add",
+              "templateId": "vfx-draft-47-final-4935913d9addd139",
+              "width": 128,
+              "height": 128,
+              "frames": 24,
+              "gif": "effects/4935913d9add.gif",
+              "poster": "effects/4935913d9add.png",
+              "bytes": 28488,
+              "blackGif": "effects/4935913d9add-black.gif",
+              "sequence": "effects/4935913d9add-sequence.png",
+              "blackSequence": "effects/4935913d9add-sequence-black.png",
+              "sequenceColumns": 6,
+              "godot": "effects/4935913d9add-godot.zip"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "vfx-draft-48-a787dc",
+      "title": "雷电蓄能球",
+      "element": "lightning",
+      "usages": [
+        "charge"
+      ],
+      "description": "电流在球形能量周围聚集，适合雷系蓄力。",
+      "styles": [
+        {
+          "id": "6c903c0560e8",
+          "label": "V1",
+          "version": 1,
+          "assets": [
+            {
+              "id": "b096b9da5d66",
+              "templateId": "vfx-draft-48-final-b096b9da5d663a40",
+              "width": 128,
+              "height": 128,
+              "frames": 24,
+              "gif": "effects/b096b9da5d66.gif",
+              "poster": "effects/b096b9da5d66.png",
+              "bytes": 34923,
+              "blackGif": "effects/b096b9da5d66-black.gif",
+              "sequence": "effects/b096b9da5d66-sequence.png",
+              "blackSequence": "effects/b096b9da5d66-sequence-black.png",
+              "sequenceColumns": 6,
+              "godot": "effects/b096b9da5d66-godot.zip"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "vfx-draft-50-50790f",
+      "title": "环身电流缠绕",
+      "element": "lightning",
+      "usages": [
+        "charge",
+        "ambient"
+      ],
+      "description": "电流围绕中心穿行，适合增益、充能与状态表现。",
+      "styles": [
+        {
+          "id": "190137054d4f",
+          "label": "V25",
+          "version": 25,
+          "assets": [
+            {
+              "id": "a1079eb8a953",
+              "templateId": "vfx-draft-50-final-a1079eb8a9530f3c",
+              "width": 128,
+              "height": 128,
+              "frames": 24,
+              "gif": "effects/a1079eb8a953.gif",
+              "poster": "effects/a1079eb8a953.png",
+              "bytes": 28454,
+              "blackGif": "effects/a1079eb8a953-black.gif",
+              "sequence": "effects/a1079eb8a953-sequence.png",
+              "blackSequence": "effects/a1079eb8a953-sequence-black.png",
+              "sequenceColumns": 6,
+              "godot": "effects/a1079eb8a953-godot.zip"
+            }
+          ]
+        },
+        {
+          "id": "068122e9f6fa",
+          "label": "V2",
+          "version": 2,
+          "assets": [
+            {
+              "id": "1e53c3bd60eb",
+              "templateId": "vfx-draft-50-final-1e53c3bd60ebab9e",
+              "width": 128,
+              "height": 128,
+              "frames": 24,
+              "gif": "effects/1e53c3bd60eb.gif",
+              "poster": "effects/1e53c3bd60eb.png",
+              "bytes": 48604,
+              "blackGif": "effects/1e53c3bd60eb-black.gif",
+              "sequence": "effects/1e53c3bd60eb-sequence.png",
+              "blackSequence": "effects/1e53c3bd60eb-sequence-black.png",
+              "sequenceColumns": 6,
+              "godot": "effects/1e53c3bd60eb-godot.zip"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "vfx-draft-52-b5c527",
+      "title": "雷暴电柱冲击环",
+      "element": "lightning",
+      "usages": [
+        "ground",
+        "burst"
+      ],
+      "description": "电柱与冲击环组合，适合强烈的雷暴范围技能。",
+      "styles": [
+        {
+          "id": "5b5aa1391d11",
+          "label": "V27",
+          "version": 27,
+          "assets": [
+            {
+              "id": "280921953cbd",
+              "templateId": "vfx-draft-52-final-280921953cbdfe51",
+              "width": 128,
+              "height": 128,
+              "frames": 24,
+              "gif": "effects/280921953cbd.gif",
+              "poster": "effects/280921953cbd.png",
+              "bytes": 28493,
+              "blackGif": "effects/280921953cbd-black.gif",
+              "sequence": "effects/280921953cbd-sequence.png",
+              "blackSequence": "effects/280921953cbd-sequence-black.png",
+              "sequenceColumns": 6,
+              "godot": "effects/280921953cbd-godot.zip"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "vfx-draft-53-3ed1ba",
+      "title": "电磁炮贯穿光束",
+      "element": "lightning",
+      "usages": [
+        "projectile",
+        "burst"
+      ],
+      "description": "集中的电磁光束贯穿释放，突出直线冲击感。",
+      "styles": [
+        {
+          "id": "7d08ec1e4942",
+          "label": "V6",
+          "version": 6,
+          "assets": [
+            {
+              "id": "da7cb2f98256",
+              "templateId": "vfx-draft-53-final-da7cb2f982567e71",
+              "width": 128,
+              "height": 128,
+              "frames": 24,
+              "gif": "effects/da7cb2f98256.gif",
+              "poster": "effects/da7cb2f98256.png",
+              "bytes": 63854,
+              "blackGif": "effects/da7cb2f98256-black.gif",
+              "sequence": "effects/da7cb2f98256-sequence.png",
+              "blackSequence": "effects/da7cb2f98256-sequence-black.png",
+              "sequenceColumns": 6,
+              "godot": "effects/da7cb2f98256-godot.zip"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "vfx-draft-48-47953c",
+      "title": "雷系黑洞聚能",
+      "element": "lightning",
+      "usages": [
+        "charge",
+        "burst"
+      ],
+      "description": "旋转聚拢的雷系能量，构成更强烈的中心吸引感。",
+      "styles": [
+        {
+          "id": "62a06b654954",
+          "label": "V40",
+          "version": 40,
+          "assets": [
+            {
+              "id": "0e24a9bcb058",
+              "templateId": "vfx-draft-48-final-0e24a9bcb0589350",
+              "width": 128,
+              "height": 128,
+              "frames": 57,
+              "gif": "effects/0e24a9bcb058.gif",
+              "poster": "effects/0e24a9bcb058.png",
+              "bytes": 158077,
+              "blackGif": "effects/0e24a9bcb058-black.gif",
+              "sequence": "effects/0e24a9bcb058-sequence.png",
+              "blackSequence": "effects/0e24a9bcb058-sequence-black.png",
+              "sequenceColumns": 6,
+              "godot": "effects/0e24a9bcb058-godot.zip"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "vfx-draft-02-cd4c23",
+      "title": "水花命中",
+      "element": "water",
+      "usages": [
+        "hit"
+      ],
+      "description": "蓝色水花短促迸开，适合水属性命中与受击反馈。",
+      "styles": [
+        {
+          "id": "798e86b41145",
+          "label": "V2",
+          "version": 2,
+          "assets": [
+            {
+              "id": "35ab2cc246d6",
+              "templateId": "vfx-draft-02-final-35ab2cc246d6e979",
+              "width": 128,
+              "height": 128,
+              "frames": 24,
+              "gif": "effects/35ab2cc246d6.gif",
+              "poster": "effects/35ab2cc246d6.png",
+              "bytes": 48991,
+              "blackGif": "effects/35ab2cc246d6-black.gif",
+              "sequence": "effects/35ab2cc246d6-sequence.png",
+              "blackSequence": "effects/35ab2cc246d6-sequence-black.png",
+              "sequenceColumns": 6,
+              "godot": "effects/35ab2cc246d6-godot.zip"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "vfx-draft-09-794464",
+      "title": "皇冠水花",
+      "element": "water",
+      "usages": [
+        "hit",
+        "ground"
+      ],
+      "description": "皇冠状水花向外撑开，适合落水与液体撞击。",
+      "styles": [
+        {
+          "id": "72e769095ce3",
+          "label": "V2",
+          "version": 2,
+          "assets": [
+            {
+              "id": "c74e4ed37f2e",
+              "templateId": "vfx-draft-09-final-c74e4ed37f2e5c92",
+              "width": 128,
+              "height": 128,
+              "frames": 24,
+              "gif": "effects/c74e4ed37f2e.gif",
+              "poster": "effects/c74e4ed37f2e.png",
+              "bytes": 50143,
+              "blackGif": "effects/c74e4ed37f2e-black.gif",
+              "sequence": "effects/c74e4ed37f2e-sequence.png",
+              "blackSequence": "effects/c74e4ed37f2e-sequence-black.png",
+              "sequenceColumns": 6,
+              "godot": "effects/c74e4ed37f2e-godot.zip"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "vfx-draft-54-8bd71a",
+      "title": "水柱冲起炸散",
+      "element": "water",
+      "usages": [
+        "ground",
+        "burst"
+      ],
+      "description": "水柱自下向上冲起，再炸开成散落水花。",
+      "styles": [
+        {
+          "id": "5c4a1b947630",
+          "label": "V1",
+          "version": 1,
+          "assets": [
+            {
+              "id": "938da8b9e0cd",
+              "templateId": "vfx-draft-54-final-938da8b9e0cd7808",
+              "width": 128,
+              "height": 128,
+              "frames": 24,
+              "gif": "effects/938da8b9e0cd.gif",
+              "poster": "effects/938da8b9e0cd.png",
+              "bytes": 95026,
+              "blackGif": "effects/938da8b9e0cd-black.gif",
+              "sequence": "effects/938da8b9e0cd-sequence.png",
+              "blackSequence": "effects/938da8b9e0cd-sequence-black.png",
+              "sequenceColumns": 6,
+              "godot": "effects/938da8b9e0cd-godot.zip"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "vfx-draft-56-f8407c",
+      "title": "海浪冲击",
+      "element": "water",
+      "usages": [
+        "projectile",
+        "burst"
+      ],
+      "description": "厚实的蓝色浪头翻卷推进，带出白色泡沫。",
+      "styles": [
+        {
+          "id": "6ffd6331b785",
+          "label": "V15",
+          "version": 15,
+          "assets": [
+            {
+              "id": "28253bf2e599",
+              "templateId": "vfx-draft-56-final-28253bf2e59918d3",
+              "width": 128,
+              "height": 128,
+              "frames": 57,
+              "gif": "effects/28253bf2e599.gif",
+              "poster": "effects/28253bf2e599.png",
+              "bytes": 108601,
+              "blackGif": "effects/28253bf2e599-black.gif",
+              "sequence": "effects/28253bf2e599-sequence.png",
+              "blackSequence": "effects/28253bf2e599-sequence-black.png",
+              "sequenceColumns": 6,
+              "godot": "effects/28253bf2e599-godot.zip"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "vfx-draft-57-bff83a",
+      "title": "水系黑洞聚能",
+      "element": "water",
+      "usages": [
+        "charge"
+      ],
+      "description": "水系能量围绕中心聚拢，适合液态魔法蓄势。",
+      "styles": [
+        {
+          "id": "69e596fb41f2",
+          "label": "V3",
+          "version": 3,
+          "assets": [
+            {
+              "id": "06c7bde428f9",
+              "templateId": "vfx-draft-57-final-06c7bde428f9c816",
+              "width": 128,
+              "height": 128,
+              "frames": 57,
+              "gif": "effects/06c7bde428f9.gif",
+              "poster": "effects/06c7bde428f9.png",
+              "bytes": 169328,
+              "blackGif": "effects/06c7bde428f9-black.gif",
+              "sequence": "effects/06c7bde428f9-sequence.png",
+              "blackSequence": "effects/06c7bde428f9-sequence-black.png",
+              "sequenceColumns": 6,
+              "godot": "effects/06c7bde428f9-godot.zip"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "vfx-draft-58-0e8bd4",
+      "title": "水箭射出消散",
+      "element": "water",
+      "usages": [
+        "projectile"
+      ],
+      "description": "凝聚成形的水箭释放后消散，适合远程水系技能。",
+      "styles": [
+        {
+          "id": "8ff8c45eef9b",
+          "label": "V1",
+          "version": 1,
+          "assets": [
+            {
+              "id": "c746807d3473",
+              "templateId": "vfx-draft-58-final-c746807d34732a84",
+              "width": 128,
+              "height": 128,
+              "frames": 57,
+              "gif": "effects/c746807d3473.gif",
+              "poster": "effects/c746807d3473.png",
+              "bytes": 71772,
+              "blackGif": "effects/c746807d3473-black.gif",
+              "sequence": "effects/c746807d3473-sequence.png",
+              "blackSequence": "effects/c746807d3473-sequence-black.png",
+              "sequenceColumns": 6,
+              "godot": "effects/c746807d3473-godot.zip"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "vfx-draft-59-5abe1f",
+      "title": "水球魔法",
+      "element": "water",
+      "usages": [
+        "charge",
+        "projectile"
+      ],
+      "description": "水滴凝聚成饱满水球，翻滚蓄势后释放成碎水。",
+      "styles": [
+        {
+          "id": "bda43bb094e7",
+          "label": "V1",
+          "version": 1,
+          "assets": [
+            {
+              "id": "f33f7b9c26fa",
+              "templateId": "vfx-draft-59-final-f33f7b9c26faebd4",
+              "width": 128,
+              "height": 128,
+              "frames": 57,
+              "gif": "effects/f33f7b9c26fa.gif",
+              "poster": "effects/f33f7b9c26fa.png",
+              "bytes": 104608,
+              "blackGif": "effects/f33f7b9c26fa-black.gif",
+              "sequence": "effects/f33f7b9c26fa-sequence.png",
+              "blackSequence": "effects/f33f7b9c26fa-sequence-black.png",
+              "sequenceColumns": 6,
+              "godot": "effects/f33f7b9c26fa-godot.zip"
+            }
+          ]
+        },
+        {
+          "id": "53f658de5f01",
+          "label": "V2",
+          "version": 2,
+          "assets": [
+            {
+              "id": "8405f256ef4d",
+              "templateId": "vfx-draft-59-final-8405f256ef4d8d9b",
+              "width": 128,
+              "height": 128,
+              "frames": 57,
+              "gif": "effects/8405f256ef4d.gif",
+              "poster": "effects/8405f256ef4d.png",
+              "bytes": 101118,
+              "blackGif": "effects/8405f256ef4d-black.gif",
+              "sequence": "effects/8405f256ef4d-sequence.png",
+              "blackSequence": "effects/8405f256ef4d-sequence-black.png",
+              "sequenceColumns": 6,
+              "godot": "effects/8405f256ef4d-godot.zip"
+            }
+          ]
+        },
+        {
+          "id": "574ff020a8a4",
+          "label": "V3",
+          "version": 3,
+          "assets": [
+            {
+              "id": "25405d86dcef",
+              "templateId": "vfx-draft-59-final-25405d86dcefe858",
+              "width": 128,
+              "height": 128,
+              "frames": 57,
+              "gif": "effects/25405d86dcef.gif",
+              "poster": "effects/25405d86dcef.png",
+              "bytes": 103782,
+              "blackGif": "effects/25405d86dcef-black.gif",
+              "sequence": "effects/25405d86dcef-sequence.png",
+              "blackSequence": "effects/25405d86dcef-sequence-black.png",
+              "sequenceColumns": 6,
+              "godot": "effects/25405d86dcef-godot.zip"
+            }
+          ]
+        },
+        {
+          "id": "54e2f7a52a23",
+          "label": "V4",
+          "version": 4,
+          "assets": [
+            {
+              "id": "bc4d5ff755b5",
+              "templateId": "vfx-draft-59-final-bc4d5ff755b5f00b",
+              "width": 128,
+              "height": 128,
+              "frames": 57,
+              "gif": "effects/bc4d5ff755b5.gif",
+              "poster": "effects/bc4d5ff755b5.png",
+              "bytes": 104698,
+              "blackGif": "effects/bc4d5ff755b5-black.gif",
+              "sequence": "effects/bc4d5ff755b5-sequence.png",
+              "blackSequence": "effects/bc4d5ff755b5-sequence-black.png",
+              "sequenceColumns": 6,
+              "godot": "effects/bc4d5ff755b5-godot.zip"
+            }
+          ]
+        },
+        {
+          "id": "ed588252a1ba",
+          "label": "V5",
+          "version": 5,
+          "assets": [
+            {
+              "id": "70b1cf476054",
+              "templateId": "vfx-draft-59-final-70b1cf476054460b",
+              "width": 128,
+              "height": 128,
+              "frames": 57,
+              "gif": "effects/70b1cf476054.gif",
+              "poster": "effects/70b1cf476054.png",
+              "bytes": 101495,
+              "blackGif": "effects/70b1cf476054-black.gif",
+              "sequence": "effects/70b1cf476054-sequence.png",
+              "blackSequence": "effects/70b1cf476054-sequence-black.png",
+              "sequenceColumns": 6,
+              "godot": "effects/70b1cf476054-godot.zip"
+            }
+          ]
+        },
+        {
+          "id": "8afe4d32b217",
+          "label": "V6",
+          "version": 6,
+          "assets": [
+            {
+              "id": "ca8720839b5f",
+              "templateId": "vfx-draft-59-final-ca8720839b5fd164",
+              "width": 128,
+              "height": 128,
+              "frames": 57,
+              "gif": "effects/ca8720839b5f.gif",
+              "poster": "effects/ca8720839b5f.png",
+              "bytes": 101122,
+              "blackGif": "effects/ca8720839b5f-black.gif",
+              "sequence": "effects/ca8720839b5f-sequence.png",
+              "blackSequence": "effects/ca8720839b5f-sequence-black.png",
+              "sequenceColumns": 6,
+              "godot": "effects/ca8720839b5f-godot.zip"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "vfx-draft-54-518e7b",
+      "title": "地面水流喷发",
+      "element": "water",
+      "usages": [
+        "ground",
+        "burst"
+      ],
+      "description": "水流从地面涌出并向外铺开，适合水系地面技能。",
+      "styles": [
+        {
+          "id": "d1ab5240a48e",
+          "label": "V5",
+          "version": 5,
+          "assets": [
+            {
+              "id": "adedd6b7380f",
+              "templateId": "vfx-draft-54-final-adedd6b7380fe768",
+              "width": 128,
+              "height": 128,
+              "frames": 57,
+              "gif": "effects/adedd6b7380f.gif",
+              "poster": "effects/adedd6b7380f.png",
+              "bytes": 194235,
+              "blackGif": "effects/adedd6b7380f-black.gif",
+              "sequence": "effects/adedd6b7380f-sequence.png",
+              "blackSequence": "effects/adedd6b7380f-sequence-black.png",
+              "sequenceColumns": 6,
+              "godot": "effects/adedd6b7380f-godot.zip"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "vfx-draft-60-01a793",
+      "title": "地面火焰喷发",
+      "element": "fire",
+      "usages": [
+        "ground",
+        "burst"
+      ],
+      "description": "火焰从地面向上喷发，形成集中的火属性范围冲击。",
+      "styles": [
+        {
+          "id": "4bce319d8959",
+          "label": "V1",
+          "version": 1,
+          "assets": [
+            {
+              "id": "2120b22bc492",
+              "templateId": "vfx-draft-60-final-2120b22bc4924ba4",
+              "width": 128,
+              "height": 128,
+              "frames": 57,
+              "gif": "effects/2120b22bc492.gif",
+              "poster": "effects/2120b22bc492.png",
+              "bytes": 129488,
+              "blackGif": "effects/2120b22bc492-black.gif",
+              "sequence": "effects/2120b22bc492-sequence.png",
+              "blackSequence": "effects/2120b22bc492-sequence-black.png",
+              "sequenceColumns": 6,
+              "godot": "effects/2120b22bc492-godot.zip"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "vfx-draft-61-7f01dc",
+      "title": "岩浆喷发",
+      "element": "fire",
+      "usages": [
+        "ground",
+        "burst"
+      ],
+      "description": "暗红岩浆与炽热裂纹组合，适合熔岩地面技能。",
+      "styles": [
+        {
+          "id": "5b152d341177",
+          "label": "V3",
+          "version": 3,
+          "assets": [
+            {
+              "id": "967a357d3e7d",
+              "templateId": "vfx-draft-61-final-967a357d3e7d2683",
+              "width": 128,
+              "height": 128,
+              "frames": 57,
+              "gif": "effects/967a357d3e7d.gif",
+              "poster": "effects/967a357d3e7d.png",
+              "bytes": 114120,
+              "blackGif": "effects/967a357d3e7d-black.gif",
+              "sequence": "effects/967a357d3e7d-sequence.png",
+              "blackSequence": "effects/967a357d3e7d-sequence-black.png",
+              "sequenceColumns": 6,
+              "godot": "effects/967a357d3e7d-godot.zip"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "vfx-draft-62-021168",
+      "title": "火蛇突进",
+      "element": "fire",
+      "usages": [
+        "projectile",
+        "burst"
+      ],
+      "description": "蛇形火焰向前突进，表现连续的火属性冲击。",
+      "styles": [
+        {
+          "id": "6e97e3626c9c",
+          "label": "V6",
+          "version": 6,
+          "assets": [
+            {
+              "id": "0fa1e0251eb4",
+              "templateId": "vfx-draft-62-final-0fa1e0251eb46294",
+              "width": 128,
+              "height": 128,
+              "frames": 57,
+              "gif": "effects/0fa1e0251eb4.gif",
+              "poster": "effects/0fa1e0251eb4.png",
+              "bytes": 72307,
+              "blackGif": "effects/0fa1e0251eb4-black.gif",
+              "sequence": "effects/0fa1e0251eb4-sequence.png",
+              "blackSequence": "effects/0fa1e0251eb4-sequence-black.png",
+              "sequenceColumns": 6,
+              "godot": "effects/0fa1e0251eb4-godot.zip"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "vfx-draft-63-922fd2",
+      "title": "扇形烈焰吐息",
+      "element": "fire",
+      "usages": [
+        "projectile",
+        "burst"
+      ],
+      "description": "烈焰以扇形展开，适合正侧面的火焰吐息。",
+      "styles": [
+        {
+          "id": "6d91abaae811",
+          "label": "V2",
+          "version": 2,
+          "assets": [
+            {
+              "id": "8ac606207793",
+              "templateId": "vfx-draft-63-final-8ac60620779337ca",
+              "width": 128,
+              "height": 128,
+              "frames": 57,
+              "gif": "effects/8ac606207793.gif",
+              "poster": "effects/8ac606207793.png",
+              "bytes": 147807,
+              "blackGif": "effects/8ac606207793-black.gif",
+              "sequence": "effects/8ac606207793-sequence.png",
+              "blackSequence": "effects/8ac606207793-sequence-black.png",
+              "sequenceColumns": 6,
+              "godot": "effects/8ac606207793-godot.zip"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "vfx-draft-67-cb4924",
+      "title": "流星火雨",
+      "element": "fire",
+      "usages": [
+        "ground",
+        "hit"
+      ],
+      "description": "多道流星火焰交错落下，组成火系范围打击。",
+      "styles": [
+        {
+          "id": "a1151c4d82fc",
+          "label": "V1",
+          "version": 1,
+          "assets": [
+            {
+              "id": "ca024ade9a26",
+              "templateId": "vfx-draft-67-final-ca024ade9a2602fc",
+              "width": 128,
+              "height": 128,
+              "frames": 57,
+              "gif": "effects/ca024ade9a26.gif",
+              "poster": "effects/ca024ade9a26.png",
+              "bytes": 118880,
+              "blackGif": "effects/ca024ade9a26-black.gif",
+              "sequence": "effects/ca024ade9a26-sequence.png",
+              "blackSequence": "effects/ca024ade9a26-sequence-black.png",
+              "sequenceColumns": 6,
+              "godot": "effects/ca024ade9a26-godot.zip"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "vfx-draft-64-9e7bae",
+      "title": "爆燃地裂",
+      "element": "fire",
+      "usages": [
+        "ground",
+        "burst"
+      ],
+      "description": "地面裂隙伴随火焰爆燃，适合地裂与范围伤害。",
+      "styles": [
+        {
+          "id": "bb64ceb38002",
+          "label": "V2",
+          "version": 2,
+          "assets": [
+            {
+              "id": "e06b1c675ecb",
+              "templateId": "vfx-draft-64-final-e06b1c675ecb0a4b",
+              "width": 128,
+              "height": 128,
+              "frames": 57,
+              "gif": "effects/e06b1c675ecb.gif",
+              "poster": "effects/e06b1c675ecb.png",
+              "bytes": 112056,
+              "blackGif": "effects/e06b1c675ecb-black.gif",
+              "sequence": "effects/e06b1c675ecb-sequence.png",
+              "blackSequence": "effects/e06b1c675ecb-sequence-black.png",
+              "sequenceColumns": 6,
+              "godot": "effects/e06b1c675ecb-godot.zip"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "vfx-draft-70-7cf57e",
+      "title": "火浪",
+      "element": "fire",
+      "usages": [
+        "projectile",
+        "burst"
+      ],
+      "description": "横向推进的火焰浪头，采用 2:1 横版画幅。",
+      "styles": [
+        {
+          "id": "f109344b9ec8",
+          "label": "V4",
+          "version": 4,
+          "assets": [
+            {
+              "id": "9319081077c1",
+              "templateId": "vfx-draft-70-final-9319081077c17966",
+              "width": 256,
+              "height": 128,
+              "frames": 57,
+              "gif": "effects/9319081077c1.gif",
+              "poster": "effects/9319081077c1.png",
+              "bytes": 182634,
+              "blackGif": "effects/9319081077c1-black.gif",
+              "sequence": "effects/9319081077c1-sequence.png",
+              "blackSequence": "effects/9319081077c1-sequence-black.png",
+              "sequenceColumns": 6,
+              "godot": "effects/9319081077c1-godot.zip"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "vfx-draft-66-11ee81",
+      "title": "凤凰冲击",
+      "element": "fire",
+      "usages": [
+        "projectile",
+        "burst"
+      ],
+      "description": "凤凰形火焰凝聚后向前冲击，突出火鸟的轮廓与动势。",
+      "styles": [
+        {
+          "id": "387d3aa8357e",
+          "label": "V8",
+          "version": 8,
+          "assets": [
+            {
+              "id": "133527ef051f",
+              "templateId": "vfx-draft-66-final-133527ef051f3643",
+              "width": 128,
+              "height": 128,
+              "frames": 57,
+              "gif": "effects/133527ef051f.gif",
+              "poster": "effects/133527ef051f.png",
+              "bytes": 118658,
+              "blackGif": "effects/133527ef051f-black.gif",
+              "sequence": "effects/133527ef051f-sequence.png",
+              "blackSequence": "effects/133527ef051f-sequence-black.png",
+              "sequenceColumns": 6,
+              "godot": "effects/133527ef051f-godot.zip"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "vfx-draft-65-2bd6e6",
+      "title": "焰刃横扫",
+      "element": "fire",
+      "usages": [
+        "hit",
+        "projectile"
+      ],
+      "description": "短促的火焰刃片横向扫过，适合火属性近战与斩击。",
+      "styles": [
+        {
+          "id": "f407b2d2fb23",
+          "label": "V4",
+          "version": 4,
+          "assets": [
+            {
+              "id": "a592f55e10f1",
+              "templateId": "vfx-draft-65-final-a592f55e10f18f88",
+              "width": 128,
+              "height": 128,
+              "frames": 57,
+              "gif": "effects/a592f55e10f1.gif",
+              "poster": "effects/a592f55e10f1.png",
+              "bytes": 119409,
+              "blackGif": "effects/a592f55e10f1-black.gif",
+              "sequence": "effects/a592f55e10f1-sequence.png",
+              "blackSequence": "effects/a592f55e10f1-sequence-black.png",
+              "sequenceColumns": 6,
+              "godot": "effects/a592f55e10f1-godot.zip"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "vfx-draft-71-66031b",
+      "title": "光击阵火焰爆发",
+      "element": "fire",
+      "usages": [
+        "ground",
+        "burst"
+      ],
+      "description": "火焰阵从地面亮起并向上爆发，适合范围魔法与地面技能。",
+      "styles": [
+        {
+          "id": "8d0ea19b4ecd",
+          "label": "V7",
+          "version": 7,
+          "assets": [
+            {
+              "id": "e1a8dfccf39e",
+              "templateId": "vfx-draft-71-final-e1a8dfccf39e2adc",
+              "width": 128,
+              "height": 128,
+              "frames": 57,
+              "gif": "effects/e1a8dfccf39e.gif",
+              "poster": "effects/e1a8dfccf39e.png",
+              "bytes": 245140,
+              "blackGif": "effects/e1a8dfccf39e-black.gif",
+              "sequence": "effects/e1a8dfccf39e-sequence.png",
+              "blackSequence": "effects/e1a8dfccf39e-sequence-black.png",
+              "sequenceColumns": 6,
+              "godot": "effects/e1a8dfccf39e-godot.zip"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "vfx-draft-70-06870a",
+      "title": "龙破斩",
+      "element": "fire",
+      "usages": [
+        "projectile",
+        "burst"
+      ],
+      "description": "火焰凝聚成形后向前冲击并消散，采用 2:1 横版画幅。",
+      "styles": [
+        {
+          "id": "0d214d55ef5a",
+          "label": "V22",
+          "version": 22,
+          "assets": [
+            {
+              "id": "505df322f038",
+              "templateId": "vfx-draft-70-final-505df322f038753f",
+              "width": 256,
+              "height": 128,
+              "frames": 57,
+              "gif": "effects/505df322f038.gif",
+              "poster": "effects/505df322f038.png",
+              "bytes": 148238,
+              "blackGif": "effects/505df322f038-black.gif",
+              "sequence": "effects/505df322f038-sequence.png",
+              "blackSequence": "effects/505df322f038-sequence-black.png",
+              "sequenceColumns": 6,
+              "godot": "effects/505df322f038-godot.zip"
+            }
+          ]
+        },
+        {
+          "id": "c8f338806de7",
+          "label": "V24",
+          "version": 24,
+          "assets": [
+            {
+              "id": "589a15d50ead",
+              "templateId": "vfx-draft-70-final-589a15d50eada713",
+              "width": 256,
+              "height": 128,
+              "frames": 57,
+              "gif": "effects/589a15d50ead.gif",
+              "poster": "effects/589a15d50ead.png",
+              "bytes": 195394,
+              "blackGif": "effects/589a15d50ead-black.gif",
+              "sequence": "effects/589a15d50ead-sequence.png",
+              "blackSequence": "effects/589a15d50ead-sequence-black.png",
+              "sequenceColumns": 6,
+              "godot": "effects/589a15d50ead-godot.zip"
+            }
+          ]
+        },
+        {
+          "id": "932b2c0d0940",
+          "label": "V25",
+          "version": 25,
+          "assets": [
+            {
+              "id": "f329a0be6140",
+              "templateId": "vfx-draft-70-final-f329a0be6140d6a3",
+              "width": 256,
+              "height": 128,
+              "frames": 57,
+              "gif": "effects/f329a0be6140.gif",
+              "poster": "effects/f329a0be6140.png",
+              "bytes": 192564,
+              "blackGif": "effects/f329a0be6140-black.gif",
+              "sequence": "effects/f329a0be6140-sequence.png",
+              "blackSequence": "effects/f329a0be6140-sequence-black.png",
+              "sequenceColumns": 6,
+              "godot": "effects/f329a0be6140-godot.zip"
+            }
+          ]
+        },
+        {
+          "id": "64cf3f17506a",
+          "label": "V40",
+          "version": 40,
+          "assets": [
+            {
+              "id": "de786491acf4",
+              "templateId": "vfx-draft-70-final-de786491acf46ee3",
+              "width": 256,
+              "height": 128,
+              "frames": 57,
+              "gif": "effects/de786491acf4.gif",
+              "poster": "effects/de786491acf4.png",
+              "bytes": 119151,
+              "blackGif": "effects/de786491acf4-black.gif",
+              "sequence": "effects/de786491acf4-sequence.png",
+              "blackSequence": "effects/de786491acf4-sequence-black.png",
+              "sequenceColumns": 6,
+              "godot": "effects/de786491acf4-godot.zip"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "vfx-draft-55-656a12",
+      "title": "水流冲击",
+      "element": "water",
+      "usages": [
+        "projectile",
+        "burst"
+      ],
+      "description": "翻卷的水流向前冲击，适合水系投射与范围技能。",
+      "styles": [
+        {
+          "id": "7eb46037f35b",
+          "label": "V40",
+          "version": 40,
+          "assets": [
+            {
+              "id": "69093ad35d9b",
+              "templateId": "vfx-draft-55-final-69093ad35d9b709d",
+              "width": 128,
+              "height": 128,
+              "frames": 57,
+              "gif": "effects/69093ad35d9b.gif",
+              "poster": "effects/69093ad35d9b-poster.png",
+              "bytes": 148623,
+              "blackGif": "effects/69093ad35d9b-black.gif",
+              "sequence": "effects/69093ad35d9b-sequence.png",
+              "blackSequence": "effects/69093ad35d9b-sequence-black.png",
+              "sequenceColumns": 6,
+              "godot": "effects/69093ad35d9b-godot.zip"
+            }
+          ]
+        },
+        {
+          "id": "89610541c0d7",
+          "label": "V15",
+          "version": 15,
+          "assets": [
+            {
+              "id": "d9670cbf57e1",
+              "templateId": "vfx-draft-55-final-d9670cbf57e1de8c",
+              "width": 128,
+              "height": 128,
+              "frames": 57,
+              "gif": "effects/d9670cbf57e1.gif",
+              "poster": "effects/d9670cbf57e1-poster.png",
+              "bytes": 219464,
+              "blackGif": "effects/d9670cbf57e1-black.gif",
+              "sequence": "effects/d9670cbf57e1-sequence.png",
+              "blackSequence": "effects/d9670cbf57e1-sequence-black.png",
+              "sequenceColumns": 6,
+              "godot": "effects/d9670cbf57e1-godot.zip"
+            }
+          ]
+        },
+        {
+          "id": "ef3b39cfe16d",
+          "label": "V4",
+          "version": 4,
+          "assets": [
+            {
+              "id": "97c86e9e267c",
+              "templateId": "vfx-draft-55-final-97c86e9e267c8b61",
+              "width": 128,
+              "height": 128,
+              "frames": 24,
+              "gif": "effects/97c86e9e267c.gif",
+              "poster": "effects/97c86e9e267c-poster.png",
+              "bytes": 38245,
+              "blackGif": "effects/97c86e9e267c-black.gif",
+              "sequence": "effects/97c86e9e267c-sequence.png",
+              "blackSequence": "effects/97c86e9e267c-sequence-black.png",
+              "sequenceColumns": 6,
+              "godot": "effects/97c86e9e267c-godot.zip"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "vfx-draft-76-d6e2bb",
+      "title": "闪光一刀",
+      "element": "neutral",
+      "usages": [
+        "hit",
+        "burst"
+      ],
+      "description": "明亮刀光短促闪过，适合斩击、命中与瞬时爆发。",
+      "styles": [
+        {
+          "id": "b5577bdda85c",
+          "label": "V14",
+          "version": 14,
+          "assets": [
+            {
+              "id": "b080cb2f730f",
+              "templateId": "vfx-draft-76-final-b080cb2f730ffd21",
+              "width": 256,
+              "height": 256,
+              "frames": 57,
+              "gif": "effects/b080cb2f730f.gif",
+              "poster": "effects/b080cb2f730f-poster.png",
+              "bytes": 212421,
+              "blackGif": "effects/b080cb2f730f-black.gif",
+              "sequence": "effects/b080cb2f730f-sequence.png",
+              "blackSequence": "effects/b080cb2f730f-sequence-black.png",
+              "sequenceColumns": 6,
+              "godot": "effects/b080cb2f730f-godot.zip"
+            }
+          ]
+        },
+        {
+          "id": "a14b6e4dd3fe",
+          "label": "V15",
+          "version": 15,
+          "assets": [
+            {
+              "id": "5b3aaa59cef6",
+              "templateId": "vfx-draft-76-final-5b3aaa59cef68a48",
+              "width": 256,
+              "height": 256,
+              "frames": 57,
+              "gif": "effects/5b3aaa59cef6.gif",
+              "poster": "effects/5b3aaa59cef6-poster.png",
+              "bytes": 166014,
+              "blackGif": "effects/5b3aaa59cef6-black.gif",
+              "sequence": "effects/5b3aaa59cef6-sequence.png",
+              "blackSequence": "effects/5b3aaa59cef6-sequence-black.png",
+              "sequenceColumns": 6,
+              "godot": "effects/5b3aaa59cef6-godot.zip"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "vfx-draft-77-9ca902",
+      "title": "剑气",
+      "element": "neutral",
+      "usages": [
+        "projectile",
+        "burst"
+      ],
+      "description": "扇形剑气向前展开，适合挥剑斩击与远程攻击。",
+      "styles": [
+        {
+          "id": "9b7d9e64c696",
+          "label": "V1",
+          "version": 1,
+          "assets": [
+            {
+              "id": "a50f48fe3cb8",
+              "templateId": "vfx-draft-77-final-a50f48fe3cb858a0",
+              "width": 256,
+              "height": 256,
+              "frames": 57,
+              "gif": "effects/a50f48fe3cb8.gif",
+              "poster": "effects/a50f48fe3cb8-poster.png",
+              "bytes": 490015,
+              "blackGif": "effects/a50f48fe3cb8-black.gif",
+              "sequence": "effects/a50f48fe3cb8-sequence.png",
+              "blackSequence": "effects/a50f48fe3cb8-sequence-black.png",
+              "sequenceColumns": 6,
+              "godot": "effects/a50f48fe3cb8-godot.zip"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "vfx-draft-78-7f4c5b",
+      "title": "蓝白弧形斩击",
+      "element": "neutral",
+      "usages": [
+        "hit"
+      ],
+      "description": "蓝白弧形刀光挥斩展开，适合近战攻击与命中反馈。",
+      "styles": [
+        {
+          "id": "bedc0b427bb1",
+          "label": "V1",
+          "version": 1,
+          "assets": [
+            {
+              "id": "c2e87350b4a6",
+              "templateId": "vfx-draft-78-final-c2e87350b4a6c74f",
+              "width": 256,
+              "height": 256,
+              "frames": 57,
+              "gif": "effects/c2e87350b4a6.gif",
+              "poster": "effects/c2e87350b4a6.png",
+              "bytes": 489109,
+              "blackGif": "effects/c2e87350b4a6-black.gif",
+              "sequence": "effects/c2e87350b4a6-sequence.png",
+              "blackSequence": "effects/c2e87350b4a6-sequence-black.png",
+              "sequenceColumns": 6,
+              "godot": "effects/c2e87350b4a6-godot.zip"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "vfx-draft-79-6a3306",
+      "title": "玫红细射线",
+      "element": "neutral",
+      "usages": [
+        "projectile"
+      ],
+      "description": "细长的玫红射线快速释放，适合精确射击与能量攻击。",
+      "styles": [
+        {
+          "id": "fdea81dec355",
+          "label": "V2",
+          "version": 2,
+          "assets": [
+            {
+              "id": "faa33b58b1ea",
+              "templateId": "vfx-draft-79-final-faa33b58b1ea3e98",
+              "width": 256,
+              "height": 256,
+              "frames": 57,
+              "gif": "effects/faa33b58b1ea.gif",
+              "poster": "effects/faa33b58b1ea.png",
+              "bytes": 135660,
+              "blackGif": "effects/faa33b58b1ea-black.gif",
+              "sequence": "effects/faa33b58b1ea-sequence.png",
+              "blackSequence": "effects/faa33b58b1ea-sequence-black.png",
+              "sequenceColumns": 6,
+              "godot": "effects/faa33b58b1ea-godot.zip"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "vfx-draft-80-dfab5b",
+      "title": "蓝白蓄力光炮",
+      "element": "neutral",
+      "usages": [
+        "charge",
+        "projectile"
+      ],
+      "description": "蓝白能量蓄势后释放光炮，适合蓄力射击与远程技能。",
+      "styles": [
+        {
+          "id": "b9231385c482",
+          "label": "V1",
+          "version": 1,
+          "assets": [
+            {
+              "id": "fe08db233c76",
+              "templateId": "vfx-draft-80-final-fe08db233c767f81",
+              "width": 256,
+              "height": 256,
+              "frames": 57,
+              "gif": "effects/fe08db233c76.gif",
+              "poster": "effects/fe08db233c76.png",
+              "bytes": 346314,
+              "blackGif": "effects/fe08db233c76-black.gif",
+              "sequence": "effects/fe08db233c76-sequence.png",
+              "blackSequence": "effects/fe08db233c76-sequence-black.png",
+              "sequenceColumns": 6,
+              "godot": "effects/fe08db233c76-godot.zip"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "vfx-draft-81-94356c",
+      "title": "金色闪爆环",
+      "element": "neutral",
+      "usages": [
+        "hit",
+        "burst"
+      ],
+      "description": "金色光芒瞬间炸开并形成光环，适合命中与范围爆发。",
+      "styles": [
+        {
+          "id": "18e2ab630353",
+          "label": "V1",
+          "version": 1,
+          "assets": [
+            {
+              "id": "7cf439db0de9",
+              "templateId": "vfx-draft-81-final-7cf439db0de9b6a4",
+              "width": 256,
+              "height": 256,
+              "frames": 57,
+              "gif": "effects/7cf439db0de9.gif",
+              "poster": "effects/7cf439db0de9.png",
+              "bytes": 171795,
+              "blackGif": "effects/7cf439db0de9-black.gif",
+              "sequence": "effects/7cf439db0de9-sequence.png",
+              "blackSequence": "effects/7cf439db0de9-sequence-black.png",
+              "sequenceColumns": 6,
+              "godot": "effects/7cf439db0de9-godot.zip"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "vfx-draft-82-2f09d6",
+      "title": "粉红旋风",
+      "element": "neutral",
+      "usages": [
+        "ambient",
+        "burst"
+      ],
+      "description": "粉红气流旋转成风，适合旋风技能与持续能量表现。",
+      "styles": [
+        {
+          "id": "29f74a0045ac",
+          "label": "V1",
+          "version": 1,
+          "assets": [
+            {
+              "id": "75cefb2cae07",
+              "templateId": "vfx-draft-82-final-75cefb2cae073816",
+              "width": 256,
+              "height": 256,
+              "frames": 57,
+              "gif": "effects/75cefb2cae07.gif",
+              "poster": "effects/75cefb2cae07.png",
+              "bytes": 454344,
+              "blackGif": "effects/75cefb2cae07-black.gif",
+              "sequence": "effects/75cefb2cae07-sequence.png",
+              "blackSequence": "effects/75cefb2cae07-sequence-black.png",
+              "sequenceColumns": 6,
+              "godot": "effects/75cefb2cae07-godot.zip"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "vfx-draft-84-997ae8",
+      "title": "蓝白脉冲蓄力束",
+      "element": "neutral",
+      "usages": [
+        "charge",
+        "projectile"
+      ],
+      "description": "蓝白光束聚拢蓄力并脉冲释放，适合能量射击。",
+      "styles": [
+        {
+          "id": "1675d66ac452",
+          "label": "V1",
+          "version": 1,
+          "assets": [
+            {
+              "id": "5f9f6f691b41",
+              "templateId": "vfx-draft-84-final-5f9f6f691b41da12",
+              "width": 256,
+              "height": 256,
+              "frames": 57,
+              "gif": "effects/5f9f6f691b41.gif",
+              "poster": "effects/5f9f6f691b41.png",
+              "bytes": 165561,
+              "blackGif": "effects/5f9f6f691b41-black.gif",
+              "sequence": "effects/5f9f6f691b41-sequence.png",
+              "blackSequence": "effects/5f9f6f691b41-sequence-black.png",
+              "sequenceColumns": 6,
+              "godot": "effects/5f9f6f691b41-godot.zip"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "vfx-draft-85-82ec30",
+      "title": "青蓝环口喷射",
+      "element": "neutral",
+      "usages": [
+        "projectile",
+        "burst"
+      ],
+      "description": "青蓝能量从环形开口喷出，突出喷射的方向与冲击感。",
+      "styles": [
+        {
+          "id": "7840a2c9d470",
+          "label": "V1",
+          "version": 1,
+          "assets": [
+            {
+              "id": "2b9f0fde7d37",
+              "templateId": "vfx-draft-85-final-2b9f0fde7d372527",
+              "width": 256,
+              "height": 256,
+              "frames": 57,
+              "gif": "effects/2b9f0fde7d37.gif",
+              "poster": "effects/2b9f0fde7d37.png",
+              "bytes": 311409,
+              "blackGif": "effects/2b9f0fde7d37-black.gif",
+              "sequence": "effects/2b9f0fde7d37-sequence.png",
+              "blackSequence": "effects/2b9f0fde7d37-sequence-black.png",
+              "sequenceColumns": 6,
+              "godot": "effects/2b9f0fde7d37-godot.zip"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "vfx-draft-86-d38fcb",
+      "title": "绿色聚能波",
+      "element": "neutral",
+      "usages": [
+        "charge",
+        "burst"
+      ],
+      "description": "绿色能量汇聚成波，适合魔法蓄势与能量释放。",
+      "styles": [
+        {
+          "id": "df58937a7552",
+          "label": "V1",
+          "version": 1,
+          "assets": [
+            {
+              "id": "96975dc54f9e",
+              "templateId": "vfx-draft-86-final-96975dc54f9e8940",
+              "width": 256,
+              "height": 256,
+              "frames": 57,
+              "gif": "effects/96975dc54f9e.gif",
+              "poster": "effects/96975dc54f9e.png",
+              "bytes": 469871,
+              "blackGif": "effects/96975dc54f9e-black.gif",
+              "sequence": "effects/96975dc54f9e-sequence.png",
+              "blackSequence": "effects/96975dc54f9e-sequence-black.png",
+              "sequenceColumns": 6,
+              "godot": "effects/96975dc54f9e-godot.zip"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "vfx-draft-87-d47a4f",
+      "title": "黄绿弧形斩击",
+      "element": "neutral",
+      "usages": [
+        "hit"
+      ],
+      "description": "黄绿弧形斩光划过，适合近战挥击与技能反馈。",
+      "styles": [
+        {
+          "id": "d539166ab18b",
+          "label": "V1",
+          "version": 1,
+          "assets": [
+            {
+              "id": "3dd06a26ae24",
+              "templateId": "vfx-draft-87-final-3dd06a26ae24746c",
+              "width": 256,
+              "height": 256,
+              "frames": 57,
+              "gif": "effects/3dd06a26ae24.gif",
+              "poster": "effects/3dd06a26ae24.png",
+              "bytes": 340741,
+              "blackGif": "effects/3dd06a26ae24-black.gif",
+              "sequence": "effects/3dd06a26ae24-sequence.png",
+              "blackSequence": "effects/3dd06a26ae24-sequence-black.png",
+              "sequenceColumns": 6,
+              "godot": "effects/3dd06a26ae24-godot.zip"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "vfx-draft-88-a5a0e8",
+      "title": "青色三连爪痕",
+      "element": "neutral",
+      "usages": [
+        "hit"
+      ],
+      "description": "三道青色爪痕连续划过，适合连击与撕裂攻击。",
+      "styles": [
+        {
+          "id": "25b1855cb460",
+          "label": "V1",
+          "version": 1,
+          "assets": [
+            {
+              "id": "f7d5c51421ef",
+              "templateId": "vfx-draft-88-final-f7d5c51421ef5316",
+              "width": 256,
+              "height": 256,
+              "frames": 57,
+              "gif": "effects/f7d5c51421ef.gif",
+              "poster": "effects/f7d5c51421ef.png",
+              "bytes": 474340,
+              "blackGif": "effects/f7d5c51421ef-black.gif",
+              "sequence": "effects/f7d5c51421ef-sequence.png",
+              "blackSequence": "effects/f7d5c51421ef-sequence-black.png",
+              "sequenceColumns": 6,
+              "godot": "effects/f7d5c51421ef-godot.zip"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "vfx-draft-89-5c6746",
+      "title": "蓝白雷核放电",
+      "element": "lightning",
+      "usages": [
+        "charge",
+        "burst"
+      ],
+      "description": "蓝白雷核向外释放电流，适合雷系蓄能与放电。",
+      "styles": [
+        {
+          "id": "d674f961e2b0",
+          "label": "V1",
+          "version": 1,
+          "assets": [
+            {
+              "id": "97b04e2b2942",
+              "templateId": "vfx-draft-89-final-97b04e2b294237e7",
+              "width": 256,
+              "height": 256,
+              "frames": 57,
+              "gif": "effects/97b04e2b2942.gif",
+              "poster": "effects/97b04e2b2942.png",
+              "bytes": 460591,
+              "blackGif": "effects/97b04e2b2942-black.gif",
+              "sequence": "effects/97b04e2b2942-sequence.png",
+              "blackSequence": "effects/97b04e2b2942-sequence-black.png",
+              "sequenceColumns": 6,
+              "godot": "effects/97b04e2b2942-godot.zip"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "vfx-draft-91-655f4f",
+      "title": "黄绿雷尾弧斩",
+      "element": "lightning",
+      "usages": [
+        "hit",
+        "projectile"
+      ],
+      "description": "黄绿弧斩带出雷电尾迹，适合雷属性斩击。",
+      "styles": [
+        {
+          "id": "d1b28aae00d8",
+          "label": "V1",
+          "version": 1,
+          "assets": [
+            {
+              "id": "0572bf6506a7",
+              "templateId": "vfx-draft-91-final-0572bf6506a7ed82",
+              "width": 256,
+              "height": 256,
+              "frames": 57,
+              "gif": "effects/0572bf6506a7.gif",
+              "poster": "effects/0572bf6506a7.png",
+              "bytes": 428873,
+              "blackGif": "effects/0572bf6506a7-black.gif",
+              "sequence": "effects/0572bf6506a7-sequence.png",
+              "blackSequence": "effects/0572bf6506a7-sequence-black.png",
+              "sequenceColumns": 6,
+              "godot": "effects/0572bf6506a7-godot.zip"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "vfx-draft-92-8a1497",
+      "title": "白青半月冲击",
+      "element": "neutral",
+      "usages": [
+        "projectile",
+        "burst"
+      ],
+      "description": "白青半月形能量向前冲出，适合剑气与远程冲击。",
+      "styles": [
+        {
+          "id": "2e8d40062f7f",
+          "label": "V1",
+          "version": 1,
+          "assets": [
+            {
+              "id": "ec6d591f48b6",
+              "templateId": "vfx-draft-92-final-ec6d591f48b6cd39",
+              "width": 256,
+              "height": 256,
+              "frames": 57,
+              "gif": "effects/ec6d591f48b6.gif",
+              "poster": "effects/ec6d591f48b6.png",
+              "bytes": 719808,
+              "blackGif": "effects/ec6d591f48b6-black.gif",
+              "sequence": "effects/ec6d591f48b6-sequence.png",
+              "blackSequence": "effects/ec6d591f48b6-sequence-black.png",
+              "sequenceColumns": 6,
+              "godot": "effects/ec6d591f48b6-godot.zip"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "vfx-draft-93-7df5a7",
+      "title": "金色散射连发",
+      "element": "neutral",
+      "usages": [
+        "projectile",
+        "burst"
+      ],
+      "description": "金色能量连续散射，适合多段射击与范围攻击。",
+      "styles": [
+        {
+          "id": "2fc46ffc7ce5",
+          "label": "V1",
+          "version": 1,
+          "assets": [
+            {
+              "id": "364ff14263f1",
+              "templateId": "vfx-draft-93-final-364ff14263f167e3",
+              "width": 256,
+              "height": 256,
+              "frames": 57,
+              "gif": "effects/364ff14263f1.gif",
+              "poster": "effects/364ff14263f1.png",
+              "bytes": 235688,
+              "blackGif": "effects/364ff14263f1-black.gif",
+              "sequence": "effects/364ff14263f1-sequence.png",
+              "blackSequence": "effects/364ff14263f1-sequence-black.png",
+              "sequenceColumns": 6,
+              "godot": "effects/364ff14263f1-godot.zip"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "vfx-draft-94-78f5c9",
+      "title": "青白电弧光柱",
+      "element": "lightning",
+      "usages": [
+        "projectile",
+        "burst"
+      ],
+      "description": "青白光柱伴随电弧释放，适合雷系光炮与贯穿攻击。",
+      "styles": [
+        {
+          "id": "9a225f6f250f",
+          "label": "V1",
+          "version": 1,
+          "assets": [
+            {
+              "id": "0c92b0a00129",
+              "templateId": "vfx-draft-94-final-0c92b0a00129af97",
+              "width": 256,
+              "height": 256,
+              "frames": 57,
+              "gif": "effects/0c92b0a00129.gif",
+              "poster": "effects/0c92b0a00129.png",
+              "bytes": 459870,
+              "blackGif": "effects/0c92b0a00129-black.gif",
+              "sequence": "effects/0c92b0a00129-sequence.png",
+              "blackSequence": "effects/0c92b0a00129-sequence-black.png",
+              "sequenceColumns": 6,
+              "godot": "effects/0c92b0a00129-godot.zip"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "vfx-draft-95-f4c91f",
+      "title": "金色闪爆烟散",
+      "element": "neutral",
+      "usages": [
+        "hit",
+        "burst"
+      ],
+      "description": "金色闪光爆开后烟团消散，适合爆炸与命中反馈。",
+      "styles": [
+        {
+          "id": "719bfd3df44f",
+          "label": "V1",
+          "version": 1,
+          "assets": [
+            {
+              "id": "d8ced4a2de3c",
+              "templateId": "vfx-draft-95-final-d8ced4a2de3c51c0",
+              "width": 256,
+              "height": 256,
+              "frames": 57,
+              "gif": "effects/d8ced4a2de3c.gif",
+              "poster": "effects/d8ced4a2de3c.png",
+              "bytes": 411731,
+              "blackGif": "effects/d8ced4a2de3c-black.gif",
+              "sequence": "effects/d8ced4a2de3c-sequence.png",
+              "blackSequence": "effects/d8ced4a2de3c-sequence-black.png",
+              "sequenceColumns": 6,
+              "godot": "effects/d8ced4a2de3c-godot.zip"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "vfx-draft-96-3fcf42",
+      "title": "白金细束冲射",
+      "element": "neutral",
+      "usages": [
+        "projectile"
+      ],
+      "description": "白金色细束快速冲射，适合精确光束与远程攻击。",
+      "styles": [
+        {
+          "id": "3f573a773303",
+          "label": "V1",
+          "version": 1,
+          "assets": [
+            {
+              "id": "2d95606d8e3a",
+              "templateId": "vfx-draft-96-final-2d95606d8e3a98c2",
+              "width": 256,
+              "height": 256,
+              "frames": 57,
+              "gif": "effects/2d95606d8e3a.gif",
+              "poster": "effects/2d95606d8e3a.png",
+              "bytes": 262853,
+              "blackGif": "effects/2d95606d8e3a-black.gif",
+              "sequence": "effects/2d95606d8e3a-sequence.png",
+              "blackSequence": "effects/2d95606d8e3a-sequence-black.png",
+              "sequenceColumns": 6,
+              "godot": "effects/2d95606d8e3a-godot.zip"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

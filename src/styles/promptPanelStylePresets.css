@@ -1,0 +1,631 @@
+/*
+ * 画布悬浮提示词面板风格预设（完全解耦业务组件，由 html[data-prompt-panel-style] 驱动）。
+ *
+ * 约定：
+ * 1. default 态不设置 data-prompt-panel-style，本文件零命中，100% 保持原线上默认外观。
+ * 2. 所有预设均锚定现有节点/面板表面背景色（深色 #1f1f1f / 浅色 #ffffff / Studio 跟随 --design-surface），
+ *    仅在材质通透度、边界发丝高光、信息层级、弹层去凹槽与控件节奏上做轻量化提升。
+ * 3. 在 main.tsx 中位于 index.css 之后、canvasInteractionDowngrade.css 之前导入，确保画布交互降载始终优先。
+ */
+
+/* ====== 公共 Token：锚定原面板底色（#1f1f1f / #ffffff）====== */
+html[data-prompt-panel-style] {
+  --pps-surface: #1f1f1f;
+  --pps-surface-glass: rgba(31, 31, 31, 0.72);
+  --pps-surface-pop-glass: rgba(31, 31, 31, 0.70);
+  --pps-surface-zen: rgba(31, 31, 31, 0.64);
+  --pps-surface-bar: rgba(255, 255, 255, 0.028);
+  --pps-border: rgba(255, 255, 255, 0.09);
+  --pps-border-strong: rgba(255, 255, 255, 0.14);
+  --pps-hairline: rgba(255, 255, 255, 0.065);
+  --pps-specular: rgba(255, 255, 255, 0.085);
+  --pps-pill-bg: rgba(255, 255, 255, 0.065);
+  --pps-pill-hover: rgba(255, 255, 255, 0.11);
+  --pps-pill-active: rgba(255, 255, 255, 0.15);
+  --pps-track: rgba(255, 255, 255, 0.045);
+  --pps-fg: rgba(255, 255, 255, 0.94);
+  --pps-muted: rgba(255, 255, 255, 0.54);
+  --pps-faint: rgba(255, 255, 255, 0.36);
+  --pps-contrast-bg: #f4f4f5;
+  --pps-contrast-fg: #18181b;
+  --pps-shadow: 0 18px 42px -18px rgba(0, 0, 0, 0.68), 0 4px 12px -4px rgba(0, 0, 0, 0.36);
+  --pps-pop-shadow: 0 20px 44px -14px rgba(0, 0, 0, 0.72);
+}
+
+html.theme-light[data-prompt-panel-style] {
+  --pps-surface: #ffffff;
+  --pps-surface-glass: rgba(255, 255, 255, 0.78);
+  --pps-surface-pop-glass: rgba(255, 255, 255, 0.76);
+  --pps-surface-zen: rgba(255, 255, 255, 0.70);
+  --pps-surface-bar: rgba(24, 24, 27, 0.028);
+  --pps-border: rgba(24, 24, 27, 0.10);
+  --pps-border-strong: rgba(24, 24, 27, 0.16);
+  --pps-hairline: rgba(24, 24, 27, 0.075);
+  --pps-specular: rgba(255, 255, 255, 0.95);
+  --pps-pill-bg: rgba(24, 24, 27, 0.05);
+  --pps-pill-hover: rgba(24, 24, 27, 0.09);
+  --pps-pill-active: rgba(24, 24, 27, 0.12);
+  --pps-track: rgba(24, 24, 27, 0.045);
+  --pps-fg: rgba(24, 24, 27, 0.94);
+  --pps-muted: rgba(24, 24, 27, 0.54);
+  --pps-faint: rgba(24, 24, 27, 0.38);
+  --pps-contrast-bg: #18181b;
+  --pps-contrast-fg: #ffffff;
+  --pps-shadow: 0 16px 36px -16px rgba(24, 24, 27, 0.14), 0 3px 10px -4px rgba(24, 24, 27, 0.06);
+  --pps-pop-shadow: 0 18px 40px -14px rgba(24, 24, 27, 0.16);
+}
+
+/* Studio 纸张主题兼容：跟随 --design-surface */
+html[data-studio-preset][data-studio-shell][data-prompt-panel-style] {
+  --pps-surface: var(--design-surface);
+  --pps-surface-glass: var(--design-surface);
+  --pps-surface-pop-glass: var(--design-surface);
+  --pps-surface-zen: var(--design-surface);
+  --pps-border: var(--design-line);
+  --pps-border-strong: var(--design-line);
+  --pps-hairline: var(--design-line);
+  --pps-fg: var(--design-ink);
+  --pps-muted: var(--design-muted);
+}
+
+/* ====== 四套非默认预设的共享轻量化基础（层级降噪 + 顶部减厚 + 字数克制）====== */
+html[data-prompt-panel-style] [data-gen-prompt-panel="true"].gen-prompt-panel-enter [data-prompt-character-count] {
+  height: 18px;
+  font-variant-numeric: tabular-nums;
+  color: var(--pps-faint) !important;
+}
+html[data-prompt-panel-style] [data-gen-prompt-panel="true"].gen-prompt-panel-enter [data-prompt-character-count] > span:first-child {
+  color: var(--pps-muted) !important;
+}
+
+/* 顶部参考条紧凑轻量化：保留 pt-2 以免裁切左上角序号徽标 */
+html[data-prompt-panel-style] [data-gen-prompt-panel="true"].gen-prompt-panel-enter [data-gen-reference-strip="true"] > div > div {
+  padding-bottom: 4px !important;
+}
+html[data-prompt-panel-style] [data-gen-prompt-panel="true"].gen-prompt-panel-enter [data-gen-reference-strip="true"] .nowheel {
+  padding-top: 6px !important;
+  padding-left: 6px !important;
+  gap: 6px !important;
+}
+html[data-prompt-panel-style] [data-gen-prompt-panel="true"].gen-prompt-panel-enter [data-gen-reference-strip="true"] .nowheel > button {
+  width: 30px !important;
+  height: 30px !important;
+  border-radius: 9px !important;
+}
+
+/* 底栏共享主次层级：模型与尺寸突出，次级参数柔和降噪 */
+html[data-prompt-panel-style] [data-gen-prompt-panel="true"].gen-prompt-panel-enter :is(.qiaodoumayi-gen-toolbar, .qiaodoumayi-aux-gen-toolbar) {
+  --tap-gen-fg: var(--pps-fg);
+  --tap-gen-muted: var(--pps-muted);
+  --tap-aux-fg: var(--pps-fg);
+  --tap-aux-muted: var(--pps-muted);
+  min-height: 44px;
+  padding: 6px 4px 2px;
+}
+
+html[data-prompt-panel-style] .qiaodoumayi-gen-toolbar .qiaodoumayi-gen-model-size-divider {
+  height: 11px;
+  opacity: 0.45;
+}
+
+html[data-prompt-panel-style] .qiaodoumayi-gen-toolbar .qiaodoumayi-gen-size-beside-model .node-dropdown-button {
+  background: var(--pps-pill-bg) !important;
+  color: var(--pps-fg) !important;
+  padding: 0 9px !important;
+  font-size: 12.5px !important;
+  transition: background-color 140ms ease, color 140ms ease;
+}
+
+html[data-prompt-panel-style] .qiaodoumayi-gen-toolbar .qiaodoumayi-gen-size-beside-model .node-dropdown-button:hover {
+  background: var(--pps-pill-hover) !important;
+}
+
+html[data-prompt-panel-style] .qiaodoumayi-gen-toolbar .qiaodoumayi-gen-params .node-dropdown-button,
+html[data-prompt-panel-style] .qiaodoumayi-gen-toolbar .qiaodoumayi-gen-params > button,
+html[data-prompt-panel-style] .qiaodoumayi-gen-toolbar .qiaodoumayi-gen-params > div > button,
+html[data-prompt-panel-style] .qiaodoumayi-gen-toolbar .qiaodoumayi-gen-params > div > div > button,
+html[data-prompt-panel-style] .qiaodoumayi-gen-toolbar > button {
+  font-size: 12.5px !important;
+  transition: background-color 140ms ease, color 140ms ease, opacity 140ms ease;
+}
+
+html[data-prompt-panel-style] .qiaodoumayi-gen-toolbar [data-qiaodoumayi-gen-model="true"] {
+  font-size: 12.5px !important;
+  transition: background-color 140ms ease, color 140ms ease;
+}
+
+html[data-prompt-panel-style] .qiaodoumayi-gen-toolbar :is([data-prompt-enhance-control], [data-voice-input-control]) {
+  opacity: 0.62;
+  transition: opacity 150ms ease;
+}
+html[data-prompt-panel-style] .qiaodoumayi-gen-toolbar :is([data-prompt-enhance-control], [data-voice-input-control]):hover {
+  opacity: 1;
+}
+
+html[data-prompt-panel-style] .qiaodoumayi-gen-toolbar .qiaodoumayi-gen-submit {
+  width: 28px;
+  height: 28px;
+  transition: transform 140ms ease, background-color 140ms ease, box-shadow 140ms ease;
+}
+html[data-prompt-panel-style] .qiaodoumayi-gen-toolbar .qiaodoumayi-gen-submit:hover:not(:disabled) {
+  transform: translateY(-0.5px);
+}
+
+
+/* ============================================================================
+ * 方案一：浮光微玻（glass）
+ * 锚定 #1f1f1f / #ffffff 微磨砂通透 + 顶部 1px 发丝高光 + 弹层去深黑凹槽
+ * ============================================================================ */
+html[data-prompt-panel-style="glass"] [data-gen-prompt-panel="true"].gen-prompt-panel-enter {
+  background: var(--pps-surface-glass) !important;
+  backdrop-filter: blur(22px) saturate(155%) !important;
+  -webkit-backdrop-filter: blur(22px) saturate(155%) !important;
+  border-color: var(--pps-border) !important;
+  border-radius: 20px !important;
+  padding: 10px 14px 8px !important;
+  box-shadow: inset 0 1px 0 var(--pps-specular), var(--pps-shadow) !important;
+}
+
+html[data-prompt-panel-style="glass"] [data-gen-prompt-panel="true"].gen-prompt-panel-enter :is(.qiaodoumayi-gen-toolbar, .qiaodoumayi-aux-gen-toolbar) {
+  border-top: 1px solid var(--pps-hairline);
+  margin-top: 2px;
+  padding-top: 8px;
+}
+
+/* 弹层去三层盒套盒：微磨砂底 + 细发丝分割 + 透明无凹槽比例网 */
+html[data-prompt-panel-style="glass"] [data-gen-node-portal-dropdown="true"],
+html[data-prompt-panel-style="glass"] .qiaodoumayi-gen-toolbar .node-dropdown-menu {
+  background: var(--pps-surface-pop-glass) !important;
+  backdrop-filter: blur(26px) saturate(165%) !important;
+  -webkit-backdrop-filter: blur(26px) saturate(165%) !important;
+  border-color: var(--pps-border-strong) !important;
+  border-radius: 20px !important;
+  box-shadow: inset 0 1px 0 var(--pps-specular), var(--pps-pop-shadow) !important;
+}
+
+html[data-prompt-panel-style="glass"] .qiaodoumayi-gen-size-panel {
+  --size-ratio-track: transparent;
+  --size-ratio-hover: var(--pps-pill-bg);
+  --size-ratio-selected: var(--pps-pill-active);
+  --size-ratio-selected-text: var(--pps-fg);
+  padding: 14px 14px 12px !important;
+}
+
+html[data-prompt-panel-style="glass"] .qiaodoumayi-gen-size-panel-content > .qiaodoumayi-gen-size-section + .qiaodoumayi-gen-size-section,
+html[data-prompt-panel-style="glass"] .qiaodoumayi-gen-size-panel-content > .qiaodoumayi-gen-size-section + div {
+  padding-top: 11px;
+  border-top: 1px solid var(--pps-hairline);
+}
+
+html[data-prompt-panel-style="glass"] .qiaodoumayi-gen-size-panel .qiaodoumayi-gen-quality-pills {
+  background: var(--pps-track) !important;
+  border-radius: 11px !important;
+  padding: 3px 4px !important;
+}
+
+html[data-prompt-panel-style="glass"] .qiaodoumayi-gen-size-panel .qiaodoumayi-gen-sliding-thumb {
+  border-radius: 9px !important;
+  box-shadow: inset 0 1px 0 var(--pps-specular) !important;
+}
+
+html[data-prompt-panel-style="glass"] .qiaodoumayi-gen-size-panel .qiaodoumayi-gen-ratio-grid--compact {
+  padding: 0 !important;
+}
+
+html[data-prompt-panel-style="glass"] .qiaodoumayi-gen-size-panel .qiaodoumayi-gen-ratio-grid--compact > div {
+  grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
+  gap: 5px !important;
+}
+
+html[data-prompt-panel-style="glass"] .qiaodoumayi-gen-video-settings-panel--one-row-ratio .qiaodoumayi-gen-ratio-grid--compact > div {
+  grid-template-columns: repeat(7, minmax(0, 1fr)) !important;
+  gap: 4px !important;
+}
+
+html[data-prompt-panel-style="glass"] .qiaodoumayi-gen-video-settings-panel--one-row-ratio .qiaodoumayi-gen-ratio-grid--compact > div:has(> button:nth-child(6):last-child) {
+  grid-template-columns: repeat(6, minmax(0, 1fr)) !important;
+}
+
+html[data-prompt-panel-style="glass"] .qiaodoumayi-gen-size-panel .qiaodoumayi-gen-resolution-tier-grid {
+  background: var(--pps-track) !important;
+  border-radius: 12px !important;
+}
+
+html[data-prompt-panel-style="glass"] .qiaodoumayi-gen-size-panel .qiaodoumayi-gen-ratio-grid--compact > div > button {
+  border: 1px solid transparent !important;
+  border-radius: 10px !important;
+  min-height: 44px !important;
+}
+
+html[data-prompt-panel-style="glass"] .qiaodoumayi-gen-size-panel .qiaodoumayi-gen-ratio-grid--compact > div > button[data-dropdown-option-selected="true"] {
+  border-color: var(--pps-border-strong) !important;
+  box-shadow: inset 0 1px 0 var(--pps-specular) !important;
+}
+
+
+/* ============================================================================
+ * 方案二：瑞士极简（linear）
+ * 纯正哑光 #1f1f1f / #ffffff + 利落圆角 + 二段式底栏槽 + 紧凑低高度弹层
+ * ============================================================================ */
+html[data-prompt-panel-style="linear"] [data-gen-prompt-panel="true"].gen-prompt-panel-enter {
+  background: var(--pps-surface) !important;
+  border-color: var(--pps-border-strong) !important;
+  border-radius: 14px !important;
+  padding: 8px 0 0 !important;
+  box-shadow: var(--pps-shadow) !important;
+  overflow: visible;
+}
+
+html[data-prompt-panel-style="linear"] [data-gen-prompt-panel="true"].gen-prompt-panel-enter > :not(.qiaodoumayi-gen-toolbar):not(.qiaodoumayi-aux-gen-toolbar) {
+  padding-left: 12px;
+  padding-right: 12px;
+}
+
+html[data-prompt-panel-style="linear"] [data-gen-prompt-panel="true"].gen-prompt-panel-enter [data-gen-reference-strip="true"] .nowheel > button {
+  width: 28px !important;
+  height: 28px !important;
+  border-radius: 7px !important;
+}
+
+/* 二段式精密操控底槽 */
+html[data-prompt-panel-style="linear"] [data-gen-prompt-panel="true"].gen-prompt-panel-enter :is(.qiaodoumayi-gen-toolbar, .qiaodoumayi-aux-gen-toolbar) {
+  background: var(--pps-surface-bar);
+  border-top: 1px solid var(--pps-hairline);
+  min-height: 40px !important;
+  padding: 5px 10px !important;
+  border-bottom-left-radius: 13px;
+  border-bottom-right-radius: 13px;
+}
+
+html[data-prompt-panel-style="linear"] .qiaodoumayi-gen-toolbar .qiaodoumayi-gen-size-beside-model .node-dropdown-button {
+  border-radius: 7px !important;
+  font-size: 12px !important;
+  font-variant-numeric: tabular-nums;
+  padding: 0 8px !important;
+}
+
+html[data-prompt-panel-style="linear"] .qiaodoumayi-gen-toolbar .qiaodoumayi-gen-submit {
+  width: 26px;
+  height: 26px;
+  border-radius: 8px !important;
+}
+
+/* 弹层极度紧凑，降低高度尽量不遮挡节点 */
+html[data-prompt-panel-style="linear"] [data-gen-node-portal-dropdown="true"],
+html[data-prompt-panel-style="linear"] .qiaodoumayi-gen-toolbar .node-dropdown-menu {
+  background: var(--pps-surface) !important;
+  border-color: var(--pps-border-strong) !important;
+  border-radius: 14px !important;
+  box-shadow: var(--pps-pop-shadow) !important;
+}
+
+html[data-prompt-panel-style="linear"] .qiaodoumayi-gen-size-panel {
+  --size-ratio-track: transparent;
+  --size-ratio-hover: var(--pps-pill-bg);
+  --size-ratio-selected: var(--pps-pill-active);
+  --size-ratio-selected-text: var(--pps-fg);
+  padding: 11px 11px 10px !important;
+}
+
+html[data-prompt-panel-style="linear"] .qiaodoumayi-gen-size-panel .qiaodoumayi-gen-popover-label {
+  margin: 0 2px 5px !important;
+  font-size: 10.5px !important;
+  letter-spacing: 0.03em;
+}
+
+html[data-prompt-panel-style="linear"] .qiaodoumayi-gen-size-panel .qiaodoumayi-gen-size-section.mb-3 {
+  margin-bottom: 8px !important;
+}
+
+html[data-prompt-panel-style="linear"] .qiaodoumayi-gen-size-panel .qiaodoumayi-gen-quality-pills {
+  background: var(--pps-track) !important;
+  border: 1px solid var(--pps-hairline);
+  border-radius: 8px !important;
+  padding: 2px 4px !important;
+}
+
+html[data-prompt-panel-style="linear"] .qiaodoumayi-gen-size-panel .qiaodoumayi-gen-quality-pills button {
+  height: 28px !important;
+  font-size: 11.5px !important;
+}
+
+html[data-prompt-panel-style="linear"] .qiaodoumayi-gen-size-panel .qiaodoumayi-gen-sliding-thumb {
+  border-radius: 6px !important;
+  top: 2px !important;
+  bottom: 2px !important;
+}
+
+html[data-prompt-panel-style="linear"] .qiaodoumayi-gen-size-panel .qiaodoumayi-gen-ratio-grid--compact {
+  padding: 0 !important;
+}
+
+html[data-prompt-panel-style="linear"] .qiaodoumayi-gen-size-panel .qiaodoumayi-gen-ratio-grid--compact > div {
+  grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
+  gap: 5px !important;
+}
+
+html[data-prompt-panel-style="linear"] .qiaodoumayi-gen-video-settings-panel--one-row-ratio .qiaodoumayi-gen-ratio-grid--compact > div {
+  grid-template-columns: repeat(7, minmax(0, 1fr)) !important;
+  gap: 4px !important;
+}
+
+html[data-prompt-panel-style="linear"] .qiaodoumayi-gen-video-settings-panel--one-row-ratio .qiaodoumayi-gen-ratio-grid--compact > div:has(> button:nth-child(6):last-child) {
+  grid-template-columns: repeat(6, minmax(0, 1fr)) !important;
+}
+
+html[data-prompt-panel-style="linear"] .qiaodoumayi-gen-size-panel .qiaodoumayi-gen-resolution-tier-grid {
+  background: var(--pps-track) !important;
+  border: 1px solid var(--pps-hairline);
+  border-radius: 10px !important;
+}
+
+html[data-prompt-panel-style="linear"] .qiaodoumayi-gen-size-panel .qiaodoumayi-gen-ratio-grid--compact > div > button {
+  min-height: 39px !important;
+  padding: 4px 2px !important;
+  gap: 3px !important;
+  border: 1px solid var(--pps-hairline) !important;
+  border-radius: 8px !important;
+}
+
+html[data-prompt-panel-style="linear"] .qiaodoumayi-gen-size-panel .qiaodoumayi-gen-ratio-grid--compact > div > button[data-dropdown-option-selected="true"] {
+  border-color: var(--pps-fg) !important;
+}
+
+
+/* ============================================================================
+ * 方案三：双岛悬浮（split）
+ * 上岛纯粹输入轻卡 + 下岛全圆角胶囊操控坞（均严格跟随 #1f1f1f / #ffffff 底色）
+ * 仅在标准悬浮提示词面板（非弹出放大弹窗、非 MJ 高级展开态）时拆分为双岛
+ * ============================================================================ */
+html[data-prompt-panel-style="split"] [data-gen-prompt-panel-host] > [data-gen-prompt-panel="true"].gen-prompt-panel-enter:has(> [data-gen-prompt-body="true"]):has(> .qiaodoumayi-gen-toolbar):not(:has([data-mj-advanced="true"])) {
+  background: transparent !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  gap: 8px !important;
+  overflow: visible !important;
+}
+
+/* 上岛：纯粹提示词输入轻卡 */
+html[data-prompt-panel-style="split"] [data-gen-prompt-panel-host] > [data-gen-prompt-panel="true"].gen-prompt-panel-enter:has(> [data-gen-prompt-body="true"]):has(> .qiaodoumayi-gen-toolbar):not(:has([data-mj-advanced="true"])) > [data-gen-prompt-body="true"] {
+  background: var(--pps-surface) !important;
+  border: 1px solid var(--pps-border) !important;
+  border-radius: 18px !important;
+  padding: 8px 12px 6px !important;
+  box-shadow: inset 0 1px 0 var(--pps-specular), var(--pps-shadow);
+}
+
+/* 下岛：全圆角胶囊操控坞 Dock */
+html[data-prompt-panel-style="split"] [data-gen-prompt-panel-host] > [data-gen-prompt-panel="true"].gen-prompt-panel-enter:has(> [data-gen-prompt-body="true"]):has(> .qiaodoumayi-gen-toolbar):not(:has([data-mj-advanced="true"])) > .qiaodoumayi-gen-toolbar {
+  position: relative;
+  z-index: 2;
+  background: var(--pps-surface) !important;
+  border: 1px solid var(--pps-border-strong) !important;
+  border-radius: 999px !important;
+  min-height: 44px !important;
+  padding: 6px 10px 6px 12px !important;
+  box-shadow: inset 0 1px 0 var(--pps-specular), var(--pps-shadow);
+}
+
+/* 辅助节点 / 弹窗放大态在 split 下保持统一圆润轻卡语言 */
+html[data-prompt-panel-style="split"] [data-gen-prompt-panel="true"].gen-prompt-panel-enter {
+  border-radius: 20px !important;
+  border-color: var(--pps-border) !important;
+  box-shadow: inset 0 1px 0 var(--pps-specular), var(--pps-shadow) !important;
+}
+
+html[data-prompt-panel-style="split"] .qiaodoumayi-gen-toolbar [data-qiaodoumayi-gen-model="true"],
+html[data-prompt-panel-style="split"] .qiaodoumayi-gen-toolbar .qiaodoumayi-gen-size-beside-model .node-dropdown-button,
+html[data-prompt-panel-style="split"] .qiaodoumayi-gen-toolbar .qiaodoumayi-gen-params .node-dropdown-button,
+html[data-prompt-panel-style="split"] .qiaodoumayi-gen-toolbar .qiaodoumayi-gen-params > button,
+html[data-prompt-panel-style="split"] .qiaodoumayi-gen-toolbar .qiaodoumayi-gen-params > div > button,
+html[data-prompt-panel-style="split"] .qiaodoumayi-gen-toolbar .qiaodoumayi-gen-params > div > div > button,
+html[data-prompt-panel-style="split"] .qiaodoumayi-gen-toolbar > button {
+  border-radius: 999px !important;
+}
+
+html[data-prompt-panel-style="split"] .qiaodoumayi-gen-toolbar .qiaodoumayi-gen-model-size-divider {
+  display: none !important;
+}
+
+html[data-prompt-panel-style="split"] .qiaodoumayi-gen-toolbar .qiaodoumayi-gen-size-beside-model .node-dropdown-button {
+  padding: 0 11px !important;
+}
+
+html[data-prompt-panel-style="split"] [data-gen-prompt-panel="true"].gen-prompt-panel-enter [data-gen-reference-strip="true"] .nowheel > button {
+  border-radius: 999px !important;
+}
+
+/* 弹层：大圆角与胶囊选中语汇呼应 Dock */
+html[data-prompt-panel-style="split"] [data-gen-node-portal-dropdown="true"],
+html[data-prompt-panel-style="split"] .qiaodoumayi-gen-toolbar .node-dropdown-menu {
+  background: var(--pps-surface) !important;
+  border-color: var(--pps-border-strong) !important;
+  border-radius: 22px !important;
+  box-shadow: inset 0 1px 0 var(--pps-specular), var(--pps-pop-shadow) !important;
+}
+
+html[data-prompt-panel-style="split"] .qiaodoumayi-gen-size-panel {
+  --size-ratio-track: transparent;
+  --size-ratio-hover: var(--pps-pill-bg);
+  --size-ratio-selected: var(--pps-contrast-bg);
+  --size-ratio-selected-text: var(--pps-contrast-fg);
+  padding: 14px !important;
+}
+
+html[data-prompt-panel-style="split"] .qiaodoumayi-gen-size-panel .qiaodoumayi-gen-quality-pills {
+  background: var(--pps-track) !important;
+  border-radius: 999px !important;
+  padding: 3px 4px !important;
+}
+
+html[data-prompt-panel-style="split"] .qiaodoumayi-gen-size-panel .qiaodoumayi-gen-sliding-thumb {
+  background: var(--pps-contrast-bg) !important;
+  border-radius: 999px !important;
+}
+
+/* 仅对带反色滑动块的分段条（清晰度/音频开关）使用反色文字；无滑动块的时长胶囊保持常规前景色 */
+html[data-prompt-panel-style="split"] .qiaodoumayi-gen-size-panel .qiaodoumayi-gen-sliding-pills button[aria-selected="true"] {
+  color: var(--pps-contrast-fg) !important;
+  font-weight: 600;
+}
+
+html[data-prompt-panel-style="split"] .qiaodoumayi-gen-size-panel .qiaodoumayi-gen-video-duration-pills button[aria-selected="true"] {
+  color: var(--pps-fg) !important;
+  font-weight: 600;
+}
+
+html[data-prompt-panel-style="split"] .qiaodoumayi-gen-size-panel .qiaodoumayi-gen-ratio-grid--compact {
+  padding: 0 !important;
+}
+
+html[data-prompt-panel-style="split"] .qiaodoumayi-gen-size-panel .qiaodoumayi-gen-ratio-grid--compact > div {
+  grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
+  gap: 5px !important;
+}
+
+html[data-prompt-panel-style="split"] .qiaodoumayi-gen-video-settings-panel--one-row-ratio .qiaodoumayi-gen-ratio-grid--compact > div {
+  grid-template-columns: repeat(7, minmax(0, 1fr)) !important;
+  gap: 4px !important;
+}
+
+html[data-prompt-panel-style="split"] .qiaodoumayi-gen-video-settings-panel--one-row-ratio .qiaodoumayi-gen-ratio-grid--compact > div:has(> button:nth-child(6):last-child) {
+  grid-template-columns: repeat(6, minmax(0, 1fr)) !important;
+}
+
+html[data-prompt-panel-style="split"] .qiaodoumayi-gen-size-panel .qiaodoumayi-gen-resolution-tier-grid {
+  background: var(--pps-track) !important;
+  border-radius: 14px !important;
+}
+
+html[data-prompt-panel-style="split"] .qiaodoumayi-gen-size-panel .qiaodoumayi-gen-ratio-grid--compact > div > button {
+  border-radius: 14px !important;
+  min-height: 44px !important;
+}
+
+
+/* ============================================================================
+ * 方案四：无界聚光（zen）
+ * 常态轻隐融于画布（底色锚定 #1f1f1f / #ffffff 半透），仅突出模型/尺寸/发送；
+ * 鼠标移入或输入聚焦时丝滑点亮全部次级参数
+ * ============================================================================ */
+html[data-prompt-panel-style="zen"] [data-gen-prompt-panel="true"].gen-prompt-panel-enter {
+  background: var(--pps-surface-zen) !important;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-color: var(--pps-hairline) !important;
+  border-radius: 18px !important;
+  padding: 8px 14px 6px !important;
+  box-shadow: none !important;
+  transition: background-color 200ms ease, border-color 200ms ease, box-shadow 200ms ease;
+}
+
+html[data-prompt-panel-style="zen"] [data-gen-prompt-panel="true"].gen-prompt-panel-enter:hover,
+html[data-prompt-panel-style="zen"] [data-gen-prompt-panel="true"].gen-prompt-panel-enter:focus-within,
+html[data-prompt-panel-style="zen"] [data-gen-prompt-panel="true"].gen-prompt-panel-enter:has(.node-dropdown-menu) {
+  background: var(--pps-surface) !important;
+  border-color: var(--pps-border-strong) !important;
+  box-shadow: var(--pps-shadow) !important;
+}
+
+/* 渐进显露：常态弱化次级控件，移入/聚焦立即恢复清晰 */
+html[data-prompt-panel-style="zen"] [data-gen-prompt-panel="true"].gen-prompt-panel-enter :is(
+  [data-gen-reference-strip="true"],
+  [data-prompt-character-count],
+  .qiaodoumayi-gen-params,
+  .qiaodoumayi-gen-params-fold,
+  .qiaodoumayi-gen-model-size-divider,
+  [data-prompt-enhance-control],
+  [data-voice-input-control]
+) {
+  opacity: 0.34;
+  transition: opacity 180ms ease;
+}
+
+html[data-prompt-panel-style="zen"] [data-gen-prompt-panel="true"].gen-prompt-panel-enter:is(:hover, :focus-within, :has([aria-expanded="true"]), :has(.node-dropdown-menu)) :is(
+  [data-gen-reference-strip="true"],
+  [data-prompt-character-count],
+  .qiaodoumayi-gen-params,
+  .qiaodoumayi-gen-params-fold,
+  .qiaodoumayi-gen-model-size-divider,
+  [data-prompt-enhance-control],
+  [data-voice-input-control]
+) {
+  opacity: 1;
+}
+
+html[data-prompt-panel-style="zen"] .qiaodoumayi-gen-toolbar .qiaodoumayi-gen-size-beside-model .node-dropdown-button {
+  background: transparent !important;
+  padding: 0 7px !important;
+}
+html[data-prompt-panel-style="zen"] .qiaodoumayi-gen-toolbar .qiaodoumayi-gen-size-beside-model .node-dropdown-button:hover {
+  background: var(--pps-pill-bg) !important;
+}
+
+/* 弹层：超轻扁平、去凹槽 */
+html[data-prompt-panel-style="zen"] [data-gen-node-portal-dropdown="true"],
+html[data-prompt-panel-style="zen"] .qiaodoumayi-gen-toolbar .node-dropdown-menu {
+  background: var(--pps-surface-pop-glass) !important;
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-color: var(--pps-border) !important;
+  border-radius: 16px !important;
+  box-shadow: var(--pps-pop-shadow) !important;
+}
+
+html[data-prompt-panel-style="zen"] .qiaodoumayi-gen-size-panel {
+  --size-ratio-track: transparent;
+  --size-ratio-hover: var(--pps-pill-bg);
+  --size-ratio-selected: var(--pps-pill-active);
+  --size-ratio-selected-text: var(--pps-fg);
+  padding: 12px !important;
+}
+
+html[data-prompt-panel-style="zen"] .qiaodoumayi-gen-size-panel .qiaodoumayi-gen-quality-pills {
+  background: transparent !important;
+  border-bottom: 1px solid var(--pps-hairline);
+  border-radius: 0 !important;
+  padding: 2px 4px 6px !important;
+}
+
+html[data-prompt-panel-style="zen"] .qiaodoumayi-gen-size-panel .qiaodoumayi-gen-sliding-thumb {
+  bottom: 6px !important;
+  top: 2px !important;
+  border-radius: 8px !important;
+}
+
+html[data-prompt-panel-style="zen"] .qiaodoumayi-gen-size-panel .qiaodoumayi-gen-ratio-grid--compact {
+  padding: 0 !important;
+}
+
+html[data-prompt-panel-style="zen"] .qiaodoumayi-gen-size-panel .qiaodoumayi-gen-ratio-grid--compact > div > button {
+  min-height: 40px !important;
+  border-radius: 8px !important;
+}
+
+html[data-prompt-panel-style="zen"] .qiaodoumayi-gen-size-panel .qiaodoumayi-gen-resolution-tier-grid {
+  background: transparent !important;
+  border-bottom: 1px solid var(--pps-hairline);
+  border-radius: 0 !important;
+  padding: 2px 0 6px !important;
+}
+
+
+/* ============================================================================
+ * 画布交互期 / 低端设备性能保护（避免缩放跟手时重绘毛玻璃）
+ * ============================================================================ */
+html.low-end-device[data-prompt-panel-style] [data-gen-prompt-panel="true"].gen-prompt-panel-enter,
+html.low-end-device[data-prompt-panel-style] [data-gen-node-portal-dropdown="true"],
+#canvas-bg:is(.canvas-viewport-interacting, .canvas-panning, .canvas-local-panning) [data-gen-prompt-panel="true"].gen-prompt-panel-enter,
+.canvas-world[data-zoom-lite] [data-gen-prompt-panel="true"].gen-prompt-panel-enter {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  transition: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html[data-prompt-panel-style] [data-gen-prompt-panel="true"].gen-prompt-panel-enter,
+  html[data-prompt-panel-style] [data-gen-prompt-panel="true"].gen-prompt-panel-enter * {
+    transition: none !important;
+  }
+}

@@ -1,0 +1,150 @@
+.qiaodoumayi-fade-row {
+    position: relative;
+    min-width: 0;
+}
+
+.qiaodoumayi-fade-row-scroller {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+}
+
+.qiaodoumayi-fade-row-scroller::-webkit-scrollbar {
+    display: none;
+}
+
+.qiaodoumayi-fade-mask {
+    pointer-events: none;
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    z-index: 1;
+    width: 40px;
+}
+
+.qiaodoumayi-fade-mask.is-start {
+    left: 0;
+    background: linear-gradient(to right, var(--qiaodoumayi-fade-from, #1a1a1a) 0%, transparent 100%);
+}
+
+.qiaodoumayi-fade-mask.is-end {
+    right: 0;
+    background: linear-gradient(to left, var(--qiaodoumayi-fade-from, #1a1a1a) 0%, transparent 100%);
+}
+
+.qiaodoumayi-attach-thumb {
+    position: relative;
+    display: flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    overflow: hidden;
+    border-radius: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    background: transparent;
+    padding: 0;
+}
+
+.qiaodoumayi-attach-thumb.has-visual {
+    border-color: transparent;
+    background: rgba(255, 255, 255, 0.08);
+}
+
+.qiaodoumayi-attach-thumb img,
+.qiaodoumayi-attach-thumb video {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.qiaodoumayi-attach-thumb.is-button {
+    cursor: pointer;
+}
+
+.qiaodoumayi-chip {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    vertical-align: middle;
+    gap: 4px;
+    height: 20px;
+    min-width: 24px;
+    max-width: 120px;
+    margin: 4px 0;
+    padding: 4px;
+    border-radius: 4px;
+    background: #333333;
+    color: rgba(255, 255, 255, 0.6);
+    cursor: default;
+}
+
+.qiaodoumayi-chip.is-button {
+    border: 0;
+    font: inherit;
+    cursor: pointer;
+}
+
+.qiaodoumayi-chip.is-button:hover {
+    color: rgba(255, 255, 255, 0.92);
+}
+
+.sketch-chat-panel:not(.sketch-chat-panel-dark) .qiaodoumayi-chip {
+    background: #ededef;
+    color: #52525b;
+}
+
+.sketch-chat-panel:not(.sketch-chat-panel-dark) .qiaodoumayi-chip.is-button:hover {
+    color: #18181b;
+}
+
+.qiaodoumayi-chip.is-button .qiaodoumayi-chip-inner {
+    cursor: pointer;
+}
+
+.qiaodoumayi-chip-inner {
+    display: inline-flex;
+    min-width: 0;
+    align-items: center;
+    gap: 4px;
+    cursor: default;
+}
+
+.qiaodoumayi-chip-label {
+    overflow: hidden;
+    text-align: center;
+    font-size: 12px;
+    font-weight: 400;
+    line-height: 1;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.qiaodoumayi-mention-body {
+    width: 100%;
+    font-size: inherit;
+    line-height: inherit;
+    color: inherit;
+    white-space: pre-wrap;
+    word-break: break-word;
+}
+
+.sketch-chat-message .qiaodoumayi-fade-row {
+    margin-bottom: 10px;
+}
+
+.sketch-chat-assistant-stack.is-full {
+    width: 100%;
+    gap: 12px;
+}
+
+.sketch-chat-assistant-stack.is-full .sketch-chat-message {
+    width: 100%;
+    max-width: 100%;
+}

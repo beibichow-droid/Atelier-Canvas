@@ -1,0 +1,112 @@
+.fusion-node { --fusion-panel:#1f1f1f; --fusion-text:#eee; --fusion-muted:#8a8a8a; --fusion-border:rgba(255,255,255,.08); --fusion-hover:rgba(255,255,255,.08); position:relative; width:100%; height:100%; color:var(--fusion-text); font:12px/1.4 system-ui,sans-serif; }
+.fusion-node.light { --fusion-panel:#f6f6f6; --fusion-text:#202020; --fusion-muted:#777; --fusion-border:#e4e4e7; --fusion-hover:rgba(0,0,0,.06); }
+.fusion-node button:disabled { opacity:.35; cursor:default; }
+.fusion-node button:focus-visible { outline:2px solid #009efa; outline-offset:1px; }
+
+/* 画板：外框交给画布原生节点（选中描边 + 四角/四边缩放手柄），这里只画透明棋盘格 */
+.fusion-board { position:absolute; inset:0; border-radius:16px; overflow:hidden; touch-action:none; contain:layout paint;
+  background-color:#262626; background-image:conic-gradient(#303030 25%,transparent 0 50%,#303030 0 75%,transparent 0); background-size:16px 16px; }
+.fusion-node.light .fusion-board { background-color:#f4f4f5; background-image:conic-gradient(#e4e4e7 25%,transparent 0 50%,#e4e4e7 0 75%,transparent 0); }
+.fusion-board.annotating { cursor:crosshair; }
+.fusion-board-content { position:absolute; left:0; top:0; right:0; bottom:0; }
+.fusion-member { position:absolute; cursor:move; touch-action:none; }
+.fusion-board.annotating .fusion-member { cursor:crosshair; }
+.fusion-member.selected { outline:1.5px solid #009efa; }
+.fusion-member-pixels { width:100%; height:100%; }
+.fusion-member img { width:100%; height:100%; object-fit:fill; display:block; user-select:none; pointer-events:none; -webkit-user-drag:none; }
+.fusion-image-loading { display:flex; width:100%; height:100%; align-items:center; justify-content:center; color:#888; font-size:10px; background:#0002; }
+.fusion-member-handle { position:absolute; z-index:3; width:10px; height:10px; padding:0; border:1.5px solid #009efa; border-radius:50%; background:#fff; touch-action:none; cursor:nwse-resize; }
+.fusion-member-handle.nw { left:-5px; top:-5px; }
+.fusion-member-handle.ne { right:-5px; top:-5px; cursor:nesw-resize; }
+.fusion-member-handle.sw { left:-5px; bottom:-5px; cursor:nesw-resize; }
+.fusion-member-handle.se { right:-5px; bottom:-5px; }
+
+.fusion-annotation-frame { position:absolute; inset:0; z-index:2; pointer-events:none; }
+.fusion-annotation-canvas { position:absolute; inset:0; width:100%; height:100%; touch-action:none; }
+.fusion-annotation-frame[data-tool="text"] .fusion-annotation-canvas { cursor:text; }
+.fusion-annotation-frame[data-tool="eraser"] .fusion-annotation-canvas { cursor:cell; }
+.fusion-annotation-selection { position:absolute; z-index:3; pointer-events:none; border:1.5px dashed #009efa; border-radius:4px; box-sizing:border-box; }
+.fusion-annotation-text { position:absolute; z-index:5; pointer-events:auto; min-width:120px; padding:2px 6px; border:1px dashed #009efa; border-radius:4px; background:#000a; font:600 14px system-ui,sans-serif; outline:none; }
+
+.fusion-empty-state { position:absolute; inset:0; margin:auto; z-index:3; width:max-content; height:max-content; display:flex; flex-direction:column; align-items:center; gap:8px; padding:12px 16px; border:0; background:transparent; color:var(--fusion-muted); cursor:pointer; font:12px/1.4 system-ui,sans-serif; }
+.fusion-empty-state small { font-size:11px; opacity:.7; }
+.fusion-empty-icon { display:flex; align-items:center; justify-content:center; width:56px; height:56px; border-radius:14px; background:var(--fusion-hover); color:var(--fusion-text); transition:background .15s; }
+.fusion-empty-state:hover .fusion-empty-icon { background:rgba(0,158,250,.18); color:#3db5ff; }
+.fusion-busy { position:absolute; inset:0; z-index:5; display:flex; align-items:center; justify-content:center; background:#0007; color:#fff; font-size:13px; }
+
+/* 拖图片节点进画板：与图层拆分板同款高亮 */
+.fusion-drop-hint { display:none; position:absolute; z-index:6; left:50%; top:50%; transform:translate(-50%,-50%); padding:6px 12px; border-radius:8px; background:#007dcb; color:#fff; font-weight:500; white-space:nowrap; pointer-events:none; }
+/* 图层拆分板的通用高亮是方角 outline；这里关掉，只留一圈跟着圆角走的描边 */
+[data-image-fusion-board].split-board-attach-target { outline:none !important; }
+[data-image-fusion-board].split-board-attach-target .fusion-board { box-shadow:inset 0 0 0 2px #009efa; }
+[data-image-fusion-board].split-board-attach-target .fusion-drop-hint { display:block; }
+.fusion-drag-ghost { position:fixed; z-index:10101; pointer-events:none; padding:4px 8px; border:1px solid #009efa; border-radius:8px; background:#222e; color:#fff; font:11px/1.4 system-ui,sans-serif; white-space:nowrap; box-shadow:0 8px 30px #0006; }
+.fusion-drag-ghost-layer { position:fixed; z-index:10100; pointer-events:none; outline:1px solid #009efa; filter:drop-shadow(0 8px 20px #0008); }
+.fusion-drag-ghost-layer img { width:100%; height:100%; object-fit:fill; display:block; }
+
+.fusion-layer-badge { position:absolute; top:8px; right:8px; z-index:6; display:inline-flex; align-items:center; gap:4px; height:24px; padding:0 8px; border:0; border-radius:999px; background:rgba(0,0,0,.55); color:#fff; font:500 11px system-ui,sans-serif; cursor:pointer; backdrop-filter:blur(6px); }
+.fusion-layer-badge:hover { background:rgba(0,0,0,.75); }
+.fusion-popover { position:absolute; left:calc(100% + 12px); top:0; z-index:85; width:240px; }
+.fusion-member-float { position:absolute; bottom:calc(100% + 12px); left:50%; transform:translateX(-50%); z-index:120; }
+
+.fusion-layer-list { background:var(--fusion-panel); border:1px solid var(--fusion-border); border-radius:16px; padding:8px; max-height:420px; overflow:auto; box-sizing:border-box; }
+.fusion-layer-title { padding:4px 8px 8px; color:var(--fusion-muted); }
+.fusion-layer-empty { padding:16px 8px; color:var(--fusion-muted); text-align:center; }
+.fusion-layer-row { display:flex; align-items:center; gap:2px; min-height:44px; border-radius:10px; }
+.fusion-layer-row.selected, .fusion-layer-row:hover { background:var(--fusion-hover); }
+.fusion-layer-row button { display:inline-flex; align-items:center; justify-content:center; min-width:28px; min-height:28px; border:0; border-radius:8px; background:transparent; color:inherit; cursor:pointer; }
+.fusion-layer-main { flex:1; justify-content:flex-start !important; gap:8px; min-width:0; padding:4px; text-align:left; font:12px system-ui,sans-serif; }
+.fusion-layer-main > span:last-child { white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.fusion-layer-thumb { width:32px; height:32px; flex-shrink:0; background:#171717; border-radius:6px; overflow:hidden; }
+.fusion-layer-thumb img { width:100%; height:100%; object-fit:contain; }
+
+/* 底部工具区：工具条 + 提示词条；按屏幕像素显示（useApplyCanvasLockedUiScale） */
+.fusion-inline-tools { position:absolute; top:calc(100% + 12px); left:50%; z-index:120; width:0; display:flex; justify-content:center; }
+.fusion-inline-stack { display:flex; flex-direction:column; align-items:center; gap:8px; width:max-content; }
+.fusion-toolbar { width:max-content; }
+.fusion-colors { display:flex; align-items:center; gap:4px; padding:0 6px; }
+.fusion-color { width:16px; height:16px; padding:0; border:1px solid rgba(255,255,255,.35); border-radius:50%; cursor:pointer; }
+.fusion-color.active { outline:2px solid #009efa; outline-offset:1px; }
+
+.fusion-prompt-surface { position:relative; z-index:2; display:flex; align-items:center; gap:6px; width:600px; height:48px; padding:0 6px 0 4px; border-radius:999px; background:#1f1f1f; border:1px solid rgba(255,255,255,.06); box-sizing:border-box; }
+.fusion-prompt-surface.light { background:#f6f6f6; border-color:#e4e4e7; }
+.fusion-mode { position:relative; z-index:3; flex-shrink:0; }
+.fusion-mode-trigger { display:inline-flex; align-items:center; gap:4px; height:36px; padding:0 10px 0 12px; border:0; border-radius:999px; background:transparent; color:inherit; font:500 12px system-ui,sans-serif; cursor:pointer; white-space:nowrap; }
+.fusion-mode-trigger:hover:not(:disabled) { background:var(--fusion-hover); }
+.fusion-mode-menu { position:absolute; top:calc(100% + 8px); left:0; z-index:200; pointer-events:auto; min-width:220px; padding:4px; border-radius:14px; background:var(--fusion-panel); border:1px solid var(--fusion-border); box-shadow:0 10px 30px #0006; }
+.fusion-mode-menu button { display:flex; width:100%; align-items:center; justify-content:space-between; gap:12px; padding:8px 10px; border:0; border-radius:10px; background:transparent; color:inherit; text-align:left; cursor:pointer; }
+.fusion-mode-menu button:hover { background:var(--fusion-hover); }
+.fusion-mode-menu span { display:flex; flex-direction:column; gap:2px; font-size:12px; }
+.fusion-mode-menu small { color:var(--fusion-muted); font-size:11px; }
+.fusion-prompt { flex:1; min-width:0; height:32px; padding:0 4px; border:0; outline:none; background:transparent; color:inherit; font:11px/32px system-ui,sans-serif; text-align:left; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.fusion-prompt:placeholder-shown { text-align:center; }
+.fusion-prompt::placeholder { color:var(--fusion-muted); font-size:11px; }
+.fusion-prompt-hint { flex:1; min-width:0; color:var(--fusion-muted); font-size:12px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.fusion-actions { display:flex; align-items:center; gap:4px; flex-shrink:0; }
+.fusion-model { display:flex; align-items:center; gap:2px; max-width:190px; font-size:12px; }
+.fusion-run { display:inline-flex; align-items:center; gap:4px; height:36px; padding:0 16px; border:0; border-radius:999px; background:#fafafa; color:#1a1a1a; font:600 12px system-ui,sans-serif; cursor:pointer; white-space:nowrap; }
+.fusion-run:hover:not(:disabled) { background:#fff; }
+.fusion-prompt-surface.light .fusion-run { background:#18181b; color:#fafafa; }
+
+.fusion-dialog { position:fixed; z-index:10050; margin:0; padding:0; border:0; border-radius:16px; overflow:hidden; background:#111; display:flex; flex-direction:column; outline:none; }
+.fusion-dialog.light { background:#eee; }
+.fusion-dialog > header { display:flex; align-items:center; gap:16px; padding:0 18px; height:60px; flex-shrink:0; }
+.fusion-dialog > header strong { font-size:14px; }
+.fusion-dialog > header span { color:var(--fusion-muted); }
+.fusion-dialog > header button { margin-left:auto; display:inline-flex; width:32px; height:32px; align-items:center; justify-content:center; border:0; border-radius:999px; background:transparent; color:inherit; cursor:pointer; }
+.fusion-dialog > header button:hover { background:var(--fusion-hover); }
+.fusion-workspace { display:flex; flex:1; min-height:0; gap:12px; padding:0 12px; }
+.fusion-workspace aside { width:240px; flex-shrink:0; }
+.fusion-workspace aside .fusion-layer-list { height:100%; max-height:100%; }
+.fusion-workspace main { flex:1; min-width:0; position:relative; display:flex; align-items:center; justify-content:center; overflow:auto; padding:64px 32px; }
+.fusion-full-member-tools { position:absolute; top:8px; left:50%; transform:translateX(-50%); z-index:5; }
+.fusion-full-stage { position:relative; width:min(100%, calc(var(--fusion-stage-height, 500px) * var(--fusion-ratio, 1.69))); flex-shrink:0; transform-origin:center; }
+.fusion-full-stage .fusion-board { box-shadow:0 0 0 1px rgba(255,255,255,.12); }
+.fusion-zoom { position:absolute; bottom:8px; right:8px; display:flex; align-items:center; gap:2px; background:var(--fusion-panel); border:1px solid var(--fusion-border); border-radius:999px; padding:3px; }
+.fusion-zoom button { min-width:30px; height:28px; padding:0 6px; border:0; border-radius:999px; background:transparent; color:inherit; cursor:pointer; font:12px system-ui,sans-serif; }
+.fusion-zoom button:hover { background:var(--fusion-hover); }
+.fusion-dialog > footer { display:flex; flex-direction:column; align-items:center; gap:8px; padding:12px; flex-shrink:0; }
+@media (max-width:700px) { .fusion-workspace aside { width:160px; } }
+
+/* 全屏底栏贴着窗口底边，菜单向上开 */
+.fusion-dialog > footer .fusion-mode-menu { top:auto; bottom:calc(100% + 8px); }

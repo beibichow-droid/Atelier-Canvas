@@ -1,0 +1,12 @@
+.po-workspace .po-modes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.po-workspace .im-preview img { image-rendering: pixelated; }
+.po-workspace .po-original img { image-rendering: auto; }
+.po-workspace .ed-field .node-dropdown-button { padding: 6px 9px; border: 1px solid var(--studio-border, #ffffff14); border-radius: 7px; background: var(--studio-bg, #101012); font-size: 11px; }
+.po-grid-fields { display: flex; gap: 12px; margin-top: 13px; }
+.po-grid-fields label { display: flex; align-items: center; gap: 8px; min-width: 0; color: var(--studio-text-2, #bbb); font-size: 11px; }
+.po-grid-fields input { width: 78px; min-width: 0; padding: 6px 8px; border: 1px solid var(--studio-border, #ffffff14); border-radius: 7px; background: var(--studio-bg, #101012); }
+.po-dimensions { flex: 1; margin: 0; font-size: 11px; color: var(--studio-text-3, #888); }
+.po-palette { display: flex; align-items: flex-start; gap: 12px; margin-top: 12px; color: var(--studio-text-3, #888); }
+.po-palette > small { padding-top: 3px; flex-shrink: 0; font-size: 10px; }
+.po-palette > div { display: flex; flex-wrap: wrap; gap: 4px; max-height: 66px; overflow: auto; }
+.po-palette i { display: block; width: 17px; height: 17px; border-radius: 4px; border: 1px solid #80808044; }

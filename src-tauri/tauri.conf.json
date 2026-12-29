@@ -1,0 +1,156 @@
+{
+  "$schema": "../node_modules/@tauri-apps/cli/config.schema.json",
+  "productName": "Atelier",
+  "version": "1.4.0",
+  "identifier": "com.qiaodoumayi.studio",
+  "build": {
+    "frontendDist": "../dist",
+    "devUrl": "http://localhost:5173",
+    "beforeDevCommand": "node --trace-uncaught --trace-warnings node_modules/vite/bin/vite.js --clearScreen false",
+    "beforeBuildCommand": "node scripts/build-canvas-mcp.mjs"
+  },
+  "app": {
+    "windows": [],
+    "security": {
+      "csp": null,
+      "assetProtocol": {
+        "enable": true,
+        "scope": {
+          "requireLiteralLeadingDot": false,
+          "allow": []
+        }
+      },
+      "capabilities": [
+        {
+          "identifier": "main-capability",
+          "description": "Main window capabilities",
+            "windows": ["main", "wsb-*"],
+          "local": true,
+          "remote": {
+            "urls": [
+              "https://asset.localhost/*",
+              "http://asset.localhost/*",
+              "http://localhost:5173/*",
+              "http://localhost/*",
+              "http://127.0.0.1/*",
+              "http://127.0.0.1:41600/*",
+              "http://127.0.0.1:47328/*",
+              "tauri://localhost/*",
+              "tauri://*"
+            ]
+          },
+          "permissions": [
+            "core:default",
+            "core:window:allow-close",
+            "core:window:allow-destroy",
+            "core:window:allow-set-decorations",
+            "core:window:allow-set-title",
+            "core:window:allow-set-theme",
+            "core:app:allow-set-app-theme",
+            "core:window:allow-minimize",
+            "core:window:allow-maximize",
+            "core:window:allow-unmaximize",
+            "core:window:allow-toggle-maximize",
+            "core:window:allow-start-dragging",
+            "core:window:allow-start-resize-dragging",
+            "core:window:allow-is-maximized",
+            "core:window:allow-center",
+            "core:window:allow-request-user-attention",
+            "core:window:default",
+            "core:event:allow-listen",
+            "core:event:allow-emit",
+            "core:event:default",
+            "dialog:default",
+            "dialog:allow-ask",
+            "dialog:allow-confirm",
+            {"identifier": "opener:allow-open-url", "allow": [{"url": "https://*"}]},
+            "dialog:allow-message",
+            "dialog:allow-open",
+            "dialog:allow-save",
+            "core:path:default",
+            "fs:default",
+            "fs:allow-exists",
+            "fs:allow-mkdir",
+            "fs:allow-stat",
+            "fs:allow-lstat",
+            "fs:allow-read-file",
+            "fs:allow-write-file",
+            "fs:allow-read-dir",
+            "fs:allow-create",
+            "fs:allow-remove",
+            "fs:allow-rename",
+            "fs:allow-copy-file",
+            "fs:allow-app-write-recursive",
+            "fs:allow-document-write-recursive",
+            "fs:allow-desktop-write-recursive",
+            "fs:allow-download-write-recursive",
+            "fs:allow-picture-write-recursive",
+            "fs:allow-video-write-recursive",
+            "fs:allow-home-write-recursive",
+            {
+              "identifier": "fs:scope",
+              "allow": [{ "path": "**" }]
+            },
+            "allow-eagle-and-proxy",
+            "core:webview:deny-internal-toggle-devtools"
+          ]
+        },
+        {
+          "identifier": "system-tray-capability",
+          "description": "Lightweight system tray popup",
+          "windows": ["system-tray"],
+          "local": true,
+          "permissions": ["core:event:default", "allow-system-tray-panel"]
+        }
+      ]
+    },
+    "withGlobalTauri": true
+  },
+  "bundle": {
+    "active": true,
+    "targets": ["nsis"],
+    "resources": {
+      "resources/canvas-mcp/server.cjs": "canvas-mcp/server.cjs",
+      "resources/canvas-mcp/setup.cjs": "canvas-mcp/setup.cjs",
+      "resources/psd-ui": "psd-ui",
+      "../tools/sketch-ui/dist/sketch_ui.exe": "sketch-ui/sketch_ui.exe",
+      "resources/image-wash/manifest.json": "image-wash/manifest.json",
+      "../cli/qiaodoumay-cli": "cli/qiaodoumay-cli",
+      "../electron/codex-image-worker.mjs": "electron/codex-image-worker.mjs",
+      "../electron/codex-chat-worker.mjs": "electron/codex-chat-worker.mjs",
+      "../electron/antigravity-chat.mjs": "electron/antigravity-chat.mjs",
+      "../electron/antigravity-harness-mcp.mjs": "electron/antigravity-harness-mcp.mjs",
+      "../electron/file-convert-worker.mjs": "electron/file-convert-worker.mjs",
+      "../electron/file-convert-extract.ps1": "electron/file-convert-extract.ps1",
+      "../electron/codex-executable.cjs": "electron/codex-executable.cjs",
+      "../node_modules/@openai/codex-sdk": "node_modules/@openai/codex-sdk",
+      "../node_modules/@openai/codex": "node_modules/@openai/codex",
+      "../node_modules/@openai/codex-win32-x64": "node_modules/@openai/codex-win32-x64"
+    },
+    "icon": [
+      "icons/32x32.png",
+      "icons/128x128.png",
+      "icons/128x128@2x.png",
+      "icons/icon.icns",
+      "icons/icon.ico"
+    ],
+    "publisher": "\u6865\u8C46\u9EBB\u8863\u9171\u5DE5\u4F5C\u5BA4",
+    "copyright": "Copyright \u00A9 2026 \u6865\u8C46\u9EBB\u8863\u9171\u5DE5\u4F5C\u5BA4. All rights reserved.",
+    "category": "Productivity",
+    "shortDescription": "AI-powered creative studio",
+    "longDescription": "\u6865\u8C46\u9EBB\u8863\u9171\u662F\u4E00\u4E2A\u4E13\u4E1A\u7684 AI \u521B\u610F\u5DE5\u4F5C\u5BA4\uFF0C\u7528\u4E8E\u56FE\u50CF\u3001\u89C6\u9891\u548C\u97F3\u6548\u751F\u6210\u3002",
+    "macOS": {
+      "minimumSystemVersion": "10.15",
+      "entitlements": null,
+      "exceptionDomain": "",
+      "frameworks": [],
+      "providerShortName": null,
+      "signingIdentity": null
+    },
+    "windows": {
+      "certificateThumbprint": null,
+      "digestAlgorithm": "sha256",
+      "timestampUrl": ""
+    }
+  }
+}

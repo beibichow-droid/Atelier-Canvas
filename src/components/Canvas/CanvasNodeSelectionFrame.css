@@ -1,0 +1,142 @@
+.node-wrapper {
+    --canvas-node-selection-color: rgb(122, 122, 122);
+}
+
+:is(.theme-dark, [data-theme="dark"]) .node-wrapper {
+    --canvas-node-selection-color: rgb(156, 156, 156);
+}
+
+.canvas-node-selection-frame {
+    position: absolute;
+    inset: 0;
+    z-index: 80;
+    border-radius: inherit;
+    pointer-events: none;
+    opacity: 0;
+    background: transparent !important;
+    box-shadow: inset 0 0 0 2px var(--canvas-node-selection-color, rgb(122, 122, 122));
+    transition: none !important;
+    animation: none !important;
+}
+
+.canvas-node-selection-frame[data-media-aligned="false"] {
+    display: none;
+}
+
+/* 媒体选中不要再用整块 inset 层盖在图上：WebView 合成层会把这层空 div 铺成黑幕。
+ * 描边改画在 .smart-image-container 自身的 outline 上。 */
+.canvas-node-selection-frame[data-media-aligned="true"] {
+    display: none !important;
+}
+
+/*
+ * The frame lives in the node's content box instead of on the outer drag shell.
+ * This keeps the stroke flush with image/video pixels even when the shell owns
+ * labels, connectors, hit targets, or other out-of-bounds interaction chrome.
+ */
+.node-wrapper.node-selected-border .canvas-node-selection-frame,
+.node-wrapper.node-selection-immediate .canvas-node-selection-frame {
+    opacity: 1 !important;
+    transition: none !important;
+}
+
+/* DOM-first feedback for non-media nodes while React commits selection state. */
+.node-wrapper.node-selection-immediate:not([data-node-type="input-image"]):not([data-node-type="gen-image"]):not([data-node-type="gen-video"]):not([data-node-type="jimeng-super-resolution"]) {
+    outline: 2px solid var(--canvas-node-selection-color, rgb(122, 122, 122));
+    outline-offset: 0;
+}
+
+.node-wrapper.node-selection-immediate[data-node-type="input-image"],
+.node-wrapper.node-selection-immediate[data-node-type="gen-image"],
+.node-wrapper.node-selection-immediate[data-node-type="gen-video"],
+.node-wrapper.node-selection-immediate[data-node-type="jimeng-super-resolution"] {
+    outline: none !important;
+    box-shadow: none !important;
+    background: transparent !important;
+}
+
+/* Blank pan: hide selected chrome immediately; React deselect still waits for mouseup. */
+.node-wrapper.node-selection-hidden.node-selected-border,
+.node-wrapper.node-selection-hidden.node-selection-immediate {
+    outline: none !important;
+    box-shadow: none !important;
+}
+
+.node-wrapper.node-selection-hidden.node-selected-border .canvas-node-selection-frame,
+.node-wrapper.node-selection-hidden.node-selection-immediate .canvas-node-selection-frame {
+    opacity: 0 !important;
+}
+
+.node-wrapper.node-selection-hidden.node-selected-border[data-node-type="input-image"] [data-input-image-content="true"],
+.node-wrapper.node-selection-hidden.node-selected-border[data-node-type="input-image"] .smart-image-container,
+.node-wrapper.node-selection-hidden.node-selected-border[data-node-type="gen-image"] .smart-image-container,
+.node-wrapper.node-selection-hidden.node-selected-border[data-node-type="gen-video"] .smart-image-container,
+.node-wrapper.node-selection-hidden.node-selected-border[data-node-type="jimeng-super-resolution"] .smart-image-container,
+.node-wrapper.node-selection-hidden.node-selection-immediate[data-node-type="input-image"] [data-input-image-content="true"],
+.node-wrapper.node-selection-hidden.node-selection-immediate[data-node-type="input-image"] .smart-image-container,
+.node-wrapper.node-selection-hidden.node-selection-immediate[data-node-type="gen-image"] .smart-image-container,
+.node-wrapper.node-selection-hidden.node-selection-immediate[data-node-type="gen-video"] .smart-image-container,
+.node-wrapper.node-selection-hidden.node-selection-immediate[data-node-type="jimeng-super-resolution"] .smart-image-container {
+    outline: none !important;
+    box-shadow: none !important;
+}
+
+.node-wrapper.node-selection-hidden .resize-handle,
+.node-wrapper.node-selection-hidden .connector,
+.node-wrapper.node-selection-hidden .qiaodoumayi-node-handle,
+.node-wrapper.node-selection-hidden .qiaodoumayi-node-handle-slide {
+    opacity: 0 !important;
+    visibility: hidden !important;
+    pointer-events: none !important;
+    transition: none !important;
+}
+
+.node-wrapper.node-selection-hidden .node-output-connector-hit,
+.node-wrapper.node-selection-hidden .node-input-connector-hit {
+    pointer-events: none !important;
+}
+
+.node-wrapper.node-selection-hidden .node-float-chrome:not(.generation-timer-badge) {
+    opacity: 0 !important;
+    pointer-events: none !important;
+}
+
+.node-wrapper [data-input-image-toolbar],
+.node-wrapper [data-input-image-audio-toolbar-wrap],
+.node-wrapper [data-gen-media-toolbar],
+.node-wrapper [data-node-media-resolution] {
+    visibility: var(--canvas-node-toolbar-visibility, visible);
+}
+
+[data-selection-chrome-hidden] {
+    visibility: hidden !important;
+    pointer-events: none !important;
+}
+
+/* 打组氛围框：纯容器，选中描边由 inline border 承担（白 40% / 2px） */
+[data-group-frame-bg] {
+    border-radius: 16px;
+    outline: none !important;
+}
+
+[data-group-frame-bg].group-frame-selected {
+    outline: none !important;
+}
+
+@keyframes group-run-ping {
+    75%, 100% { transform: scale(2); opacity: 0; }
+}
+
+.group-run-ping {
+    position: absolute;
+    inset: 0;
+    border-radius: 9999px;
+    border: 1px solid currentColor;
+    transform-origin: center;
+    animation: group-run-ping 1s cubic-bezier(0, 0, 0.2, 1) infinite;
+    pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .group-run-ping { animation: none; }
+}

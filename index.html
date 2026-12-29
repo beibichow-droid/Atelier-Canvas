@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="qdm-app-cursor">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Atelier 1.4</title>
+    <link rel="preconnect" href="https://ai.comfly.org">
+    <link rel="dns-prefetch" href="https://ai.comfly.org">
+    <link rel="dns-prefetch" href="https://api.midjourney.com">
+    <style>
+        body { margin: 0; padding: 0; background-color: #09090b; }
+
+        /* JS 未挂载前只垫底色。跳动 Logo 在画布框 CanvasBootSplash 里播。 */
+        .art-loader-container {
+            position: fixed;
+            inset: 0;
+            background-color: #09090b;
+            z-index: 9999;
+        }
+
+        .art-status {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            white-space: nowrap;
+            border: 0;
+        }
+    </style>
+</head>
+<body>
+    <div id="root">
+        <div class="art-loader-container" role="status" aria-label="Loading Resources">
+            <div class="art-status">Loading Resources</div>
+        </div>
+    </div>
+    <script>
+        (function () {
+            window.__LINGOAPP_RENDERED__ = false;
+            window.__LINGOAPP_STARTUP_TIMEOUT_MS__ = 8000;
+            function setStatus(msg) {
+                try {
+                    var el = document.querySelector('.art-status');
+                    if (el) el.textContent = msg;
+                } catch (e) {}
+            }
+            window.addEventListener('error', function (ev) {
+                if (window.__LINGOAPP_RENDERED__) return;
+                var msg = ev.message || (ev.error && ev.error.message) || String(ev.error || '');
+                var fn = ev.filename || '';
+                if (fn) msg = (fn.split(/[/\\\\]/).pop() || fn) + ': ' + msg;
+                if (msg) setStatus('[JS error] ' + msg.slice(0, 200));
+            }, true);
+            window.addEventListener('unhandledrejection', function (ev) {
+                if (window.__LINGOAPP_RENDERED__) return;
+                var r = ev.reason;
+                var msg = (r && r.message) ? r.message : String(r);
+                setStatus('[Promise] ' + msg.slice(0, 200));
+            });
+            setTimeout(function () {
+                try {
+                    if (window.__LINGOAPP_RENDERED__) return;
+                    var statusEl = document.querySelector('.art-status');
+                    if (!statusEl) return;
+                    if (statusEl.textContent && statusEl.textContent.indexOf('[JS error]') === 0) return;
+                    if (statusEl.textContent && statusEl.textContent.indexOf('[Promise]') === 0) return;
+
+                    var moduleEl = document.querySelector('script[type="module"][src]');
+                    var moduleSrc = (moduleEl && moduleEl.getAttribute('src')) || '';
+                    if (!moduleSrc) {
+                        statusEl.textContent = '[JS not started] (no module src)';
+                        return;
+                    }
+                    var absUrl = new URL(moduleSrc, document.baseURI).toString();
+                    fetch(absUrl, { method: 'GET', cache: 'no-store' })
+                        .then(function (res) {
+                            if (statusEl.textContent && statusEl.textContent.indexOf('[JS error]') === 0) return;
+                            if (res.ok) {
+                                statusEl.textContent = '[JS not started] (entry downloaded: ' + res.status + ', but the app did not render; check dependencies or rebuild)';
+                            } else {
+                                statusEl.textContent = '[JS not started] (module HTTP ' + res.status + ')';
+                            }
+                        })
+                        .catch(function () {
+                            statusEl.textContent = '[JS not started] (module fetch fail)';
+                        });
+                } catch (e) {}
+            }, window.__LINGOAPP_STARTUP_TIMEOUT_MS__);
+        })();
+    </script>
+    <script type="module" src="/src/bootstrap.ts"></script>
+</body>
+</html>

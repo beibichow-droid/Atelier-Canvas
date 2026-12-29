@@ -1,0 +1,11 @@
+/* 工作台与 harness 输入框共用的悬停提示：挂在 body 上，直接用 studio 主题变量；不加投影。 */
+.pw-tooltip {
+    position: fixed; z-index: 10400; max-width: 240px; padding: 6px 10px; transform: translate(-50%, -100%);
+    border: 1px solid var(--studio-content-border-strong, rgba(255, 255, 255, 0.14)); border-radius: 8px;
+    background: var(--studio-content-surface, #1d1d1d); color: var(--studio-content-text-1, #f2f2f2);
+    box-shadow: none; font-size: 12px; line-height: 16px; white-space: nowrap;
+    overflow: hidden; text-overflow: ellipsis; pointer-events: none; animation: pw-tip-in 120ms ease-out;
+}
+.pw-tooltip.is-below { transform: translate(-50%, 0); }
+@keyframes pw-tip-in { from { opacity: 0; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .pw-tooltip { animation: none; } }

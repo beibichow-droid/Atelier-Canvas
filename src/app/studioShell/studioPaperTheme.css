@@ -1,0 +1,412 @@
+/* Shared preset surfaces. Static CSS only; original media and canvas interaction layers stay untouched. */
+html[data-studio-preset][data-studio-shell] {
+    color-scheme: var(--studio-content-scheme);
+    --design-bg: var(--studio-content-bg);
+    --design-surface: var(--studio-content-surface);
+    --design-raised: var(--studio-content-raised);
+    --design-ink: var(--studio-content-text-1);
+    --design-muted: var(--studio-content-text-3);
+    --design-line: var(--studio-content-border);
+    --design-frame-line: var(--design-line);
+    --design-frame-width: 1px;
+    --design-frame-shadow: 0 0 0 transparent;
+    --design-action-bg: var(--studio-design-accent);
+    --design-action-ink: var(--studio-design-on-accent);
+    --studio-bg: var(--design-bg);
+    --studio-surface: var(--design-surface);
+    --studio-surface-2: var(--design-raised);
+    --studio-input: var(--design-surface);
+    --studio-text-1: var(--design-ink);
+    --studio-text-2: var(--studio-content-text-2);
+    --studio-text-3: var(--design-muted);
+    --studio-text-4: var(--design-muted);
+    --studio-border: var(--design-line);
+    --studio-border-strong: var(--studio-content-border-strong);
+    --studio-accent: var(--studio-design-accent);
+    background: var(--design-bg);
+}
+html[data-studio-preset][data-studio-shell] .studio-root {
+    --studio-chrome-text: var(--design-ink);
+    --studio-chrome-muted: var(--design-muted);
+    --titlebar-btn-hover: color-mix(in srgb, var(--studio-design-accent) 8%, transparent);
+}
+html[data-studio-preset][data-studio-shell] .studio-main { box-shadow: 0 0 0 1px var(--design-line); }
+html[data-studio-preset][data-studio-shell] :is(.studio-home-title, .studio-projects-head h1, .tb-home h1, .studio-plugin-page h1, .studio-connectors-page h1, .sg-empty h2, .settings-workspace-page-title, .motion-empty h2, .sw-empty h2) {
+    font-family: var(--studio-design-heading); font-weight: 600; letter-spacing: .035em; color: var(--design-ink);
+}
+html[data-studio-preset][data-studio-shell] :is(.studio-home-kicker, .studio-type-cursor) { color: var(--studio-design-decoration); }
+html[data-studio-preset][data-studio-shell] .studio-nav-item.is-active { color: var(--studio-design-accent); box-shadow: none; }
+html[data-studio-preset][data-studio-shell] .studio-nav-item:hover { background: var(--studio-content-hover); }
+html[data-studio-preset][data-studio-shell] .studio-center-nav__bar { background: var(--design-surface); border-color: var(--design-line); box-shadow: 0 3px 10px #293d3505; }
+html[data-studio-preset][data-studio-shell] .studio-center-nav__item.is-active { color: var(--studio-design-accent); }
+html[data-studio-preset][data-studio-shell] .studio-center-nav__glow { background: color-mix(in srgb, var(--studio-design-accent) 8%, transparent); }
+html[data-studio-preset][data-studio-shell] .studio-profile-menu { background: var(--design-surface); box-shadow: none; }
+html[data-studio-preset][data-studio-shell] .studio-dot-bg { opacity: .38; }
+html[data-studio-preset][data-studio-shell] .studio-root[data-studio-view] .studio-main[data-studio-content] :is(.studio-composer__box, .sg-composer) {
+    border-color: var(--design-line); box-shadow: 0 4px 18px #293d3507; border-radius: 20px;
+}
+html[data-studio-preset][data-studio-shell] .studio-root[data-studio-view] .studio-main[data-studio-content] :is(.studio-composer .studio-send, .studio-generation .sg-submit) {
+    background: var(--studio-design-accent); color: var(--studio-design-on-accent);
+}
+html[data-studio-preset][data-studio-shell] .studio-root[data-studio-view] .studio-main[data-studio-content] :is(.studio-composer .studio-send, .studio-generation .sg-submit):hover:not(:disabled) { background: var(--studio-content-text-2); color: var(--design-surface); }
+html[data-studio-preset][data-studio-shell] .studio-root[data-studio-view] .studio-main[data-studio-content] :is(.studio-composer .studio-send, .studio-generation .sg-submit):disabled { background: var(--design-raised); color: var(--design-muted); }
+
+html[data-studio-preset][data-studio-shell] .studio-root[data-studio-view] :is(.studio-project-dialog, .studio-project-menu) { background: var(--design-surface); border-color: var(--design-line); color: var(--design-ink); }
+html[data-studio-preset][data-studio-shell] .studio-root[data-studio-view] .studio-project-tile { background: transparent; border-color: transparent; box-shadow: none; color: var(--design-ink); }
+html[data-studio-preset][data-studio-shell] .studio-root[data-studio-view] .studio-project-tile-cover::before { background: var(--design-line); }
+html[data-studio-preset][data-studio-shell] .studio-root[data-studio-view] .studio-project-tile-cover::after { background: var(--studio-content-hover); }
+html[data-studio-preset][data-studio-shell] .studio-root[data-studio-view] .studio-project-tile-image { background: var(--design-bg); border-color: var(--design-line); }
+html[data-studio-preset][data-studio-shell] .studio-root[data-studio-view] :is(.studio-project-tile-title, .studio-project-tile-info) { color: var(--design-ink); }
+html[data-studio-preset][data-studio-shell] .studio-root[data-studio-view] .studio-project-tile-info { background: transparent; }
+html[data-studio-preset][data-studio-shell] .studio-root[data-studio-view] .studio-project-tile-time { color: var(--design-muted); }
+
+/* Canvas widgets and body portals share the preset without filtering artwork. */
+html[data-studio-preset][data-studio-shell] :is(.sketch-toolbar, .sketch-modal, .sketch-dropdown, .sketch-node-dropdown-menu, .sketch-chat-panel, .settings-workspace) {
+    background-color: var(--design-surface); color: var(--design-ink); border-color: var(--design-line);
+}
+html[data-studio-preset][data-studio-shell] :is(.sketch-button, .sketch-input) { border-color: var(--design-line); color: var(--design-ink); }
+html[data-studio-preset][data-studio-shell] .sketch-button:not(.sketch-button-danger):not(.sketch-button-warning):not(.sketch-button-success):not(.sketch-button-primary) { background-color: var(--design-raised); }
+html[data-studio-preset][data-studio-shell] .sketch-button-primary { background-color: var(--studio-design-accent); border-color: var(--studio-design-accent); color: var(--studio-design-on-accent); }
+html[data-studio-preset][data-studio-shell] .sketch-button-primary:hover:not(:disabled) { background-color: var(--studio-content-text-2); }
+html[data-studio-preset][data-studio-shell] .sketch-toolbar:not(.sketch-toolbar-dark) .sketch-toolbar-item[data-toolbar-active="true"] { color: var(--studio-design-accent); }
+html[data-studio-preset][data-studio-shell] .sketch-toolbar:not(.sketch-toolbar-dark) .sketch-toolbar-item[data-toolbar-active="true"]::before { background: var(--studio-content-hover); }
+html[data-studio-preset][data-studio-shell] .node-wrapper { --qiaodoumayi-node-border: var(--studio-content-border-strong); }
+html[data-studio-preset][data-studio-shell] .node-wrapper:not([data-has-image="true"]):not([data-hide-border="true"]) { background-color: var(--design-surface) !important; }
+html[data-studio-preset][data-studio-shell] .node-wrapper:not([data-has-image="true"]) [class~="bg-[#1f1f1f]"] { background-color: var(--design-surface) !important; }
+html[data-studio-preset][data-studio-shell] :is(.node-wrapper, .sketch-modal, .settings-workspace, .sketch-chat-panel) :is(.bg-white, .bg-zinc-50, .bg-gray-50) { background-color: var(--design-surface); }
+html[data-studio-preset][data-studio-shell] :is(.node-wrapper, .sketch-modal, .settings-workspace, .sketch-chat-panel) :is(.bg-zinc-100, .bg-gray-100) { background-color: var(--design-raised); }
+html[data-studio-preset][data-studio-shell] .settings-model-config {
+    --model-card-bg: var(--design-bg); --model-field-bg: var(--design-surface);
+    --model-border: var(--design-line); --model-label: var(--design-muted); --model-text: var(--design-ink);
+    --model-button-bg: var(--design-raised); --model-focus: var(--studio-design-accent);
+}
+html[data-studio-preset][data-studio-shell] .settings-workspace-sidebar { background: var(--design-bg); border-right: 1px solid var(--design-line); }
+html[data-studio-preset][data-studio-shell] .settings-workspace-nav-item { color: var(--design-muted); }
+html[data-studio-preset][data-studio-shell] .settings-workspace-nav-item.is-active { background: var(--studio-content-hover); color: var(--studio-design-accent); }
+html[data-studio-preset][data-studio-shell] :is(.sketch-assets-modal, #studio-materials-host .studio-materials-library) {
+    --lib-panel: var(--design-raised); --lib-main: var(--design-bg); --lib-text: var(--design-ink);
+    --lib-muted: var(--design-muted); --lib-line: var(--design-line); --lib-active: var(--studio-content-hover);
+    --lib-active-text: var(--studio-design-accent); --materials-control: var(--studio-content-hover); --materials-selected: var(--studio-design-accent);
+}
+html[data-studio-preset][data-studio-shell] [data-canvas-viewport-bar] :is(.text-blue-500, .text-blue-600) { color: var(--studio-design-accent); }
+
+/* Independent tool workspaces share the preset around their original media. */
+html[data-studio-preset][data-studio-shell] :is(.studio-motion, .studio-toolbox, .sw-workspace, .sw-send-dialog, .st-workspace) {
+    --motion-line: var(--design-line); --motion-muted: var(--design-muted);
+    --tb-border: var(--design-line); --tb-muted: var(--design-muted);
+    --sw-bg: var(--design-bg); --sw-panel: var(--design-surface); --sw-border: var(--design-line); --sw-muted: var(--design-muted);
+    background-color: var(--design-bg); color: var(--design-ink); color-scheme: var(--studio-content-scheme);
+}
+html[data-studio-preset][data-studio-shell] :is(.motion-composer, .motion-asset-picker, .tb-layers, .tb-history, .tb-rail, .tb-composer, .tb-layer-row, .sw-composer, .sw-episode-card) { background: var(--design-surface); border-color: var(--design-line); color: var(--design-ink); }
+html[data-studio-preset][data-studio-shell] :is(.motion-dock, .motion-dock-chip, .studio-motion .motion-history, .sw-parameters, .sw-mode, .sw-send-target) { background: var(--design-raised); border-color: var(--design-line); color: var(--design-muted); }
+html[data-studio-preset][data-studio-shell] :is(.studio-motion, .studio-toolbox, .sw-workspace, .sw-send-dialog) :is(input, textarea, select) { color: var(--design-ink); accent-color: var(--studio-design-accent); }
+html[data-studio-preset][data-studio-shell] :is(.sw-parameters input, .sw-parameters select, .sw-send-tools select, .sw-search, .studio-layer-split .ls-chips input) { background: var(--design-surface); border-color: var(--design-line); color: var(--design-ink); }
+html[data-studio-preset][data-studio-shell] :is(.motion-model-label, .motion-dock-chip .node-dropdown-button, .st-compose-copy strong, .sf-source-pair strong, .sf-round-heading p, .tb-upload, .sw-empty h2, .sw-search input) { color: var(--design-ink); }
+html[data-studio-preset][data-studio-shell] :is(.motion-icon, .motion-history-toggle, .motion-settings, .motion-hosting, .motion-steps, .motion-footnote, .motion-notice, .motion-empty-mark, .motion-asset-sources button, .motion-asset-grid > button > span, .motion-asset-search, .motion-asset-hint, .motion-asset-empty, .motion-asset-more, .st-compose-copy, .st-local, .st-actions button, .st-stage-heading span, .studio-tile .motion-header small, .st-stage-wrap .motion-empty > small, .studio-fal .motion-header small, .sf-frame-label, .sf-footer, .sf-channel, .sf-text-action, .tb-upload small, .tb-upload-mark, .tb-empty-note, .tb-rail-button, .tb-add-image, .tb-leave, .tb-layer-upload, .sw-empty, .sw-empty > svg, .sw-empty > div, .sw-header > button, .sw-tabs > button, .sw-tabs .sw-send-all, .sw-history-open small, .sw-history-open > svg, .sw-history footer, .sw-history-actions button, .sw-history .sw-history-more, .sw-composer-bar > button, .sw-composer-bar > small, .sw-workspace .sw-episode-summary, .sw-workspace .sw-scene-summary, .sw-send-dialog p, .sw-send-preview pre, .sw-send-target button, .sw-send-list small) { color: var(--design-muted); }
+html[data-studio-preset][data-studio-shell] :is(.motion-composer textarea, .sw-composer textarea)::placeholder { color: var(--design-muted); }
+html[data-studio-preset][data-studio-shell] :is(.st-add, .sf-source-pair > button, .tb-upload-action, .tb-layer-upload, .sw-history .sw-new, .sw-tabs .sw-send-all) { background: var(--design-surface); border-color: var(--design-line); color: var(--design-ink); }
+html[data-studio-preset][data-studio-shell] :is(.sw-history-item.is-active, .sw-history-tabs button[aria-pressed="true"], .sw-mode button[aria-pressed="true"], .sw-send-list > div.is-focused, .sw-send-target button[aria-pressed="true"], .motion-asset-sources button[aria-selected="true"], .studio-layer-split .ls-chips button[aria-pressed="true"]) { background: var(--studio-content-hover); border-color: var(--design-line); color: var(--studio-design-accent); }
+html[data-studio-preset][data-studio-shell] .sw-tabs > button[aria-selected="true"] { color: var(--studio-design-accent); border-bottom-color: var(--studio-design-accent); }
+html[data-studio-preset][data-studio-shell] :is(.sw-history-item:hover, .sw-header > button:hover, .sw-history-actions button:hover, .sw-composer-bar > button:hover, .motion-icon:hover, .studio-motion button.is-active, .tb-rail-button:hover, .tb-add-image:hover, .tb-leave:hover) { background: var(--studio-content-hover); color: var(--design-ink); }
+html[data-studio-preset][data-studio-shell] :is(.motion-submit, .sw-workspace .sw-primary, .sw-send-dialog .sw-primary, .st-actions .st-send) { background: var(--studio-design-accent); color: var(--studio-design-on-accent); }
+html[data-studio-preset][data-studio-shell] .motion-submit:disabled { background: var(--design-raised); color: var(--design-muted); }
+html[data-studio-preset][data-studio-shell] .studio-layer-split .ls-count { color: var(--design-muted); }
+html[data-studio-preset][data-studio-shell] .studio-layer-split .ls-range::before { background: var(--design-line); }
+html[data-studio-preset][data-studio-shell] .studio-layer-split .ls-range::after { background: var(--studio-design-accent); }
+html[data-studio-preset][data-studio-shell] :is(.tb-toolbar, .tb-params, .tb-image-strip, .tb-rail-button, .tb-pill, .tb-close, .tb-export, .tb-zoom, .tb-selection-ratio) { background: var(--design-surface); border-color: var(--design-line); color: var(--design-ink); box-shadow: 0 3px 14px #293d350c; }
+html[data-studio-preset][data-studio-shell] :is(.tb-toolbar button, .tb-range, .tb-range em, .tb-icon, .tb-composer-left .node-dropdown-button, .sw-parameters button) { color: var(--design-ink); }
+html[data-studio-preset][data-studio-shell] :is(.tb-tool.is-on, .tb-toolbar button.is-on, .tb-image-thumb.is-current) { background: var(--studio-content-hover); color: var(--studio-design-accent); border-color: var(--studio-design-accent); box-shadow: inset 0 0 0 1px var(--studio-border-strong); }
+html[data-studio-preset][data-studio-shell] :is(.tb-send, .tb-send:disabled) { background: var(--studio-design-accent); color: var(--studio-design-on-accent); }
+html[data-studio-preset][data-studio-shell] :is(.tb-composer, .tb-rail) { box-shadow: 0 4px 18px #293d3509; }
+html[data-studio-preset][data-studio-shell] :is(.studio-motion, .studio-toolbox) :is(.sg-mode, .sg-parameter-summary) { background: var(--design-raised); border-color: var(--design-line); color: var(--design-muted); }
+html[data-studio-preset][data-studio-shell] :is(.studio-motion, .studio-toolbox) .sg-mode button { color: var(--design-muted); }
+html[data-studio-preset][data-studio-shell] :is(.studio-motion, .studio-toolbox) .sg-mode button[aria-pressed="true"] { background: var(--design-surface); color: var(--studio-design-accent); }
+/* Some shared dropdowns provide inline dark colors even in a light workspace. */
+html[data-studio-preset][data-studio-shell] :is(.node-dropdown-button, .text-node-chat-select) { background-color: transparent !important; color: var(--design-ink) !important; }
+html[data-studio-preset][data-studio-shell] :is(.node-dropdown-button, .text-node-chat-select) span { color: inherit !important; }
+html[data-studio-preset][data-studio-shell] .node-dropdown-menu { background-color: var(--design-surface) !important; border-color: var(--design-line) !important; color: var(--design-ink) !important; }
+html[data-studio-preset][data-studio-shell] .node-dropdown-menu:not(.model-source-bubbles) :is(button, input, .harness-picker-head, .harness-picker-caption, .harness-picker-search) { color: var(--design-ink) !important; border-color: var(--design-line) !important; }
+html[data-studio-preset][data-studio-shell] .node-dropdown-menu:not(.model-source-bubbles) :is(button:hover, [data-dropdown-option-selected="true"]) { background-color: var(--studio-content-hover) !important; color: var(--studio-design-accent) !important; }
+
+/* Archive artwork and the 50 export palettes remain independently selectable. */
+html[data-studio-preset][data-studio-shell] :is(.creator-overlay, .creator-page[data-creator-theme="original"]) {
+    --creator-bg: var(--design-bg); --creator-panel: var(--design-surface); --creator-text: var(--design-ink);
+    --creator-muted: var(--design-muted); --creator-line: var(--design-line); --creator-accent: var(--studio-design-decoration);
+    --creator-soft: var(--design-raised); color-scheme: var(--studio-content-scheme);
+}
+html[data-studio-preset][data-studio-shell] .creator-overlay { background: #293d3570; backdrop-filter: none; }
+html[data-studio-preset][data-studio-shell] .creator-dialog { box-shadow: 0 20px 70px #293d3528; }
+html[data-studio-preset][data-studio-shell] :is(.creator-dialog-title h2, .creator-page[data-creator-theme="original"] .creator-hero h1) { font-family: var(--studio-design-heading); }
+
+/* Neutral chrome shared by the canvas and portals. Do not target media pixels or custom node fills. */
+html[data-studio-preset][data-studio-shell] {
+    --chat-background: var(--studio-chat-bg);
+    --studio-audio-wave: var(--studio-design-accent);
+    --studio-audio-wave-dim: var(--studio-content-border-strong);
+}
+html[data-studio-preset][data-studio-shell] .studio-root[data-studio-view] :is(.studio-projects-source, .studio-project-cloud-tag, .scl-canvas-kind) { background: var(--design-raised); color: var(--design-ink); border-color: var(--design-line); backdrop-filter: none; }
+html[data-studio-preset][data-studio-shell] .studio-root[data-studio-view] .studio-projects-source button { color: var(--design-muted); }
+html[data-studio-preset][data-studio-shell] .studio-root[data-studio-view] .studio-projects-source button.is-active { background: var(--studio-content-hover); color: var(--studio-design-accent); }
+html[data-studio-preset][data-studio-shell] .studio-root[data-studio-view] .studio-projects-head h1 { color: var(--design-ink); }
+html[data-studio-preset][data-studio-shell] .studio-root[data-studio-view] :is(.studio-home-key-picker, .studio-home-effort-picker, .studio-home-context-picker, .sg-header-actions) button { background-color: transparent; border-radius: 8px; }
+html[data-studio-preset][data-studio-shell] .tb-rail { background: transparent; box-shadow: none; }
+html[data-studio-preset][data-studio-shell] :is(.canvas-empty-title, .canvas-empty-theme, .canvas-empty-pin) { color: var(--design-ink); }
+html[data-studio-preset][data-studio-shell] .canvas-empty-hints { color: var(--design-muted); }
+html[data-studio-preset][data-studio-shell] .canvas-empty-key { background: var(--design-surface); color: var(--design-ink); border-color: var(--design-line); }
+html[data-studio-preset][data-studio-shell] :is([data-canvas-float-toolbar], .text-node-rich-toolbar, .sketch-menu, .text-node-chat-model-menu, .qiaodoumayi-gen-ratio-panel, .qiaodoumayi-gen-video-settings-panel, .qiaodoumayi-gpt2-custom-panel) { background: var(--design-surface) !important; color: var(--design-ink) !important; border-color: var(--design-frame-line) !important; box-shadow: var(--design-frame-shadow) !important; }
+html[data-studio-preset][data-studio-shell] :is([data-canvas-float-toolbar], .text-node-rich-toolbar) button { color: var(--design-ink) !important; }
+html[data-studio-preset][data-studio-shell] :is([data-canvas-float-toolbar], .text-node-rich-toolbar) button::before { background: var(--studio-content-hover) !important; box-shadow: none !important; }
+html[data-studio-preset][data-studio-shell] :is([data-canvas-float-toolbar], .text-node-rich-toolbar) button::after { background: none !important; }
+html[data-studio-preset][data-studio-shell] :is([data-canvas-float-toolbar], .text-node-rich-toolbar) [data-toolbar-divider] { background: var(--design-line); }
+html[data-studio-preset][data-studio-shell] .qiaodoumayi-node-handle { --qiaodoumayi-handle-color: var(--studio-content-text-2) !important; --qiaodoumayi-handle-hover-color: var(--studio-design-accent) !important; --qiaodoumayi-handle-bg: var(--design-surface) !important; }
+html[data-studio-preset][data-studio-shell] .canvas-node-menu {
+    --canvas-node-menu-fg: var(--design-ink); --canvas-node-menu-fg-hover: var(--studio-design-accent);
+    --canvas-node-menu-fg-muted: var(--design-muted); --canvas-node-menu-icon-box: var(--design-raised); --canvas-node-menu-item-hover: var(--studio-content-hover);
+}
+html[data-studio-preset][data-studio-shell] :is(.qiaodoumayi-gen-toolbar, .qiaodoumayi-aux-gen-toolbar, .qiaodoumayi-aux-gen-composer) {
+    --tap-gen-fg: var(--design-ink); --tap-gen-muted: var(--design-muted); --tap-gen-line: var(--design-line); --tap-gen-hover: var(--studio-content-hover);
+    --tap-aux-fg: var(--design-ink); --tap-aux-muted: var(--design-muted); --tap-aux-hover: var(--studio-content-hover);
+}
+html[data-studio-preset][data-studio-shell] :is([data-gen-prompt-panel].gen-prompt-panel-enter, .qiaodoumayi-aux-gen-composer, .text-node-ai-composer) { background: var(--design-surface) !important; border-color: var(--design-line) !important; color: var(--design-ink) !important; }
+html[data-studio-preset][data-studio-shell] :is([data-gen-prompt-panel], .qiaodoumayi-aux-gen-composer) :is(textarea, [contenteditable="true"], [data-prompt-editor-area]) { color: var(--design-ink) !important; caret-color: var(--studio-design-accent); }
+html[data-studio-preset][data-studio-shell] :is(.qiaodoumayi-gen-submit, .qiaodoumayi-aux-submit) { background: var(--studio-design-accent) !important; color: var(--studio-design-on-accent) !important; border-color: transparent !important; }
+html[data-studio-preset][data-studio-shell] :is(.qiaodoumayi-gen-submit, .qiaodoumayi-aux-submit):disabled { background: var(--design-raised) !important; color: var(--design-muted) !important; }
+html[data-studio-preset][data-studio-shell] :is(.qiaodoumayi-gen-quality-pills, .qiaodoumayi-gen-resolution-tier-grid) { background: var(--design-raised) !important; }
+html[data-studio-preset][data-studio-shell] .qiaodoumayi-gen-ratio-panel-content :is(button, .qiaodoumayi-gen-size-section) { color: var(--design-muted) !important; border-color: var(--design-line) !important; }
+html[data-studio-preset][data-studio-shell] .qiaodoumayi-gen-ratio-panel-content button { background: var(--design-raised) !important; }
+html[data-studio-preset][data-studio-shell] .qiaodoumayi-gen-ratio-panel-content button[data-dropdown-option-selected="true"] { background: var(--studio-content-hover) !important; color: var(--studio-design-accent) !important; border-color: var(--studio-design-accent) !important; box-shadow: inset 0 0 0 1px var(--studio-design-accent) !important; }
+html[data-studio-preset][data-studio-shell] .qiaodoumayi-gen-ratio-panel-content button > div:first-child > div { border-color: currentColor !important; }
+html[data-studio-preset][data-studio-shell] .qiaodoumayi-gen-ratio-panel-content button span { color: inherit !important; }
+html[data-studio-preset][data-studio-shell] .qiaodoumayi-gen-quality-pills .qiaodoumayi-gen-sliding-thumb { background: var(--studio-content-hover) !important; border: 1px solid var(--studio-content-border-strong); }
+html[data-studio-preset][data-studio-shell] :is(.qiaodoumayi-gen-quality-pills, .qiaodoumayi-gen-resolution-tier-grid) button { background: transparent !important; }
+html[data-studio-preset][data-studio-shell] :is(.qiaodoumayi-gen-quality-pills, .qiaodoumayi-gen-resolution-tier-grid) button[aria-selected="true"] { color: var(--studio-design-accent) !important; }
+html[data-studio-preset][data-studio-shell] .qiaodoumayi-gen-resolution-tier-grid button[aria-selected="true"] { background: var(--studio-content-hover) !important; border: 1px solid var(--studio-content-border-strong) !important; }
+html[data-studio-preset][data-studio-shell] .model-menu-switcher-trigger { background: var(--design-raised) !important; color: var(--design-ink) !important; }
+html[data-studio-preset][data-studio-shell] .model-menu-switcher-label { color: var(--design-muted) !important; }
+
+/* The sidebar body paints over its outer shell; both must use the same palette. */
+html[data-studio-preset][data-studio-shell] .studio-canvas-host .sketch-chat-panel--sidebar,
+html[data-studio-preset][data-studio-shell] .sketch-chat-memory-files-drawer.sketch-chat-canvas-files-drawer:not(.is-inline),
+html[data-studio-preset][data-studio-shell] :is(.sketch-chat-panel-body, .sketch-chat-input-area, .sketch-chat-canvas-files-drawer, .studio-home-tools-pane, .local-skill-document-view, .local-skill-code-view) { background: var(--studio-chat-bg); color: var(--design-ink); border-color: var(--design-line); }
+html[data-studio-preset][data-studio-shell] :is(.sketch-chat-input, .sketch-chat-session-menu, .sketch-chat-header-menu, .sketch-chat-composer-ask) { background: var(--design-surface); color: var(--design-ink); border-color: var(--design-line); box-shadow: none; }
+html[data-studio-preset][data-studio-shell] :is(.sketch-chat-input textarea, .sketch-chat-input [contenteditable="true"], .sketch-chat-greeting, .sketch-chat-session-title, .sketch-chat-header-title) { color: var(--design-ink); }
+html[data-studio-preset][data-studio-shell] .sketch-chat-input textarea::placeholder { color: var(--design-muted); }
+html[data-studio-preset][data-studio-shell] :is(.sketch-chat-toolbar-icon-btn, .sketch-chat-session-trigger, .sketch-chat-header-icon, .sketch-chat-model-btn, .sketch-chat-plus-btn) { color: var(--design-muted); }
+html[data-studio-preset][data-studio-shell] .sketch-chat-message--user { background: var(--design-raised); color: var(--design-ink); }
+html[data-studio-preset][data-studio-shell] .sketch-chat-panel .chat-markdown { color: var(--design-ink); --tw-prose-body: var(--design-ink); --tw-prose-headings: var(--design-ink); --tw-prose-bold: var(--design-ink); --tw-prose-links: var(--studio-design-accent); }
+html[data-studio-preset][data-studio-shell] .sketch-chat-panel { --chat-background: var(--studio-chat-bg); --chat-foreground: var(--design-ink); --chat-bubble-header: var(--design-raised); --chat-bubble-surface: var(--design-surface); --chat-border: var(--design-line); }
+html[data-studio-preset][data-studio-shell] .sketch-chat-panel :is(.sketch-chat-panel-body, .sketch-chat-messages-wrap) { background: var(--studio-chat-bg); }
+html[data-studio-preset][data-studio-shell] .sketch-chat-empty-greeting-text { color: var(--design-ink); }
+html[data-studio-preset][data-studio-shell] .sketch-chat-panel :is(.sketch-chat-header-btn, .sketch-chat-header-mark, .sketch-chat-session-trigger) { color: var(--design-muted); }
+html[data-studio-preset][data-studio-shell] .sketch-chat-send { background: var(--design-raised); color: var(--design-muted); }
+html[data-studio-preset][data-studio-shell] .sketch-chat-send.sketch-chat-send--active { background: var(--studio-design-accent); color: var(--studio-design-on-accent); }
+html[data-studio-preset][data-studio-shell] :is(.local-skill-document-toolbar, .sketch-chat-local-skill-tabs, .sketch-chat-local-skill-pathbar) { background: transparent; border-color: var(--design-line); color: var(--design-muted); }
+html[data-studio-preset][data-studio-shell] .sketch-chat-local-skill-pathbar .sketch-chat-local-skill-pathbar-seg { color: var(--design-muted); }
+html[data-studio-preset][data-studio-shell] .sketch-chat-local-skill-pathbar .sketch-chat-local-skill-pathbar-seg.is-current { color: var(--design-ink); }
+html[data-studio-preset][data-studio-shell] :is(.local-skill-document-tabs, .sketch-chat-local-skill-tab.is-active) { background: var(--design-surface); color: var(--design-ink); }
+html[data-studio-preset][data-studio-shell] :is(.local-skill-document-toolbar button, .local-skill-document-info, .local-skill-code-line-number, .local-code-token-comment, .sketch-chat-local-skill-tab) { color: var(--design-muted); }
+html[data-studio-preset][data-studio-shell] :is(.local-skill-document-toolbar button[aria-selected="true"], .local-skill-document-toolbar button[aria-pressed="true"], .sketch-chat-local-skill-tab:hover) { background: var(--studio-content-hover); color: var(--design-ink); }
+html[data-studio-preset][data-studio-shell] .local-skill-code-view { scrollbar-color: var(--studio-content-border-strong) transparent; }
+html[data-studio-preset][data-studio-shell] .local-code-token-string { color: var(--studio-content-success); }
+html[data-studio-preset][data-studio-shell] .local-code-token-number { color: var(--studio-content-warning); }
+html[data-studio-preset][data-studio-shell] :is(.local-code-token-keyword, .local-code-token-tag) { color: var(--studio-content-text-2); font-weight: 600; }
+html[data-studio-preset][data-studio-shell] .sketch-chat-canvas-files-drawer > div { border-color: var(--design-line); }
+html[data-studio-preset][data-studio-shell] [data-audio-strip-surface] { background: var(--design-surface) !important; border-color: var(--design-line) !important; }
+html[data-studio-preset][data-studio-shell] [data-audio-strip-surface] button { color: var(--design-muted); }
+html[data-studio-preset][data-studio-shell] [data-audio-strip-surface] button.rounded-full { background: var(--studio-design-accent); color: var(--studio-design-on-accent); }
+html[data-studio-preset][data-studio-shell] [data-canvas-minimap-viewport] { stroke: var(--studio-design-accent); }
+
+/* One small static ornament per workspace, never per canvas node. */
+.studio-theme-mark { position: absolute; width: 138px; height: 102px; top: 70px; right: 48px; color: var(--studio-design-accent); pointer-events: none; opacity: .75; z-index: 1; }
+.studio-root[data-studio-view="projects"] .studio-theme-mark { top: 32px; width: 108px; height: 82px; right: 165px; opacity: .5; }
+@media (max-width: 1100px) { .studio-theme-mark { display: none; } }
+/* Ornaments stay in normal flow; pin the orb to the first line instead of centering against the extra height. */
+html[data-studio-preset][data-studio-shell] .studio-page--home-landing .studio-home-heading { align-items: flex-start; }
+html[data-studio-preset][data-studio-shell] .studio-page--home-landing .studio-home-title { line-height: 42px; }
+html[data-studio-preset][data-studio-shell] .studio-home-title::after { content: ''; display: block; width: 42px; height: 3px; margin: 18px auto 0; background: var(--studio-design-decoration); }
+html[data-studio-design="paper"][data-studio-shell] .studio-home-title::after { width: 54px; height: 8px; border: 1px solid var(--studio-design-decoration); border-width: 1px 0; background: none; transform: rotate(-3deg); }
+html[data-studio-design="paper"][data-studio-shell] .studio-root[data-studio-view] .studio-main[data-studio-content] .studio-composer__box { border-top: 2px solid var(--studio-design-accent); }
+html[data-studio-design="ink"][data-studio-shell] .studio-home-title::after { width: 13px; height: 16px; border: 3px double var(--design-bg); outline: 1px solid var(--studio-design-decoration); }
+html[data-studio-design="ink"][data-studio-shell] .studio-root[data-studio-view] .studio-main[data-studio-content] :is(.studio-composer__box, .studio-project-tile-image) { border-radius: 9px; box-shadow: none; }
+html[data-studio-design="risograph"][data-studio-shell] .studio-root[data-studio-view] .studio-main[data-studio-content] :is(.studio-composer__box, .studio-project-tile-image) { border-radius: 12px; box-shadow: 3px 3px 0 color-mix(in srgb, var(--studio-design-decoration) 30%, transparent); }
+html[data-studio-design="risograph"][data-studio-shell] .studio-home-title::after { width: 64px; box-shadow: 5px 4px 0 var(--studio-design-accent); }
+html[data-studio-design="blueprint"][data-studio-shell] .studio-root[data-studio-view] .studio-main[data-studio-content] :is(.studio-composer__box, .studio-project-tile-image, .studio-center-nav__bar) { border-radius: 7px; box-shadow: inset 0 0 0 3px var(--design-bg), inset 0 0 0 4px var(--design-line); }
+html[data-studio-design="blueprint"][data-studio-shell] .studio-home-title::after { width: 88px; height: 7px; border: 1px solid var(--studio-design-accent); border-top: 0; background: none; }
+html[data-studio-design="art-deco"][data-studio-shell] .studio-root[data-studio-view] .studio-main[data-studio-content] :is(.studio-composer__box, .studio-project-tile-image) { border-radius: 12px 12px 5px 5px; box-shadow: inset 0 0 0 3px var(--design-bg), inset 0 0 0 4px var(--design-line); }
+html[data-studio-design="art-deco"][data-studio-shell] .studio-home-title::after { width: 64px; height: 7px; background: linear-gradient(90deg, transparent, var(--studio-design-accent), transparent); clip-path: polygon(0 45%, 43% 45%, 50% 0, 57% 45%, 100% 45%, 100% 55%, 57% 55%, 50% 100%, 43% 55%, 0 55%); }
+html[data-studio-preset][data-studio-shell] .creator-overlay .creator-button.is-primary,
+html[data-studio-preset][data-studio-shell] .creator-page[data-creator-theme="original"] .creator-button.is-primary { background: var(--studio-design-accent); color: var(--studio-design-on-accent); border-color: var(--studio-design-accent); }
+html[data-studio-preset][data-studio-shell] .creator-theme-choice[aria-pressed="true"] { border-color: var(--studio-design-decoration); box-shadow: 0 0 0 1px var(--studio-design-decoration); }
+html[data-studio-preset][data-studio-shell] :is(.studio-nav-item, .studio-center-nav__item, .sketch-button):focus-visible { outline: 2px solid var(--studio-design-accent); outline-offset: 3px; }
+
+/* Library filters, cards and dialogs use the same tokens as canvas project cards. */
+html[data-studio-preset][data-studio-shell] :is(.scl-card, .scl-dialog) { background: var(--design-surface); color: var(--design-ink); border-color: var(--design-line); }
+html[data-studio-preset][data-studio-shell] :is(.scl-filters button, .scl-symbol, .scl-field input, .scl-scope, .scl-dialog footer button) { background: var(--design-raised); color: var(--design-ink); border-color: var(--design-line); }
+html[data-studio-preset][data-studio-shell] .scl-filters button.is-active { background: var(--studio-content-hover); border-color: var(--studio-content-border-strong); color: var(--studio-design-accent); }
+html[data-studio-preset][data-studio-shell] :is(.scl-card-detail, .scl-card-time, .scl-card-preview, .scl-card-actions button, .scl-dialog small, .scl-scope p, .scl-hint, .scl-progress, .scl-dialog summary) { color: var(--design-muted); }
+html[data-studio-preset][data-studio-shell] .studio-projects-grid.is-list :is(.scl-card-top > span, .scl-card-top small) { color: var(--design-muted); }
+html[data-studio-preset][data-studio-shell] .studio-projects-grid:not(.is-list) :is(.scl-card-top > span, .scl-card-top small) { background: var(--design-raised); color: var(--design-ink); border: 1px solid var(--design-line); backdrop-filter: none; -webkit-backdrop-filter: none; }
+html[data-studio-preset][data-studio-shell] :is(.scl-dialog footer, .scl-transcript article) { border-color: var(--design-line); }
+html[data-studio-preset][data-studio-shell] .scl-overlay { background: #10191488; backdrop-filter: none; color: var(--design-ink); }
+html[data-studio-preset][data-studio-shell] .scl-dialog footer .scl-primary { background: var(--studio-design-accent); color: var(--studio-design-on-accent); }
+html[data-studio-preset][data-studio-shell] .scl-dialog footer .scl-danger { background: var(--studio-content-error); color: var(--design-bg); }
+html[data-studio-preset][data-studio-shell] .scl-error { color: var(--studio-content-error); }
+html[data-studio-preset][data-studio-shell] .scl-check input { accent-color: var(--studio-design-accent); }
+html[data-studio-preset][data-studio-shell] .scl-card-actions button:hover { color: var(--design-ink); background: var(--studio-content-hover); }
+html[data-studio-preset][data-studio-shell] .sketch-chat-toolbar-plus { background: var(--design-raised); color: var(--design-ink); }
+html[data-studio-preset][data-studio-shell] .sketch-chat-input :is(.sketch-chat-mode-pill, .sketch-chat-model-picker) { color: var(--design-ink); }
+
+/* Replace the animated blue orb with a static mark in each theme's own material. */
+html[data-studio-preset][data-studio-shell] .studio-home-orb::before, html[data-studio-preset][data-studio-shell] .studio-home-orb::after { animation: none; box-shadow: none; }
+html[data-studio-preset][data-studio-shell] .studio-home-orb { background: var(--studio-content-hover); border: 1px solid var(--studio-content-border-strong); box-shadow: none; animation: none; transform: none; }
+html[data-studio-preset][data-studio-shell] .studio-home-orb::before { inset: 9px; border: 1px solid var(--studio-design-accent); border-radius: 50%; background: none; filter: none; transform: none; }
+html[data-studio-preset][data-studio-shell] .studio-home-orb::after { inset: 17px; border: 1px solid var(--studio-design-decoration); border-radius: 2px; background: none; filter: none; transform: rotate(45deg); }
+html[data-studio-design="paper"][data-studio-shell] .studio-home-orb::before { border-radius: 80% 0 80% 0; transform: rotate(-12deg); }
+html[data-studio-design="paper"][data-studio-shell] .studio-home-orb::after { inset: 11px 20px; border: 0; border-left: 1px solid var(--studio-design-accent); border-radius: 0; transform: rotate(40deg); }
+html[data-studio-design="ink"][data-studio-shell] .studio-home-orb { border-radius: 4px; border: 4px double var(--design-bg); background: var(--studio-design-decoration); outline: 1px solid var(--studio-design-decoration); }
+html[data-studio-design="ink"][data-studio-shell] .studio-home-orb::before { inset: 7px; border-radius: 0; border-color: var(--design-surface); transform: none; }
+html[data-studio-design="ink"][data-studio-shell] .studio-home-orb::after { border-color: var(--design-surface); transform: none; }
+html[data-studio-design="risograph"][data-studio-shell] .studio-home-orb { background: var(--studio-design-decoration); border: 0; box-shadow: 7px 3px 0 var(--studio-design-accent); }
+html[data-studio-design="blueprint"][data-studio-shell] .studio-home-orb { border-radius: 3px; background: none; }
+html[data-studio-design="blueprint"][data-studio-shell] .studio-home-orb::before { border-radius: 50%; inset: 7px; }
+html[data-studio-design="blueprint"][data-studio-shell] .studio-home-orb::after { inset: 3px 20px; transform: none; }
+html[data-studio-design="art-deco"][data-studio-shell] .studio-home-orb { border-radius: 50% 50% 4px 4px; background: none; border: 3px double var(--studio-design-accent); }
+html[data-studio-design="art-deco"][data-studio-shell] .studio-home-orb::before { border-radius: 0; inset: 12px; transform: rotate(45deg); }
+
+html[data-studio-preset][data-studio-shell] .sketch-toolbar-plus-btn { background: var(--studio-design-accent); color: var(--studio-design-on-accent); }
+html[data-studio-preset][data-studio-shell] .qiaodoumayi-gen-ratio-grid { background: transparent; }
+
+/* Shared chat controls also appear outside the chat drawer and in body portals. */
+html[data-studio-preset][data-studio-shell] .sketch-chat-scroll-btn { background: var(--design-surface) !important; color: var(--design-ink) !important; border-color: var(--design-line) !important; }
+html[data-studio-preset][data-studio-shell] .sketch-chat-scroll-btn:hover { background: var(--studio-content-hover) !important; color: var(--studio-design-accent) !important; }
+html[data-studio-preset][data-studio-shell] .sketch-chat-query-locator { --locator-line: var(--studio-content-border-strong); --locator-line-hover: var(--studio-design-accent); }
+html[data-studio-preset][data-studio-shell] :is(.sketch-chat-query-preview, .harness-meter__panel) { background: var(--design-surface); color: var(--design-ink); border-color: var(--design-line); box-shadow: none; }
+html[data-studio-preset][data-studio-shell] :is(.sketch-chat-query-preview-response, .harness-meter__row, .harness-meter__panel > p) { color: var(--design-muted); }
+html[data-studio-preset][data-studio-shell] .harness-meter { background: transparent; color: var(--studio-content-text-2); border: 0; }
+html[data-studio-preset][data-studio-shell] :is(.harness-meter__panel strong, .harness-meter__panel b, .harness-meter > button[aria-expanded="true"]) { color: var(--design-ink); }
+html[data-studio-preset][data-studio-shell] .harness-meter__bar { background: var(--design-raised); }
+html[data-studio-preset][data-studio-shell] .harness-meter__bar span { background: var(--studio-design-accent); }
+html[data-studio-preset][data-studio-shell] :is(.studio-harness-tasks, .studio-harness-goal, .studio-harness-questions, .studio-harness-approval, .harness-step-detail pre) { background: var(--design-surface); color: var(--design-ink); }
+html[data-studio-preset][data-studio-shell] :is(.studio-harness-tasks button > span, .studio-harness-goal span, .studio-harness-questions small, .studio-harness-approval .agent-runtime-approval__copy span) { color: var(--design-muted); }
+html[data-studio-preset][data-studio-shell] :is(.studio-harness-goal button, .studio-harness-questions label, .studio-harness-questions textarea, .studio-harness-questions button, .studio-harness-approval button) { background: var(--design-raised); color: var(--design-ink); border-color: var(--design-line); }
+html[data-studio-preset][data-studio-shell] :is(.studio-harness-questions button[type="submit"], .studio-harness-approval button.is-primary) { background: var(--studio-design-accent); color: var(--studio-design-on-accent); }
+html[data-studio-preset][data-studio-shell] .studio-harness-questions input { accent-color: var(--studio-design-accent); }
+html[data-studio-preset][data-studio-shell] .studio-harness-tasks li[data-status="done"] i { background: var(--studio-content-success); }
+html[data-studio-preset][data-studio-shell] .studio-harness-tasks li[data-status="running"] i { background: var(--studio-design-accent); }
+html[data-studio-preset][data-studio-shell] .studio-harness-tasks li i.is-paused { background: var(--studio-content-warning); }
+html[data-studio-preset][data-studio-shell] .canvas-ai-orb { color: var(--studio-design-on-accent); background: var(--studio-design-accent); border-color: transparent; box-shadow: none; transition: transform 120ms ease; }
+html[data-studio-preset][data-studio-shell] .canvas-ai-orb:is(:hover, :focus-visible, :active) { color: var(--studio-design-on-accent); background: var(--studio-design-accent); box-shadow: 0 0 0 3px var(--design-line); }
+html[data-studio-preset][data-studio-shell] .canvas-ai-orb__label { background: var(--design-surface); color: var(--design-ink); border-color: var(--design-line); }
+html[data-studio-preset][data-studio-shell] .canvas-ai-orb__wave i { animation: none; }
+
+/* Both switch implementations keep their original state and keyboard behavior. */
+html[data-studio-preset][data-studio-shell] .studio-plugin-switch,
+html[data-studio-preset][data-studio-shell] .studio-harness-preference input[role="switch"] { background: var(--studio-content-border-strong); }
+html[data-studio-preset][data-studio-shell] .studio-plugin-switch::before { background: var(--design-surface); }
+html[data-studio-preset][data-studio-shell] .studio-plugin-switch[aria-checked="true"] { background: var(--studio-design-accent); }
+html[data-studio-preset][data-studio-shell] .studio-plugin-switch[aria-checked="true"]::before { background: var(--studio-design-on-accent); }
+html[data-studio-preset][data-studio-shell] .studio-harness-preference input[role="switch"]::after { background: var(--design-surface); }
+html[data-studio-preset][data-studio-shell] .studio-harness-preference input[role="switch"]:checked { background: var(--studio-design-accent); }
+html[data-studio-preset][data-studio-shell] .studio-harness-preference input[role="switch"]:checked::after { background: var(--studio-design-on-accent); }
+
+/* A shared frame follows each style across stationary UI; no shadows or textures on moving nodes. */
+html[data-studio-frame="paper"][data-studio-shell] { --design-frame-shadow: 0 2px 0 var(--design-line); }
+html[data-studio-frame="offset"][data-studio-shell] { --design-frame-shadow: 3px 3px 0 var(--design-frame-line); }
+html[data-studio-frame="double"][data-studio-shell] { --design-frame-shadow: inset 0 0 0 3px var(--design-surface), inset 0 0 0 4px var(--design-line); }
+html[data-studio-frame="ruled"][data-studio-shell] { --design-frame-shadow: inset 0 2px 0 var(--studio-design-decoration); }
+html[data-studio-frame="glass"][data-studio-shell] { --design-frame-shadow: inset 0 1px 0 var(--studio-content-border-strong); }
+html[data-studio-design="manga"][data-studio-shell] { --design-frame-width: 2px; --design-frame-line: var(--design-ink); --design-action-bg: #f1d14f; --design-action-ink: #252420; }
+
+html[data-studio-preset][data-studio-shell] .studio-root[data-studio-view] .studio-main[data-studio-content] :is(.studio-composer__box, .sg-composer, .studio-project-tile-image) {
+    border-radius: var(--studio-design-radius); border: var(--design-frame-width) solid var(--design-frame-line); box-shadow: var(--design-frame-shadow);
+}
+html[data-studio-preset][data-studio-shell] :is(.sketch-chat-input, .sketch-toolbar, .workspace-switcher, .tb-composer, .tb-toolbar, .sw-composer, .motion-composer, .canvas-node-menu, .sketch-menu, .node-dropdown-menu, .sketch-chat-session-menu, .sketch-chat-header-menu, .text-node-chat-model-menu, .qiaodoumayi-gen-ratio-panel, .qiaodoumayi-gen-video-settings-panel, [data-canvas-float-toolbar], .text-node-rich-toolbar, [data-gen-prompt-panel].gen-prompt-panel-enter, .qiaodoumayi-aux-gen-composer, .text-node-ai-composer):not(.model-source-bubbles) {
+    border-radius: var(--studio-design-radius) !important;
+    border: var(--design-frame-width) solid var(--design-frame-line) !important;
+    box-shadow: var(--design-frame-shadow) !important;
+    backdrop-filter: none; -webkit-backdrop-filter: none;
+}
+html[data-studio-preset][data-studio-shell] [data-canvas-float-toolbar].text-node-rich-toolbar.text-node-word-toolbar {
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+}
+html[data-studio-preset][data-studio-shell] .canvas-minimap-surface {
+    border-radius: var(--studio-design-radius) !important; border-color: var(--design-frame-line) !important;
+    box-shadow: inset 0 0 0 var(--design-frame-width) var(--design-frame-line), var(--design-frame-shadow) !important;
+}
+html[data-studio-preset][data-studio-shell] .workspace-switcher { background: var(--design-surface); }
+html[data-studio-preset][data-studio-shell] .workspace-switcher :is(button, span, svg) { color: var(--design-muted); }
+html[data-studio-preset][data-studio-shell] .workspace-switcher [aria-selected="true"] { color: var(--design-ink); }
+html[data-studio-preset][data-studio-shell] .sketch-toolbar-item::before,
+html[data-studio-preset][data-studio-shell] :is(.workspace-switcher button, .canvas-node-menu-item) { border-radius: max(0px, calc(var(--studio-design-radius) - 4px)); }
+html[data-studio-preset][data-studio-shell] :is(.sketch-chat-empty-greeting-text, .sketch-chat-session-title) { font-family: var(--studio-design-heading); }
+html[data-studio-preset][data-studio-shell] .studio-root[data-studio-view] .studio-main[data-studio-content] :is(.studio-send, .sg-submit):not(:disabled),
+html[data-studio-preset][data-studio-shell] :is(.sketch-chat-send.sketch-chat-send--active, .sketch-toolbar-plus-btn, .tb-send, .motion-submit, .sw-primary, .st-send):not(:disabled) { background: var(--design-action-bg); color: var(--design-action-ink); }
+/* Agent 节点运行按钮：bg-zinc-900 会被下方节点表面规则映射成浅色，文字仍是白色，这里改用主操作色。 */
+html[data-studio-preset][data-studio-shell] .node-wrapper .agent-run-btn:not(:disabled) { background-color: var(--design-action-bg, var(--design-ink, #252420)) !important; color: var(--design-action-ink, var(--design-surface, #ffffff)) !important; }
+html[data-studio-preset][data-studio-shell] .node-wrapper .agent-run-btn:hover:not(:disabled) { filter: brightness(0.94); }
+
+/* Neutral UI surfaces inside nodes and the director; media, scene colors and user swatches are not filtered. */
+html[data-studio-preset][data-studio-shell] :is(.node-wrapper, [data-director3d-workbench]) :is([class~="bg-zinc-900"], [class~="bg-zinc-950"], [class~="bg-[#0D0D0D]"], [class~="bg-[#121212]"], [class~="bg-[#141416]"], [class~="bg-[#151515]"], [class~="bg-[#171717]"], [class~="bg-[#18181b]"], [class~="bg-[#1a1a1a]"], [class~="bg-[#1a1a1c]"], [class~="bg-[#1c1c1c]"], [class~="bg-[#1c1c1e]"], [class~="bg-[#1d1d1e]"], [class~="bg-[#202022]"]) { background-color: var(--design-surface); }
+html[data-studio-preset][data-studio-shell] :is(.node-wrapper, [data-director3d-workbench]) :is([class~="bg-zinc-800"], [class~="bg-zinc-700"], [class~="bg-zinc-200"], [class~="bg-gray-200"], [class~="bg-[#242424]"], [class~="bg-[#2a2a2a]"], [class~="bg-[#2A2A2A]"]) { background-color: var(--design-raised); }
+html[data-studio-preset][data-studio-shell] :is(.node-wrapper, [data-director3d-workbench], .sketch-chat-canvas-files-drawer) :is([class~="text-zinc-50"], [class~="text-zinc-100"], [class~="text-zinc-200"], [class~="text-zinc-300"], [class~="text-zinc-700"], [class~="text-zinc-800"], [class~="text-zinc-900"], [class~="text-zinc-950"], [class~="text-gray-900"]) { color: var(--design-ink); }
+html[data-studio-preset][data-studio-shell] :is(.node-wrapper, [data-director3d-workbench], .sketch-chat-canvas-files-drawer) :is([class~="text-zinc-400"], [class~="text-zinc-500"], [class~="text-zinc-600"], [class~="text-gray-400"], [class~="text-gray-500"], [class~="text-gray-600"]) { color: var(--design-muted); }
+html[data-studio-preset][data-studio-shell] :is(.node-wrapper, [data-director3d-workbench]) :is([class~="border-zinc-100"], [class~="border-zinc-200"], [class~="border-zinc-300"], [class~="border-zinc-600"], [class~="border-zinc-700"], [class~="border-zinc-800"], [class~="border-zinc-900"], [class~="border-gray-200"], [class~="border-gray-300"], [class~="border-[#323232]"]) { border-color: var(--design-line); }
+html[data-studio-preset][data-studio-shell] :is(.node-wrapper, [data-director3d-workbench]) :is(input, textarea, select) { accent-color: var(--studio-design-accent); caret-color: var(--studio-design-accent); }
+html[data-studio-preset][data-studio-shell] .node-wrapper :is([class~="bg-cyan-400/5"], [class~="bg-cyan-500/10"], [class~="bg-cyan-500/30"], [class~="bg-cyan-50"]) { background-color: var(--studio-content-hover); }
+html[data-studio-preset][data-studio-shell] .node-wrapper :is([class~="text-cyan-200"], [class~="text-cyan-400"], [class~="text-cyan-600"], [class~="text-cyan-700"], [class~="text-cyan-800"]) { color: var(--studio-design-accent); }
+html[data-studio-preset][data-studio-shell] .video-timeline-node { --video-timeline-bg: var(--design-surface); --video-timeline-border: var(--design-line); --video-timeline-soft: var(--design-raised); --video-timeline-text: var(--design-ink); --video-timeline-muted: var(--design-muted); }
+html[data-studio-preset][data-studio-shell] .video-timeline-node.is-selected { box-shadow: inset 0 0 0 2px var(--studio-design-accent); }
+html[data-studio-preset][data-studio-shell] .video-timeline-workspace { --dreamina-brand-default: var(--studio-design-accent); --dreamina-bg-surface: var(--design-surface); --dreamina-text-primary: var(--design-ink); --dreamina-text-secondary: var(--design-muted); --dreamina-stroke-primary: var(--design-line); background: var(--design-bg); color: var(--design-ink); color-scheme: var(--studio-content-scheme); }
+html[data-studio-preset][data-studio-shell] .video-timeline-workspace :is(.tls-header-title, .tls-export, .tls-asset-tabs button, .tls-asset-filters button, .tls-asset-import, .tls-toolbar, .tls-track-gutter__lock, .tls-track-gutter__audio, .tls-asset small) { color: var(--design-ink); }
+html[data-studio-preset][data-studio-shell] .video-timeline-workspace :is(.tls-asset-empty, .tls-asset__badge, .video-timeline-workspace__preview-empty) { color: var(--design-muted); }
+html[data-studio-preset][data-studio-shell] .video-timeline-workspace :is(.tls-asset, .tls-asset__thumb > span),
+html[data-studio-preset][data-studio-shell] .video-timeline-workspace .tls-zoom-slider::before { background: var(--design-raised); }
+html[data-studio-preset][data-studio-shell] .video-timeline-workspace :is(.tls-asset-filters button.is-active, .tls-control:hover:not(:disabled), .tls-export:hover, .tls-asset-import:hover) { color: var(--studio-design-accent); background: var(--studio-content-hover); }
+html[data-studio-preset][data-studio-shell] .video-timeline-workspace :is(.tls-slider-fill, .tls-slider-thumb) { background: var(--studio-design-accent); }
+html[data-studio-preset][data-studio-shell] .video-timeline-workspace:not(.is-immersive) :is(.video-timeline-player__icon, .video-timeline-player__time) { color: var(--design-ink); }
+html[data-studio-preset][data-studio-shell] :is(.video-timeline-empty__plus, .video-timeline-tools button) { background: var(--design-raised); color: var(--design-ink); }
+html[data-studio-preset][data-studio-shell] .video-timeline-ruler__tick { background: var(--design-line); }
+html[data-studio-preset][data-studio-shell] .video-timeline-ruler__tick.is-major { background: var(--design-muted); }
+html[data-studio-preset][data-studio-shell] :is(.video-timeline-playhead__line, .video-timeline-hoverhead) { background: var(--studio-design-accent); }
+html[data-studio-preset][data-studio-shell] .video-timeline-playhead__thumb { border-top-color: var(--studio-design-accent); }
+html[data-studio-preset][data-studio-shell] :is(.video-timeline-playhead, .video-timeline-hoverhead) > em { background: var(--design-surface); color: var(--design-ink); }
+html[data-studio-preset][data-studio-shell] [data-director3d-workbench] { background-color: var(--design-bg); color: var(--design-ink); color-scheme: var(--studio-content-scheme); }
+html[data-studio-preset][data-studio-shell] [data-director3d-workbench] :is([class~="bg-[#191919]"], [class~="bg-[#191919]/95"], [class~="bg-[#191919]/98"], [class~="bg-[#191b20]"], [class~="bg-[#1b1b1b]"], [class~="bg-[#1b1b1d]"], [class~="bg-[#1c1c1e]/95"], [class~="bg-[#1d1d22]"], [class~="bg-[#242424]/95"], [class~="bg-[#242424]/98"], [class~="bg-[#0a0a0c]"], [class~="bg-[#121212]/95"]) { background-color: var(--design-surface); }
+html[data-studio-preset][data-studio-shell] [data-director3d-workbench] :is([class~="bg-[#232323]"], [class~="bg-[#252525]"], [class~="bg-[#282828]"], [class~="bg-[#292929]"], [class~="bg-[#303236]"], [class~="bg-[#323232]"], [class~="bg-[#363636]"], [class~="bg-[#383838]"], [class~="bg-[#393939]"], [class~="bg-[#3a3a3a]"], [class~="bg-[#4a4a4a]"], [class~="bg-white/[0.025]"], [class~="bg-white/[0.02]"], [class~="bg-white/[0.035]"], [class~="bg-white/[0.04]"], [class~="bg-white/[0.055]"], [class~="bg-white/[0.05]"], [class~="bg-white/[0.06]"], [class~="bg-white/[0.07]"], [class~="bg-white/[0.08]"], [class~="bg-white/[0.09]"], [class~="bg-white/[0.12]"], [class~="bg-white/[0.1]"], [class~="bg-white/5"], [class~="bg-white/10"], [class~="bg-white/20"]) { background-color: var(--design-raised); }
+html[data-studio-preset][data-studio-shell] [data-director3d-workbench] :is([class~="text-white"], [class~="text-white/70"], [class~="text-white/75"], [class~="text-white/80"]) { color: var(--design-ink); }
+html[data-studio-preset][data-studio-shell] [data-director3d-workbench] :is([class~="text-white/40"], [class~="text-white/45"]) { color: var(--design-muted); }
+html[data-studio-preset][data-studio-shell] [data-director3d-workbench] :is([class~="border-white/10"], [class~="border-white/20"], [class~="border-white/25"], [class~="border-white/35"], [class~="border-white/[0.055]"], [class~="border-white/[0.05]"], [class~="border-white/[0.06]"], [class~="border-white/[0.07]"], [class~="border-white/[0.08]"], [class~="border-white/[0.09]"], [class~="border-white/[0.18]"], [class~="border-white/[0.1]"]) { border-color: var(--design-line); }
+html[data-studio-preset][data-studio-shell] [data-director3d-workbench] :is([class~="bg-cyan-400/10"], [class~="bg-cyan-400/15"], [class~="bg-cyan-400/20"], [class~="bg-cyan-400/[0.06]"], [class~="bg-cyan-400/[0.12]"]) { background-color: var(--studio-content-hover); }
+html[data-studio-preset][data-studio-shell] [data-director3d-workbench] :is([class~="border-cyan-300"], [class~="border-cyan-400/25"], [class~="border-cyan-400/40"], [class~="border-cyan-400/50"], [class~="border-[#4db4ff]"]) { border-color: var(--studio-content-border-strong); }
+html[data-studio-preset][data-studio-shell] [data-director3d-workbench] :is([class~="text-cyan-100"], [class~="text-cyan-200"], [class~="text-cyan-300"], [class~="text-cyan-400"], [class~="text-[#4db4ff]"], [class~="text-[#7ec8ff]"]) { color: var(--studio-design-accent); }
+html[data-studio-preset][data-studio-shell] [data-director3d-workbench] :is([class~="bg-cyan-300"], [class~="bg-[#4db4ff]"]) { background-color: var(--studio-design-accent); color: var(--studio-design-on-accent); }
+html[data-studio-preset][data-studio-shell] [data-director3d-workbench] :is(button.bg-zinc-100, button.bg-zinc-200) { background: var(--studio-design-accent); color: var(--studio-design-on-accent); }
+html[data-studio-preset][data-studio-shell] [data-director3d-workbench] :is(input, select) { color: var(--design-ink); }
+html[data-studio-preset][data-studio-shell] [data-director3d-workbench] :is(button, input, select):focus-visible { outline-color: var(--studio-design-accent); }
+html[data-studio-preset][data-studio-shell] [data-director3d-workbench] :is([class~="hover:text-white"], [class~="hover:text-zinc-100"], [class~="hover:text-zinc-200"]):hover { color: var(--studio-design-accent); }
+html[data-studio-preset][data-studio-shell] [data-director3d-workbench] :is(button.bg-zinc-100, button.bg-zinc-200):hover { color: var(--studio-design-on-accent); }
+html[data-studio-preset][data-studio-shell] [data-director3d-workbench] :is(.director-rail-header, .director-panel-header) { border-color: var(--design-line); color: var(--design-ink); }
+html[data-studio-preset][data-studio-shell] [data-director3d-workbench] .director-rail-button { color: var(--design-muted); }
+html[data-studio-preset][data-studio-shell] [data-director3d-workbench] .director-rail-button:is(:hover, .is-active) { background: var(--studio-content-hover); color: var(--studio-design-accent); }
+html[data-studio-preset][data-studio-shell] [data-director3d-workbench] .backdrop-blur-md { backdrop-filter: none; }
+html[data-studio-preset][data-studio-shell] [data-director3d-workbench] :is([class~="bg-white/[0.1]"], [class~="bg-white/[0.12]"]) { background: var(--studio-content-hover); color: var(--studio-design-accent); }
+html[data-studio-preset][data-studio-shell] [data-director3d-workbench] :is([class~="hover:bg-white/[0.06]"], [class~="hover:bg-white/[0.08]"], [class~="hover:bg-[#333333]"], [class~="hover:bg-[#2c2c2c]"]):hover { background-color: var(--studio-content-hover); }
+html[data-studio-preset][data-studio-shell] :is(.node-wrapper, [data-director3d-workbench]) :is(input, textarea)::placeholder { color: var(--design-muted); opacity: 1; }
+
+/* Question card on paper presets. */
+html[data-studio-preset][data-studio-shell] .studio-harness-questions.qcard { border-color: var(--design-line); }
+html[data-studio-preset][data-studio-shell] .qcard .qcard__options label { background: transparent; border-color: var(--design-line); }
+html[data-studio-preset][data-studio-shell] .qcard .qcard__options label.is-selected { background: var(--design-raised); border-color: var(--studio-design-accent); }
+html[data-studio-preset][data-studio-shell] .qcard legend em { background: var(--design-raised); color: var(--design-muted); }
+html[data-studio-preset][data-studio-shell] .qcard .qcard__text { background: var(--design-raised); color: var(--design-ink); border-color: var(--design-line); }
+html[data-studio-preset][data-studio-shell] .qcard .qcard__bar { color: var(--studio-design-accent); }
+html[data-studio-preset][data-studio-shell] .qcard .qcard__actions button { background: transparent; color: var(--design-ink); border-color: var(--design-line); }
+html[data-studio-preset][data-studio-shell] .qcard .qcard__actions button.is-ghost { border-color: transparent; }
+html[data-studio-preset][data-studio-shell] .qcard .qcard__actions button.is-primary { background: var(--studio-design-accent); color: var(--studio-design-on-accent); border-color: transparent; }
+
+/* Task and goal cards on paper presets. */
+html[data-studio-preset][data-studio-shell] :is(.studio-harness-tasks, .studio-harness-goal) { border-color: var(--design-line); }
+html[data-studio-preset][data-studio-shell] .studio-harness-goal button { background: transparent; border-color: var(--design-line); }
+html[data-studio-preset][data-studio-shell] .studio-harness-tasks li[data-status="running"] i { background: var(--studio-design-accent); }

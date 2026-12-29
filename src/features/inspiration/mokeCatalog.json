@@ -1,0 +1,122 @@
+[
+  {
+    "namespace": "anisn--personal",
+    "slug": "emotion-prompt",
+    "title": "面部情绪控制",
+    "cover": "https://zcdn.rytesa.cn/moke-v3/1478feecc6df51e5/assets/skill-posters/136.webp"
+  },
+  {
+    "namespace": "global",
+    "slug": "seedance",
+    "title": "Seedance 视频提示词",
+    "cover": "https://zcdn.rytesa.cn/moke-v3/1478feecc6df51e5/assets/skill-posters/19.webp"
+  },
+  {
+    "namespace": "honghouzi--video",
+    "slug": "professional-storyboard-director",
+    "title": "专业分镜导演",
+    "cover": "https://zcdn.rytesa.cn/moke-v3/1478feecc6df51e5/assets/skill-posters/91.webp"
+  },
+  {
+    "namespace": "honghouzi--video",
+    "slug": "high-tension-shot-design",
+    "title": "高张力镜头设计",
+    "cover": "https://zcdn.rytesa.cn/moke-v3/1478feecc6df51e5/assets/skill-posters/80.webp"
+  },
+  {
+    "namespace": "honghouzi--video",
+    "slug": "visual-style-aesthetic-direction",
+    "title": "视觉风格与审美导演",
+    "cover": "https://zcdn.rytesa.cn/moke-v3/1478feecc6df51e5/assets/skill-posters/132.webp"
+  },
+  {
+    "namespace": "honghouzi--video",
+    "slug": "mokeaigc-v9",
+    "title": "电影感世界观视觉开发",
+    "cover": "https://zcdn.rytesa.cn/moke-v3/1478feecc6df51e5/assets/skill-posters/88.webp"
+  },
+  {
+    "namespace": "honghouzi--video",
+    "slug": "screenwriting-story-craft",
+    "title": "影视剧作",
+    "cover": "https://zcdn.rytesa.cn/moke-v3/1478feecc6df51e5/assets/skill-posters/94.webp"
+  },
+  {
+    "namespace": "honghouzi--video",
+    "slug": "vfx-effect-construction-engine",
+    "title": "视觉特效构建",
+    "cover": "https://zcdn.rytesa.cn/moke-v3/1478feecc6df51e5/assets/skill-posters/128.webp"
+  },
+  {
+    "namespace": "honghouzi--video",
+    "slug": "visual-reference-vocabulary",
+    "title": "视觉参考词汇",
+    "cover": "https://zcdn.rytesa.cn/moke-v3/1478feecc6df51e5/assets/skill-posters/131.webp"
+  },
+  {
+    "namespace": "honghouzi--video",
+    "slug": "production-design-worldbuilding",
+    "title": "美术与世界观设计",
+    "cover": "https://zcdn.rytesa.cn/moke-v3/1478feecc6df51e5/assets/skill-posters/90.webp"
+  },
+  {
+    "namespace": "honghouzi--video",
+    "slug": "character-continuity-bible",
+    "title": "角色连续性圣经",
+    "cover": "https://zcdn.rytesa.cn/moke-v3/1478feecc6df51e5/assets/skill-posters/64.webp"
+  },
+  {
+    "namespace": "honghouzi--video",
+    "slug": "performance-scene-director",
+    "title": "情绪表演导演",
+    "cover": "https://zcdn.rytesa.cn/moke-v3/1478feecc6df51e5/assets/skill-posters/89.webp"
+  },
+  {
+    "namespace": "honghouzi--video",
+    "slug": "seedance-fight-director",
+    "title": "Seedance打斗导演",
+    "cover": "https://zcdn.rytesa.cn/moke-v3/1478feecc6df51e5/assets/skill-posters/104.webp"
+  },
+  {
+    "namespace": "honghouzi--video",
+    "slug": "seedance-vfx",
+    "title": "Seedance视觉特效",
+    "cover": "https://zcdn.rytesa.cn/moke-v3/1478feecc6df51e5/assets/skill-posters/117.webp"
+  },
+  {
+    "namespace": "global",
+    "slug": "roger-deakins-cinematography",
+    "title": "电影摄影与自然光",
+    "cover": "https://zcdn.rytesa.cn/moke-v3/1478feecc6df51e5/assets/skill-posters/20.webp"
+  },
+  {
+    "namespace": "anisn--personal",
+    "slug": "cinematic-scene-prompts",
+    "title": "剧情转视频分镜",
+    "cover": "https://zcdn.rytesa.cn/moke-v3/1478feecc6df51e5/assets/skill-posters/146.webp"
+  },
+  {
+    "namespace": "honghouzi--video",
+    "slug": "film-breakdown-distiller",
+    "title": "影视拆解蒸馏",
+    "cover": "https://zcdn.rytesa.cn/moke-v3/1478feecc6df51e5/assets/skill-posters/79.webp"
+  },
+  {
+    "namespace": "honghouzi--video",
+    "slug": "director-workflow-70",
+    "title": "导演工作流总控",
+    "cover": "https://zcdn.rytesa.cn/moke-v3/1478feecc6df51e5/assets/skill-posters/76.webp"
+  },
+  {
+    "namespace": "5efke4no6wd5--personal",
+    "slug": "game-scene-631",
+    "title": "游戏场景设计 · 6:3:1",
+    "cover": "https://zcdn.rytesa.cn/moke-v3/1478feecc6df51e5/assets/skill-posters/144.webp"
+  },
+  {
+    "namespace": "5efke4no6wd5--personal",
+    "slug": "sd25-physics-prompt",
+    "title": "视频物理真实感",
+    "cover": "https://zcdn.rytesa.cn/moke-v3/1478feecc6df51e5/assets/skill-posters/143.webp"
+  }
+]

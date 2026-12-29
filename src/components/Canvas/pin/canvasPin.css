@@ -1,0 +1,277 @@
+/* Pin 分组条占顶栏中央时，立刻藏水印，去掉 Pin 后水印回来 */
+body:has([data-canvas-pin-ui="bar"]) [data-canvas-watermark] {
+    display: none !important;
+}
+
+:root {
+    --pin-trigger-size: 24px;
+    --pin-control-size: 28px;
+    --pin-node-dot-size: 14px;
+    --pin-swatch-dot-size: 18.6667px;
+    --pin-ring-size: 28px;
+    --pin-ring-width: 1.6px;
+    --pin-indicator-size: 12px;
+    --pin-dot-pitch: 8px;
+    --pin-selector-height: 44px;
+    --pin-selector-inset: 8px;
+    --pin-selector-radius: 12px;
+    --pin-panel-width: 280px;
+    --pin-panel-radius: 16px;
+    --pin-panel-header-height: 52px;
+}
+
+.canvas-pin-dot-stack {
+    position: relative;
+    display: block;
+    height: var(--pin-node-dot-size);
+    flex-shrink: 0;
+}
+
+.canvas-pin-dot {
+    position: absolute;
+    right: 0;
+    top: 0;
+    width: var(--pin-node-dot-size);
+    height: var(--pin-node-dot-size);
+    border-radius: 50%;
+    transition: none;
+}
+
+.canvas-pin-dot[data-pin-presence='exiting'] {
+    pointer-events: none;
+}
+
+.canvas-pin-dot-presence {
+    display: block;
+    transition:
+        translate 0.2s cubic-bezier(0.4, 0, 0.2, 1),
+        opacity 0.2s cubic-bezier(0.4, 0, 0.2, 1),
+        scale 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.canvas-pin-dot-presence[data-pin-presence='exiting'] {
+    opacity: 0;
+    scale: 0.5;
+}
+
+.canvas-pin-dot-presence[data-pin-presence='present'],
+.canvas-pin-dot-presence[data-pin-presence='entering'] {
+    opacity: 1;
+    scale: 1;
+}
+
+@starting-style {
+    .canvas-pin-dot-presence[data-enter-from-starting-style='true'] {
+        opacity: 0;
+        scale: 0.5;
+    }
+}
+
+.canvas-pin-selector {
+    position: fixed;
+    display: flex;
+    align-items: center;
+    height: var(--pin-selector-height);
+    max-width: calc(100vw - 32px);
+    gap: var(--pin-selector-inset);
+    padding: var(--pin-selector-inset);
+    border-radius: var(--pin-selector-radius);
+    overflow-x: auto;
+    overflow-y: hidden;
+    scrollbar-width: none;
+}
+
+.canvas-pin-selector::-webkit-scrollbar {
+    display: none;
+}
+
+.canvas-pin-selector[data-theme='dark'] {
+    background: #222;
+    color: #fff;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+}
+
+.canvas-pin-selector[data-theme='light'] {
+    background: #fff;
+    color: #18181b;
+    border: 1px solid rgba(24, 24, 27, 0.08);
+    box-shadow: none;
+}
+
+.canvas-pin-swatch {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: var(--pin-control-size);
+    height: var(--pin-control-size);
+    border: 0;
+    border-radius: 8px;
+    background: transparent;
+    cursor: pointer;
+    overflow: visible;
+}
+
+.canvas-pin-swatch:hover,
+.canvas-pin-swatch:active {
+    background: transparent;
+}
+
+.canvas-pin-ring {
+    position: absolute;
+    inset: 0;
+    margin: auto;
+    width: var(--pin-ring-size);
+    height: var(--pin-ring-size);
+    border-radius: 50%;
+    border: var(--pin-ring-width) solid transparent;
+    pointer-events: none;
+    transition: opacity 0.15s, transform 0.15s, border-color 0.15s;
+}
+
+.canvas-pin-ring--hover {
+    opacity: 0;
+    transform: scale(0.5);
+}
+
+.canvas-pin-selector[data-theme='dark'] .canvas-pin-ring--hover {
+    border-color: rgba(255, 255, 255, 0.2);
+}
+
+.canvas-pin-selector[data-theme='light'] .canvas-pin-ring--hover {
+    border-color: rgba(24, 24, 27, 0.18);
+}
+
+.canvas-pin-swatch:hover .canvas-pin-ring--hover,
+.canvas-pin-swatch:focus-visible .canvas-pin-ring--hover {
+    opacity: 1;
+    transform: scale(1);
+}
+
+.canvas-pin-ring--active {
+    opacity: 1;
+}
+
+.canvas-pin-selector[data-theme='dark'] .canvas-pin-ring--active {
+    border-color: #fff;
+}
+
+.canvas-pin-selector[data-theme='light'] .canvas-pin-ring--active {
+    border-color: #18181b;
+}
+
+.canvas-pin-swatch-dot {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    translate: -50% -50%;
+    width: var(--pin-swatch-dot-size);
+    height: var(--pin-swatch-dot-size);
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+.canvas-pin-indicator {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    translate: -50% -50%;
+    width: var(--pin-indicator-size);
+    height: var(--pin-indicator-size);
+    color: #000;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.15s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    line-height: 1;
+    font-weight: 600;
+}
+
+.canvas-pin-indicator--partial {
+    z-index: 10;
+    opacity: 1;
+}
+
+.canvas-pin-indicator--hover {
+    z-index: 20;
+}
+
+.canvas-pin-swatch:hover .canvas-pin-indicator--partial,
+.canvas-pin-swatch:focus-visible .canvas-pin-indicator--partial {
+    opacity: 0;
+}
+
+.canvas-pin-swatch:hover .canvas-pin-indicator--hover,
+.canvas-pin-swatch:focus-visible .canvas-pin-indicator--hover {
+    opacity: 1;
+}
+
+.canvas-pin-clear {
+    color: inherit;
+    opacity: 0.45;
+}
+
+.canvas-pin-clear:hover,
+.canvas-pin-clear:focus-visible {
+    opacity: 0.85;
+}
+
+.canvas-pin-panel {
+    width: var(--pin-panel-width);
+    max-width: min(20rem, calc(100vw - 1rem));
+    max-height: min(640px, calc(100vh - 74px));
+    min-height: 0;
+    border-radius: var(--pin-panel-radius);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+.canvas-pin-panel[data-theme='dark'] {
+    background: #222;
+    color: #f4f4f5;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.4);
+}
+
+.canvas-pin-panel[data-theme='light'] {
+    background: #fff;
+    color: #18181b;
+    border: 1px solid rgba(24, 24, 27, 0.08);
+    box-shadow: 0 12px 32px rgba(24, 24, 27, 0.12);
+}
+
+.canvas-pin-filter-ring {
+    pointer-events: none;
+    position: absolute;
+    z-index: 5;
+    outline: 1px solid var(--pin-active-color);
+    outline-offset: -1px;
+    box-shadow: 0 0 8px 0 color-mix(in srgb, var(--pin-active-color) 25%, transparent);
+    border-radius: 12px;
+    inset: -4px;
+}
+
+.canvas-pin-bar-dot {
+    width: var(--pin-swatch-dot-size);
+    height: var(--pin-swatch-dot-size);
+    border-radius: 50%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .canvas-pin-dot-presence {
+        transition: none;
+    }
+    .canvas-pin-dot-presence[data-pin-presence='exiting'] {
+        display: none;
+    }
+    .canvas-pin-ring,
+    .canvas-pin-indicator,
+    .canvas-pin-filter-ring,
+    .canvas-pin-dot {
+        transition: none !important;
+        animation: none !important;
+    }
+}

@@ -1,0 +1,123 @@
+/* 生成历史卡片（方案 A · 沉浸双列画廊）：纯图主角，零常驻文字噪点，渐进式悬停浮层 */
+.hcard {
+    --hcard-media: #18181b;
+    --hcard-media-line: rgba(255, 255, 255, 0.08);
+    --hcard-media-line-hover: rgba(255, 255, 255, 0.26);
+    --hcard-media-line-selected: rgba(255, 255, 255, 0.72);
+    --hcard-text: #f4f4f5;
+    --hcard-meta: #a1a1aa;
+    position: absolute;
+    border-radius: 10px;
+    /* 明确宽高 + overflow-hidden：strict 隔离布局/尺寸/绘制，单卡更新不牵动整列重排重绘 */
+    contain: strict;
+}
+
+.hcard--light {
+    --hcard-media: #f4f4f5;
+    --hcard-media-line: rgba(0, 0, 0, 0.08);
+    --hcard-media-line-hover: rgba(0, 0, 0, 0.24);
+    --hcard-media-line-selected: rgba(24, 24, 27, 0.72);
+    --hcard-text: #18181b;
+    --hcard-meta: #71717a;
+}
+
+.hcard-media {
+    border-radius: 10px;
+    overflow: hidden;
+    background-color: var(--hcard-media);
+    /* 用 1px 实体边框替代 inset box-shadow，省去每张卡片的 Skia 阴影光栅通道 */
+    border: 1px solid var(--hcard-media-line);
+    transition: border-color 150ms ease;
+}
+
+.hcard:hover .hcard-media {
+    border-color: var(--hcard-media-line-hover);
+}
+
+.hcard--selected .hcard-media {
+    border-color: var(--hcard-media-line-selected);
+}
+
+.hcard-media--pending {
+    /* 生成中不画底色，由进度描边勾出图片轮廓 */
+    background-color: transparent;
+    border-color: transparent;
+    overflow: visible;
+}
+
+.hcard:hover .hcard-media--pending,
+.hcard--selected .hcard-media--pending {
+    border-color: transparent;
+}
+
+.hcard-img {
+    transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.hcard:hover .hcard-img {
+    transform: scale(1.035);
+}
+
+.hcard--classic:hover .hcard-img {
+    transform: none;
+}
+
+.hcard-prompt {
+    color: var(--hcard-text);
+    font-size: 12px;
+    line-height: 16px;
+}
+
+.hcard-meta {
+    color: var(--hcard-meta);
+    font-size: 10px;
+    line-height: 14px;
+    font-variant-numeric: tabular-nums;
+}
+
+.hcard-meta-sep {
+    opacity: 0.6;
+}
+
+.hcard-duration {
+    color: var(--hcard-meta);
+}
+
+.hcard-scrim {
+    background: linear-gradient(
+        to top,
+        rgba(0, 0, 0, 0.86) 0%,
+        rgba(0, 0, 0, 0.42) 55%,
+        rgba(0, 0, 0, 0) 100%
+    );
+}
+
+/* 不用 backdrop-filter：侧栏不是 backdrop root，模糊会采样到下方画布层，
+   拖画布时每帧都要重算每个角标的模糊，开着历史就掉帧。改用更深的底色。 */
+.hcard-chip {
+    background: rgba(12, 12, 14, 0.82);
+    color: rgba(255, 255, 255, 0.92);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.hcard-chip:hover {
+    background: rgba(24, 24, 28, 0.96);
+    color: #ffffff;
+}
+
+/* 外层 .sketch-history-panel 已有 will-change: transform 独立合成层；
+   此处不叠加 will-change: scroll-position，避免嵌套双 GPU 层在拖画布时抢占显存瓦片与合成通道。 */
+[data-history-scroll="true"] {
+    contain: layout paint;
+}
+
+/* 滚动或拖动画布期间关闭卡片命中检测与悬停过渡，保持侧栏零重绘 */
+[data-history-gesture-active] .hcard {
+    pointer-events: none !important;
+}
+
+[data-history-gesture-active] .hcard-media,
+[data-history-gesture-active] .hcard-img,
+[data-history-gesture-active] .hcard-scrim {
+    transition: none !important;
+}

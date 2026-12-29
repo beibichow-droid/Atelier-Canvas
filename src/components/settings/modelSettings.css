@@ -1,0 +1,1292 @@
+/* Model settings only: keep the shared workspace and tool pages unchanged. */
+.settings-model-config {
+    --model-card-bg: rgba(24, 24, 27, 0.024);
+    --model-card-solid: #f9f9fa;
+    --model-card-border: rgba(24, 24, 27, 0.075);
+    --model-card-border-hover: rgba(24, 24, 27, 0.12);
+    --model-card-shadow: 0 1px 2px rgba(0, 0, 0, 0.025);
+    --model-hairline: rgba(24, 24, 27, 0.065);
+    --model-row-hover: rgba(24, 24, 27, 0.022);
+    --model-row-focus: rgba(24, 24, 27, 0.032);
+    --model-field-bg: rgba(255, 255, 255, 0.9);
+    --model-popover-bg: color-mix(in srgb, var(--studio-content-surface, #ffffff) 96%, transparent);
+    --model-popover-border: rgba(24, 24, 27, 0.1);
+    --model-popover-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8), 0 18px 42px rgba(0, 0, 0, 0.12), 0 3px 10px rgba(0, 0, 0, 0.05);
+    --model-menu-hover: rgba(24, 24, 27, 0.06);
+    --model-menu-selected: rgba(24, 24, 27, 0.045);
+    --model-danger-hover-bg: rgba(220, 38, 38, 0.1);
+    --model-danger-hover-text: #dc2626;
+    --model-tag-fallback-mix: 88%;
+    --model-tag-fallback-base: #ffffff;
+    --model-tag-text-solid: #18181b;
+    --model-tag-neutral-bg: #e4e4e7;
+    --model-tag-neutral-text: #27272a;
+    --model-recessed-bg: rgba(24, 24, 27, 0.04);
+    --model-primary-btn-bg: rgba(24, 24, 27, 0.88);
+    --model-primary-btn-hover: rgba(24, 24, 27, 0.96);
+    --model-primary-btn-text: #ffffff;
+    --model-cta-bg: rgba(24, 24, 27, 0.055);
+    --model-cta-hover: rgba(24, 24, 27, 0.095);
+    --model-cta-border: rgba(24, 24, 27, 0.08);
+    --model-cta-text: rgba(24, 24, 27, 0.92);
+    --model-border: rgba(24, 24, 27, 0.09);
+    --model-border-hover: rgba(24, 24, 27, 0.16);
+    --model-label: rgba(82, 82, 91, 0.86);
+    --model-text: rgba(24, 24, 27, 0.92);
+    --model-muted: rgba(113, 113, 122, 0.78);
+    --model-button-bg: rgba(24, 24, 27, 0.05);
+    --model-button-hover: rgba(24, 24, 27, 0.09);
+    --model-button-border: rgba(24, 24, 27, 0.07);
+    --model-badge-bg: rgba(24, 24, 27, 0.05);
+    --model-badge-border: rgba(24, 24, 27, 0.06);
+    --model-switch-off: rgba(24, 24, 27, 0.14);
+    --model-switch-on: rgba(24, 24, 27, 0.56);
+    --model-focus: rgba(24, 24, 27, 0.28);
+    --model-focus-border: rgba(24, 24, 27, 0.24);
+    --model-focus-ring: transparent;
+    --model-filter-bg: color-mix(in srgb, var(--model-card-solid) 92%, transparent);
+    --model-success-bg: rgba(16, 185, 129, 0.1);
+    --model-success-text: #047857;
+    --model-error-bg: rgba(239, 68, 68, 0.1);
+    --model-error-text: #b91c1c;
+    --model-check-mark: #ffffff;
+    --model-check-fill: #18181b;
+}
+
+.settings-workspace-dark .settings-model-config {
+    color-scheme: dark;
+    --model-card-bg: rgba(255, 255, 255, 0.032);
+    --model-card-solid: color-mix(in srgb, var(--studio-chat-bg, #161616) 96.8%, #ffffff 3.2%);
+    --model-card-border: rgba(255, 255, 255, 0.072);
+    --model-card-border-hover: rgba(255, 255, 255, 0.11);
+    --model-card-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04), 0 1px 3px rgba(0, 0, 0, 0.18);
+    --model-hairline: rgba(255, 255, 255, 0.06);
+    --model-row-hover: rgba(255, 255, 255, 0.024);
+    --model-row-focus: rgba(255, 255, 255, 0.038);
+    --model-field-bg: rgba(255, 255, 255, 0.045);
+    --model-popover-bg: color-mix(in srgb, color-mix(in srgb, var(--studio-content-surface, #1d1d1d) 96%, var(--studio-content-text-1, #fafafa) 4%) 96%, transparent);
+    --model-popover-border: rgba(255, 255, 255, 0.095);
+    --model-popover-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.065), 0 20px 48px rgba(0, 0, 0, 0.56), 0 4px 14px rgba(0, 0, 0, 0.3);
+    --model-menu-hover: rgba(255, 255, 255, 0.072);
+    --model-menu-selected: rgba(255, 255, 255, 0.048);
+    --model-danger-hover-bg: rgba(248, 113, 113, 0.15);
+    --model-danger-hover-text: #fca5a5;
+    --model-tag-fallback-mix: 56%;
+    --model-tag-fallback-base: #27272a;
+    --model-tag-text-solid: #ffffff;
+    --model-tag-neutral-bg: #52525b;
+    --model-tag-neutral-text: #f4f4f5;
+    --model-recessed-bg: rgba(255, 255, 255, 0.04);
+    --model-primary-btn-bg: rgba(255, 255, 255, 0.13);
+    --model-primary-btn-hover: rgba(255, 255, 255, 0.19);
+    --model-primary-btn-text: rgba(250, 250, 250, 0.96);
+    --model-cta-bg: rgba(255, 255, 255, 0.068);
+    --model-cta-hover: rgba(255, 255, 255, 0.115);
+    --model-cta-border: rgba(255, 255, 255, 0.085);
+    --model-cta-text: rgba(244, 244, 245, 0.92);
+    --model-border: rgba(255, 255, 255, 0.082);
+    --model-border-hover: rgba(255, 255, 255, 0.145);
+    --model-label: rgba(212, 212, 216, 0.62);
+    --model-text: rgba(244, 244, 245, 0.94);
+    --model-muted: rgba(161, 161, 170, 0.64);
+    --model-button-bg: rgba(255, 255, 255, 0.068);
+    --model-button-hover: rgba(255, 255, 255, 0.115);
+    --model-button-border: rgba(255, 255, 255, 0.065);
+    --model-badge-bg: rgba(255, 255, 255, 0.065);
+    --model-badge-border: rgba(255, 255, 255, 0.06);
+    --model-switch-off: rgba(255, 255, 255, 0.14);
+    --model-switch-on: rgba(255, 255, 255, 0.36);
+    --model-focus: rgba(255, 255, 255, 0.28);
+    --model-focus-border: rgba(255, 255, 255, 0.2);
+    --model-focus-ring: transparent;
+    --model-filter-bg: color-mix(in srgb, var(--model-card-solid) 92%, transparent);
+    --model-success-bg: rgba(52, 211, 153, 0.14);
+    --model-success-text: #6ee7b7;
+    --model-error-bg: rgba(248, 113, 113, 0.14);
+    --model-error-text: #fca5a5;
+    --model-check-mark: #18181b;
+    --model-check-fill: #f4f4f5;
+}
+
+/* Keep custom & preset studio themes cohesive with the grouped inset design. */
+:is(html[data-studio-design="custom"], html[data-studio-preset]) .settings-model-config {
+    --model-card-solid: var(--model-card-bg);
+    --model-card-border: color-mix(in srgb, var(--model-text) 9%, transparent);
+    --model-card-border-hover: color-mix(in srgb, var(--model-text) 14%, transparent);
+    --model-card-shadow: inset 0 1px 0 color-mix(in srgb, var(--model-text) 4%, transparent);
+    --model-hairline: color-mix(in srgb, var(--model-text) 7%, transparent);
+    --model-row-hover: color-mix(in srgb, var(--model-text) 3%, transparent);
+    --model-row-focus: color-mix(in srgb, var(--model-text) 5%, transparent);
+    --model-badge-bg: color-mix(in srgb, var(--model-text) 6%, transparent);
+    --model-badge-border: color-mix(in srgb, var(--model-text) 7%, transparent);
+    --model-button-hover: color-mix(in srgb, var(--model-button-bg) 82%, var(--model-text) 18%);
+    --model-button-border: color-mix(in srgb, var(--model-text) 8%, transparent);
+    --model-switch-off: color-mix(in srgb, var(--model-text) 15%, transparent);
+    --model-switch-on: color-mix(in srgb, var(--model-text) 42%, transparent);
+    --model-popover-bg: var(--model-field-bg);
+    --model-popover-border: var(--model-border);
+    --model-menu-hover: color-mix(in srgb, var(--model-text) 7%, transparent);
+    --model-menu-selected: color-mix(in srgb, var(--model-text) 4.5%, transparent);
+    --model-recessed-bg: color-mix(in srgb, var(--model-text) 4.5%, transparent);
+    --model-cta-bg: color-mix(in srgb, var(--model-text) 7%, transparent);
+    --model-cta-hover: color-mix(in srgb, var(--model-text) 12%, transparent);
+    --model-cta-border: color-mix(in srgb, var(--model-text) 10%, transparent);
+    --model-cta-text: var(--model-text);
+    --model-primary-btn-bg: color-mix(in srgb, var(--model-text) 14%, transparent);
+    --model-primary-btn-hover: color-mix(in srgb, var(--model-text) 20%, transparent);
+    --model-primary-btn-text: var(--model-text);
+    --model-focus: color-mix(in srgb, var(--model-text) 28%, transparent);
+    --model-focus-border: color-mix(in srgb, var(--model-text) 24%, transparent);
+    --model-focus-ring: transparent;
+    --model-filter-bg: color-mix(in srgb, var(--model-card-bg) 92%, transparent);
+}
+
+/* ── macOS grouped global connection card (Base URL + Default Key + Key Tags) ── */
+.settings-global-card {
+    position: relative;
+    border-radius: 14px;
+    border: 1px solid var(--model-card-border);
+    background: var(--model-card-bg);
+    box-shadow: var(--model-card-shadow);
+    overflow: visible;
+    transition: border-color 160ms ease;
+}
+
+.settings-global-card:hover {
+    border-color: var(--model-card-border-hover);
+}
+
+.settings-global-card:has(.settings-field-dropdown-open),
+.settings-global-card:has(.settings-key-tag-dropdown.is-open) {
+    z-index: 40;
+}
+
+.settings-global-card > .settings-global-row-group {
+    position: relative;
+}
+
+.settings-global-card > .settings-global-row-group + .settings-global-row-group::before,
+.settings-global-card .settings-global-row--tags::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 16px;
+    right: 16px;
+    height: 1px;
+    background: var(--model-hairline);
+    pointer-events: none;
+}
+
+.settings-global-card .settings-global-row {
+    position: relative;
+    display: grid;
+    grid-template-columns: 84px minmax(0, 1fr);
+    align-items: center;
+    gap: 12px;
+    min-height: 44px;
+    padding: 0 12px 0 16px;
+    transition: background-color 130ms ease;
+}
+
+.settings-global-card .settings-global-row:not(.settings-global-row--tags):hover {
+    background: var(--model-row-hover);
+}
+
+.settings-global-card .settings-global-row:not(.settings-global-row--tags):focus-within {
+    background: var(--model-row-focus);
+}
+
+.settings-global-card > .settings-global-row-group:first-child > .settings-global-row:first-child {
+    border-top-left-radius: 13px;
+    border-top-right-radius: 13px;
+}
+
+.settings-global-card > .settings-global-row-group:last-child > .settings-global-row:last-child {
+    border-bottom-left-radius: 13px;
+    border-bottom-right-radius: 13px;
+}
+
+.settings-global-card .settings-global-row:has(.settings-field-dropdown-open),
+.settings-global-card .settings-global-row:has(.settings-key-tag-dropdown.is-open) {
+    z-index: 50;
+}
+
+.settings-global-card .settings-global-row > label {
+    margin: 0;
+    font-size: 12.5px;
+    font-weight: 450;
+    line-height: 18px;
+    letter-spacing: 0;
+    color: var(--model-label);
+    white-space: nowrap;
+    transition: color 130ms ease;
+}
+
+.settings-global-card .settings-global-row:focus-within > label {
+    color: var(--model-text);
+}
+
+.settings-global-row-control {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+}
+
+.settings-global-feedback {
+    margin: 0;
+    padding: 0 16px 10px 120px;
+    font-size: 11px;
+    line-height: 1.45;
+}
+
+/* Borderless inputs inside the global card rows (same rhythm as model cards) */
+.settings-model-config .settings-global-card .settings-global-row:not(.settings-global-row--tags) .sketch-input-block {
+    height: 32px;
+    padding: 5px 62px 5px 8px;
+    border: 1px solid transparent;
+    border-radius: 7px;
+    background: transparent;
+    color: var(--model-text);
+    font-size: 12.5px;
+    box-shadow: none;
+}
+
+.settings-model-config .settings-global-card .settings-global-row:not(.settings-global-row--tags) .sketch-input-block:hover {
+    border-color: transparent;
+    background: transparent;
+}
+
+.settings-model-config .settings-global-card .settings-global-row:not(.settings-global-row--tags) .sketch-input-block:focus {
+    border-color: var(--model-focus-border);
+    background: color-mix(in srgb, var(--model-field-bg) 52%, transparent);
+    box-shadow: none;
+    outline: none;
+}
+
+.settings-global-card .sketch-icon-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    padding: 0;
+    border-radius: 6px;
+    opacity: 0.56;
+    transition: opacity 130ms ease, background-color 130ms ease, color 130ms ease;
+}
+
+.settings-global-card .settings-global-row:is(:hover, :focus-within) .sketch-icon-btn {
+    opacity: 0.88;
+}
+
+.settings-global-card .sketch-icon-btn:hover {
+    opacity: 1 !important;
+    background: var(--model-button-bg);
+    color: var(--model-text);
+}
+
+.settings-global-card .sketch-icon-btn.right-2 {
+    right: 6px;
+}
+
+.settings-global-card .sketch-icon-btn.right-8 {
+    right: 32px;
+}
+
+.settings-model-config .settings-global-card .settings-global-apply-btn {
+    height: 28px;
+    padding: 0 11px;
+    border-radius: 7px;
+    border: 1px solid var(--model-button-border);
+    background: var(--model-button-bg);
+    color: var(--model-text);
+    font-size: 11.5px;
+    font-weight: 500;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+    transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
+}
+
+.settings-model-config .settings-global-card .settings-global-apply-btn:hover:not(:disabled) {
+    background: var(--model-button-hover);
+    border-color: var(--model-border-hover);
+    color: var(--model-text);
+}
+
+/* Integrated key-tag row inside the global card (same surface, zero split) */
+.settings-global-card .settings-global-row--tags {
+    min-height: 46px;
+    padding-top: 7px;
+    padding-bottom: 7px;
+    background: transparent;
+}
+
+.settings-model-config .settings-model-key-actions {
+    display: grid;
+    grid-template-columns: minmax(0, 1.5fr) minmax(0, 2.2fr) auto auto;
+    gap: 8px;
+    margin-top: 0;
+}
+
+.settings-model-key-actions > div {
+    min-width: 0;
+}
+
+.settings-model-config .settings-model-key-actions .sketch-input-inline {
+    height: 30px;
+    border-radius: 7px;
+    border: 1px solid var(--model-button-border);
+    background: var(--model-recessed-bg);
+    color: var(--model-text);
+    font-size: 12px;
+    padding-left: 10px;
+    padding-right: 10px;
+    box-shadow: none;
+}
+
+.settings-model-config .settings-model-key-actions .sketch-input-inline:hover {
+    border-color: var(--model-border-hover);
+}
+
+.settings-model-config .settings-model-key-actions .sketch-input-inline:focus {
+    border-color: var(--model-focus-border);
+    box-shadow: none;
+    outline: none;
+}
+
+.settings-model-config .settings-model-key-actions > .settings-key-tag-dropdown > button.sketch-input-inline {
+    justify-content: flex-start;
+    padding-left: 8px;
+    padding-right: 26px;
+    background: var(--model-button-bg);
+    border-color: var(--model-button-border);
+    outline: none;
+}
+
+.settings-model-config .settings-model-key-actions > .settings-key-tag-dropdown.is-open > button.sketch-input-inline,
+.settings-model-config .settings-model-key-actions > .settings-key-tag-dropdown > button.sketch-input-inline:is(:hover, :focus, :focus-visible) {
+    background: var(--model-button-hover);
+    border-color: var(--model-focus-border);
+    box-shadow: none;
+    outline: none;
+}
+
+.settings-model-config .settings-model-key-actions > button.settings-key-action-btn {
+    height: 30px;
+    min-width: 62px;
+    padding: 0 12px;
+    border-radius: 7px;
+    border: 1px solid var(--model-button-border);
+    background: var(--model-button-bg);
+    color: var(--model-text);
+    font-size: 12px;
+    font-weight: 500;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+    transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
+}
+
+.settings-model-config .settings-model-key-actions > button.settings-key-action-btn:hover:not(:disabled) {
+    background: var(--model-button-hover);
+    border-color: var(--model-border-hover);
+}
+
+.settings-model-config .settings-model-key-actions > button.settings-key-action-btn.is-primary {
+    min-width: 76px;
+    background: var(--model-primary-btn-bg);
+    border-color: color-mix(in srgb, var(--model-primary-btn-text) 10%, transparent);
+    color: var(--model-primary-btn-text);
+}
+
+.settings-model-config .settings-model-key-actions > button.settings-key-action-btn.is-primary:hover:not(:disabled) {
+    background: var(--model-primary-btn-hover);
+}
+
+.settings-key-tag-dropdown > button > span {
+    padding-left: 0;
+}
+
+/* Soft macOS capsule for "+ 管理 API 接入" (calm instead of stark solid white) */
+.settings-model-config .settings-vendor-actions .sketch-button-primary {
+    height: 30px;
+    padding: 0 12px;
+    border-radius: 999px;
+    border: 1px solid var(--model-cta-border);
+    background: var(--model-cta-bg);
+    color: var(--model-cta-text);
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: -0.005em;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.07);
+    transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
+}
+
+.settings-model-config .settings-vendor-actions .sketch-button-primary:hover:not(:disabled) {
+    background: var(--model-cta-hover);
+    border-color: var(--model-border-hover);
+    color: var(--model-cta-text);
+}
+
+.settings-model-config .settings-key-tag-dropdown .sketch-dropdown {
+    min-width: 196px;
+}
+
+.settings-model-config button:focus {
+    outline: none;
+}
+
+.settings-model-config button:focus-visible {
+    outline: 1.5px solid var(--model-focus);
+    outline-offset: 1px;
+}
+
+.settings-model-config .settings-key-tag-dropdown > button:focus-visible {
+    outline: none;
+}
+
+.settings-model-config.space-y-5 > :not([hidden]) ~ .settings-vendor-bar {
+    margin-top: 12px;
+}
+
+/* Fused seamlessly with .settings-model-filter-bar into one unified macOS toolbar card */
+.settings-model-config.space-y-5 > .settings-vendor-bar + .space-y-4 {
+    margin-top: 0;
+}
+
+.settings-model-config .space-y-4 > :not([hidden]) ~ .settings-model-card {
+    margin-top: 12px;
+}
+
+.settings-vendor-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 8px 10px 8px 12px;
+    border-radius: 14px 14px 0 0;
+    border: 1px solid var(--model-card-border);
+    border-bottom: 0;
+    background: var(--model-card-bg);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+}
+
+.settings-vendor-chips {
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 2px;
+    min-width: 0;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior-x: contain;
+    /* Smooth right fade so scrolled vendor items never collide with the action button */
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 10px, #000 calc(100% - 28px), transparent);
+    mask-image: linear-gradient(90deg, transparent, #000 10px, #000 calc(100% - 28px), transparent);
+}
+
+.settings-vendor-chips::-webkit-scrollbar {
+    display: none;
+}
+
+/* 每一份厂商按钮集合（循环滚动时渲染两份，靠此块保持不换行、不收缩） */
+.settings-vendor-chips-set {
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 2px;
+    flex: none;
+}
+
+.settings-vendor-chip {
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    min-height: 28px;
+    padding: 0 10px 0 8px;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    background: transparent;
+    color: var(--model-label);
+    font-size: 12px;
+    font-weight: 450;
+    cursor: pointer;
+    transition: background-color 140ms ease, color 140ms ease, border-color 140ms ease;
+}
+
+.settings-vendor-chip:hover {
+    background: var(--model-row-hover);
+    color: var(--model-text);
+}
+
+.settings-vendor-chip.is-active {
+    background: var(--model-button-bg);
+    border-color: var(--model-button-border);
+    color: var(--model-text);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+    font-weight: 500;
+}
+
+.settings-workspace-dark .settings-vendor-chip {
+    background: transparent;
+    color: rgba(212, 212, 216, 0.64);
+}
+
+.settings-workspace-dark .settings-vendor-chip:hover {
+    background: rgba(255, 255, 255, 0.05);
+    color: rgba(244, 244, 245, 0.9);
+}
+
+.settings-workspace-dark .settings-vendor-chip.is-active {
+    background: rgba(255, 255, 255, 0.095);
+    border-color: rgba(255, 255, 255, 0.075);
+    color: rgba(250, 250, 250, 0.96);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    font-weight: 500;
+}
+
+/* Sticky filter bar forms the lower half of the unified toolbar card */
+.settings-model-config .settings-model-filter-bar {
+    top: -8px;
+    padding: 8px 12px;
+    border-radius: 14px;
+    border: 1px solid var(--model-card-border);
+    background: var(--model-filter-bg);
+    box-shadow: var(--model-card-shadow);
+    backdrop-filter: blur(18px) saturate(120%);
+    -webkit-backdrop-filter: blur(18px) saturate(120%);
+}
+
+.settings-model-config > .settings-vendor-bar + .space-y-4 > .settings-model-filter-bar {
+    border-top-left-radius: 0;
+    border-top-right-radius: 0;
+    border-top-color: var(--model-hairline);
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+}
+
+.settings-model-config .settings-model-filter-bar > div > div {
+    min-height: 30px;
+}
+
+.settings-model-config .settings-model-filter-bar .settings-model-search {
+    min-height: 30px;
+    border-radius: 8px;
+    border-color: transparent;
+    background: var(--model-recessed-bg);
+    transition: border-color 140ms ease, background-color 140ms ease;
+}
+
+.settings-model-config .settings-model-filter-bar button.settings-model-search {
+    background: var(--model-button-bg);
+    border-color: var(--model-button-border);
+}
+
+.settings-model-config .settings-model-filter-bar .settings-model-search:hover {
+    border-color: var(--model-border-hover);
+}
+
+.settings-model-config .settings-model-filter-bar .settings-model-search:focus-within {
+    border-color: var(--model-focus-border);
+    box-shadow: none;
+}
+
+.settings-model-config .settings-model-filter-bar input[type="checkbox"].sketch-checkbox {
+    position: relative;
+    appearance: none;
+    -webkit-appearance: none;
+    width: 15px;
+    height: 15px;
+    margin: 0;
+    border-radius: 5px;
+    border: 1px solid var(--model-border-hover);
+    background: var(--model-field-bg);
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: background-color 140ms ease, border-color 140ms ease;
+}
+
+.settings-model-config .settings-model-filter-bar input[type="checkbox"].sketch-checkbox:checked {
+    background: var(--model-check-fill);
+    border-color: var(--model-check-fill);
+}
+
+.settings-model-config .settings-model-filter-bar input[type="checkbox"].sketch-checkbox:checked::after {
+    content: '';
+    position: absolute;
+    left: 4.5px;
+    top: 1.5px;
+    width: 4.5px;
+    height: 8px;
+    border-right: 1.7px solid var(--model-check-mark);
+    border-bottom: 1.7px solid var(--model-check-mark);
+    transform: rotate(42deg);
+}
+
+/* Keep interactive cards paintable: toggling display locks during a dropdown
+   click can crash WebView2 hit testing. SettingsPanel already mounts in batches. */
+.settings-model-config .settings-model-card:has(.settings-field-dropdown-open) {
+    overflow: visible;
+    z-index: 30;
+}
+
+/* ── macOS System Settings grouped inset model card ── */
+.settings-model-config .settings-model-card.sketch-section-card {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 0;
+    padding: 0;
+    border-radius: 14px;
+    border: 1px solid var(--model-card-border);
+    background: var(--model-card-bg);
+    box-shadow: var(--model-card-shadow);
+    transition: border-color 160ms ease;
+}
+
+.settings-model-config .settings-model-card.sketch-section-card:hover {
+    border-color: var(--model-card-border-hover);
+}
+
+.settings-model-card > .settings-model-card-header {
+    grid-area: 1 / 1;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-width: 0;
+    min-height: 46px;
+    margin: 0;
+    padding: 10px 10px 10px 16px;
+    gap: 12px;
+    border-bottom: 1px solid var(--model-hairline);
+    border-top-left-radius: 13px;
+}
+
+.settings-model-card-header > div:first-child {
+    min-width: 0;
+    gap: 10px;
+}
+
+.settings-model-card-header > div:last-child {
+    flex-shrink: 0;
+    gap: 10px;
+}
+
+.settings-model-vendor-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    border-radius: 7px;
+    flex-shrink: 0;
+    background: var(--model-badge-bg);
+    border: 1px solid var(--model-badge-border);
+    color: var(--model-text);
+}
+
+.settings-model-vendor-badge .model-brand-logo--dark {
+    background-color: rgba(244, 244, 245, 0.88);
+}
+
+.settings-model-vendor-badge .model-brand-logo--light {
+    background-color: rgba(24, 24, 27, 0.82);
+}
+
+.settings-model-card-header .sketch-section-title {
+    font-size: 13.5px;
+    font-weight: 560;
+    letter-spacing: -0.012em;
+    line-height: 20px;
+    color: var(--model-text);
+    overflow-wrap: anywhere;
+}
+
+/* Compact macOS-style switch for "不常用" (keeps native checkbox semantics) */
+.settings-model-card-header .settings-model-uncommon-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    height: 24px;
+    padding: 0 2px;
+    color: var(--model-muted);
+    transition: color 140ms ease;
+}
+
+.settings-model-card-header .settings-model-uncommon-toggle > span {
+    order: -1;
+    font-size: 11.5px;
+    line-height: 1;
+    letter-spacing: 0.005em;
+}
+
+.settings-model-card-header .settings-model-uncommon-toggle:hover,
+.settings-model-card-header .settings-model-uncommon-toggle:has(input:checked) {
+    color: var(--model-text);
+}
+
+.settings-model-card-header .settings-model-uncommon-toggle > input[type="checkbox"] {
+    position: relative;
+    appearance: none;
+    -webkit-appearance: none;
+    width: 26px;
+    height: 15px;
+    margin: 0;
+    border: 0;
+    border-radius: 999px;
+    background: var(--model-switch-off);
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: background-color 160ms ease;
+}
+
+.settings-model-card-header .settings-model-uncommon-toggle > input[type="checkbox"]::after {
+    content: '';
+    position: absolute;
+    top: 2px;
+    left: 2px;
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.86);
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.24);
+    transition: transform 160ms cubic-bezier(0.22, 1, 0.36, 1), background-color 160ms ease;
+}
+
+.settings-model-card-header .settings-model-uncommon-toggle > input[type="checkbox"]:checked {
+    background: var(--model-switch-on);
+}
+
+.settings-model-card-header .settings-model-uncommon-toggle > input[type="checkbox"]:checked::after {
+    background: #ffffff;
+    transform: translateX(11px);
+}
+
+.settings-model-card-header .settings-model-uncommon-toggle > input[type="checkbox"]:focus-visible {
+    outline: 2px solid var(--model-focus);
+    outline-offset: 2px;
+}
+
+/* Header test button shares row 1 so the hairline divider spans edge-to-edge */
+.settings-model-card > .settings-model-test {
+    grid-area: 1 / 2;
+    align-self: stretch;
+    display: flex;
+    align-items: center;
+    margin: 0;
+    padding: 10px 14px 10px 2px;
+    border: 0;
+    border-bottom: 1px solid var(--model-hairline);
+    border-top-right-radius: 13px;
+}
+
+.settings-model-card .sketch-test-btn {
+    display: inline-flex;
+    align-items: center;
+    min-width: 72px;
+    height: 25px;
+    justify-content: center;
+    gap: 4px;
+    padding: 0 11px;
+    border: 1px solid var(--model-button-border) !important;
+    border-radius: 7px;
+    background: var(--model-button-bg) !important;
+    color: var(--model-text);
+    font-size: 11.5px;
+    font-weight: 500;
+    line-height: 1;
+    letter-spacing: -0.005em;
+    white-space: nowrap;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+    transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
+}
+
+.settings-model-card .sketch-test-btn:hover:not(:disabled) {
+    background: var(--model-button-hover) !important;
+    border-color: var(--model-border-hover) !important;
+    color: var(--model-text);
+}
+
+.settings-model-card .sketch-test-btn.sketch-test-btn-success {
+    background: var(--model-success-bg) !important;
+    border-color: color-mix(in srgb, var(--model-success-text) 28%, transparent) !important;
+    color: var(--model-success-text);
+}
+
+.settings-model-card .sketch-test-btn.sketch-test-btn-error {
+    background: var(--model-error-bg) !important;
+    border-color: color-mix(in srgb, var(--model-error-text) 28%, transparent) !important;
+    color: var(--model-error-text);
+}
+
+/* Inset grouped rows (zero box-in-box nesting) */
+.settings-model-card > .settings-model-fields {
+    grid-area: 2 / 1 / auto / -1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+}
+
+.settings-model-card > .settings-model-fields.space-y-2 > :not([hidden]) ~ :not([hidden]) {
+    margin-top: 0;
+}
+
+.settings-model-card > .settings-model-fields > :is(.settings-model-field-row, .settings-model-field-group) {
+    position: relative;
+}
+
+.settings-model-card > .settings-model-fields > :is(.settings-model-field-row, .settings-model-field-group) + :is(.settings-model-field-row, .settings-model-field-group)::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 16px;
+    right: 16px;
+    height: 1px;
+    background: var(--model-hairline);
+    pointer-events: none;
+}
+
+.settings-model-fields .settings-model-field-row {
+    display: grid;
+    grid-template-columns: 84px minmax(0, 1fr);
+    align-items: center;
+    gap: 12px;
+    min-height: 39px;
+    padding: 0 10px 0 16px;
+    transition: background-color 130ms ease;
+}
+
+.settings-model-fields .settings-model-field-row:hover {
+    background: var(--model-row-hover);
+}
+
+.settings-model-fields .settings-model-field-row:focus-within {
+    background: var(--model-row-focus);
+}
+
+.settings-model-card:has(> .settings-model-fields + .settings-model-test:last-child) > .settings-model-fields > .settings-model-field-row:last-child,
+.settings-model-card:has(> .settings-model-fields + .settings-model-test:last-child) > .settings-model-fields > .settings-model-field-group:last-child > .settings-model-field-row:last-child {
+    border-bottom-left-radius: 13px;
+    border-bottom-right-radius: 13px;
+}
+
+.settings-model-card > :not(.settings-model-card-header):not(.settings-model-fields):not(.settings-model-test):last-child {
+    border-bottom-left-radius: 13px;
+    border-bottom-right-radius: 13px;
+}
+
+.settings-model-fields .settings-model-field-group > p {
+    margin: 0;
+    padding: 0 16px 10px 120px;
+    font-size: 11px;
+    line-height: 1.45;
+    color: var(--model-muted);
+}
+
+.settings-model-fields .sketch-field-label {
+    width: auto;
+    text-align: left;
+    text-transform: none;
+    letter-spacing: 0;
+    font-size: 12.5px;
+    font-weight: 450;
+    line-height: 18px;
+    color: var(--model-label);
+    transition: color 130ms ease;
+}
+
+.settings-model-fields .settings-model-field-row:focus-within .sketch-field-label {
+    color: var(--model-text);
+}
+
+.settings-model-fields .settings-model-field-row > .flex-1 {
+    min-width: 0;
+}
+
+/* Borderless in-row inputs: crisp hairline focus ring only when editing */
+.settings-model-config .settings-model-card :is(.sketch-input-inline, .sketch-input-block) {
+    height: 32px;
+    border: 1px solid transparent;
+    border-radius: 7px;
+    background: transparent;
+    color: var(--model-text);
+    font-size: 12.5px;
+    font-weight: 430;
+    letter-spacing: -0.004em;
+    box-shadow: none;
+    padding-left: 8px;
+}
+
+.settings-model-config .settings-model-card .sketch-input-inline::placeholder {
+    color: var(--model-muted);
+}
+
+.settings-model-config .settings-model-card :is(.sketch-input-inline, .sketch-input-block):hover {
+    border-color: transparent;
+    background: transparent;
+}
+
+.settings-model-config .settings-model-card :is(.sketch-input-inline, .sketch-input-block):is(:focus, :focus-within) {
+    border-color: var(--model-focus-border);
+    background: color-mix(in srgb, var(--model-field-bg) 52%, transparent);
+    box-shadow: none;
+    outline: none;
+}
+
+.settings-model-config .settings-model-card .settings-model-field-row > div > input.pr-10 {
+    padding-right: 36px;
+}
+
+.settings-model-config .settings-model-card .settings-model-field-row > div > input.pr-16,
+.settings-model-config .settings-model-card .settings-model-field-row > div > div.sketch-input-inline {
+    padding-right: 62px !important;
+}
+
+.settings-model-config .settings-model-card .settings-model-field-row > div > div.sketch-input-inline {
+    padding-left: 0;
+}
+
+.settings-model-config .settings-model-card .settings-model-field-row > div > div.sketch-input-inline > input {
+    font-size: 12.5px;
+}
+
+.settings-model-config .settings-model-card .settings-model-field-row > div > div.sketch-input-inline > input.pl-3 {
+    padding-left: 8px;
+}
+
+/* Harmonized right-aligned ghost icon buttons */
+.settings-model-fields .sketch-icon-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    padding: 0;
+    border-radius: 6px;
+    opacity: 0.56;
+    transition: opacity 130ms ease, background-color 130ms ease, color 130ms ease;
+}
+
+.settings-model-fields .settings-model-field-row:is(:hover, :focus-within) .sketch-icon-btn {
+    opacity: 0.88;
+}
+
+.settings-model-fields .sketch-icon-btn:hover {
+    opacity: 1 !important;
+    background: var(--model-button-bg);
+    color: var(--model-text);
+}
+
+.settings-model-fields .sketch-icon-btn.right-2 {
+    right: 6px;
+}
+
+.settings-model-fields .sketch-icon-btn.right-7,
+.settings-model-fields .sketch-icon-btn.right-8 {
+    right: 32px;
+}
+
+.settings-model-card > .settings-model-test-hint {
+    grid-column: 1 / -1;
+    margin: 0;
+    padding: 8px 16px;
+    border-top: 1px solid var(--model-hairline);
+    font-size: 11.5px;
+    line-height: 1.45;
+    overflow-wrap: anywhere;
+}
+
+.settings-model-card > :not(.settings-model-card-header):not(.settings-model-fields):not(.settings-model-test):not(.settings-model-test-hint) {
+    grid-column: 1 / -1;
+    padding: 8px 16px;
+    border-top: 1px solid var(--model-hairline);
+}
+
+@media (max-width: 760px) {
+    .settings-global-card .settings-global-row {
+        grid-template-columns: 72px minmax(0, 1fr);
+        padding-left: 12px;
+    }
+
+    .settings-global-feedback {
+        padding-left: 104px;
+    }
+
+    .settings-model-config .settings-model-key-actions {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    }
+
+    .settings-model-card-header {
+        flex-wrap: wrap;
+    }
+
+    .settings-model-fields .settings-model-field-row {
+        grid-template-columns: 72px minmax(0, 1fr);
+        padding-left: 12px;
+    }
+
+    .settings-model-fields .settings-model-field-group > p {
+        padding-left: 104px;
+    }
+}
+
+.settings-vendor-actions {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 8px;
+    padding-left: 10px;
+    border-left: 1px solid var(--model-hairline);
+    flex-shrink: 0;
+}
+
+.settings-channel-select {
+    min-width: 140px;
+}
+
+/* Dark filter bar: recessed search input & subtle pop-up trigger */
+.settings-workspace-dark .settings-model-config .settings-model-filter-bar div.settings-model-search {
+    background: var(--model-recessed-bg);
+    border-color: transparent;
+}
+
+.settings-workspace-dark .settings-model-config .settings-model-filter-bar button.settings-model-search {
+    background: var(--model-button-bg);
+    border-color: var(--model-button-border);
+}
+
+/* Popover dropdown menu matching the panel's neutral charcoal palette */
+.settings-model-config .sketch-dropdown {
+    margin-top: 6px;
+    padding: 5px;
+    background: var(--model-popover-bg);
+    border: 1px solid var(--model-popover-border);
+    border-radius: 12px;
+    box-shadow: var(--model-popover-shadow);
+    backdrop-filter: blur(28px) saturate(120%);
+    -webkit-backdrop-filter: blur(28px) saturate(120%);
+}
+
+@supports not selector(::-webkit-scrollbar) {
+    .settings-model-config .sketch-dropdown {
+        scrollbar-width: thin;
+        scrollbar-color: color-mix(in srgb, var(--model-text) 16%, transparent) transparent;
+    }
+}
+
+.settings-model-config .sketch-dropdown::-webkit-scrollbar {
+    width: 5px;
+    height: 5px;
+}
+
+.settings-model-config .sketch-dropdown::-webkit-scrollbar-track {
+    background: transparent;
+    margin: 6px 0;
+}
+
+.settings-model-config .sketch-dropdown::-webkit-scrollbar-thumb {
+    background: color-mix(in srgb, var(--model-text) 16%, transparent);
+    border-radius: 999px;
+}
+
+.settings-model-config .sketch-dropdown::-webkit-scrollbar-thumb:hover {
+    background: color-mix(in srgb, var(--model-text) 28%, transparent);
+}
+
+.settings-model-config .sketch-dropdown::-webkit-scrollbar-button {
+    display: none;
+    width: 0;
+    height: 0;
+}
+
+.settings-model-config .sketch-dropdown-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    width: 100%;
+    min-height: 30px;
+    border-radius: 7px;
+    padding: 5px 10px;
+    font-size: 12px;
+    color: var(--model-text);
+    transition: background-color 110ms ease, color 110ms ease;
+}
+
+.settings-model-config .sketch-dropdown-item:hover {
+    background: var(--model-menu-hover);
+}
+
+.settings-model-config .sketch-dropdown-item.is-selected {
+    background: var(--model-menu-selected);
+}
+
+.settings-model-config .settings-dropdown-row {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    min-height: 32px;
+    padding: 1px 4px 1px 2px;
+    margin: 1px 0;
+    border-radius: 7px;
+    transition: background-color 110ms ease;
+}
+
+.settings-model-config .settings-dropdown-row:hover {
+    background: var(--model-menu-hover);
+}
+
+.settings-model-config .settings-dropdown-row.is-selected {
+    background: var(--model-menu-selected);
+}
+
+.settings-model-config .settings-dropdown-row.is-selected:hover {
+    background: var(--model-menu-hover);
+}
+
+.settings-model-config .settings-dropdown-row-main {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex: 1;
+    min-width: 0;
+    min-height: 28px;
+    padding: 4px 6px 4px 8px;
+    border: 0;
+    border-radius: 6px;
+    background: transparent;
+    color: var(--model-text);
+    font-size: 12px;
+    text-align: left;
+    cursor: pointer;
+}
+
+.settings-model-config .settings-dropdown-check {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 14px;
+    height: 14px;
+    flex-shrink: 0;
+    color: var(--model-text);
+    opacity: 0.85;
+}
+
+.settings-model-config .settings-dropdown-remove {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 22px;
+    height: 22px;
+    flex-shrink: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 6px;
+    background: transparent;
+    color: var(--model-muted);
+    opacity: 0.42;
+    cursor: pointer;
+    transition: opacity 120ms ease, background-color 120ms ease, color 120ms ease;
+}
+
+.settings-model-config .settings-dropdown-row:hover .settings-dropdown-remove {
+    opacity: 0.78;
+}
+
+.settings-model-config .settings-dropdown-remove:hover {
+    opacity: 1 !important;
+    background: var(--model-danger-hover-bg);
+    color: var(--model-danger-hover-text);
+}
+
+.settings-model-config .settings-dropdown-delete {
+    flex-shrink: 0;
+    height: 22px;
+    padding: 0 7px;
+    border: 0;
+    border-radius: 6px;
+    background: transparent;
+    color: var(--model-muted);
+    font-size: 11px;
+    font-weight: 450;
+    opacity: 0.48;
+    cursor: pointer;
+    transition: opacity 120ms ease, background-color 120ms ease, color 120ms ease;
+}
+
+.settings-model-config .settings-dropdown-row:hover .settings-dropdown-delete {
+    opacity: 0.82;
+}
+
+.settings-model-config .settings-dropdown-delete:hover {
+    opacity: 1 !important;
+    background: var(--model-danger-hover-bg);
+    color: var(--model-danger-hover-text);
+}
+
+.settings-model-config .settings-dropdown-heading {
+    padding: 6px 10px 4px;
+    font-size: 10.5px;
+    font-weight: 550;
+    letter-spacing: 0.02em;
+    color: var(--model-muted);
+}
+
+.settings-model-config .settings-dropdown-separator {
+    height: 1px;
+    margin: 4px 8px;
+    background: var(--model-hairline);
+}
+
+.settings-model-config .settings-dropdown-empty {
+    padding: 12px 10px;
+    text-align: center;
+    font-size: 12px;
+    color: var(--model-muted);
+}
+
+.settings-model-config .settings-mono-value {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 11.5px;
+    letter-spacing: 0.005em;
+    font-variant-numeric: tabular-nums;
+}
+
+/* Solid opaque minimalist tag badges (zero transparency, crisp legibility) */
+.settings-model-config .settings-key-tag-badge {
+    --tag-color: #e4e4e7;
+    display: inline-flex;
+    align-items: center;
+    height: 21px;
+    padding: 0 8px;
+    border-radius: 6px;
+    border: 0;
+    font-size: 11px;
+    font-weight: 550;
+    line-height: 1;
+    letter-spacing: 0.005em;
+    white-space: nowrap;
+    background: color-mix(in srgb, var(--tag-color) var(--model-tag-fallback-mix), var(--model-tag-fallback-base));
+    color: var(--model-tag-text-solid);
+}
+
+@supports (color: oklch(from #ffffff l c h)) {
+    .settings-model-config .settings-key-tag-badge {
+        background: oklch(from var(--tag-color) 0.90 min(0.08, calc(c * 1.4)) h);
+        color: oklch(from var(--tag-color) 0.34 min(0.13, calc(c * 2.4)) h);
+    }
+
+    .settings-workspace-dark .settings-model-config .settings-key-tag-badge {
+        background: oklch(from var(--tag-color) 0.49 min(0.13, calc(c * 3.2)) h);
+        color: #ffffff;
+    }
+}
+
+.settings-model-config .settings-key-tag-badge[style*="#e5e7eb" i],
+.settings-model-config .settings-key-tag-badge[style*="#e4e4e7" i],
+.settings-workspace-dark .settings-model-config .settings-key-tag-badge[style*="#e5e7eb" i],
+.settings-workspace-dark .settings-model-config .settings-key-tag-badge[style*="#e4e4e7" i] {
+    background: var(--model-tag-neutral-bg);
+    color: var(--model-tag-neutral-text);
+}

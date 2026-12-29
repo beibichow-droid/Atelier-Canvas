@@ -1,0 +1,53 @@
+/*
+ * 节点上方浮动工具栏：对齐 TapNow 的浮层层级。
+ * 底色比节点表面亮一档（#262626 vs #1f1f1f），描边 white/10，贴在图上也能分开。
+ * 只作用于暗色默认主题；Studio 纸张主题有自己的 --design-* 变量，不覆盖。
+ * 节点内 .bg-zinc-900 会被映射成节点表面色（!important），这里用同等特异度、后加载覆盖。
+ */
+/* theme-dark 挂在 <html> 自身上，所以写成 html:is(...)，不是后代选择器 */
+html:not([data-studio-preset]):is(.theme-dark, [data-theme="dark"]) [data-canvas-float-toolbar].input-node-fast-tooltip--dark:not(.text-node-word-toolbar) {
+    background-color: #262626 !important;
+    border-color: rgba(255, 255, 255, 0.1) !important;
+}
+
+/* 圆钮悬停光泽：与 TapNow 按钮同一条缓动 */
+[data-canvas-float-toolbar] button.w-10::before,
+[data-canvas-float-toolbar] [data-canvas-pin-ui="trigger"]::before {
+    transition: opacity 200ms cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+/*
+ * 入场：淡入 + 自下而上 6px，节奏与提示词面板 .gen-prompt-panel-enter 一致。
+ * 只用独立的 opacity / translate，不碰 transform（定位与 scale(1/zoom) 由 JS 直写）。
+ */
+@keyframes canvas-float-toolbar-enter {
+    from {
+        opacity: 0;
+        translate: 0 calc(6px * var(--float-scale, 1));
+    }
+    to {
+        opacity: 1;
+        translate: 0 0;
+    }
+}
+[data-canvas-float-toolbar] {
+    animation: canvas-float-toolbar-enter 180ms cubic-bezier(0.25, 1, 0.5, 1) both;
+}
+@media (prefers-reduced-motion: reduce) {
+    [data-canvas-float-toolbar] {
+        animation: none;
+    }
+}
+
+/*
+ * 节点标题标签：对齐 TapNow `.canvas-node-title`。
+ * 常态 60% 白、常规字重、图标与文字间距 4px；悬停/选中沿用原有提亮规则。
+ */
+html:is(.theme-dark, [data-theme="dark"]) [data-node-title] {
+    --node-title-placeholder: rgba(255, 255, 255, 0.6);
+    gap: 4px;
+}
+html:is(.theme-dark, [data-theme="dark"]) [data-node-title] [data-node-name-label] {
+    font-weight: 400;
+    letter-spacing: 0 !important;
+}

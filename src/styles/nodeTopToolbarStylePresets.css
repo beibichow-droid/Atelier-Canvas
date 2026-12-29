@@ -1,0 +1,455 @@
+/*
+ * 节点上方悬浮工具条与「··· 工具」菜单交互预设（由 html[data-node-top-toolbar-style] 驱动）。
+ *
+ * 约定：
+ * 1. default 态不挂载 data-node-top-toolbar-style，零覆写，100% 保持原线上样式。
+ * 2. 严格沿用现有背景色（暗色工具条 #262626 / 菜单 #1f1f1f，亮色 #f6f6f6 / #ffffff，Studio 走 --design-surface）。
+ * 3. 完全保留原有按钮悬停光泽圆环（::before 径向+锥形渐变）与顶部快速 Tooltip（data-tip）交互，不覆盖 ::before。
+ * 4. 在 main.tsx 中位于 index.css 之后、canvasInteractionDowngrade.css 之前导入，保证交互降载优先。
+ */
+
+/* ====== 公共 Token：严格锚定当前表面色 ====== */
+html[data-node-top-toolbar-style] {
+  --ntb-bar-bg: #262626;
+  --ntb-bar-bg-glass: rgba(38, 38, 38, 0.78);
+  --ntb-menu-bg: #1f1f1f;
+  --ntb-menu-bg-glass: rgba(31, 31, 31, 0.68);
+  --ntb-menu-bg-linear: rgba(31, 31, 31, 0.78);
+  --ntb-border: rgba(255, 255, 255, 0.11);
+  --ntb-border-strong: rgba(255, 255, 255, 0.15);
+  --ntb-hairline: rgba(255, 255, 255, 0.075);
+  --ntb-specular: rgba(255, 255, 255, 0.12);
+  --ntb-cell-bg: rgba(255, 255, 255, 0.045);
+  --ntb-cell-hover: rgba(255, 255, 255, 0.105);
+  --ntb-shadow: 0 14px 32px -14px rgba(0, 0, 0, 0.68), 0 2px 8px -2px rgba(0, 0, 0, 0.35);
+  --ntb-menu-shadow: 0 20px 48px -12px rgba(0, 0, 0, 0.76);
+}
+
+html.theme-light[data-node-top-toolbar-style] {
+  --ntb-bar-bg: #f6f6f6;
+  --ntb-bar-bg-glass: rgba(246, 246, 246, 0.80);
+  --ntb-menu-bg: #ffffff;
+  --ntb-menu-bg-glass: rgba(255, 255, 255, 0.74);
+  --ntb-menu-bg-linear: rgba(255, 255, 255, 0.84);
+  --ntb-border: rgba(24, 24, 27, 0.10);
+  --ntb-border-strong: rgba(24, 24, 27, 0.15);
+  --ntb-hairline: rgba(24, 24, 27, 0.075);
+  --ntb-specular: rgba(255, 255, 255, 0.96);
+  --ntb-cell-bg: rgba(24, 24, 27, 0.035);
+  --ntb-cell-hover: rgba(24, 24, 27, 0.08);
+  --ntb-shadow: 0 12px 28px -14px rgba(24, 24, 27, 0.16), 0 2px 8px -3px rgba(24, 24, 27, 0.08);
+  --ntb-menu-shadow: 0 18px 42px -12px rgba(24, 24, 27, 0.18);
+}
+
+html[data-studio-preset][data-studio-shell][data-node-top-toolbar-style] {
+  --ntb-bar-bg: var(--design-surface);
+  --ntb-bar-bg-glass: var(--design-surface);
+  --ntb-menu-bg: var(--design-surface);
+  --ntb-menu-bg-glass: var(--design-surface);
+  --ntb-menu-bg-linear: var(--design-surface);
+  --ntb-border: var(--design-line);
+  --ntb-border-strong: var(--design-line);
+  --ntb-hairline: var(--design-line);
+}
+
+/* ====== 工具菜单网格容器公共基线 ====== */
+html[data-node-top-toolbar-style] :is(
+  [data-gen-media-tools-menu],
+  [data-input-image-tools-menu],
+  [data-image-result-tools-menu]
+) {
+  background: var(--ntb-menu-bg-glass) !important;
+  backdrop-filter: blur(26px) saturate(165%) !important;
+  -webkit-backdrop-filter: blur(26px) saturate(165%) !important;
+  border-color: var(--ntb-border-strong) !important;
+  box-shadow: inset 0 1px 0 var(--ntb-specular), var(--ntb-menu-shadow) !important;
+  padding: 0 !important;
+}
+
+html[data-node-top-toolbar-style] :is(
+  [data-gen-media-tools-menu],
+  [data-input-image-tools-menu],
+  [data-image-result-tools-menu]
+) [data-node-tools-grid="true"] {
+  display: grid;
+  width: 100%;
+  gap: 4px 6px;
+  padding: 8px;
+}
+
+html[data-node-top-toolbar-style] :is(
+  [data-gen-media-tools-menu],
+  [data-input-image-tools-menu],
+  [data-image-result-tools-menu]
+) [data-node-tools-grid="true"] > :is(button, div) {
+  min-width: 0;
+  border-radius: 10px !important;
+  padding: 6px 10px !important;
+  white-space: nowrap;
+  transition: background-color 130ms ease, color 130ms ease;
+}
+
+html[data-node-top-toolbar-style] :is(
+  [data-gen-media-tools-menu],
+  [data-input-image-tools-menu],
+  [data-image-result-tools-menu]
+) [data-node-tools-grid="true"] > [hidden] {
+  display: none !important;
+}
+
+
+/* ============================================================================
+ * 方案一：浮光微囊（quiet）
+ * 42px 瘦身微玻胶囊（完整保留悬停光泽圆环与 Tooltip）+ 对称紧凑双列磨砂网格
+ * ============================================================================ */
+html[data-node-top-toolbar-style="quiet"] [data-canvas-float-toolbar]:not(.text-node-word-toolbar) {
+  height: 42px;
+  padding: 4px 5px;
+  box-shadow: inset 0 1px 0 var(--ntb-specular), var(--ntb-shadow);
+}
+
+html[data-node-top-toolbar-style="quiet"] [data-canvas-float-toolbar]:not(.text-node-word-toolbar) :is(button.w-10:not(.toolbar-float-label), [data-canvas-pin-ui="trigger"]) {
+  width: 34px;
+  height: 34px;
+}
+
+html[data-node-top-toolbar-style="quiet"] [data-canvas-float-toolbar]:not(.text-node-word-toolbar) [data-toolbar-divider] {
+  height: 15px;
+  margin-left: 6px;
+  margin-right: 6px;
+}
+
+html[data-node-top-toolbar-style="quiet"] :is([data-gen-media-tools-menu], [data-input-image-tools-menu], [data-image-result-tools-menu]) {
+  width: max-content !important;
+  min-width: 0 !important;
+  max-width: min(360px, calc(100vw - 24px)) !important;
+  max-height: min(26rem, 72vh) !important;
+  border-radius: 18px !important;
+}
+
+/* 贴合内容宽度对称双列，彻底消除右侧大片空带 */
+html[data-node-top-toolbar-style="quiet"] :is(
+  [data-gen-media-tools-menu],
+  [data-input-image-tools-menu],
+  [data-image-result-tools-menu]
+) [data-node-tools-grid="true"] {
+  grid-template-columns: repeat(2, minmax(0, max-content));
+  gap: 3px 6px;
+  padding: 8px;
+}
+
+
+/* ============================================================================
+ * 方案二：瑞士极简（linear）
+ * 40px 锐利小圆角精密条（按钮圆角 8px，悬停光泽沿 border-radius: inherit 自动贴合）
+ * + 横栏正上方带快搜的对称双列命令面板（零遮挡下方图片）
+ * ============================================================================ */
+html[data-node-top-toolbar-style="linear"] [data-canvas-float-toolbar]:not(.text-node-word-toolbar) {
+  height: 40px;
+  padding: 4px;
+  border-radius: 12px !important;
+  box-shadow: var(--ntb-shadow);
+}
+
+html[data-node-top-toolbar-style="linear"] [data-canvas-float-toolbar]:not(.text-node-word-toolbar) :is(button.w-10:not(.toolbar-float-label), [data-canvas-pin-ui="trigger"]) {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+}
+
+html[data-node-top-toolbar-style="linear"] [data-canvas-float-toolbar]:not(.text-node-word-toolbar) button.toolbar-float-label {
+  height: 32px;
+  border-radius: 8px;
+}
+
+html[data-node-top-toolbar-style="linear"] [data-canvas-float-toolbar]:not(.text-node-word-toolbar) [data-toolbar-divider] {
+  height: 15px;
+  margin-left: 6px;
+  margin-right: 6px;
+}
+
+html[data-node-top-toolbar-style="linear"] :is([data-gen-media-tools-menu], [data-input-image-tools-menu], [data-image-result-tools-menu]) {
+  width: max-content !important;
+  min-width: 248px !important;
+  max-width: min(360px, calc(100vw - 24px)) !important;
+  border-radius: 13px !important;
+  background: var(--ntb-menu-bg-linear) !important;
+}
+
+html[data-node-top-toolbar-style="linear"] :is(
+  [data-gen-media-tools-menu],
+  [data-input-image-tools-menu],
+  [data-image-result-tools-menu]
+) [data-node-tools-grid="true"] {
+  grid-template-columns: repeat(2, minmax(112px, max-content));
+  padding: 6px 8px 8px;
+  gap: 3px 6px;
+}
+
+html[data-node-top-toolbar-style="linear"] :is(
+  [data-gen-media-tools-menu],
+  [data-input-image-tools-menu],
+  [data-image-result-tools-menu]
+) [data-node-tools-grid="true"] > :is(button, div) {
+  border-radius: 8px !important;
+  padding: 6px 9px !important;
+}
+
+
+/* ============================================================================
+ * 方案三：双岛分体（split）
+ * 真正拆分为「左岛：创作编辑」+「8px 透明空气隙」+「右岛：标钉/下载/全屏」两座独立悬浮胶囊
+ * + 横栏正上方宽矮横展图标托盘（100% 零遮挡图片！）
+ * ============================================================================ */
+html[data-node-top-toolbar-style="split"] [data-canvas-float-toolbar].input-node-fast-tooltip:not(.text-node-word-toolbar):has([data-toolbar-island="primary"]):has([data-toolbar-island="asset"]) {
+  height: auto !important;
+  padding: 0 !important;
+  background: transparent !important;
+  background-color: transparent !important;
+  border-color: transparent !important;
+  border-width: 0 !important;
+  box-shadow: none !important;
+}
+
+html[data-node-top-toolbar-style="split"] [data-canvas-float-toolbar]:not(.text-node-word-toolbar):has([data-toolbar-island="primary"]):has([data-toolbar-island="asset"]) > div {
+  gap: 8px;
+}
+
+html[data-node-top-toolbar-style="split"] [data-canvas-float-toolbar]:not(.text-node-word-toolbar):has([data-toolbar-island="primary"]):has([data-toolbar-island="asset"]) [data-toolbar-divider] {
+  display: none !important;
+}
+
+html[data-node-top-toolbar-style="split"] [data-canvas-float-toolbar]:not(.text-node-word-toolbar) [data-toolbar-island] {
+  height: 42px;
+  padding: 4px 5px;
+  gap: 2px;
+  border-radius: 9999px;
+  background-color: var(--ntb-bar-bg);
+  border: 1px solid var(--ntb-border);
+  box-shadow: inset 0 1px 0 var(--ntb-specular), var(--ntb-shadow);
+}
+
+html[data-node-top-toolbar-style="split"] [data-canvas-float-toolbar]:not(.text-node-word-toolbar) :is(button.w-10:not(.toolbar-float-label), [data-canvas-pin-ui="trigger"]) {
+  width: 34px;
+  height: 34px;
+}
+
+/* 上方双行横展图标托盘：宽而矮，图片 100% 完整露出 */
+html[data-node-top-toolbar-style="split"] :is([data-gen-media-tools-menu], [data-input-image-tools-menu]) {
+  width: min(472px, calc(100vw - 24px)) !important;
+  min-width: min(360px, calc(100vw - 24px)) !important;
+  border-radius: 20px !important;
+}
+
+html[data-node-top-toolbar-style="split"] [data-image-result-tools-menu] {
+  min-width: 248px !important;
+  border-radius: 20px !important;
+}
+
+html[data-node-top-toolbar-style="split"] :is([data-gen-media-tools-menu], [data-input-image-tools-menu]) [data-node-tools-grid="true"] {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 5px;
+  padding: 8px;
+}
+
+html[data-node-top-toolbar-style="split"] [data-image-result-tools-menu] [data-node-tools-grid="true"] {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 5px;
+  padding: 8px;
+}
+
+html[data-node-top-toolbar-style="split"] :is(
+  [data-gen-media-tools-menu],
+  [data-input-image-tools-menu],
+  [data-image-result-tools-menu]
+) [data-node-tools-grid="true"] > button {
+  flex-direction: column !important;
+  justify-content: center !important;
+  align-items: center !important;
+  gap: 5px !important;
+  padding: 9px 4px !important;
+  border-radius: 13px !important;
+  text-align: center !important;
+  font-size: 11px !important;
+  line-height: 1.2 !important;
+}
+
+html[data-node-top-toolbar-style="split"] :is(
+  [data-gen-media-tools-menu],
+  [data-input-image-tools-menu],
+  [data-image-result-tools-menu]
+) [data-node-tools-grid="true"] > button > span {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  justify-content: center;
+}
+
+/* 兼容 QuickGridSplitMenuItem 的外层 div，同样呈现为竖向图标瓷片 */
+html[data-node-top-toolbar-style="split"] :is(
+  [data-gen-media-tools-menu],
+  [data-input-image-tools-menu]
+) [data-node-tools-grid="true"] > div {
+  position: relative;
+  flex-direction: column !important;
+  justify-content: center !important;
+  align-items: center !important;
+  padding: 9px 4px !important;
+  border-radius: 13px !important;
+}
+
+html[data-node-top-toolbar-style="split"] :is(
+  [data-gen-media-tools-menu],
+  [data-input-image-tools-menu]
+) [data-node-tools-grid="true"] > div > button {
+  flex-direction: column !important;
+  justify-content: center !important;
+  align-items: center !important;
+  gap: 5px !important;
+  padding: 0 !important;
+  font-size: 11px !important;
+  line-height: 1.2 !important;
+}
+
+html[data-node-top-toolbar-style="split"] :is(
+  [data-gen-media-tools-menu],
+  [data-input-image-tools-menu]
+) [data-node-tools-grid="true"] > div > svg {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  margin: 0 !important;
+  width: 10px;
+  height: 10px;
+}
+
+
+/* ============================================================================
+ * 方案四：灵动微格（morph）
+ * 40px 极轻单行胶囊（保留悬停光泽）+ 等高紧凑 3 列磨砂图标微格卡片
+ * ============================================================================ */
+html[data-node-top-toolbar-style="morph"] [data-canvas-float-toolbar]:not(.text-node-word-toolbar) {
+  height: 40px;
+  padding: 4px;
+  box-shadow: inset 0 1px 0 var(--ntb-specular), var(--ntb-shadow);
+}
+
+html[data-node-top-toolbar-style="morph"] [data-canvas-float-toolbar]:not(.text-node-word-toolbar) :is(button.w-10:not(.toolbar-float-label), [data-canvas-pin-ui="trigger"]) {
+  width: 32px;
+  height: 32px;
+}
+
+html[data-node-top-toolbar-style="morph"] [data-canvas-float-toolbar]:not(.text-node-word-toolbar) [data-toolbar-divider] {
+  height: 14px;
+  margin-left: 5px;
+  margin-right: 5px;
+}
+
+html[data-node-top-toolbar-style="morph"] :is([data-gen-media-tools-menu], [data-input-image-tools-menu]) {
+  width: min(388px, calc(100vw - 24px)) !important;
+  min-width: min(340px, calc(100vw - 24px)) !important;
+  border-radius: 18px !important;
+}
+
+html[data-node-top-toolbar-style="morph"] [data-image-result-tools-menu] {
+  min-width: 288px !important;
+  border-radius: 18px !important;
+}
+
+html[data-node-top-toolbar-style="morph"] :is(
+  [data-gen-media-tools-menu],
+  [data-input-image-tools-menu],
+  [data-image-result-tools-menu]
+) [data-node-tools-grid="true"] {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-auto-rows: 34px;
+  gap: 5px;
+  padding: 8px;
+}
+
+html[data-node-top-toolbar-style="morph"] :is(
+  [data-gen-media-tools-menu],
+  [data-input-image-tools-menu],
+  [data-image-result-tools-menu]
+) [data-node-tools-grid="true"] > :is(button, div) {
+  height: 34px;
+  align-items: center;
+  background-color: var(--ntb-cell-bg);
+  border-radius: 10px !important;
+  padding: 0 9px !important;
+  font-size: 11.5px !important;
+  line-height: 1 !important;
+  white-space: nowrap;
+}
+
+html[data-node-top-toolbar-style="morph"] :is(
+  [data-gen-media-tools-menu],
+  [data-input-image-tools-menu],
+  [data-image-result-tools-menu]
+) [data-node-tools-grid="true"] > :is(button, div):hover {
+  background-color: var(--ntb-cell-hover) !important;
+}
+
+html[data-node-top-toolbar-style="morph"] :is(
+  [data-gen-media-tools-menu],
+  [data-input-image-tools-menu],
+  [data-image-result-tools-menu]
+) [data-node-tools-grid="true"] > button > span,
+html[data-node-top-toolbar-style="morph"] :is(
+  [data-gen-media-tools-menu],
+  [data-input-image-tools-menu]
+) [data-node-tools-grid="true"] > div > button > span {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+html[data-node-top-toolbar-style="morph"] :is(
+  [data-gen-media-tools-menu],
+  [data-input-image-tools-menu]
+) [data-node-tools-grid="true"] > div > svg {
+  margin-left: 2px !important;
+  width: 11px;
+  height: 11px;
+}
+
+
+/* ============================================================================
+ * 缩放 / 平移 / 拖动画布时同步隐藏 Portal 出来的工具菜单（全风格含默认生效）
+ * ============================================================================ */
+body:has(#canvas-bg:is(
+  .canvas-viewport-interacting,
+  .canvas-panning,
+  .canvas-local-panning,
+  .canvas-node-dragging,
+  .canvas-local-node-dragging,
+  .canvas-box-select-group-dragging
+)) > :is(
+  [data-gen-media-tools-menu],
+  [data-input-image-tools-menu],
+  [data-image-result-tools-menu]
+),
+body.canvas-node-dragging > :is(
+  [data-gen-media-tools-menu],
+  [data-input-image-tools-menu],
+  [data-image-result-tools-menu]
+),
+body:has(.canvas-world:is([data-pan-lite], [data-zoom-lite], [data-gesture-lite])) > :is(
+  [data-gen-media-tools-menu],
+  [data-input-image-tools-menu],
+  [data-image-result-tools-menu]
+) {
+  opacity: 0 !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+  transition: none !important;
+}
+
+/* 低端设备交互降载保护 */
+html.low-end-device[data-node-top-toolbar-style] [data-canvas-float-toolbar],
+html.low-end-device[data-node-top-toolbar-style] :is([data-gen-media-tools-menu], [data-input-image-tools-menu], [data-image-result-tools-menu]) {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}

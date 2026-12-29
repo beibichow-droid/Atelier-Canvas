@@ -1,0 +1,35 @@
+.ta-stage { position: relative; flex: 1; min-height: 350px; margin-top: 18px; border: 1px solid var(--studio-border, #ffffff14); border-radius: 12px; overflow: hidden; touch-action: none; cursor: crosshair; }
+.ta-stage.is-pan { cursor: grab; }
+.ta-map-frame { position: absolute; left: 50%; top: 50%; }
+.ta-map-frame canvas { display: block; width: 100%; height: 100%; image-rendering: pixelated; }
+.ta-stage-tools { position: absolute; top: 12px; left: 12px; display: flex; align-items: center; flex-wrap: wrap; gap: 4px; max-width: calc(100% - 24px); padding: 4px; border: 1px solid var(--studio-border, #ffffff14); border-radius: 10px; background: var(--studio-surface, #19191c); }
+.ta-workspace .ta-stage-tools button { padding: 6px; font-size: 10px; border-color: transparent; background: transparent; }
+.ta-stage-tools button[aria-pressed="true"] { color: var(--studio-text-1, #eee); background: var(--studio-surface-2, #303034); }
+.ta-stage-tools i { height: 15px; width: 1px; background: var(--studio-border, #ffffff18); margin: 0 3px; }
+.ta-stage-note { position: absolute; left: 12px; bottom: 10px; max-width: calc(100% - 24px); padding: 5px 7px; font-size: 9px; color: var(--studio-text-3, #999); border-radius: 5px; background: var(--studio-surface, #19191c); pointer-events: none; }
+.ta-main-tools, .ta-export, .ta-source-row { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+.ta-workspace .ta-main-tools button, .ta-workspace .ta-export button, .ta-workspace .ta-source-row button { font-size: 10px; padding: 6px 8px; }
+.ta-main-tools .ed-check { margin: 0; flex: 1; }
+.ta-main-tools > :is(label, .ta-brush-picker) { display: flex; align-items: center; gap: 6px; font-size: 10px; }
+.ta-workspace :is(.ed-field input:not([type="color"]), .ed-field .node-dropdown-button, .ta-main-tools .node-dropdown-button) { width: 110px; min-width: 0; padding: 6px; border: 1px solid var(--studio-border, #ffffff14); border-radius: 7px; background: var(--studio-bg, #101012); }
+.ta-main-tools .node-dropdown-button { width: 65px !important; }
+.ta-undo { display: flex; gap: 4px; margin-left: auto; }
+.ta-workspace .ta-undo button { padding: 6px; }
+.ta-editor { position: relative; display: flex; flex: 1; min-height: 350px; flex-direction: column; }
+.ta-busy { position: absolute; inset: 18px 0 0; z-index: 2; display: grid; place-items: center; background: color-mix(in srgb, var(--studio-bg, #101012) 90%, transparent); border-radius: 12px; }
+.ta-relations { display: flex; flex: 1; flex-direction: column; align-items: center; justify-content: center; min-height: 350px; margin-top: 18px; }
+.ta-palette { position: relative; width: min(100%, 640px); border: 1px solid var(--studio-border, #ffffff18); border-radius: 10px; overflow: hidden; }
+.ta-palette > canvas { width: 100%; height: 100%; image-rendering: pixelated; }
+.ta-shape-buttons { display: grid; position: absolute; inset: 0; grid-auto-rows: 1fr; }
+.ta-workspace .ta-shape-buttons button { position: relative; padding: 0; border-radius: 0; background: transparent; border: 1px solid var(--studio-border, #ffffff16); }
+.ta-workspace .ta-shape-buttons button:hover:not(:disabled) { background: #80808022; }
+.ta-workspace .ta-shape-buttons button[aria-pressed="true"] { outline: 2px solid #f4b75a; outline-offset: -2px; z-index: 1; }
+.ta-shape-buttons small { position: absolute; left: 3px; bottom: 3px; padding: 2px 4px; color: var(--studio-text-2, #bbb); background: var(--studio-surface, #19191c); border-radius: 3px; font-size: 8px; }
+.ta-workspace .ta-source-picker { display: block; width: 100%; max-height: 210px; overflow: auto; margin-top: 12px; padding: 5px; }
+.ta-source-picker canvas { display: block; width: 100%; height: auto; image-rendering: pixelated; }
+.ta-neighbors { display: grid; grid-template-columns: repeat(3, 30px); gap: 3px; justify-content: center; margin-top: 16px; }
+.ta-neighbors span { display: grid; place-items: center; height: 30px; border: 1px solid var(--studio-border, #ffffff14); border-radius: 4px; background: var(--studio-bg, #101012); color: var(--studio-text-3, #888); font-size: 8px; }
+.ta-neighbors .is-connected { background: var(--studio-surface-2, #303034); color: var(--studio-text-1, #eee); }
+.ta-neighbors .is-center { border-color: var(--studio-text-2, #bbb); color: var(--studio-text-1, #eee); }
+.ta-output-size { display: flex; align-items: center; justify-content: center; gap: 7px; padding: 9px; margin-bottom: 10px; border: 1px solid var(--studio-border, #ffffff14); border-radius: 8px; font-size: 10px; color: var(--studio-text-2, #bbb); }
+@container (max-width: 740px) { .ta-stage { flex: none; height: 370px; } .ta-workspace .ed-header { flex-wrap: wrap; } .ta-workspace .ed-stage-head { flex-wrap: wrap; } .ta-relations { min-height: 340px; } }

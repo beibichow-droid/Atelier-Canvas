@@ -1,0 +1,11 @@
+DS Bot character artwork
+Copyright 2026 Fei2411 and the DS Bot contributors
+
+Source: https://github.com/Fei2411/DeepSeek-Bot
+Revision: ae63b45c0d0e75b5f59fc3042b5043761ee41391
+Original file: ds-bot/src/client/characters.js
+Licensed under Apache License 2.0 (see LICENSE.txt).
+
+Atelier extracts the original character path data into botCharacters.json and
+renders it with its own React component, theme colors and interaction controls.
+The surrounding Bot interface and runtime use Atelier's existing services.

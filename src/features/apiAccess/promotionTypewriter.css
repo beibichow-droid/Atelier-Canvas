@@ -1,0 +1,9 @@
+.api-promo-typewriter { display: block; position: relative; }
+.api-promo-readable { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.api-promo-copy { display: block; opacity: 1; transform: translateY(0); transition: opacity 280ms ease, transform 280ms ease; }
+.api-promo-line { display: block; height: 1lh; white-space: pre; }
+.api-promo-line.is-typing::after { content: ''; display: inline-block; width: 1px; height: .8em; margin-left: .08em; background: currentColor; opacity: .55; vertical-align: -.02em; }
+.api-promo-typewriter[data-phase='fade'] .api-promo-copy { opacity: 0; transform: translateY(-3px); }
+.api-promo-typewriter[data-phase='gap'] .api-promo-copy { opacity: 0; transform: translateY(3px); transition: none; }
+.api-promo-typewriter[data-running='false'] .api-promo-copy { transition: none; }
+@media (prefers-reduced-motion: reduce) { .api-promo-copy { transition: none; transform: none; } }

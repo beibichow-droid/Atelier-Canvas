@@ -1,0 +1,64 @@
+.sketch-lightbox[data-demo-playlist="true"] {
+    --sketch-lb-text: #ededed;
+    --sketch-lb-text-dim: #969699;
+    --sketch-lb-glass: #222;
+    --sketch-lb-glass-border: #343434;
+    --sketch-lb-glass-hover: #2c2c2c;
+    --sketch-lb-divider: #343434;
+    --sketch-lb-icon-active: #343434;
+    --sketch-lb-icon-strong: #ededed;
+    --sketch-lb-dot: #606060;
+    --sketch-lb-dot-hover: #969699;
+    --sketch-lb-dot-active: #ededed;
+    --sketch-lb-slider: #555;
+    --sketch-lb-thumb: #ededed;
+    --sketch-lb-popover: #222;
+    --sketch-lb-popover-border: #343434;
+    --sketch-lb-popover-line: #343434;
+    --sketch-lb-shadow: none;
+    overflow: hidden;
+}
+:is(.theme-light, [data-theme="light"], html[data-studio-scheme="light"]) .sketch-lightbox[data-demo-playlist="true"] {
+    --sketch-lb-text: #27272a; --sketch-lb-text-dim: #8b8b90;
+    --sketch-lb-glass: #f5f5f4; --sketch-lb-glass-border: #e8e8e7;
+    --sketch-lb-glass-hover: #efefee; --sketch-lb-divider: #e8e8e7;
+    --sketch-lb-icon-active: #e8e8e7; --sketch-lb-icon-strong: #27272a;
+    --sketch-lb-dot: #c1c1c1; --sketch-lb-dot-hover: #8b8b90; --sketch-lb-dot-active: #27272a;
+    --sketch-lb-popover: #f5f5f4; --sketch-lb-popover-border: #e8e8e7; --sketch-lb-popover-line: #e8e8e7;
+    --sketch-lb-slider: #ddd; --sketch-lb-thumb: #27272a;
+}
+.lightbox-demo-carousel { --lightbox-stage-height: min(68vh, 40.185vw, 641.25px); position: relative; width: min(94vw, 1500px); height: var(--lightbox-stage-height); isolation: isolate; }
+.lightbox-demo-slide { position: absolute; width: 76%; height: 100%; left: 12%; top: 0; overflow: visible; opacity: 0; transition: opacity 360ms; pointer-events: none; }
+.lightbox-demo-slide[data-offset="0"] { z-index: 3; opacity: 1; }
+.lightbox-demo-slide:is([data-offset="-1"], [data-offset="1"]) { z-index: 2; opacity: .2; }
+.lightbox-demo-slide:is([data-offset="-1"], [data-offset="1"]) > button { pointer-events: auto; }
+.lightbox-demo-slide > button { --lightbox-preview-aspect: 1.7777778; --lightbox-card-width: min(22vw, 320px, calc(var(--lightbox-stage-height) * .8 * var(--lightbox-preview-aspect))); position: absolute; left: 50%; top: 50%; display: flex; align-items: center; justify-content: center; width: var(--lightbox-card-width); height: calc(var(--lightbox-card-width) / var(--lightbox-preview-aspect)); transform: translate(-50%, -50%); padding: 0; border: 0; color: var(--sketch-lb-text-dim); background: transparent; cursor: pointer; filter: blur(6px) brightness(.55); transition: transform 360ms cubic-bezier(.22,.68,.25,1), width 360ms, height 360ms, filter 360ms, visibility 0s; }
+.lightbox-demo-slide > button > img { display: block; width: 100%; height: 100%; object-fit: contain; border-radius: 16px; box-shadow: var(--sketch-lb-media-shadow); }
+.lightbox-demo-slide[data-offset="0"] > button { width: var(--lightbox-image-width, 100%); height: var(--lightbox-image-height, 100%); filter: blur(0) brightness(1); pointer-events: none; }
+.lightbox-demo-slide:is([data-offset="-1"], [data-offset="-2"]) > button { transform: translate(calc(-100% - var(--lightbox-preview-width, min(71.44vw, 1140px)) / 2 - 24px), -50%); }
+.lightbox-demo-slide:is([data-offset="1"], [data-offset="2"]) > button { transform: translate(calc(var(--lightbox-preview-width, min(71.44vw, 1140px)) / 2 + 24px), -50%); }
+/* Keep the decoded preview underneath until its motion and the interactive image are both ready. */
+.lightbox-demo-slide[data-ready="true"] > button { visibility: hidden; transition-delay: 0s, 0s, 0s, 0s, 360ms; }
+.lightbox-demo-live { position: absolute; inset: 0; visibility: hidden; }
+.lightbox-demo-slide[data-ready="true"] .lightbox-demo-live { visibility: visible; transition: visibility 0s 360ms; }
+.lightbox-demo-carousel[data-zoomed] .lightbox-demo-slide:not([data-offset="0"]) { opacity: 0; visibility: hidden; transition: opacity 140ms ease, visibility 0s 140ms; pointer-events: none; }
+.lightbox-demo-carousel[data-zoomed] .lightbox-demo-slide:not([data-offset="0"]) > button { pointer-events: none; }
+.lightbox-demo-slide[data-offset="0"] :is(.sketch-lightbox-stage, .sketch-lightbox-image-area, .sketch-lightbox-zoom-surface) { pointer-events: none; }
+.lightbox-demo-slide :is(.sketch-lightbox-img-frame, .sketch-lightbox-video-frame) { pointer-events: auto; }
+.lightbox-demo-video-label { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; gap: 10px; }
+.lightbox-demo-slide .sketch-lightbox-video-frame { max-width: 100%; max-height: 100%; box-shadow: none; }
+.sketch-lightbox[data-demo-playlist="true"] .sketch-lightbox-dot { width: 5px; height: 5px; }
+.sketch-lightbox[data-demo-playlist="true"] .sketch-lightbox-dot--active { width: 20px; height: 5px; transform: none; }
+.sketch-lightbox[data-demo-playlist="true"] .sketch-lightbox-pill { border-radius: 10px; backdrop-filter: none; }
+.sketch-lightbox[data-demo-playlist="true"] .sketch-lightbox-bottom-bar { flex-direction: column; gap: 12px; }
+.sketch-lightbox[data-demo-playlist="true"] .sketch-lightbox-page-text { text-align: center; color: var(--sketch-lb-text-dim); font-size: 12px; }
+.lightbox-demo-arrow { position: absolute; top: 50%; transform: translateY(-50%); z-index: 4; display: grid; place-items: center; width: 40px; height: 48px; padding: 0; border: 0; border-radius: 8px; background: var(--sketch-lb-glass); color: var(--sketch-lb-text); cursor: pointer; }
+.lightbox-demo-arrow--previous { left: 16px; }
+.lightbox-demo-arrow--next { right: 16px; }
+.lightbox-demo-arrow:hover { background: var(--sketch-lb-glass-hover); }
+@media (max-width: 600px) {
+    .lightbox-demo-carousel { --lightbox-stage-height: min(56vh, 60vw); width: 96vw; }
+    .lightbox-demo-slide { width: 82%; left: 9%; }
+    .sketch-lightbox[data-demo-playlist="true"] .sketch-lightbox-top { top: 56px; width: calc(100% - 24px); flex-wrap: wrap; justify-content: center; gap: 6px; }
+}
+@media (prefers-reduced-motion: reduce) { .lightbox-demo-slide, .lightbox-demo-carousel[data-zoomed] .lightbox-demo-slide, .lightbox-demo-slide > button, .lightbox-demo-slide[data-ready="true"] .lightbox-demo-live { transition: none; } }

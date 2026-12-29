@@ -1,0 +1,474 @@
+﻿/* ── 进入画布 · 草绘品牌启动页 ── */
+/* 同步副本：public/canvas-entry-screen.css（index.html 预加载用，修改后请一并更新） */
+
+.canvas-entry-screen {
+    --splash-bg: #0a0b0f;
+    --splash-bg-deep: #06070a;
+    --splash-accent: #c9b896;
+    --splash-line: rgba(201, 184, 150, 0.42);
+    --splash-line-faint: rgba(201, 184, 150, 0.12);
+    --splash-text: rgba(228, 220, 204, 0.92);
+    --splash-subtext: rgba(201, 184, 150, 0.55);
+    --splash-glow: rgba(212, 197, 169, 0.55);
+    --splash-footer: rgba(120, 115, 105, 0.38);
+    --splash-ring-c: 361;
+
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+    color: var(--splash-text);
+    background: var(--splash-bg);
+    transition:
+        opacity 0.7s cubic-bezier(0.4, 0, 0.2, 1),
+        visibility 0.7s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.canvas-entry-screen--exit {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+/* 1. 背景层 */
+.canvas-entry-bg {
+    position: absolute;
+    inset: 0;
+    background:
+        radial-gradient(ellipse 90% 60% at 50% 110%, rgba(18, 24, 38, 0.55) 0%, transparent 55%),
+        radial-gradient(ellipse 50% 40% at 85% 90%, rgba(14, 18, 28, 0.45) 0%, transparent 50%),
+        linear-gradient(168deg, var(--splash-bg-deep) 0%, var(--splash-bg) 42%, #0c0e14 100%);
+    opacity: 0;
+    animation: canvas-entry-bg-in 0.4s ease forwards;
+}
+
+.canvas-entry-bg::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    opacity: 0.04;
+    background-image:
+        repeating-linear-gradient(
+            0deg,
+            transparent,
+            transparent 2px,
+            rgba(255, 255, 255, 0.015) 2px,
+            rgba(255, 255, 255, 0.015) 3px
+        ),
+        repeating-linear-gradient(
+            90deg,
+            transparent,
+            transparent 2px,
+            rgba(255, 255, 255, 0.012) 2px,
+            rgba(255, 255, 255, 0.012) 3px
+        );
+    pointer-events: none;
+}
+
+/* 2. 中心构图区 */
+.canvas-entry-stage {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    transform: translateY(-2vh);
+}
+
+.canvas-entry-visual {
+    --orbit-radius: 35.95%;
+    position: relative;
+    width: clamp(148px, 19vw, 210px);
+    height: clamp(148px, 19vw, 210px);
+    margin-bottom: clamp(28px, 4vh, 44px);
+}
+
+.canvas-entry-svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+}
+
+/* 3. 构图辅助线 */
+.canvas-entry-guides {
+    opacity: 0;
+    animation: canvas-entry-guides-in 0.5s ease 0.05s forwards;
+}
+
+.canvas-entry-guides line,
+.canvas-entry-guides circle {
+    stroke: var(--splash-line-faint);
+    stroke-width: 0.5;
+    fill: none;
+}
+
+.canvas-entry-guides .canvas-entry-guide-cross {
+    stroke-dasharray: 2 4;
+}
+
+.canvas-entry-guides .canvas-entry-guide-outer {
+    stroke-dasharray: 3 5;
+}
+
+.canvas-entry-guides .canvas-entry-guide-diag {
+    stroke: rgba(201, 184, 150, 0.06);
+    stroke-width: 0.35;
+}
+
+/* 4. 核心圆环 */
+.canvas-entry-ring {
+    fill: none;
+    stroke: var(--splash-line);
+    stroke-linecap: round;
+    vector-effect: non-scaling-stroke;
+}
+
+.canvas-entry-ring--outer {
+    stroke-width: 0.75;
+    stroke-dasharray: var(--splash-ring-c);
+    stroke-dashoffset: var(--splash-ring-c);
+    opacity: 0.85;
+    animation: canvas-entry-draw-ring 1.05s cubic-bezier(0.16, 1, 0.3, 1) 0.16s forwards;
+}
+
+.canvas-entry-ring--inner {
+    stroke-width: 0.5;
+    stroke: rgba(201, 184, 150, 0.28);
+    stroke-dasharray: 345;
+    stroke-dashoffset: 345;
+    animation: canvas-entry-draw-ring 1.15s cubic-bezier(0.16, 1, 0.3, 1) 0.28s forwards;
+}
+
+.canvas-entry-compass-arc {
+    fill: none;
+    stroke: rgba(228, 218, 196, 0.42);
+    stroke-width: 0.85;
+    stroke-linecap: round;
+    stroke-dasharray: 260 101;
+    stroke-dashoffset: 260;
+    vector-effect: non-scaling-stroke;
+    transform-origin: 80px 80px;
+    transform: rotate(-52deg);
+    animation: canvas-entry-draw-compass 1.28s cubic-bezier(0.16, 1, 0.3, 1) 0.42s forwards;
+}
+.canvas-entry-light-sweep {
+    fill: none;
+    stroke: rgba(225, 207, 172, 0.72);
+    stroke-width: 1;
+    stroke-linecap: round;
+    stroke-dasharray: 22 340;
+    stroke-dashoffset: 330;
+    opacity: 0;
+    transform-box: fill-box;
+    transform-origin: center;
+    vector-effect: non-scaling-stroke;
+    animation: canvas-entry-sweep-settle 1.85s cubic-bezier(0.16, 1, 0.3, 1) 0.5s forwards;
+}
+.canvas-entry-center-glow {
+    fill: var(--splash-accent);
+    opacity: 0;
+    animation: canvas-entry-center-breathe 5s ease-in-out 0.65s infinite;
+}
+
+/* 5. 光点层 */
+.canvas-entry-light-dot {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 4.5px;
+    height: 4.5px;
+    border-radius: 50%;
+    background: #e2cfad;
+    opacity: 0;
+    box-shadow:
+        0 0 5px rgba(226, 207, 173, 0.9),
+        0 0 13px rgba(212, 197, 169, 0.25);
+    transform: translate3d(-50%, -50%, 0) rotate(-112deg) translateY(calc(-1 * var(--orbit-radius))) scale(0.78);
+    will-change: transform, opacity;
+    backface-visibility: hidden;
+    animation:
+        canvas-entry-dot-settle 1.85s cubic-bezier(0.16, 1, 0.3, 1) 0.5s forwards,
+        canvas-entry-dot-breathe 5.2s ease-in-out 2.45s infinite;
+}
+/* 6. 装饰草图标注 */
+.canvas-entry-deco {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    font-family: Georgia, "Times New Roman", serif;
+    color: rgba(201, 184, 150, 0.14);
+    opacity: 0;
+    animation: canvas-entry-fade-in 0.8s ease 0.5s forwards;
+}
+
+.canvas-entry-deco-script {
+    position: absolute;
+    right: -8%;
+    top: 38%;
+    font-size: clamp(9px, 1vw, 11px);
+    font-style: italic;
+    letter-spacing: 0.08em;
+    transform: rotate(-8deg);
+}
+
+.canvas-entry-deco-fig {
+    position: absolute;
+    right: 2%;
+    bottom: 18%;
+    font-size: clamp(8px, 0.85vw, 10px);
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+}
+
+/* 7. 文案层 */
+.canvas-entry-copy {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+.canvas-entry-title {
+    margin: 0;
+    font-family: ui-serif, "Noto Serif SC", "Source Han Serif SC", "Songti SC", Georgia, "Times New Roman", serif;
+    font-size: clamp(18px, 2.4vw, 26px);
+    font-weight: 300;
+    letter-spacing: 0.38em;
+    text-indent: 0.38em;
+    color: var(--splash-text);
+    opacity: 0;
+    transform: translateY(8px);
+    animation: canvas-entry-text-in 0.9s ease 0.92s forwards;
+}
+
+.canvas-entry-divider {
+    width: 3px;
+    height: 3px;
+    margin: 14px 0 12px;
+    border-radius: 50%;
+    background: var(--splash-subtext);
+    opacity: 0;
+    animation: canvas-entry-fade-in 0.65s ease 1.12s forwards;
+}
+
+.canvas-entry-subtitle {
+    margin: 0;
+    font-size: clamp(10px, 1.15vw, 12px);
+    font-weight: 300;
+    letter-spacing: 0.42em;
+    text-indent: 0.42em;
+    color: var(--splash-subtext);
+    opacity: 0;
+    transform: translateY(6px);
+    animation: canvas-entry-text-in 0.9s ease 1.22s forwards;
+}
+
+/* 8. 底部品牌信息 */
+.canvas-entry-footer {
+    position: absolute;
+    bottom: clamp(28px, 5vh, 48px);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+    opacity: 0;
+    animation: canvas-entry-footer-in 0.9s ease 1.15s forwards;
+}
+
+.canvas-entry-footer-label {
+    font-size: 8px;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: var(--splash-footer);
+}
+
+.canvas-entry-footer-name {
+    font-size: 11px;
+    letter-spacing: 0.22em;
+    text-indent: 0.22em;
+    color: rgba(180, 172, 158, 0.42);
+}
+
+.canvas-entry-footer-handle {
+    font-size: 9px;
+    letter-spacing: 0.06em;
+    color: rgba(140, 135, 125, 0.32);
+    font-family: ui-monospace, "Courier New", monospace;
+}
+
+/* 诊断状态（默认隐藏，仅启动异常时显示） */
+.canvas-entry-status {
+    position: absolute;
+    bottom: 12px;
+    left: 50%;
+    transform: translateX(-50%);
+    max-width: 90vw;
+    font-size: 9px;
+    letter-spacing: 0.04em;
+    color: rgba(180, 100, 100, 0.75);
+    font-family: ui-monospace, "Courier New", monospace;
+    text-align: center;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.canvas-entry-status:not(:empty) {
+    opacity: 1;
+}
+
+/* ── Keyframes ── */
+
+@keyframes canvas-entry-bg-in {
+    to { opacity: 1; }
+}
+
+@keyframes canvas-entry-guides-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes canvas-entry-draw-ring {
+    to { stroke-dashoffset: 0; }
+}
+
+@keyframes canvas-entry-draw-compass {
+    to { stroke-dashoffset: 0; }
+}
+
+@keyframes canvas-entry-fade-in {
+    to { opacity: 1; }
+}
+
+@keyframes canvas-entry-text-in {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes canvas-entry-footer-in {
+    from {
+        opacity: 0;
+        transform: translateY(6px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes canvas-entry-center-breathe {
+    0% { opacity: 0; }
+    16% { opacity: 0.38; }
+    50% { opacity: 0.58; }
+    84% { opacity: 0.38; }
+    100% { opacity: 0.38; }
+}
+
+@keyframes canvas-entry-sweep-travel {
+    0% {
+        opacity: 0;
+        stroke-dasharray: 4 358;
+        transform: rotate(-118deg);
+    }
+    18% {
+        opacity: 0.9;
+    }
+    72% {
+        opacity: 0.86;
+        stroke-dasharray: 20 342;
+        transform: rotate(28deg);
+    }
+    100% {
+        opacity: 0.62;
+        stroke-dasharray: 14 348;
+        transform: rotate(40deg);
+    }
+}
+
+@keyframes canvas-entry-sweep-idle {
+    0%, 100% {
+        opacity: 0.46;
+        transform: rotate(40deg);
+    }
+    50% {
+        opacity: 0.62;
+        transform: rotate(48deg);
+    }
+}
+
+@keyframes canvas-entry-dot-travel {
+    0% {
+        opacity: 0;
+        transform: translate3d(-50%, -50%, 0) rotate(-118deg) translateY(calc(-1 * var(--orbit-radius))) scale(0.72);
+    }
+    16% {
+        opacity: 1;
+    }
+    72% {
+        opacity: 1;
+        transform: translate3d(-50%, -50%, 0) rotate(28deg) translateY(calc(-1 * var(--orbit-radius))) scale(1);
+    }
+    100% {
+        opacity: 0.92;
+        transform: translate3d(-50%, -50%, 0) rotate(40deg) translateY(calc(-1 * var(--orbit-radius))) scale(0.96);
+    }
+}
+
+@keyframes canvas-entry-dot-idle {
+    0%, 100% {
+        opacity: 0.88;
+        transform: translate3d(-50%, -50%, 0) rotate(40deg) translateY(calc(-1 * var(--orbit-radius))) scale(0.96);
+        box-shadow:
+            0 0 5px rgba(226, 207, 173, 0.76),
+            0 0 13px rgba(212, 197, 169, 0.2);
+    }
+    50% {
+        opacity: 1;
+        transform: translate3d(-50%, -50%, 0) rotate(48deg) translateY(calc(-1 * var(--orbit-radius))) scale(1);
+        box-shadow:
+            0 0 7px rgba(226, 207, 173, 0.9),
+            0 0 16px rgba(212, 197, 169, 0.26);
+    }
+}
+
+/* ── Reduced motion ── */
+
+@media (prefers-reduced-motion: reduce) {
+    .canvas-entry-bg,
+    .canvas-entry-guides,
+    .canvas-entry-ring--outer,
+    .canvas-entry-ring--inner,
+    .canvas-entry-compass-arc,
+    .canvas-entry-center-glow,
+    .canvas-entry-light-sweep,
+    .canvas-entry-light-dot,
+    .canvas-entry-deco,
+    .canvas-entry-title,
+    .canvas-entry-divider,
+    .canvas-entry-subtitle,
+    .canvas-entry-footer {
+        animation: none !important;
+        opacity: 1 !important;
+        transform: none !important;
+        stroke-dashoffset: 0 !important;
+    }
+
+    .canvas-entry-center-glow {
+        opacity: 0.45 !important;
+    }
+
+    .canvas-entry-light-dot {
+        transform: translate3d(-50%, -50%, 0) rotate(40deg) translateY(calc(-1 * var(--orbit-radius))) scale(1) !important;
+    }
+
+    .canvas-entry-screen--exit {
+        transition-duration: 0.25s;
+    }
+}
+

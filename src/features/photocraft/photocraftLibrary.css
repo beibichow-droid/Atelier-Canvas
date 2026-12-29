@@ -1,0 +1,6 @@
+.pc-library-folder { display: flex; align-items: center; gap: 8px; margin: 0 0 18px; color: var(--studio-content-text-2); font-size: 12px; }
+.pc-library-folder code { color: var(--studio-content-text-1); }
+.pc-library-hint { flex: 1; }
+.pc-library-folder button { display: inline-flex; align-items: center; gap: 6px; border: 1px solid var(--studio-content-border); border-radius: 10px; background: var(--studio-content-surface); color: var(--studio-content-text-1); padding: 7px 10px; box-shadow: none; }
+.pc-library-grid .studio-project-tile-image > * { width: 100%; height: 100%; object-fit: cover; }
+@media (max-width: 800px) { .pc-library-folder { flex-wrap: wrap; } .pc-library-hint { flex-basis: 100%; } }

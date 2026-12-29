@@ -1,0 +1,270 @@
+/*
+ * 画布交互期降载样式（从 index.css 拆出，规则内容一字未改）。
+ *
+ * 这些规则只在手势/生成 burst 期间生效：卸 filter/backdrop-filter、关 transition/box-shadow、
+ * 暂停装饰动画、给媒体壳 content-visibility。拆成独立文件便于单独回归与后续 @layer 化。
+ *
+ * 注意：本文件在 main.tsx 中于 index.css 之后导入，因此同特异性同 !important 的冲突里
+ * 本文件胜出——修改时请优先只增不改，避免影响既有画布视觉。
+ */
+
+/* 交互期间禁用blur/filter/drop-shadow等GPU密集效果
+ *
+ * 只列出会产生 filter/backdrop-filter 的类，不能写回 `.node-wrapper *`：
+ * 通配后代会让每次平移/缩放起手与松手时整棵节点 DOM（6000+ 元素）重算样式，实测单次 70ms+。
+ * :where() 保持 0 特异性，与原 `*` 一致，下方「保留毛玻璃」的恢复规则仍能覆盖。
+ * 节点内新增带滤镜的类（含 Tailwind 任意值 blur-[..] / backdrop-blur-[..]）需补进这里。 */
+[data-interacting="true"] :where(.blur, .blur-sm, .blur-md, .blur-lg, .blur-xl, .blur-2xl, .blur-3xl, .blur-\[42px\], .blur-\[50px\], .drop-shadow, .drop-shadow-sm, .drop-shadow-md, .drop-shadow-lg, .drop-shadow-xl, .drop-shadow-2xl, .drop-shadow-\[0_16px_26px_rgba\(0\,0\,0\,0\.34\)\], .drop-shadow-\[0_1px_2px_\#0000003d\], .drop-shadow-\[0_1px_2px_rgba\(0\,0\,0\,0\.8\)\], .brightness-\[0\.55\], .group-hover\:brightness-90, .grayscale, .invert, .sepia, .filter, .\!filter, .backdrop-filter, .backdrop-blur, .backdrop-blur-sm, .backdrop-blur-md, .backdrop-blur-lg, .backdrop-blur-xl, .backdrop-blur-2xl, .backdrop-blur-3xl, .backdrop-blur-\[1px\], .backdrop-blur-\[2px\], .backdrop-blur-\[3px\], .backdrop-blur-\[6px\], .backdrop-blur-\[8px\], .backdrop-blur-\[10px\], .backdrop-blur-\[18px\], .backdrop-blur-\[20px\], .backdrop-blur-\[22px\], .backdrop-blur-\[28px\], .backdrop-brightness-\[0\.8\], .canvas-media-reveal-content, .canvas-media-reveal-underlay, .edit-region-blur-layer, .qiaodoumayi-generation-overlay, .qiaodoumayi-generation-media-blur, .qiaodoumayi-generation-shadow-layer-empty, .qiaodoumayi-generation-sweep-glow, .text-node-color-palette, .text-node-rich-toolbar--dark, .node-resize-corner-arc, .circular-progress-ring),
+.interacting .node-wrapper :where(.blur, .blur-sm, .blur-md, .blur-lg, .blur-xl, .blur-2xl, .blur-3xl, .blur-\[42px\], .blur-\[50px\], .drop-shadow, .drop-shadow-sm, .drop-shadow-md, .drop-shadow-lg, .drop-shadow-xl, .drop-shadow-2xl, .drop-shadow-\[0_16px_26px_rgba\(0\,0\,0\,0\.34\)\], .drop-shadow-\[0_1px_2px_\#0000003d\], .drop-shadow-\[0_1px_2px_rgba\(0\,0\,0\,0\.8\)\], .brightness-\[0\.55\], .group-hover\:brightness-90, .grayscale, .invert, .sepia, .filter, .\!filter, .backdrop-filter, .backdrop-blur, .backdrop-blur-sm, .backdrop-blur-md, .backdrop-blur-lg, .backdrop-blur-xl, .backdrop-blur-2xl, .backdrop-blur-3xl, .backdrop-blur-\[1px\], .backdrop-blur-\[2px\], .backdrop-blur-\[3px\], .backdrop-blur-\[6px\], .backdrop-blur-\[8px\], .backdrop-blur-\[10px\], .backdrop-blur-\[18px\], .backdrop-blur-\[20px\], .backdrop-blur-\[22px\], .backdrop-blur-\[28px\], .backdrop-brightness-\[0\.8\], .canvas-media-reveal-content, .canvas-media-reveal-underlay, .edit-region-blur-layer, .qiaodoumayi-generation-overlay, .qiaodoumayi-generation-media-blur, .qiaodoumayi-generation-shadow-layer-empty, .qiaodoumayi-generation-sweep-glow, .text-node-color-palette, .text-node-rich-toolbar--dark, .node-resize-corner-arc, .circular-progress-ring),
+/* 保持原状态条件和优先级；节点拖动不会再使这条整树规则失效。 */
+body[data-canvas-subtree-effects][data-canvas-subtree-effects] .node-wrapper :where(.blur, .blur-sm, .blur-md, .blur-lg, .blur-xl, .blur-2xl, .blur-3xl, .blur-\[42px\], .blur-\[50px\], .drop-shadow, .drop-shadow-sm, .drop-shadow-md, .drop-shadow-lg, .drop-shadow-xl, .drop-shadow-2xl, .drop-shadow-\[0_16px_26px_rgba\(0\,0\,0\,0\.34\)\], .drop-shadow-\[0_1px_2px_\#0000003d\], .drop-shadow-\[0_1px_2px_rgba\(0\,0\,0\,0\.8\)\], .brightness-\[0\.55\], .group-hover\:brightness-90, .grayscale, .invert, .sepia, .filter, .\!filter, .backdrop-filter, .backdrop-blur, .backdrop-blur-sm, .backdrop-blur-md, .backdrop-blur-lg, .backdrop-blur-xl, .backdrop-blur-2xl, .backdrop-blur-3xl, .backdrop-blur-\[1px\], .backdrop-blur-\[2px\], .backdrop-blur-\[3px\], .backdrop-blur-\[6px\], .backdrop-blur-\[8px\], .backdrop-blur-\[10px\], .backdrop-blur-\[18px\], .backdrop-blur-\[20px\], .backdrop-blur-\[22px\], .backdrop-blur-\[28px\], .backdrop-brightness-\[0\.8\], .canvas-media-reveal-content, .canvas-media-reveal-underlay, .edit-region-blur-layer, .qiaodoumayi-generation-overlay, .qiaodoumayi-generation-media-blur, .qiaodoumayi-generation-shadow-layer-empty, .qiaodoumayi-generation-sweep-glow, .text-node-color-palette, .text-node-rich-toolbar--dark, .node-resize-corner-arc, .circular-progress-ring) {
+    filter: none !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+}
+/* qiaodomayi 轻壳揭开：点击升壳/回传期间保留毛玻璃，不被交互降载卸掉 */
+[data-interacting="true"] .canvas-media-reveal-underlay,
+.interacting .node-wrapper .canvas-media-reveal-underlay,
+body.canvas-interacting:not(.canvas-node-dragging) .node-wrapper .canvas-media-reveal-underlay,
+[data-interacting="true"] .canvas-media-reveal-content.is-generating-shell,
+.interacting .node-wrapper .canvas-media-reveal-content.is-generating-shell,
+body.canvas-interacting:not(.canvas-node-dragging) .node-wrapper .canvas-media-reveal-content.is-generating-shell {
+    filter: blur(14px) !important;
+}
+[data-interacting="true"] .canvas-media-reveal-content.is-replacing,
+.interacting .node-wrapper .canvas-media-reveal-content.is-replacing,
+body.canvas-interacting:not(.canvas-node-dragging) .node-wrapper .canvas-media-reveal-content.is-replacing {
+    filter: blur(36px) !important;
+}
+[data-interacting="true"] .canvas-media-reveal-content.is-revealing,
+.interacting .node-wrapper .canvas-media-reveal-content.is-revealing,
+body.canvas-interacting:not(.canvas-node-dragging) .node-wrapper .canvas-media-reveal-content.is-revealing {
+    filter: blur(0px) !important;
+}
+/* overlay 自身不恢复毛玻璃（与 .qiaodomayi-generation-overlay 定义一致） */
+[data-interacting="true"] .qiaodoumayi-generation-overlay,
+.interacting .node-wrapper .qiaodoumayi-generation-overlay,
+body.canvas-interacting:not(.canvas-node-dragging) .node-wrapper .qiaodoumayi-generation-overlay {
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+}
+
+/*
+ * 交互期减轻合成成本（对齐 `.world.canvas-scaled` / skipBodyClass）：
+ * - 画布 #canvas-bg.canvas-viewport-interacting
+ * - 或 beginCanvasInteracting({ skipBodyClass: true }) 不挂 body class
+ * - 关闭节点子树 transition / 阴影 / 毛玻璃 / filter
+ */
+#canvas-bg.canvas-viewport-interacting .node-wrapper,
+#canvas-bg.canvas-local-panning .node-wrapper,
+#canvas-bg.canvas-panning .node-wrapper,
+#canvas-bg.canvas-local-node-dragging .node-wrapper.node-dragging-self,
+#canvas-bg.canvas-node-dragging:not(.canvas-box-select-group-dragging) .node-wrapper.node-dragging-self {
+    transition: none !important;
+    box-shadow: none !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    filter: none !important;
+}
+/* 滤镜类列表与文件顶部那条规则保持一致，原因同上 */
+#canvas-bg:is(.canvas-viewport-interacting, .canvas-local-panning, .canvas-panning) .node-wrapper :where(.blur, .blur-sm, .blur-md, .blur-lg, .blur-xl, .blur-2xl, .blur-3xl, .blur-\[42px\], .blur-\[50px\], .drop-shadow, .drop-shadow-sm, .drop-shadow-md, .drop-shadow-lg, .drop-shadow-xl, .drop-shadow-2xl, .drop-shadow-\[0_16px_26px_rgba\(0\,0\,0\,0\.34\)\], .drop-shadow-\[0_1px_2px_\#0000003d\], .drop-shadow-\[0_1px_2px_rgba\(0\,0\,0\,0\.8\)\], .brightness-\[0\.55\], .group-hover\:brightness-90, .grayscale, .invert, .sepia, .filter, .\!filter, .backdrop-filter, .backdrop-blur, .backdrop-blur-sm, .backdrop-blur-md, .backdrop-blur-lg, .backdrop-blur-xl, .backdrop-blur-2xl, .backdrop-blur-3xl, .backdrop-blur-\[1px\], .backdrop-blur-\[2px\], .backdrop-blur-\[3px\], .backdrop-blur-\[6px\], .backdrop-blur-\[8px\], .backdrop-blur-\[10px\], .backdrop-blur-\[18px\], .backdrop-blur-\[20px\], .backdrop-blur-\[22px\], .backdrop-blur-\[28px\], .backdrop-brightness-\[0\.8\], .canvas-media-reveal-content, .canvas-media-reveal-underlay, .edit-region-blur-layer, .qiaodoumayi-generation-overlay, .qiaodoumayi-generation-media-blur, .qiaodoumayi-generation-shadow-layer-empty, .qiaodoumayi-generation-sweep-glow, .text-node-color-palette, .text-node-rich-toolbar--dark, .node-resize-corner-arc, .circular-progress-ring) {
+    filter: none !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+}
+/* overlay 自身确定性恢复（同上：避免 :not 后代祖先遍历拖慢样式重算） */
+#canvas-bg.canvas-viewport-interacting .node-wrapper .qiaodoumayi-generation-overlay,
+#canvas-bg.canvas-local-panning .node-wrapper .qiaodoumayi-generation-overlay,
+#canvas-bg.canvas-panning .node-wrapper .qiaodoumayi-generation-overlay,
+#canvas-bg.canvas-local-node-dragging .node-wrapper .qiaodoumayi-generation-overlay,
+#canvas-bg.canvas-node-dragging:not(.canvas-box-select-group-dragging) .node-wrapper .qiaodoumayi-generation-overlay {
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+}
+
+/* qiaodomayi 缺口：任务底图 blur(42px) 交互期不降级，拖/缩会整层重栅格。
+   这里不写回毛玻璃，沿用上面的 filter:none。 */
+
+/* 连线跑马灯外发光在交互期仍保留 8px blur（* 选择器卸 filter 时伪元素不受影响，
+   这里显式写回，避免后续规则误伤 ::after）。 */
+[data-interacting="true"] .node-border-beam::after,
+.interacting .node-wrapper .node-border-beam::after,
+body.canvas-interacting:not(.canvas-node-dragging) .node-wrapper .node-border-beam::after,
+#canvas-bg.canvas-viewport-interacting .node-wrapper .node-border-beam::after,
+#canvas-bg.canvas-local-panning .node-wrapper .node-border-beam::after,
+#canvas-bg.canvas-panning .node-wrapper .node-border-beam::after,
+#canvas-bg.canvas-local-node-dragging .node-wrapper .node-border-beam::after,
+#canvas-bg.canvas-node-dragging:not(.canvas-box-select-group-dragging) .node-wrapper .node-border-beam::after {
+    filter: blur(8px) !important;
+}
+
+/* 局部改图生成中：平移/缩放画布时仍保留选区外高斯模糊 */
+.canvas-interacting .node-wrapper .edit-region-generating-overlay .edit-region-blur-layer,
+.interacting .node-wrapper .edit-region-generating-overlay .edit-region-blur-layer,
+[data-interacting="true"] .node-wrapper .edit-region-generating-overlay .edit-region-blur-layer,
+#canvas-bg.canvas-viewport-interacting .node-wrapper .edit-region-generating-overlay .edit-region-blur-layer,
+#canvas-bg.canvas-local-panning .node-wrapper .edit-region-generating-overlay .edit-region-blur-layer,
+#canvas-bg.canvas-panning .node-wrapper .edit-region-generating-overlay .edit-region-blur-layer,
+#canvas-bg.canvas-local-node-dragging .node-wrapper .edit-region-generating-overlay .edit-region-blur-layer,
+#canvas-bg.canvas-node-dragging .node-wrapper .edit-region-generating-overlay .edit-region-blur-layer {
+    filter: blur(14px) saturate(0.92) !important;
+}
+
+/* Agent 高并发落点时，平移只保留静态进度外观。毛玻璃和每节点旋转器会让整张
+   canvas-world 在每一帧重新合成，松手后自动恢复完整效果。 */
+#canvas-bg.canvas-panning .node-wrapper .qiaodoumayi-generation-overlay,
+#canvas-bg.canvas-local-panning .node-wrapper .qiaodoumayi-generation-overlay,
+#canvas-bg.canvas-viewport-interacting .node-wrapper .qiaodoumayi-generation-overlay,
+body.canvas-generation-burst #canvas-bg .node-wrapper .qiaodoumayi-generation-overlay {
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+}
+/* 平移不再暂停节点内旋转器：qiaodomayi 拖画布时生产动效保持播放。 */
+
+/*
+ * qiaodomayi 拖拽降级：浮层只切 CSS 显隐，不卸载。
+ * 工具条 / 删除叉：平移、拖节点、缩放都瞬间藏（毛玻璃合成贵）。
+ * 提示词输入框：
+ *   - 拖「本节点」时不在这里硬切，由 index.css 按 .node-dragging-self 淡出/淡入
+ *   - 平移仍瞬间藏（跟手合成贵）
+ *   - 缩放要留着，否则滚轮时像被卸掉
+ */
+#canvas-bg:is(
+    .canvas-node-dragging,
+    .canvas-local-node-dragging,
+    .canvas-box-select-group-dragging,
+    .canvas-panning,
+    .canvas-local-panning,
+    .canvas-viewport-interacting
+) :is(
+    .node-float-chrome:not([data-node-label-chrome]),
+    [data-gen-media-toolbar],
+    [data-input-image-toolbar],
+    [data-input-image-audio-toolbar-wrap],
+    [data-text-node-chrome],
+    [data-image-compare-toolbar],
+    [data-image-tile-toolbar],
+    [data-compact-media-toolbar],
+    [data-node-delete-chrome]
+),
+body.canvas-node-dragging :is(
+    .node-float-chrome:not([data-node-label-chrome]),
+    [data-gen-media-toolbar],
+    [data-input-image-toolbar],
+    [data-input-image-audio-toolbar-wrap],
+    [data-text-node-chrome],
+    [data-image-compare-toolbar],
+    [data-image-tile-toolbar],
+    [data-compact-media-toolbar],
+    [data-node-delete-chrome]
+) {
+    opacity: 0 !important;
+    visibility: hidden !important;
+    pointer-events: none !important;
+    transition: none !important;
+}
+
+#canvas-bg:is(.canvas-panning, .canvas-local-panning) :is(
+    [data-gen-prompt-panel-host],
+    [data-gen-prompt-panel]
+) {
+    opacity: 0 !important;
+    visibility: hidden !important;
+    pointer-events: none !important;
+    transition: none !important;
+}
+
+#canvas-bg.canvas-viewport-interacting :is(
+    [data-gen-prompt-panel-host],
+    [data-gen-prompt-panel]
+) {
+    opacity: 1 !important;
+    visibility: visible !important;
+    pointer-events: auto !important;
+}
+
+/* 快速平移不挂全局平移类；只隐藏已有提示词框，避免整棵画布重算样式。 */
+#canvas-bg [data-gen-prompt-panel-host].canvas-pan-hidden {
+    opacity: 0 !important;
+    visibility: hidden !important;
+    pointer-events: none !important;
+    transition: none !important;
+}
+
+#canvas-bg:is(.canvas-node-dragging, .canvas-local-node-dragging, .canvas-box-select-group-dragging)
+    .node-wrapper :is([data-generation-timer], .generation-timer-badge),
+body.canvas-node-dragging .node-wrapper :is([data-generation-timer], .generation-timer-badge) {
+    opacity: 0 !important;
+    visibility: hidden !important;
+    pointer-events: none !important;
+    transition: none !important;
+}
+
+/*
+ * 平移/缩放起手与松手会切换 data-gesture-lite / data-pan-lite。每条 `[data-*-lite] .X` 规则都会让所有 .X
+ * 在切换那一帧重算样式：原来这里针对每条连线的 3 条 path、每个节点的端口/命中区和每张图片，
+ * 85 节点 146 连线时一次切换要重算约 3000 个元素（实测起手、松手各一帧 30ms+）。
+ * 这些规则只是隐藏或禁用指针：平移只改世界层 transform，不会重绘它们；指针由 canvas-pan-hit-shield 挡住。
+ * 所以只保留数量少、只在生成中才有的流光动画降级，其余去掉。
+ */
+.canvas-world[data-gesture-lite] .connection-group .edge-flow,
+.canvas-world[data-gesture-lite] .connection-group .edge-flow-glow,
+.canvas-world[data-gesture-lite] .connection-group animateTransform {
+    display: none !important;
+}
+/* 远景密集模式的节点标题已迁移到屏幕空间单层 Canvas（DenseOverviewLabelCanvas），
+   不再随世界层 CSS scale 逐帧重栅格化文字，缩放跟手期间保持可见。 */
+/* 生成动画（简约/思考/积木/进度/取景）都是常驻的 CSS 循环动画。生成中一直播，
+   平移时世界层每帧都要和它们一起重新合成，拖起来发粘。手势中停在当前帧，松手接着播。
+   新增生成动画样式时，把其中带 animation 的类补进这里。 */
+.canvas-world[data-gesture-lite] :is(
+    .sgso-spin,
+    .tgo-f0, .tgo-f1, .tgo-f2, .tgo-f3, .tgo-f4, .tgo-f5, .tgo-ch, .tgo-sweep,
+    .bko-b,
+    .pgo-creep, .pgo-head,
+    .vfo-corner, .vfo-reticle, .vfo-dot
+) {
+    animation-play-state: paused !important;
+}
+/* 秒表底部发丝线的呼吸动画（generationTimer.css）。普通平移只挂 data-gesture-lite，
+   不挂 canvas-panning，原有暂停规则命中不了；这里补上，数字照常走时。 */
+.canvas-world[data-gesture-lite] .gen-timer-pill::after {
+    animation-play-state: paused !important;
+}
+
+/*
+ * skipNotify 平移不挂 canvas-panning。提示词、参考条、文字工具条挂在 data-pan-lite 上，
+ * 只在纯平移时生效；缩放仍走 gesture-lite，输入框留着。
+ * 这些层是 absolute，藏掉不改节点盒子。文字/Agent 卡片 contain 住，避免跟手时重排。
+ */
+.canvas-world[data-pan-lite] :is(
+    [data-gen-prompt-panel-host],
+    [data-text-node-chrome],
+    [data-text-node-external-composer],
+    [data-gen-ref-strip-overlay],
+    [data-gen-media-toolbar],
+    [data-input-image-toolbar],
+    [data-image-compare-toolbar],
+    [data-image-tile-toolbar],
+    [data-compact-media-toolbar]
+) {
+    /* 只用 opacity 藏：opacity 不继承，起手/松手只重算这一层。
+       visibility / pointer-events 是继承属性，选中节点的提示词面板有 2000+ 后代，
+       撤掉时要整棵重算样式（实测松手单帧 30ms+）。平移期间有 canvas-pan-hit-shield 挡指针。
+       也不再跳过子树渲染：撤掉跳过时子树要整棵重建样式和布局，实测 60ms+。 */
+    opacity: 0 !important;
+    transition: none !important;
+}
+/* 失败文案是滚动层。平移不换缩放，但 overflow:auto 仍会单独合成，跟手时多张失败卡会掉帧。 */
+.canvas-world[data-pan-lite] [data-gen-failure-overlay],
+.canvas-world[data-pan-lite] [data-gen-failure-overlay] .overflow-y-auto {
+    overflow: hidden !important;
+}
+.canvas-world[data-pan-lite] .node-wrapper[data-node-type="custom-agent"] [data-agent-card],
+.canvas-world[data-pan-lite] .node-wrapper[data-node-type="text-node"] [data-text-node-body],
+#canvas-bg.canvas-node-dragging .node-wrapper.node-dragging-self[data-node-type="custom-agent"] [data-agent-card],
+#canvas-bg.canvas-local-node-dragging .node-wrapper.node-dragging-self[data-node-type="custom-agent"] [data-agent-card],
+#canvas-bg.canvas-node-dragging .node-wrapper.node-dragging-self[data-node-type="text-node"] [data-text-node-body],
+#canvas-bg.canvas-local-node-dragging .node-wrapper.node-dragging-self[data-node-type="text-node"] [data-text-node-body] {
+    contain: layout paint style;
+}

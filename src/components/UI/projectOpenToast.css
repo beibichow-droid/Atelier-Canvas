@@ -1,0 +1,109 @@
+/* 与 showModal 弹窗共用浏览器顶层，避免复制等提示被弹窗和遮罩压住。 */
+.toast-top-layer {
+    position: fixed;
+    inset: 0;
+    width: auto;
+    height: auto;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    overflow: visible;
+    pointer-events: none;
+}
+
+.toast-top-layer:popover-open {
+    display: block;
+}
+
+.project-open-toast-position,
+[data-project-opening] {
+    position: fixed;
+    top: 72px;
+    right: auto;
+    bottom: auto;
+    height: fit-content;
+    left: calc(50% + var(--studio-frame-left, 0px) / 2);
+    transform: translateX(-50%);
+    z-index: 9999;
+    pointer-events: none;
+    max-width: calc(100vw - var(--studio-frame-left, 0px) - 32px);
+}
+
+.project-open-toast-position {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+}
+
+[data-project-open-toast],
+[data-project-opening] {
+    color: #e4e4e7;
+    background: #232323;
+    border: 1px solid #383838;
+    border-radius: 12px;
+    box-shadow: none;
+    backdrop-filter: none;
+    min-width: 240px;
+    max-width: 100%;
+    animation: project-open-enter 220ms ease-out both;
+}
+
+[data-project-open-toast] {
+    pointer-events: auto;
+    transition: opacity 200ms ease, translate 200ms ease;
+}
+
+[data-project-open-toast] > svg,
+[data-project-opening] span {
+    color: #a1a1aa;
+}
+
+[data-project-opening] .bg-gradient-to-r {
+    background: #d4d4d8;
+}
+
+[data-project-open-toast="light"],
+[data-project-opening="light"] {
+    color: #27272a;
+    background: #fafafa;
+    border-color: #e4e4e7;
+}
+
+[data-project-open-toast="light"] > svg,
+[data-project-opening="light"] span {
+    color: #71717a;
+}
+
+[data-project-opening="light"] .h-1\.5 {
+    background: #e4e4e7;
+}
+
+[data-project-opening="light"] .h-full {
+    background: #71717a;
+}
+
+[data-project-open-toast][data-exiting] {
+    animation: project-open-exit 200ms ease-in both;
+    transform: none;
+}
+
+@keyframes project-open-enter {
+    from { opacity: 0; translate: 0 -8px; }
+    to { opacity: 1; translate: 0 0; }
+}
+
+@keyframes project-open-exit {
+    from { opacity: 1; translate: 0 0; }
+    to { opacity: 0; translate: 0 -6px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    [data-project-open-toast], [data-project-opening] {
+        animation: none;
+        transition: none;
+    }
+    [data-project-open-toast][data-exiting] { opacity: 0; }
+}

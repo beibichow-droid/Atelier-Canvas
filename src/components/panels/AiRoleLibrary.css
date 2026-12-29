@@ -1,0 +1,30 @@
+.ai-role-library-dialog { position: relative; outline: none; }
+.ai-role-library-content { display: flex; flex: 1; flex-direction: column; min-height: 0; }
+.ai-role-library-header { padding-left: 14px; }
+.ai-role-library-titlebar { display: flex; align-items: center; gap: 4px; min-width: 0; }
+.ai-role-library-titlebar .pose-wall-heading { min-width: 0; gap: 0; }
+.ai-role-library-titlebar .pose-wall-heading h2 { margin: 0; }
+.ai-role-library-header-actions { display: flex; align-items: center; justify-content: flex-end; flex-wrap: wrap; gap: 8px; margin-left: auto; }
+.ai-role-library-action { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 32px; padding: 6px 10px; border: 1px solid var(--pw-line); border-radius: 7px; white-space: nowrap; }
+.ai-role-library-action:hover { background: var(--pw-hover); }
+.ai-role-library-action-primary { background: var(--pw-primary); color: var(--pw-on-primary); }
+.ai-role-library-action-primary:hover { background: var(--pw-accent); opacity: .9; }
+.ai-role-library-sidebar > div:first-child { flex-shrink: 0; }
+.ai-role-library-category { position: relative; }
+.ai-role-library-category > div { position: absolute; right: 2px; background: var(--pw-side); border-radius: 6px; }
+.ai-role-library-category:has([aria-current="page"]) { background: var(--pw-active); color: var(--pw-text); }
+.ai-role-library-category:focus-within > div { pointer-events: auto; opacity: 1; }
+.ai-role-library-main .pose-wall-toolbar { min-height: 62px; }
+.ai-role-library-filters { flex-shrink: 0; gap: 6px; margin-bottom: 12px; }
+.ai-role-library-filter-button { background: var(--pw-bar); color: var(--pw-muted); }
+.ai-role-library-filter-button:hover, .ai-role-library-filter-button[aria-pressed="true"], .ai-role-library-filter-button[aria-expanded="true"] { background: var(--pw-active); color: var(--pw-text); }
+.ai-role-library-grid { display: grid; flex: 1; min-height: 0; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); align-content: start; gap: 12px; overflow-y: auto; padding: 0 2px 12px; }
+.ai-role-library-empty { grid-column: 1 / -1; min-height: 260px; }
+.ai-role-library-grid [role="button"]:focus-visible { outline: 2px solid var(--pw-accent); outline-offset: 2px; }
+@container (max-width: 680px) {
+    .ai-role-library-header { gap: 12px; }
+    .ai-role-library-header-actions { width: 100%; justify-content: flex-start; margin-left: 0; gap: 6px; }
+    .ai-role-library-header-actions > button:last-child { margin-left: auto; }
+    .ai-role-library-action { padding: 5px 8px; }
+    .ai-role-library-grid { grid-template-columns: repeat(auto-fill, minmax(110px, 1fr)); gap: 8px; }
+}

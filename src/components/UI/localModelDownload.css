@@ -1,0 +1,17 @@
+.local-model-download { display: flex; flex-direction: column; gap: 8px; min-width: 0; padding: 12px; border: 1px solid currentColor; border-color: color-mix(in srgb, currentColor 12%, transparent); border-radius: 10px; color: inherit; background: transparent; font-size: 11px; }
+.local-model-download > progress { display: block; width: 100%; height: 4px; border: 0; border-radius: 4px; overflow: hidden; appearance: none; accent-color: currentColor; color: inherit; background: color-mix(in srgb, currentColor 15%, transparent); }
+.local-model-download > progress::-webkit-progress-bar { background: color-mix(in srgb, currentColor 15%, transparent); }
+.local-model-download > progress::-webkit-progress-value { background: currentColor; border-radius: 4px; }
+.local-model-download > progress:indeterminate { background: linear-gradient(90deg, transparent, currentColor, transparent) 0 / 40% 100% no-repeat, color-mix(in srgb, currentColor 15%, transparent); animation: model-download-wait 1.4s ease-in-out infinite alternate; }
+.local-model-download > progress:indeterminate::-webkit-progress-bar { background: transparent; }
+.local-model-download > p { margin: 0; overflow-wrap: anywhere; line-height: 1.5; }
+.local-model-download > span, .local-model-download > small { opacity: .65; font-size: 11px; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.local-model-download > button { display: flex; align-items: center; justify-content: center; gap: 7px; width: 100%; border: 1px solid color-mix(in srgb, currentColor 12%, transparent); border-radius: 8px; background: transparent; color: inherit; padding: 8px 10px; font: inherit; cursor: pointer; }
+.local-model-download > button:hover { background: color-mix(in srgb, currentColor 6%, transparent); }
+.local-model-download > button:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+.local-model-download-host { position: fixed; right: 20px; bottom: 20px; z-index: 100000; width: min(300px, calc(100vw - 40px)); max-height: 60vh; overflow: auto; display: grid; gap: 8px; }
+.local-model-download-host > div { background: var(--studio-content-surface, #18181b); color: var(--studio-content-text-1, #f5f5f5); border-radius: 10px; box-shadow: 0 6px 24px #0003; }
+.local-model-download-host h3 { margin: 12px 12px 0; font-size: 12px; font-weight: 500; }
+.local-model-download-host .local-model-download { border: 0; }
+@keyframes model-download-wait { to { background-position: 100%; } }
+@media (prefers-reduced-motion: reduce) { .local-model-download > progress:indeterminate { animation: none; } }

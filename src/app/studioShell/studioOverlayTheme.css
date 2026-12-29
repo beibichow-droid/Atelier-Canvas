@@ -1,0 +1,256 @@
+/* Studio portals use the interface palette; canvas editors and creator artwork retain their own palettes. */
+html[data-studio-shell]:not([data-studio-view="canvas"]) :is(
+    .node-dropdown-menu:not(.creator-range-menu, .model-source-bubbles), .harness-picker,
+    .sketch-chat-local-skill-perm-panel, .sketch-chat-composer-more-panel, .sketch-chat-agent-skill-menu,
+    .sg-image-tool-modal, .studio-canvas-detail, .studio-harness-settings, .studio-project-menu, .studio-project-dialog, .scl-dialog, .sg-result-info, .sf-advanced, .motion-asset-picker, .motion-trim,
+    .sw-style-menu, .sw-send-dialog, .studio-plugin-modal, .settings-custom-model-dialog
+) {
+    --studio-bg: var(--studio-content-bg);
+    --studio-surface: var(--studio-content-surface);
+    --studio-surface-2: var(--studio-content-raised);
+    --studio-text-1: var(--studio-content-text-1);
+    --studio-text-2: var(--studio-content-text-2);
+    --studio-text-3: var(--studio-content-text-3);
+    --studio-text-4: var(--studio-content-text-4);
+    --studio-border: var(--studio-content-border);
+    --studio-border-strong: var(--studio-content-border-strong);
+    --picker-text: var(--studio-content-text-1);
+    --picker-muted: var(--studio-content-text-3);
+    --picker-line: var(--studio-content-border-strong);
+    --picker-hover: var(--studio-content-hover);
+    --picker-selected: var(--studio-content-hover);
+    background-color: var(--studio-content-surface) !important;
+    color: var(--studio-content-text-1) !important;
+    border-color: var(--studio-content-border) !important;
+    color-scheme: var(--studio-content-scheme);
+}
+
+html[data-studio-shell]:not([data-studio-view="canvas"]) :is(.node-dropdown-menu:not(.creator-range-menu, .model-source-bubbles), .harness-picker, .sketch-chat-local-skill-perm-panel, .sketch-chat-composer-more-panel, .sketch-chat-agent-skill-menu, .sw-style-menu) :is(button, input, label) {
+    color: var(--studio-content-text-2) !important;
+}
+html[data-studio-shell]:not([data-studio-view="canvas"]) :is(.node-dropdown-menu:not(.creator-range-menu, .model-source-bubbles), .harness-picker, .sketch-chat-local-skill-perm-panel, .sketch-chat-agent-skill-menu) :is(button:hover, [data-dropdown-option-selected="true"], .is-selected, .sketch-chat-agent-skill-menu-item--active) {
+    background-color: var(--studio-content-hover) !important;
+    color: var(--studio-content-text-1) !important;
+}
+html[data-studio-shell]:not([data-studio-view="canvas"]) .harness-picker .harness-pill-opt[aria-pressed="true"],
+html[data-studio-shell]:not([data-studio-view="canvas"]) .harness-picker .harness-pill-opt[aria-pressed="true"]:hover,
+html[data-studio-shell]:not([data-studio-view="canvas"]) .harness-picker .harness-duration-opt[aria-pressed="true"],
+html[data-studio-shell]:not([data-studio-view="canvas"]) .harness-picker .harness-duration-opt[aria-pressed="true"]:hover {
+    background-color: var(--studio-content-text-1) !important;
+    border-color: var(--studio-content-text-1) !important;
+    color: var(--studio-content-bg) !important;
+}
+html[data-studio-shell]:not([data-studio-view="canvas"]) .harness-picker .harness-seg-bar button[aria-pressed="true"],
+html[data-studio-shell]:not([data-studio-view="canvas"]) .harness-picker .harness-seg-bar button[aria-pressed="true"]:hover {
+    background-color: var(--studio-content-hover) !important;
+    color: var(--studio-content-text-1) !important;
+}
+html[data-studio-shell]:not([data-studio-view="canvas"]) .harness-picker .harness-duration-custom input {
+    color: var(--studio-content-text-1) !important;
+}
+html[data-studio-shell]:not([data-studio-view="canvas"]) :is(.sketch-chat-local-skill-perm-title, .sketch-chat-local-skill-perm-icon, .sketch-chat-local-skill-perm-check, .sketch-chat-agent-skill-menu-item-name, .sketch-chat-composer-more-label, .sketch-chat-composer-more-head) { color: var(--studio-content-text-1); }
+html[data-studio-shell]:not([data-studio-view="canvas"]) :is(.sketch-chat-local-skill-perm-label, .sketch-chat-local-skill-perm-desc, .sketch-chat-agent-skill-menu-item-preview, .sketch-chat-agent-skill-menu-head, .sketch-chat-composer-more-hint) { color: var(--studio-content-text-3); }
+html[data-studio-shell]:not([data-studio-view="canvas"]) .sw-style-menu small { color: var(--studio-content-text-2); }
+html[data-studio-shell]:not([data-studio-view="canvas"]) :is(.node-dropdown-menu:not(.creator-range-menu), .harness-picker, .studio-harness-settings, .studio-composer, .studio-generation, .tb-composer, .motion-composer, .sf-composer) .model-brand-logo { background-color: currentColor; }
+html[data-studio-shell]:not([data-studio-view="canvas"]) :is(.studio-composer, .studio-generation, .tb-composer, .motion-composer, .sf-composer, .sw-composer) .node-dropdown-button { background-color: transparent !important; color: var(--studio-content-text-2) !important; border-color: var(--studio-content-border) !important; color-scheme: var(--studio-content-scheme); }
+
+/* Dialog contents have fixed legacy colors as well as the outer surface. */
+html[data-studio-shell]:not([data-studio-view="canvas"]) :is(.studio-harness-settings, .studio-project-dialog, .scl-dialog, .sg-result-info, .sf-advanced, .motion-asset-picker, .motion-trim, .sw-send-dialog, .settings-custom-model-dialog) :is(label, legend, p, small, dt, h4, summary) { color: var(--studio-content-text-2); }
+html[data-studio-shell]:not([data-studio-view="canvas"]) :is(.studio-harness-settings, .studio-project-dialog, .scl-dialog, .sg-result-info, .sf-advanced, .motion-asset-picker, .motion-trim, .sw-send-dialog, .settings-custom-model-dialog) :is(input:not([type="checkbox"]):not([type="radio"]):not([type="range"]), textarea, :is(select, .rounded-select)) {
+    background-color: var(--studio-content-raised) !important;
+    color: var(--studio-content-text-1) !important;
+    border-color: var(--studio-content-border-strong) !important;
+}
+html[data-studio-shell]:not([data-studio-view="canvas"]) :is(.studio-harness-settings, .studio-project-dialog, .scl-dialog, .sg-result-info, .sf-advanced, .motion-asset-picker, .motion-trim, .settings-custom-model-dialog) pre {
+    background-color: var(--studio-content-raised) !important;
+    color: var(--studio-content-text-1) !important;
+    border-color: var(--studio-content-border-strong) !important;
+}
+html[data-studio-shell] .sw-send-dialog .sw-send-preview > pre {
+    background-color: transparent !important;
+    border-color: transparent !important;
+    color: inherit !important;
+}
+html[data-studio-shell] .sw-send-dialog .sw-search,
+html[data-studio-shell] .sw-send-dialog .sw-search input:not([type="checkbox"]):not([type="radio"]):not([type="range"]) {
+    background-color: transparent !important;
+    border-color: var(--studio-content-border) !important;
+}
+html[data-studio-shell]:not([data-studio-view="canvas"]) :is(.studio-harness-settings, .scl-dialog, .sg-result-info, .sf-advanced, .motion-asset-picker, .motion-trim, .sw-send-dialog, .settings-custom-model-dialog) :is(input, textarea)::placeholder { color: var(--studio-content-text-3); }
+html[data-studio-shell]:not([data-studio-view="canvas"]) :is(.studio-harness-settings, .scl-dialog, .sf-advanced, .motion-asset-picker, .motion-trim, .sw-send-dialog, .settings-custom-model-dialog, .api-provider-dialog) .node-dropdown-button { background-color: var(--studio-content-raised) !important; color: var(--studio-content-text-1) !important; border-color: var(--studio-content-border-strong) !important; color-scheme: var(--studio-content-scheme); }
+html[data-studio-shell]:not([data-studio-view="canvas"]) .settings-workspace .node-dropdown-button {
+    background-color: color-mix(in srgb, var(--studio-content-surface, #1d1d1d) 96%, var(--studio-content-text-1, #fafafa) 4%) !important;
+    color: var(--studio-content-text-1) !important;
+    border: 1px solid var(--studio-content-border) !important;
+    color-scheme: var(--studio-content-scheme);
+}
+html[data-studio-shell]:not([data-studio-view="canvas"]) .settings-workspace .node-dropdown-button:is(:hover, [aria-expanded="true"]) {
+    background-color: color-mix(in srgb, var(--studio-content-surface, #1d1d1d) 92%, var(--studio-content-text-1, #fafafa) 8%) !important;
+    border-color: var(--studio-content-border-strong) !important;
+}
+html[data-studio-shell]:not([data-studio-view="canvas"]) .settings-workspace .model-menu-switcher-label {
+    color: var(--studio-content-text-3);
+}
+html[data-studio-shell]:not([data-studio-view="canvas"]) .settings-workspace .model-menu-switcher .model-menu-switcher-trigger {
+    background-color: color-mix(in srgb, var(--studio-content-surface, #1d1d1d) 96%, var(--studio-content-text-1, #fafafa) 4%) !important;
+    border-color: var(--studio-content-border) !important;
+}
+html[data-studio-shell]:not([data-studio-view="canvas"]) .settings-workspace .model-menu-switcher .model-menu-switcher-trigger:is(:hover, [aria-expanded="true"]) {
+    background-color: color-mix(in srgb, var(--studio-content-surface, #1d1d1d) 92%, var(--studio-content-text-1, #fafafa) 8%) !important;
+    border-color: var(--studio-content-border-strong) !important;
+}
+html[data-studio-shell]:not([data-studio-view="canvas"]) :is(.studio-harness-settings, .scl-dialog, .sg-result-info, .sf-advanced, .motion-asset-picker, .motion-trim, .sw-send-dialog, .settings-custom-model-dialog) button:not(.is-danger):not(.scl-danger):not(.scl-primary):not(.motion-trim-confirm):not(.is-primary):not(.model-assistant-primary):not([type="submit"]) { color: var(--studio-content-text-2); border-color: var(--studio-content-border); }
+html[data-studio-shell]:not([data-studio-view="canvas"]) :is(.studio-harness-settings, .scl-dialog, .sg-result-info, .sf-advanced, .motion-asset-picker, .motion-trim, .sw-send-dialog, .settings-custom-model-dialog) button:hover:not(:disabled):not(.is-primary):not(.scl-primary):not(.motion-trim-confirm):not(.model-assistant-primary):not([type="submit"]) { background-color: var(--studio-content-hover); }
+html[data-studio-shell] .sw-send-dialog :is(.sw-send-list, .sw-send-groups) button:hover { background-color: transparent !important; }
+html[data-studio-shell] .sw-send-dialog .sw-primary {
+    background-color: var(--studio-content-hover, #3a3a42) !important;
+    color: var(--studio-content-text-1, #ececf2) !important;
+    border-color: transparent !important;
+}
+html[data-studio-shell] .sw-send-dialog .sw-primary:hover:not(:disabled) {
+    background-color: color-mix(in srgb, var(--studio-content-text-1, #ececf2) 12%, var(--studio-content-hover, #3a3a42)) !important;
+    color: var(--studio-content-text-1, #ececf2) !important;
+}
+html[data-studio-shell] .sw-send-dialog .sw-primary:disabled {
+    background-color: var(--studio-content-raised, #2c2c32) !important;
+    color: var(--studio-content-text-3, #8d8d98) !important;
+}
+html[data-studio-shell]:not([data-studio-view="canvas"]) :is(.scl-primary, .motion-trim-confirm, .sw-send-dialog button[type="submit"], .settings-custom-model-dialog button[type="submit"]) { background-color: var(--studio-content-text-1); color: var(--studio-content-surface); border-color: var(--studio-content-text-1); }
+html[data-studio-shell]:not([data-studio-view="canvas"]) :is(.studio-harness-settings, .scl-dialog, .sw-send-dialog) :is([role="alert"], .studio-harness-error, .scl-error, .scl-danger) { color: var(--studio-content-error); }
+html[data-studio-shell]:not([data-studio-view="canvas"]) :is(.studio-harness-settings, .scl-dialog, .sg-result-info, .sf-advanced, .motion-asset-picker, .motion-trim, .sw-send-dialog, .settings-custom-model-dialog) :is(button, input, textarea, :is(select, .rounded-select)):focus-visible { outline-color: var(--studio-content-border-strong); }
+
+html[data-studio-shell]:not([data-studio-view="canvas"]) .studio-harness-settings :is(.studio-harness-preference, .studio-harness-plugin-section, .studio-harness-plugin-grid details, .studio-harness-upstream-heading > span, .studio-harness-settings__body > nav) { border-color: var(--studio-content-border); }
+html[data-studio-shell]:not([data-studio-view="canvas"]) .studio-harness-settings :is(.studio-harness-setting-dropdown .node-dropdown-button, nav button[aria-current="page"], .studio-harness-plugin-grid details, .studio-harness-config) { background-color: var(--studio-content-raised); color: var(--studio-content-text-1); }
+html[data-studio-shell]:not([data-studio-view="canvas"]) .studio-harness-settings :is(.studio-harness-preference small, .studio-harness-section-heading, .studio-harness-upstream-heading > span) { color: var(--studio-content-text-3); }
+html[data-studio-shell]:not([data-studio-view="canvas"]) :is(.studio-harness-settings, .studio-harness-settings-menu) {
+    --studio-harness-field-bg: color-mix(in srgb, var(--studio-content-surface) 96%, var(--studio-content-text-1) 4%);
+    --studio-harness-field-active: color-mix(in srgb, var(--studio-content-surface) 92%, var(--studio-content-text-1) 8%);
+}
+html[data-studio-shell]:not([data-studio-view="canvas"]) .studio-harness-settings :is(input:not([type="checkbox"]):not([type="radio"]):not([type="range"]), textarea, :is(select, .rounded-select), .studio-harness-search, .node-dropdown-button) {
+    background-color: var(--studio-harness-field-bg) !important;
+    border-color: var(--studio-content-border-strong) !important;
+}
+html[data-studio-shell]:not([data-studio-view="canvas"]) .studio-harness-settings .studio-harness-setting-dropdown button.node-dropdown-button:is(:hover, [aria-expanded="true"]) { background-color: var(--studio-harness-field-active) !important; }
+html[data-studio-shell]:not([data-studio-view="canvas"]) .studio-harness-settings .node-dropdown-button { color: var(--studio-content-text-1) !important; }
+html[data-studio-shell]:not([data-studio-view="canvas"]) .studio-harness-settings-menu.node-dropdown-menu {
+    background-color: var(--studio-harness-field-bg) !important;
+    border-color: var(--studio-content-border-strong) !important;
+}
+html[data-studio-shell]:not([data-studio-view="canvas"]) .studio-harness-settings-menu.node-dropdown-menu button:is(:hover, :focus-visible, [data-dropdown-option-selected="true"]) {
+    background-color: var(--studio-harness-field-active) !important;
+    color: var(--studio-content-text-1) !important;
+}
+html[data-studio-shell]:not([data-studio-view="canvas"]) .studio-harness-settings .studio-harness-search input:not([type="checkbox"]):not([type="radio"]):not([type="range"]) {
+    background-color: transparent !important;
+}
+html[data-studio-shell]:not([data-studio-view="canvas"]) .studio-harness-settings .studio-harness-search:focus-within {
+    outline: 2px solid var(--studio-content-border-strong);
+    outline-offset: 2px;
+}
+html[data-studio-shell]:not([data-studio-view="canvas"]) :is(.settings-model-config, .settings-custom-model-dialog, .settings-model-select-menu) {
+    --studio-model-field-bg: color-mix(in srgb, var(--studio-content-surface) 96%, var(--studio-content-text-1) 4%);
+    --studio-model-field-active: color-mix(in srgb, var(--studio-content-surface) 92%, var(--studio-content-text-1) 8%);
+}
+html[data-studio-shell]:not([data-studio-view="canvas"]) .settings-custom-model-dialog :is(input:not([type="checkbox"]):not([type="radio"]):not([type="range"]), textarea, :is(select, .rounded-select), .node-dropdown-button),
+html[data-studio-shell]:not([data-studio-view="canvas"]) .settings-model-select-menu.node-dropdown-menu {
+    background-color: var(--studio-model-field-bg) !important;
+    border-color: var(--studio-content-border-strong) !important;
+    color: var(--studio-content-text-1) !important;
+}
+html[data-studio-shell]:not([data-studio-view="canvas"]) .settings-model-config :is(.sketch-input-block, .sketch-input-inline, .settings-model-search):not(button) {
+    background-color: var(--model-recessed-bg, var(--studio-model-field-bg)) !important;
+    border-color: transparent !important;
+    color: var(--studio-content-text-1) !important;
+}
+html[data-studio-shell]:not([data-studio-view="canvas"]) .settings-model-config .settings-model-filter-bar button.settings-model-search {
+    background-color: var(--model-button-bg, var(--studio-model-field-bg)) !important;
+    border-color: var(--model-button-border, var(--studio-content-border)) !important;
+    color: var(--studio-content-text-1) !important;
+}
+html[data-studio-shell]:not([data-studio-view="canvas"]) .settings-model-config .settings-model-key-actions > .settings-key-tag-dropdown > button.sketch-input-inline,
+html[data-studio-shell]:not([data-studio-view="canvas"]) .settings-model-config .settings-model-key-actions > button.sketch-input-inline {
+    background-color: var(--model-button-bg, var(--studio-model-field-bg)) !important;
+    border-color: var(--model-button-border, var(--studio-content-border)) !important;
+    color: var(--model-text, var(--studio-content-text-1)) !important;
+}
+html[data-studio-shell]:not([data-studio-view="canvas"]) .settings-model-config .settings-model-key-actions > button.settings-key-action-btn.is-primary {
+    background-color: var(--model-primary-btn-bg, var(--studio-model-field-active)) !important;
+    border-color: color-mix(in srgb, var(--model-primary-btn-text, #fff) 10%, transparent) !important;
+    color: var(--model-primary-btn-text, var(--studio-content-text-1)) !important;
+}
+html[data-studio-shell]:not([data-studio-view="canvas"]) .settings-model-config .settings-model-key-actions > .settings-key-tag-dropdown > button.sketch-input-inline:hover,
+html[data-studio-shell]:not([data-studio-view="canvas"]) .settings-model-config .settings-model-key-actions > button.sketch-input-inline:hover:not(:disabled) {
+    background-color: var(--model-button-hover, var(--studio-model-field-active)) !important;
+    border-color: var(--model-border-hover, var(--studio-content-border-strong)) !important;
+}
+html[data-studio-shell]:not([data-studio-view="canvas"]) .settings-model-config .settings-model-key-actions > button.settings-key-action-btn.is-primary:hover:not(:disabled) {
+    background-color: var(--model-primary-btn-hover, var(--studio-model-field-active)) !important;
+}
+html[data-studio-shell]:not([data-studio-view="canvas"]) .settings-model-config .sketch-dropdown {
+    background-color: var(--model-popover-bg, var(--studio-model-field-bg)) !important;
+    border-color: var(--model-popover-border, var(--studio-content-border)) !important;
+    color: var(--studio-content-text-1) !important;
+}
+html[data-studio-shell]:not([data-studio-view="canvas"]) .settings-model-config :is(.sketch-input-inline, .sketch-input-block, .settings-model-search):not(button):hover {
+    border-color: var(--model-border-hover, var(--studio-content-border-strong)) !important;
+}
+html[data-studio-shell]:not([data-studio-view="canvas"]) .settings-model-config :is(.sketch-input-inline, .sketch-input-block, .settings-model-search):not(button):is(:focus, :focus-within) {
+    border-color: var(--model-focus-border, var(--studio-content-border-strong)) !important;
+    box-shadow: none;
+    outline: none;
+}
+html[data-studio-shell]:not([data-studio-view="canvas"]) .settings-model-config :is(.settings-model-card, .settings-global-card .settings-global-row:not(.settings-global-row--tags)) :is(.sketch-input-inline, .sketch-input-block),
+html[data-studio-shell]:not([data-studio-view="canvas"]) .settings-model-config :is(.settings-model-card, .settings-global-card .settings-global-row:not(.settings-global-row--tags)) :is(.sketch-input-inline, .sketch-input-block):hover {
+    background-color: transparent !important;
+    border-color: transparent !important;
+    box-shadow: none;
+}
+html[data-studio-shell]:not([data-studio-view="canvas"]) .settings-model-config :is(.settings-model-card, .settings-global-card .settings-global-row:not(.settings-global-row--tags)) :is(.sketch-input-inline, .sketch-input-block):is(:focus, :focus-within) {
+    background-color: color-mix(in srgb, var(--model-field-bg, var(--studio-model-field-bg)) 52%, transparent) !important;
+    border-color: var(--model-focus-border, var(--studio-content-border-strong)) !important;
+    box-shadow: none;
+    outline: none;
+}
+html[data-studio-shell]:not([data-studio-view="canvas"]) .settings-model-config .sketch-dropdown-item { color: var(--studio-content-text-1); }
+html[data-studio-shell]:not([data-studio-view="canvas"]) .settings-model-config .sketch-dropdown :is(button:hover, button:focus-visible, .bg-zinc-800, .bg-zinc-100),
+html[data-studio-shell]:not([data-studio-view="canvas"]) .settings-model-select-menu.node-dropdown-menu button:is(:hover, :focus-visible, [data-dropdown-option-selected="true"]) {
+    background-color: var(--studio-model-field-active) !important;
+}
+html[data-studio-shell]:not([data-studio-view="canvas"]) .settings-custom-model-dialog .settings-model-select button.node-dropdown-button:is(:hover, [aria-expanded="true"]) { background-color: var(--studio-model-field-active) !important; }
+html[data-studio-shell]:not([data-studio-view="canvas"]) :is(.settings-model-config, .settings-custom-model-dialog) :is(input, textarea)::placeholder { color: var(--studio-content-text-3); }
+html[data-studio-shell]:not([data-studio-view="canvas"]) .scl-dialog :is(footer, .scl-scope, .scl-check, .scl-preview-message) { border-color: var(--studio-content-border); }
+html[data-studio-shell]:not([data-studio-view="canvas"]) .scl-dialog :is(small, .scl-hint, .scl-progress) { color: var(--studio-content-text-3); }
+html[data-studio-shell]:not([data-studio-view="canvas"]) .sg-result-info :is(dt, h4) { color: var(--studio-content-text-3); }
+html[data-studio-shell]:not([data-studio-view="canvas"]) :is(.motion-trim-status, .studio-canvas-detail-project, .studio-canvas-detail-heading > span, .sg-image-tool-modal > header p, .sg-image-tool-modal > header button) { color: var(--studio-content-text-2); }
+html[data-studio-shell]:not([data-studio-view="canvas"]) .sg-image-tool-modal > header button:hover { background-color: var(--studio-content-hover); color: var(--studio-content-text-1); }
+
+/* Questions and runtime approvals stay in the harness window rather than a body portal. */
+.studio-main[data-studio-content] :is(.studio-harness-questions, .studio-harness-approval) { background: var(--studio-content-surface); color: var(--studio-content-text-1); color-scheme: var(--studio-content-scheme); }
+.studio-main[data-studio-content] .studio-harness-questions :is(label, textarea, button) { background-color: var(--studio-content-raised); color: var(--studio-content-text-1); border-color: var(--studio-content-border-strong); }
+.studio-main[data-studio-content] .studio-harness-questions small,
+.studio-main[data-studio-content] .studio-harness-approval .agent-runtime-approval__copy span { color: var(--studio-content-text-3); }
+.studio-main[data-studio-content] .studio-harness-questions button[type="submit"],
+.studio-main[data-studio-content] .studio-harness-approval button.is-primary { background-color: var(--studio-content-text-1); color: var(--studio-content-surface); }
+.studio-main[data-studio-content] .studio-harness-approval button { background-color: var(--studio-content-raised); color: var(--studio-content-text-1); border-color: var(--studio-content-border-strong); }
+
+/* The creator profile has its own selectable artwork palette, including its range picker. */
+.creator-range-menu:not(.is-dark) { color-scheme: light; }
+.creator-range-menu.is-dark { color-scheme: dark; }
+
+/* Question card theming: options, text field, step bars and actions follow the content palette. */
+.studio-main[data-studio-content] .studio-harness-questions.qcard { border-color: var(--studio-content-border); }
+.studio-main[data-studio-content] .qcard .qcard__options label { background-color: transparent; border-color: var(--studio-content-border); }
+.studio-main[data-studio-content] .qcard .qcard__options label:hover { background-color: var(--studio-content-raised); }
+.studio-main[data-studio-content] .qcard .qcard__options label.is-selected { background-color: var(--studio-content-raised); border-color: var(--studio-content-text-3); }
+.studio-main[data-studio-content] .qcard legend em { background-color: var(--studio-content-raised); color: var(--studio-content-text-3); }
+.studio-main[data-studio-content] .qcard .qcard__text { background-color: var(--studio-content-raised); color: var(--studio-content-text-1); border-color: var(--studio-content-border-strong); }
+.studio-main[data-studio-content] .qcard .qcard__bar { color: var(--studio-content-text-1); }
+.studio-main[data-studio-content] .qcard .qcard__actions button { background-color: transparent; color: var(--studio-content-text-1); border-color: var(--studio-content-border-strong); }
+.studio-main[data-studio-content] .qcard .qcard__actions button:hover { background-color: var(--studio-content-raised); }
+.studio-main[data-studio-content] .qcard .qcard__actions button.is-ghost { border-color: transparent; }
+.studio-main[data-studio-content] .qcard .qcard__actions button.is-primary { background-color: var(--studio-content-text-1); color: var(--studio-content-surface); border-color: transparent; }
+
+/* Task and goal cards follow the content palette. */
+.studio-main[data-studio-content] :is(.studio-harness-tasks, .studio-harness-goal) { border-color: var(--studio-content-border); }
+.studio-main[data-studio-content] .studio-harness-goal button { background-color: transparent; border-color: var(--studio-content-border-strong); color: var(--studio-content-text-1); }
+.studio-main[data-studio-content] .studio-harness-goal button:hover:not(:disabled) { background-color: var(--studio-content-raised); }

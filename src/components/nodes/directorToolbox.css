@@ -1,0 +1,387 @@
+[data-director-toolbox] {
+  --director-bg: #fff; --director-soft: #f5f5f4; --director-ink: #27272a;
+  --director-muted: #8b8b90; --director-line: #e8e8e7; --director-hover: #efefee;
+  color: var(--director-ink); color-scheme: light; font-size: 13px; font-family: inherit;
+}
+[data-director-toolbox][data-theme="dark"] {
+  --director-bg: #191919; --director-soft: #222222; --director-ink: #ededed;
+  --director-muted: #969699; --director-line: #343434; --director-hover: #2c2c2c; color-scheme: dark;
+}
+[data-director-toolbox] button { font: inherit; cursor: pointer; }
+[data-director-toolbox] button:disabled { cursor: default; opacity: .35; }
+[data-director-toolbox] :is(button, input, :is(select, .rounded-select), [tabindex="0"]):focus-visible { outline: 2px solid var(--director-muted); outline-offset: 3px; }
+.director-trigger { position: relative; display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; border-radius: 7px; }
+.director-trigger-active { position: absolute; width: 4px; height: 4px; border-radius: 50%; background: currentColor; top: 3px; right: 3px; }
+/* 菜单四项仍完整露出，打开时不要被浮层 max-height 挤出滚动条 */
+.director-menu { overflow: visible !important; max-height: none !important; scrollbar-width: none; -ms-overflow-style: none; }
+.director-menu::-webkit-scrollbar { display: none; width: 0; height: 0; }
+.director-menu > div { padding: 8px; background: var(--director-bg); border: 1px solid var(--director-line); border-radius: 18px; box-shadow: none; }
+.director-menu > [data-theme="dark"] { background: #1f1f1f; border-color: rgba(255, 255, 255, 0.075); }
+.director-menu > [data-theme="light"] { background: #fff; border-color: rgb(228, 228, 231); }
+.director-menu > div { animation: director-surface-in 160ms cubic-bezier(.2, .7, .2, 1); }
+@keyframes director-surface-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes director-backdrop-in { from { background-color: transparent; } to { background-color: #00000055; } }
+.director-menu-title { display: block; padding: 8px 10px 10px; color: var(--director-muted); font-size: 11px; }
+.director-menu button { display: flex; gap: 12px; align-items: center; text-align: left; width: 100%; padding: 10px; border-radius: 9px; background: transparent; border: 0; color: inherit; }
+.director-menu button:hover { background: var(--director-soft); }
+.director-menu > [data-theme="dark"] button:hover { background: rgba(255, 255, 255, 0.08); }
+.director-menu > [data-theme="light"] button:hover { background: rgb(244, 244, 245); }
+.director-menu button > span:first-child { display: flex; flex: 1; flex-direction: column; gap: 3px; }
+.director-menu strong { font-size: 12px; font-weight: 550; }
+.director-menu small { color: var(--director-muted); font-size: 10px; }
+.director-overlay { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; padding: 20px; background: #00000055; z-index: 10500; overscroll-behavior: contain; }
+.director-dialog { width: min(800px, 100%); height: 600px; max-height: calc(100dvh - 40px); display: flex; flex-direction: column; background: var(--director-bg); border: 1px solid var(--director-line); border-radius: 24px; box-shadow: 0 20px 90px #00000020; overflow: hidden; outline: none; }
+.director-overlay { animation: director-backdrop-in 180ms ease-out; }
+.director-dialog { animation: director-surface-in 180ms cubic-bezier(.2, .7, .2, 1); }
+.director-header { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 24px 26px 16px; flex-shrink: 0; }
+.director-header-actions { display: flex; align-items: center; gap: 14px; }
+.director-icon-button { display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; flex-shrink: 0; padding: 0; border: 0; border-radius: 8px; color: var(--director-muted); background: transparent; }
+.director-icon-button:hover:not(:disabled), .director-text-button:hover:not(:disabled) { color: var(--director-ink); background: var(--director-hover); }
+.director-tabs { display: flex; gap: 18px; align-items: center; }
+.director-tabs button { position: relative; display: flex; gap: 4px; align-items: center; padding: 5px 0; border: 0; background: transparent; color: var(--director-muted); font-size: 12px; }
+.director-tabs button[aria-pressed="true"] { color: var(--director-ink); font-weight: 600; }
+.director-tabs i { width: 3px; height: 3px; border-radius: 50%; background: currentColor; position: absolute; right: -7px; top: 5px; }
+.director-body { position: relative; flex: 1; padding: 8px 24px 12px; overflow-y: auto; overflow-x: hidden; overscroll-behavior: contain; min-height: 0; scrollbar-width: thin; scrollbar-color: var(--director-line) transparent; }
+.director-text-button { display: inline-flex; align-items: center; justify-content: center; gap: 5px; padding: 7px 9px; border: 0; border-radius: 7px; background: transparent; color: var(--director-muted); font-size: 11px !important; white-space: nowrap; }
+/* 相机 / 配色 / 风格示意：和运镜卡片同一间小摄影棚（DirectorScene） */
+.director-scene-art { aspect-ratio: 140 / 112; height: auto; }
+.director-scene-art.is-wide { aspect-ratio: 16 / 9; }
+.director-scene-art .dmm-frame { transition: transform 320ms cubic-bezier(.22, 1, .36, 1); }
+.director-scene-art, .director-camera-art { transition: filter 240ms; }
+.dmm-osd { font: 600 7px ui-monospace, monospace; fill: #fff; letter-spacing: .04em; paint-order: stroke; stroke: rgba(0, 0, 0, .35); stroke-width: .6px; }
+.dmm-osd.is-date { fill: #ffb347; }
+.dmm-flare { stroke: #8fd3ff; stroke-width: 1.4; opacity: .7; filter: blur(.6px); }
+.dmm-fisheye { fill: none; stroke: #000; stroke-width: 22; opacity: .85; }
+/* 光圈：f1.4 背景和前景虚掉只留主体清晰；f11 全部清晰 */
+.director-camera-art[data-aperture="aperture_f1_4"] :is(.dmm-layer.is-room, .dmm-layer.is-bg, .dmm-layer.is-mid) { filter: blur(1.6px); }
+.director-camera-art[data-aperture="aperture_f1_4"] .dmm-layer.is-fg { filter: blur(2.2px); }
+.director-camera-art[data-aperture="aperture_f4"] :is(.dmm-layer.is-room, .dmm-layer.is-bg) { filter: blur(.7px); }
+.director-camera-art[data-aperture="aperture_f4"] .dmm-layer.is-fg { filter: blur(1px); }
+.director-axis-art { display: block; width: 84px; height: 54px; border-radius: 8px; overflow: hidden; }
+.director-axis-art .director-scene-art { width: 100%; height: 100%; aspect-ratio: auto; }
+.director-camera-preview .director-scene-art { width: 100%; height: 100%; }
+.director-palette-picture .director-scene-art { aspect-ratio: 16 / 9; }
+.director-style-slide .director-scene-art { width: 100%; }
+.director-style-tags { display: flex; justify-content: center; gap: 6px; margin-top: 8px; }
+.director-style-tags span { padding: 2px 8px; border-radius: 999px; font-size: 10px; color: var(--director-muted); background: var(--director-soft); }
+.director-motion-picture { position: relative; }
+.director-motion-order { position: absolute; top: 5px; right: 5px; display: grid; place-items: center; width: 17px; height: 17px; border-radius: 999px; font-size: 10px; font-weight: 600; color: var(--director-bg, #111); background: var(--director-ink); }
+.director-motion-card[aria-disabled="true"] { opacity: .45; cursor: not-allowed; }
+.director-camera-preview { width: 320px; max-width: 100%; aspect-ratio: 16 / 9; margin: 0 auto 18px; border-radius: 14px; overflow: hidden; background: var(--director-soft); position: relative; isolation: isolate; }
+.director-camera-preview figcaption { position: absolute; right: 9px; bottom: 7px; font-size: 8px; letter-spacing: .04em; color: #fff; text-shadow: 0 1px 4px #0009; opacity: .8; }
+.director-camera-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+.director-camera-axis { position: relative; min-width: 0; text-align: center; }
+.director-axis-title { position: relative; display: inline-flex; gap: 4px; align-items: center; color: var(--director-muted); font-size: 12px; margin-bottom: 10px; }
+.director-axis-title :is(select, .rounded-select) { position: absolute; inset: 0; opacity: 0; cursor: pointer; width: 100%; }
+.director-axis-title:focus-within { outline: 1px solid var(--director-muted); outline-offset: 3px; border-radius: 2px; }
+.director-axis-wheel { position: relative; height: 196px; overflow: hidden; mask-image: linear-gradient(transparent, #000 26%, #000 74%, transparent); }
+.director-axis-card { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; position: absolute; top: 54px; left: 0; width: 100%; height: 88px; padding: 5px; border: 0; border-radius: 16px; color: var(--director-ink); background: radial-gradient(ellipse at 50% 40%, var(--director-hover), var(--director-soft) 80%); transition: transform 240ms ease, opacity 240ms; opacity: .5; }
+.director-axis-card[data-current="true"] { opacity: 1; }
+[data-theme="dark"] .director-axis-card { background: radial-gradient(ellipse at 50% 35%, #292929, #101010 80%); }
+.director-axis-card strong { max-width: 100%; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font-size: 11px; font-weight: 500; }
+.director-axis-prev, .director-axis-next { position: absolute; left: calc(50% - 14px); z-index: 2; opacity: 0; transition: opacity 160ms; background: var(--director-bg); }
+.director-axis-prev { top: 29px; } .director-axis-next { bottom: 0; }
+.director-camera-axis:hover .director-icon-button, .director-camera-axis:focus-within .director-icon-button { opacity: 1; }
+.director-hint { margin: 4px 0 0; text-align: center; font-size: 9px; color: var(--director-muted); opacity: .7; }
+.director-motion-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 18px 12px; padding-bottom: 2px; }
+.director-motion-grid + .director-hint { margin: 16px 0 8px; }
+.director-motion-card { min-width: 0; padding: 0; border: 0; border-radius: 8px; color: var(--director-muted); background: transparent; text-align: center; }
+.director-motion-picture { display: grid; place-items: center; overflow: hidden; border-radius: 10px; border: 2px solid transparent; background: radial-gradient(ellipse at 50% 42%, var(--director-hover), var(--director-soft) 78%); aspect-ratio: 141 / 112; transition: border-color 140ms; }
+[data-theme="dark"] .director-motion-picture { background: radial-gradient(ellipse at 50% 38%, #2a2a2a, #141414 78%); }
+.director-motion-card[aria-pressed="true"] { color: var(--director-ink); }
+.director-motion-card[aria-pressed="true"] .director-motion-picture { border-color: var(--director-ink); }
+.director-motion-card:hover .director-motion-picture { border-color: var(--director-muted); }
+.director-motion-card > strong { display: block; font-size: 11px; font-weight: 400; padding-top: 8px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+/* ── 运镜卡片：小摄影棚 + 像素小机器人，悬停/选中时“镜头”按运镜移动 ──
+   图层景深系数 --k：墙 .5、云 .35、中景草 .7、主体 1、前景草 1.8，平移时近快远慢形成视差；
+   --ko 是环绕时相对主体的反向视差。只动 transform / opacity，一次只有悬停的那张在播。 */
+.director-motion-art { display: block; width: 100%; height: 100%; overflow: hidden; --tx: 0px; --ty: 0px; }
+.director-scene { display: block; width: 100%; height: 100%; overflow: hidden; }
+.director-scene .dmm-wall-top { stop-color: var(--s-wall-top, #ecebe7); }
+.director-scene .dmm-wall-bottom { stop-color: var(--s-wall-bottom, #d5d4cf); }
+.dmm-floor { fill: var(--s-floor, #a9b596); }
+.dmm-horizon { fill: var(--s-horizon, #8f9c7c); }
+.dmm-light { fill: var(--s-light, #fff); opacity: .85; }
+.dmm-cloud { fill: var(--s-cloud, #fff); }
+.dmm-tuft { fill: var(--s-tuft, #6f8e4c); }
+.dmm-tuft.is-dark { fill: var(--s-tuft-dark, #4d6a35); }
+.dmm-shadow { fill: var(--s-shadow, rgba(0, 0, 0, .16)); }
+.dmm-grain { mix-blend-mode: overlay; pointer-events: none; }
+.dmm-vignette { fill: none; stroke: #000; stroke-width: 26; filter: blur(8px); pointer-events: none; }
+.dmm-frame { transform-box: view-box; }
+.dmm-fx { fill: none; stroke: #fff; stroke-linecap: round; pointer-events: none; }
+.dmm-fx.is-speed { stroke-width: 1.4; opacity: .28; }
+.dmm-fx.is-streak { stroke-width: 1.6; opacity: 0; }
+.dmm-fx.is-pov path { stroke-width: 2; opacity: .9; }
+.dmm-rec { fill: #e5484d; stroke: none; }
+.dmm-cam, .dmm-layer, .dmm-bot-pose { transform-box: view-box; transform-origin: 70px 72px; }
+.dmm-bot-pose { transform-origin: 70px 80px; }
+.dmm-layer.is-room { --k: .5; --ko: 0; }
+.dmm-layer.is-bg { --k: .35; --ko: -.9; }
+.dmm-layer.is-mid { --k: .7; --ko: -.45; }
+.dmm-layer.is-subj { --k: 1; --ko: 0; }
+.dmm-layer.is-fg { --k: 1.8; --ko: 1.5; }
+.dmm-layer.is-fg { opacity: .95; }
+
+/* 像素小机器人：和开屏动画同色；跑动类运镜两组腿逐帧交替，其余只眨眼 */
+.director-motion-bot, .director-motion-bot-legs rect { fill: var(--s-bot, #d97757); }
+.director-motion-bot-eyes rect { fill: #141414; }
+.director-motion-bot-eyes { transform-box: fill-box; transform-origin: center; }
+.director-motion-bot-legs.is-b { opacity: 0; }
+.director-motion-card:is(:hover, :focus-visible, [aria-pressed="true"]) .director-motion-art[data-run] .director-motion-bot-legs.is-a { animation: dmm-step-a .24s steps(1) infinite; }
+.director-motion-card:is(:hover, :focus-visible, [aria-pressed="true"]) .director-motion-art[data-run] .director-motion-bot-legs.is-b { animation: dmm-step-b .24s steps(1) infinite; }
+.director-motion-card:is(:hover, :focus-visible, [aria-pressed="true"]) .director-motion-art[data-run] .dmm-bot-pose { animation: dmm-bob .24s ease-in-out infinite alternate; }
+.director-motion-card:is(:hover, :focus-visible, [aria-pressed="true"]) .director-motion-bot-eyes { animation: dmm-blink 2.4s linear infinite; }
+/* 子弹时间：主体定格在半空 */
+.director-motion-art[data-motion="bullet_time"] .dmm-bot-pose { transform: translateY(-7px) rotate(-8deg); }
+.director-motion-art[data-motion="bullet_time"] .dmm-shadow { transform: scaleX(.7); transform-box: fill-box; transform-origin: center; opacity: .6; }
+/* 焦点转移静态时前景虚着，提示“焦点在后面” */
+.director-motion-art[data-motion="rack_focus"] .dmm-layer.is-fg { filter: blur(1.6px); }
+
+/* 平移 / 升降 / 环绕：每层乘自己的景深系数，--d 是主体那层的位移 */
+.director-motion-art[data-motion="truck_left"] { --d: 14px; }
+.director-motion-art[data-motion="truck_right"] { --d: -14px; }
+.director-motion-art[data-motion="pedestal_up"] { --d: 12px; }
+.director-motion-art[data-motion="pedestal_down"] { --d: -12px; }
+.director-motion-art[data-motion="low_angle_orbit"] { --d: 16px; }
+.director-motion-art[data-motion="bullet_time"] { --d: 18px; }
+.director-motion-art[data-motion="oner"] { --d: 8px; }
+.director-motion-art[data-motion="orbit_rise"] { --d: -14px; }
+
+.director-motion-card:is(:hover, :focus-visible, [aria-pressed="true"]) [data-motion="truck_left"] .dmm-layer,
+.director-motion-card:is(:hover, :focus-visible, [aria-pressed="true"]) [data-motion="truck_right"] .dmm-layer { animation: dmm-truck 1.4s ease-in-out infinite alternate; }
+.director-motion-card:is(:hover, :focus-visible, [aria-pressed="true"]) [data-motion="pedestal_up"] .dmm-layer,
+.director-motion-card:is(:hover, :focus-visible, [aria-pressed="true"]) [data-motion="pedestal_down"] .dmm-layer { animation: dmm-boom 1.4s ease-in-out infinite alternate; }
+.director-motion-card:is(:hover, :focus-visible, [aria-pressed="true"]) [data-motion="low_angle_orbit"] .dmm-layer { animation: dmm-orbit 1.8s ease-in-out infinite alternate; }
+.director-motion-card:is(:hover, :focus-visible, [aria-pressed="true"]) [data-motion="bullet_time"] .dmm-layer { animation: dmm-orbit 2s cubic-bezier(.45, 0, .55, 1) infinite alternate; }
+
+/* 跟拍：主体原地跑，场景按各层周期无缝滚动（周期与 TSX 里 tile() 一致：云 70、中景 28、前景 56） */
+.director-motion-card:is(:hover, :focus-visible, [aria-pressed="true"]) :is([data-motion="side_tracking"], [data-motion="fpv_drone"]) .dmm-layer.is-bg { animation: dmm-scroll-70 3.2s linear infinite; }
+.director-motion-card:is(:hover, :focus-visible, [aria-pressed="true"]) :is([data-motion="side_tracking"], [data-motion="fpv_drone"]) .dmm-layer.is-mid { animation: dmm-scroll-28 .64s linear infinite; }
+.director-motion-card:is(:hover, :focus-visible, [aria-pressed="true"]) :is([data-motion="side_tracking"], [data-motion="fpv_drone"]) .dmm-layer.is-fg { animation: dmm-scroll-56 .64s linear infinite; }
+.director-motion-card:is(:hover, :focus-visible, [aria-pressed="true"]) [data-motion="fpv_drone"] .dmm-layer.is-bg { animation-duration: 1.6s; }
+.director-motion-card:is(:hover, :focus-visible, [aria-pressed="true"]) [data-motion="fpv_drone"] .dmm-layer:is(.is-mid, .is-fg) { animation-duration: .32s; }
+.director-motion-card:is(:hover, :focus-visible, [aria-pressed="true"]) [data-motion="fpv_drone"] .dmm-cam { animation: dmm-fpv 1.6s ease-in-out infinite; }
+
+/* 迎面跟拍：镜头和主体一起后退，背景慢慢远去，前景草从镜头两侧掠过 */
+.director-motion-card:is(:hover, :focus-visible, [aria-pressed="true"]) [data-motion="lead_follow"] .dmm-layer:is(.is-room, .is-bg, .is-mid) { animation: dmm-recede 2.4s linear infinite; }
+.director-motion-card:is(:hover, :focus-visible, [aria-pressed="true"]) [data-motion="lead_follow"] .dmm-layer.is-fg { animation: dmm-pass 1.2s ease-in infinite; }
+
+/* 急速推进 / 后移：整个镜头快速缩放，速度线一起闪 */
+.director-motion-card:is(:hover, :focus-visible, [aria-pressed="true"]) [data-motion="rapid_dolly_in"] .dmm-cam { animation: dmm-crash-in 1.1s cubic-bezier(.7, 0, .84, 0) infinite; }
+.director-motion-card:is(:hover, :focus-visible, [aria-pressed="true"]) [data-motion="rapid_dolly_out"] .dmm-cam { animation: dmm-crash-out 1.1s cubic-bezier(.16, 1, .3, 1) infinite; }
+.director-motion-card:is(:hover, :focus-visible, [aria-pressed="true"]) :is([data-motion="rapid_dolly_in"], [data-motion="rapid_dolly_out"]) .dmm-fx.is-speed { animation: dmm-speed 1.1s ease-in infinite; }
+
+/* 一镜到底：缓慢横移 + 推进，一口气不停 */
+.director-motion-card:is(:hover, :focus-visible, [aria-pressed="true"]) [data-motion="oner"] .dmm-layer { animation: dmm-truck 3s ease-in-out infinite alternate; }
+.director-motion-card:is(:hover, :focus-visible, [aria-pressed="true"]) [data-motion="oner"] .dmm-cam { animation: dmm-push 3s ease-in-out infinite alternate; }
+
+/* 盘旋抬升：边绕边升，地平线跟着倾斜 */
+.director-motion-card:is(:hover, :focus-visible, [aria-pressed="true"]) [data-motion="orbit_rise"] .dmm-layer { animation: dmm-boom 2s ease-in-out infinite alternate; }
+.director-motion-card:is(:hover, :focus-visible, [aria-pressed="true"]) [data-motion="orbit_rise"] .dmm-cam { animation: dmm-spiral 2s ease-in-out infinite alternate; }
+
+.director-motion-card:is(:hover, :focus-visible, [aria-pressed="true"]) [data-motion="handheld"] .dmm-cam { animation: dmm-shake 1.6s linear infinite; }
+.director-motion-card:is(:hover, :focus-visible, [aria-pressed="true"]) [data-motion="pov"] .dmm-cam { animation: dmm-pov .48s ease-in-out infinite alternate; }
+.director-motion-card:is(:hover, :focus-visible, [aria-pressed="true"]) [data-motion="pov"] .dmm-rec { animation: dmm-rec 1s steps(1) infinite; }
+
+/* 希区柯克：主体大小不变，背景被拉远拉近，前景反向 */
+.director-motion-card:is(:hover, :focus-visible, [aria-pressed="true"]) [data-motion="dolly_zoom"] .dmm-layer:is(.is-room, .is-bg, .is-mid) { animation: dmm-vertigo 1.6s ease-in-out infinite alternate; }
+.director-motion-card:is(:hover, :focus-visible, [aria-pressed="true"]) [data-motion="dolly_zoom"] .dmm-layer.is-fg { animation: dmm-vertigo-fg 1.6s ease-in-out infinite alternate; }
+
+.director-motion-card:is(:hover, :focus-visible, [aria-pressed="true"]) [data-motion="whip_pan"] .dmm-cam { animation: dmm-whip 1.4s cubic-bezier(.65, 0, .35, 1) infinite; }
+.director-motion-card:is(:hover, :focus-visible, [aria-pressed="true"]) [data-motion="whip_pan"] .dmm-fx.is-streak { animation: dmm-streak 1.4s linear infinite; }
+
+/* 定格抽帧：镜头一格一格跳着走 */
+.director-motion-card:is(:hover, :focus-visible, [aria-pressed="true"]) [data-motion="stop_motion"] .dmm-cam { animation: dmm-stutter 1.2s steps(5, jump-both) infinite alternate; }
+
+/* 焦点转移：静止时焦点在主体（前景虚），播放时焦点拉到前景草丛、主体和背景虚掉，来回切换 */
+.director-motion-card:is(:hover, :focus-visible, [aria-pressed="true"]) [data-motion="rack_focus"] .dmm-layer.is-fg { animation: dmm-focus-near 1.6s ease-in-out infinite alternate; }
+.director-motion-card:is(:hover, :focus-visible, [aria-pressed="true"]) [data-motion="rack_focus"] .dmm-layer:is(.is-subj, .is-bg, .is-mid) { animation: dmm-focus-far 1.6s ease-in-out infinite alternate; }
+
+/* 机械臂：匀速走一段、停一下、换方向，路径精确 */
+.director-motion-card:is(:hover, :focus-visible, [aria-pressed="true"]) [data-motion="robotic_arm"] .dmm-cam { animation: dmm-arm 2.4s cubic-bezier(.45, 0, .55, 1) infinite; }
+
+@keyframes dmm-step-a { 0% { opacity: 1; } 50% { opacity: 0; } }
+@keyframes dmm-step-b { 0% { opacity: 0; } 50% { opacity: 1; } }
+@keyframes dmm-bob { from { transform: translateY(0); } to { transform: translateY(-1.5px); } }
+@keyframes dmm-blink { 0%, 90%, 100% { transform: scaleY(1); } 94% { transform: scaleY(.1); } }
+@keyframes dmm-truck { from { transform: translateX(calc(var(--k) * var(--d) * -1)); } to { transform: translateX(calc(var(--k) * var(--d))); } }
+@keyframes dmm-boom { from { transform: translateY(calc(var(--k) * var(--d) * -1)); } to { transform: translateY(calc(var(--k) * var(--d))); } }
+@keyframes dmm-orbit { from { transform: translateX(calc(var(--ko) * var(--d) * -1)); } to { transform: translateX(calc(var(--ko) * var(--d))); } }
+@keyframes dmm-scroll-70 { to { transform: translateX(-70px); } }
+@keyframes dmm-scroll-28 { to { transform: translateX(-28px); } }
+@keyframes dmm-scroll-56 { to { transform: translateX(-56px); } }
+@keyframes dmm-fpv { 0%, 100% { transform: translateY(2px) rotate(-7deg); } 50% { transform: translateY(-6px) rotate(7deg) scale(1.08); } }
+@keyframes dmm-recede { from { transform: scale(1.14); } to { transform: scale(.96); } }
+@keyframes dmm-pass { 0% { transform: scale(1) translateY(0); opacity: 0; } 15% { opacity: .95; } 100% { transform: scale(1.7) translateY(14px); opacity: 0; } }
+@keyframes dmm-crash-in { 0% { transform: scale(1); opacity: 1; } 82% { transform: scale(3.3); opacity: 1; } 100% { transform: scale(3.6); opacity: 0; } }
+@keyframes dmm-crash-out { 0% { transform: scale(1); opacity: 0; } 12% { opacity: 1; } 100% { transform: scale(.34); opacity: 1; } }
+@keyframes dmm-speed { 0%, 30% { opacity: 0; } 70% { opacity: .5; } 100% { opacity: 0; } }
+@keyframes dmm-push { from { transform: scale(1); } to { transform: scale(1.28); } }
+@keyframes dmm-spiral { from { transform: rotate(-7deg) scale(1.08); } to { transform: rotate(7deg) scale(.9); } }
+@keyframes dmm-shake {
+    0%, 100% { transform: translate(0, 0) rotate(0); }
+    20% { transform: translate(-1.6px, .8px) rotate(-1.2deg); }
+    40% { transform: translate(1.2px, -1.2px) rotate(.8deg); }
+    60% { transform: translate(-.6px, 1.4px) rotate(-.4deg); }
+    80% { transform: translate(1.4px, .4px) rotate(1deg); }
+}
+@keyframes dmm-pov { from { transform: translateY(-1.5px) scale(1.04); } to { transform: translateY(1.5px) scale(1.1); } }
+@keyframes dmm-rec { 50% { opacity: 0; } }
+@keyframes dmm-vertigo { from { transform: scale(.82); } to { transform: scale(1.6); } }
+@keyframes dmm-vertigo-fg { from { transform: scale(1.25); } to { transform: scale(.8); } }
+@keyframes dmm-whip {
+    0%, 30% { transform: translateX(0); }
+    48% { transform: translateX(-120px); }
+    48.01% { transform: translateX(120px); }
+    70%, 100% { transform: translateX(0); }
+}
+@keyframes dmm-streak { 0%, 32% { opacity: 0; } 46%, 52% { opacity: .7; } 68%, 100% { opacity: 0; } }
+@keyframes dmm-stutter { from { transform: translateX(-12px); } to { transform: translateX(12px); } }
+@keyframes dmm-focus-near { from { filter: blur(1.6px); } to { filter: blur(0); } }
+@keyframes dmm-focus-far { from { filter: blur(0); } to { filter: blur(1.6px); } }
+@keyframes dmm-arm {
+    0% { transform: translate(-10px, 6px) rotate(-3deg); }
+    40%, 50% { transform: translate(10px, -6px) rotate(3deg) scale(1.08); }
+    90%, 100% { transform: translate(-10px, 6px) rotate(-3deg); }
+}
+/* ── 风格示意动起来：像即梦风格卡的预览视频，只有正中那张在播，按每个风格的三个标签设计动作 ── */
+.director-style-slide[data-offset="0"] .director-scene-art { --play: running; }
+.director-style-slide:not([data-offset="0"]) .director-scene-art * { animation-play-state: paused !important; }
+.director-style-slide[data-offset="0"] [data-run] .director-motion-bot-legs.is-a { animation: dmm-step-a .24s steps(1) infinite; }
+.director-style-slide[data-offset="0"] [data-run] .director-motion-bot-legs.is-b { animation: dmm-step-b .24s steps(1) infinite; }
+.director-style-slide[data-offset="0"] [data-run] .dmm-bot-pose { animation: dmm-bob .24s ease-in-out infinite alternate; }
+.director-style-slide[data-offset="0"] .director-motion-bot-eyes { animation: dmm-blink 2.6s linear infinite; }
+/* 复古对称美学：机械运镜，匀速平移、到位停顿 */
+.director-style-slide[data-offset="0"] [data-style="wes_anderson"] .dmm-cam { animation: dmm-mech-truck 4s cubic-bezier(.65, 0, .35, 1) infinite; }
+/* 3D动画风：卡通弹跳 */
+.director-style-slide[data-offset="0"] [data-style="3d_animation"] .dmm-bot-pose { animation: dmm-toon-hop 1.4s cubic-bezier(.3, .7, .4, 1) infinite; }
+/* 治愈日漫风：云慢慢飘，草被风吹 */
+.director-style-slide[data-offset="0"] [data-style="dark_action_anime"] .dmm-layer.is-bg { animation: dmm-scroll-70 9s linear infinite; }
+.director-style-slide[data-offset="0"] [data-style="dark_action_anime"] .dmm-layer.is-mid { animation: dmm-sway 2.4s ease-in-out infinite alternate; }
+/* 港夜迷离风：霓虹闪、慢门拖影 */
+.director-style-slide[data-offset="0"] [data-style="hong_kong_night"] .dmm-style-neon { animation: dmm-neon 2.2s steps(1) infinite; }
+.director-style-slide[data-offset="0"] [data-style="hong_kong_night"] .dmm-style-streak { animation: dmm-streak-drift 1.6s linear infinite; }
+.director-style-slide[data-offset="0"] [data-style="hong_kong_night"] .dmm-bot-pose { animation: dmm-ghost 1.6s ease-in-out infinite alternate; }
+/* 哥特式恐怖：闪电一亮，镜头慢推 */
+.director-style-slide[data-offset="0"] [data-style="gothic_horror"] .dmm-style-flash { animation: dmm-lightning 3.2s linear infinite; }
+.director-style-slide[data-offset="0"] [data-style="gothic_horror"] .dmm-cam { animation: dmm-creep 6s ease-in-out infinite alternate; }
+/* 邵氏武侠风：急推急拉 */
+.director-style-slide[data-offset="0"] [data-style="shaw_brothers_wuxia"] .dmm-cam { animation: dmm-shaw-zoom 2.4s cubic-bezier(.7, 0, .2, 1) infinite; }
+/* 丧尸列车：手持跟拍，主体在跑 */
+.director-style-slide[data-offset="0"] [data-style="zombie_train"] .dmm-cam { animation: dmm-shake 1.2s linear infinite; }
+.director-style-slide[data-offset="0"] [data-style="zombie_train"] .dmm-layer.is-room { animation: dmm-scroll-36 1.2s linear infinite; }
+/* 美式迷幻青春：光晕呼吸、霓虹变色、动态跟拍 */
+.director-style-slide[data-offset="0"] [data-style="hyper_frenzy"] .dmm-style-halo { animation: dmm-halo 1.8s ease-in-out infinite alternate; }
+.director-style-slide[data-offset="0"] [data-style="hyper_frenzy"] .dmm-style-neon { animation: dmm-hue 3s linear infinite; }
+.director-style-slide[data-offset="0"] [data-style="hyper_frenzy"] :is(.dmm-layer.is-mid, .dmm-layer.is-fg) { animation: dmm-scroll-28 .6s linear infinite; }
+/* 台湾偶像剧：DV 录制灯闪、柔焦慢推 */
+.director-style-slide[data-offset="0"] [data-style="taiwan_idol_drama"] .dmm-rec { animation: dmm-rec 1s steps(1) infinite; }
+.director-style-slide[data-offset="0"] [data-style="taiwan_idol_drama"] .dmm-cam { animation: dmm-push 5s ease-in-out infinite alternate; }
+/* 异常阈限空间：灯管闪烁，镜头往空旷处缓慢推进 */
+.director-style-slide[data-offset="0"] [data-style="liminal_space"] .dmm-style-lights { animation: dmm-flicker 2.8s steps(1) infinite; }
+.director-style-slide[data-offset="0"] [data-style="liminal_space"] .dmm-cam { animation: dmm-creep 7s linear infinite alternate; }
+
+/* ── 相机示意：成像效果本身带一点动静 ── */
+.dmm-vhs-scan { animation: dmm-vhs-roll .5s linear infinite; }
+.dmm-y2k-flash { animation: dmm-y2k 2.6s ease-out infinite; }
+.dmm-leak { animation: dmm-leak 3.4s ease-in-out infinite alternate; }
+.director-camera-art .dmm-grain { animation: dmm-grain .24s steps(2) infinite; }
+.director-camera-art .director-motion-bot-eyes { animation: dmm-blink 3s linear infinite; }
+.director-axis-art .director-scene-art * { animation: none !important; }
+
+@keyframes dmm-mech-truck { 0%, 18% { transform: translateX(-10px); } 50%, 68% { transform: translateX(10px); } 100% { transform: translateX(-10px); } }
+@keyframes dmm-toon-hop { 0%, 100% { transform: translateY(0) scale(1, 1); } 12% { transform: translateY(0) scale(1.14, .86); } 45% { transform: translateY(-12px) scale(.92, 1.1); } 78% { transform: translateY(0) scale(1.08, .92); } }
+@keyframes dmm-sway { from { transform: skewX(-6deg); } to { transform: skewX(6deg); } }
+@keyframes dmm-neon { 0%, 100% { opacity: 1; } 42% { opacity: .35; } 46% { opacity: 1; } 70% { opacity: .55; } }
+@keyframes dmm-streak-drift { from { transform: translateX(-30px); } to { transform: translateX(30px); } }
+@keyframes dmm-ghost { from { filter: none; transform: translateX(-2px); } to { filter: drop-shadow(-5px 0 0 rgba(255, 210, 122, .45)); transform: translateX(2px); } }
+@keyframes dmm-lightning { 0%, 88%, 100% { opacity: 0; } 89% { opacity: .55; } 91% { opacity: .1; } 93% { opacity: .4; } }
+@keyframes dmm-creep { from { transform: scale(1); } to { transform: scale(1.14); } }
+@keyframes dmm-shaw-zoom { 0%, 30% { transform: scale(1); } 40%, 62% { transform: scale(1.7); } 72%, 100% { transform: scale(1); } }
+@keyframes dmm-scroll-36 { to { transform: translateX(-36px); } }
+@keyframes dmm-halo { from { opacity: .5; } to { opacity: 1; } }
+@keyframes dmm-hue { to { filter: hue-rotate(360deg); } }
+@keyframes dmm-flicker { 0%, 100% { opacity: 1; } 30% { opacity: .4; } 33% { opacity: 1; } 61% { opacity: .6; } 63% { opacity: 1; } }
+@keyframes dmm-vhs-roll { to { transform: translateY(2px); } }
+@keyframes dmm-y2k { 0%, 70% { opacity: 0; } 74% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes dmm-leak { from { opacity: .55; transform: translateX(-8px); } to { opacity: 1; transform: translateX(10px); } }
+@keyframes dmm-grain { 0% { transform: translate(0, 0); } 50% { transform: translate(-3px, 2px); } 100% { transform: translate(2px, -2px); } }
+
+/* 当前选择会写入的提示词，原样显示 */
+.director-prompt { flex: 1; min-width: 0; margin-right: auto; padding: 7px 10px; border-radius: 10px; background: var(--director-soft); text-align: left; }
+.director-prompt > span { display: block; font-size: 10px; color: var(--director-muted); margin-bottom: 4px; }
+.director-prompt > p { margin: 0; font-size: 11px; line-height: 1.45; color: var(--director-ink); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; user-select: text; }
+.director-prompt.is-empty > p { color: var(--director-muted); }
+
+@media (prefers-reduced-motion: reduce) {
+    .director-motion-art *, .director-scene-art * { animation: none !important; }
+    .director-motion-bot-legs.is-a { opacity: 1; }
+}
+.director-palette-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px 12px; padding-bottom: 22px; }
+.director-palette-card { min-width: 0; padding: 0; border: 0; border-radius: 8px; color: var(--director-muted); background: transparent; text-align: center; }
+.director-palette-picture { position: relative; display: block; overflow: hidden; border-radius: 8px; border: 2px solid transparent; background: var(--director-soft); transition: border-color 140ms; }
+.director-palette-card[aria-pressed="true"] { color: var(--director-ink); }
+.director-palette-card[aria-pressed="true"] .director-palette-picture { border-color: var(--director-ink); }
+.director-palette-card:hover .director-palette-picture { border-color: var(--director-muted); }
+.director-palette-card > strong, .director-create-palette strong { display: block; font-size: 11px; font-weight: 400; padding-top: 9px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.director-swatches { display: flex; gap: 3px; width: 100%; padding: 4px 3px; box-sizing: border-box; }
+.director-swatches i { flex: 1; height: 16px; min-width: 0; border-radius: 999px; box-shadow: inset 0 0 0 1px #00000007; }
+.director-swatches i:first-child { flex-grow: 1.6; }
+.director-create-palette { padding: 0; border: 0; background: transparent; color: var(--director-muted); align-self: start; }
+.director-create-palette > span { display: grid; place-items: center; width: 100%; aspect-ratio: 1.45; border-radius: 8px; background: var(--director-soft); }
+.director-create-palette:hover > span { background: var(--director-hover); }
+.director-custom-actions { display: flex; align-items: center; margin-top: 8px; gap: 8px; color: var(--director-muted); font-size: 11px; }
+.director-custom-actions > span { flex: 1; }
+.director-style-picker { text-align: center; padding-top: 14px; }
+.director-style-stage { position: relative; width: 100%; height: 333px; perspective: 1000px; isolation: isolate; }
+.director-style-slide { position: absolute; width: 76%; left: 12%; top: 0; padding: 0; border: 0; border-radius: 12px; background: var(--director-soft); overflow: hidden; opacity: 0; pointer-events: none; transform: translateX(0) scale(.8); transition: transform 360ms cubic-bezier(.22,.68,.25,1), opacity 360ms; }
+.director-style-slide[data-offset="0"] { opacity: 1; pointer-events: auto; transform: translateX(0) scale(1); z-index: 3; box-shadow: 0 12px 28px #0002; }
+.director-style-slide[data-offset="-1"] { opacity: .3; pointer-events: auto; transform: translateX(-17%) rotateY(20deg) scale(.9); z-index: 2; }
+.director-style-slide[data-offset="1"] { opacity: .3; pointer-events: auto; transform: translateX(17%) rotateY(-20deg) scale(.9); z-index: 2; }
+.director-style-slide[data-offset="-2"] { opacity: .08; transform: translateX(-30%) rotateY(26deg) scale(.8); }
+.director-style-slide[data-offset="2"] { opacity: .08; transform: translateX(30%) rotateY(-26deg) scale(.8); }
+.director-style-picker > strong { font-size: 12px; font-weight: 500; }
+.director-style-pagination { display: flex; align-items: center; justify-content: center; gap: 3px; margin: 36px 0 0; }
+.director-style-pagination > .director-icon-button { background: var(--director-soft); margin: 0 10px; }
+.director-page-dot { display: grid; place-items: center; width: 20px; height: 28px; padding: 0; border: 0; background: transparent; }
+.director-page-dot i { display: block; width: 4px; height: 4px; border-radius: 4px; background: var(--director-muted); opacity: .5; transition: width 180ms; }
+.director-page-dot[data-current="true"] i { width: 18px; background: var(--director-ink); opacity: 1; }
+.director-footer { display: flex; justify-content: flex-end; align-items: center; gap: 10px; padding: 14px 24px 22px; flex-shrink: 0; box-shadow: 0 -12px 18px 5px var(--director-bg); z-index: 4; }
+.director-primary { border: 0; border-radius: 9px; background: var(--director-ink); color: var(--director-bg); font-size: 12px !important; padding: 10px 24px; min-width: 80px; }
+.director-primary:hover:not(:disabled) { opacity: .85; }
+.director-palette-editor { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; padding: 14px; }
+.director-editor-preview { align-self: start; padding: 15px 8px; }
+.director-editor-preview > span { display: block; text-align: center; padding: 8px; color: var(--director-muted); font-size: 10px; }
+.director-editor-preview .director-swatches { display: flex; padding: 12px 0; }
+.director-editor-preview .director-swatches i { height: 32px; }
+.director-color-wheel { position: relative; border-radius: 50%; width: 226px; max-width: 100%; aspect-ratio: 1; margin: 0 auto 24px; touch-action: none; cursor: crosshair; background: radial-gradient(closest-side, #fff, #fff0), conic-gradient(red, #ff0, #0f0, #0ff, #00f, #f0f, red); }
+.director-color-wheel i { position: absolute; width: 15px; height: 15px; transform: translate(-50%, -50%); border: 2px solid white; border-radius: 50%; box-shadow: 0 0 0 1px #0005; pointer-events: none; }
+.director-editor-fields > label { display: flex; flex-direction: column; gap: 7px; margin-bottom: 13px; font-size: 11px; color: var(--director-muted); }
+.director-editor-fields :is(input:not([type="color"]), :is(select, .rounded-select)) { width: 100%; padding: 8px 10px; border: 1px solid var(--director-line); border-radius: 7px; color: var(--director-ink); background: var(--director-soft); font: inherit; }
+.director-color-fields > div { display: flex; align-items: center; gap: 8px; margin-bottom: 7px; }
+.director-color-fields input[type="color"] { width: 30px; height: 30px; border: 0; padding: 0; flex-shrink: 0; background: transparent; cursor: pointer; }
+.director-color-fields input[aria-invalid="true"] { border-color: #c77c72; }
+.director-editor-fields > small { display: block; color: #bb746b; font-size: 10px; margin: 6px 0; }
+.director-editor-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 16px; }
+@media (max-width: 600px) {
+  .director-overlay { padding: 10px; }
+  .director-dialog { max-height: calc(100dvh - 20px); border-radius: 18px; }
+  .director-header { padding: 18px 16px; } .director-header-actions { gap: 4px; }
+  .director-tabs { gap: 14px; } .director-body { padding: 4px 16px 12px; }
+  .director-footer { padding: 12px 16px 16px; }
+  .director-palette-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 10px; }
+  .director-motion-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px 8px; }
+  .director-camera-grid { gap: 6px; } .director-axis-card { border-radius: 10px; }
+  .director-axis-card strong { font-size: 8px; }
+  .director-axis-prev, .director-axis-next { opacity: .7; }
+  .director-camera-preview { margin: 4px auto 24px; }
+  .director-style-picker { padding-top: 50px; }
+  .director-style-stage { height: auto; aspect-ratio: 16 / 8; }
+  .director-style-slide { width: 84%; left: 8%; }
+  .director-style-pagination { gap: 0; }
+  .director-palette-editor { grid-template-columns: 1fr; gap: 10px; padding: 0; }
+  .director-editor-preview { padding: 4px 20px; }
+  .director-color-wheel { width: 180px; margin-bottom: 10px; }
+}
+@media (prefers-reduced-motion: reduce) { [data-director-toolbox], [data-director-toolbox] *, [data-director-toolbox] *::before { transition: none !important; animation: none !important; } }

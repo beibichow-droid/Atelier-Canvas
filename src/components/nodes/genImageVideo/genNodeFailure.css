@@ -1,0 +1,39 @@
+/* 生成失败：Claude 小机器人故障态。纯静态，无任何动画，拖动画布时不会抖动。 */
+.gen-fail {
+    --gen-fail-accent: #d97757;
+    --gen-fail-eye: #1f1f1f;
+    --gen-fail-title: #ecd5c8;
+    --gen-fail-msg: rgba(255, 255, 255, 0.45);
+}
+
+:is(.theme-light, [data-theme="light"]) .gen-fail {
+    --gen-fail-eye: #f5f0ea;
+    --gen-fail-title: #8a4a32;
+    --gen-fail-msg: rgba(43, 26, 18, 0.55);
+}
+
+/* 紧凑遮罩底色固定为深色，浅色主题下也保持深色眼睛与浅暖色文字 */
+:is(.theme-light, [data-theme="light"]) .gen-fail.gen-fail--on-dark {
+    --gen-fail-eye: #1f1f1f;
+    --gen-fail-title: #ecd5c8;
+    --gen-fail-msg: rgba(255, 255, 255, 0.45);
+}
+
+.gen-fail-bot {
+    display: block;
+    flex: none;
+    color: var(--gen-fail-accent);
+    shape-rendering: crispEdges;
+}
+
+.gen-fail-title {
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    color: var(--gen-fail-title);
+}
+
+.gen-fail-msg {
+    color: var(--gen-fail-msg);
+    line-height: 1.6;
+}

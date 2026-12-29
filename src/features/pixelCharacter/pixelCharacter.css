@@ -1,0 +1,21 @@
+.pc-stage { display: grid; place-items: center; flex: 1 0 auto; min-height: 440px; padding: 28px 0; }
+.pc-template { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 14px; }
+.pc-template img { width: min(320px, 75vw); image-rendering: pixelated; border-radius: 10px; background: #fff; }
+.pc-template strong { margin-top: 12px; font-size: 14px; font-weight: 500; }
+.pc-template p, .pc-template small { color: var(--studio-text-3, #888891); margin: 0; font-size: 11px; line-height: 1.8; }
+.pc-workspace .pc-sheet { position: relative; width: min(100%, 610px, 65vh); aspect-ratio: 1; padding: 15px; background-color: var(--studio-surface, #19191c); }
+.pc-sheet.is-processed { background-image: conic-gradient(#8882 25%, transparent 0 50%, #8882 0 75%, transparent 0); background-size: 16px 16px; }
+.pc-sheet .sg-media { display: flex; width: 100%; height: 100%; align-items: center; justify-content: center; }
+.pc-sheet img { width: 100%; height: 100%; object-fit: contain; image-rendering: pixelated; }
+.pc-sheet > span { position: absolute; display: inline-flex; align-items: center; gap: 6px; right: 10px; bottom: 10px; padding: 6px 9px; border-radius: 5px; color: var(--studio-text-2, #bbb); background: var(--studio-surface, #19191c); font-size: 10px; }
+.pc-result-actions { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
+.pc-result-actions > div:last-child { display: flex; flex-wrap: wrap; gap: 6px; }
+.pc-result-actions button { font-size: 11px; }
+.pc-description { margin-top: 12px; }
+.pc-colors { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 5px; margin-top: 14px; }
+.pc-workspace .pc-colors button { flex-direction: column; padding: 10px 4px; gap: 8px; color: var(--studio-text-3, #888891); font-size: 10px; }
+.pc-workspace .pc-colors button[aria-pressed="true"] { border-color: var(--studio-text-2, #bbb); color: var(--studio-text-1, #eee); }
+.pc-colors i { width: 15px; height: 15px; border-radius: 4px; box-shadow: inset 0 0 0 1px #8885; }
+.pc-workspace .ed-generate-panel > .sg-parameter-summary { width: 100%; justify-content: center; font-size: 11px; margin-bottom: 12px; }
+.pc-workspace .pc-stop { width: 100%; margin-top: 7px; }
+@container (max-width: 740px) { .pc-stage { min-height: 360px; } .pc-workspace .ed-main { min-height: 450px; } }

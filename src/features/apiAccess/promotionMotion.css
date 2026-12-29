@@ -1,0 +1,68 @@
+.api-promo-surface { position: relative; isolation: isolate; }
+.api-promo-surface::before { content: ''; position: absolute; top: -1px; left: 26px; right: 26px; height: 1px; background: linear-gradient(90deg, transparent, var(--promo-accent), transparent); opacity: .5; pointer-events: none; }
+.api-soon.api-promo-surface { --promo-accent: #afa55d; --promo-tint: rgba(160, 148, 69, .06); }
+.api-metaso.api-promo-surface { --promo-accent: #7890bd; --promo-tint: rgba(91, 127, 190, .06); }
+.api-promo-surface[data-motion='true'] > :is(header, .api-soon-intro, .api-metaso-intro, .api-metaso-prices, .api-metaso-features, .api-metaso-bottom, footer, .api-metaso-fineprint) { animation: api-promo-enter 680ms cubic-bezier(.2, .7, .2, 1) backwards; }
+.api-promo-surface[data-motion='true'] > :is(.api-soon-intro, .api-metaso-intro) { animation-delay: 70ms; }
+.api-promo-surface[data-motion='true'] > .api-metaso-prices { animation-delay: 140ms; }
+.api-promo-surface[data-motion='true'] > .api-metaso-features { animation-delay: 220ms; }
+.api-promo-surface[data-motion='true'] > :is(.api-metaso-bottom, footer) { animation-delay: 300ms; }
+.api-promo-surface[data-motion='true'] > .api-metaso-fineprint { animation-delay: 360ms; }
+
+.api-soon-workflow li { position: relative; align-items: center; }
+.api-soon-workflow li::after { content: ''; position: absolute; inset: auto 0 -1px; height: 1px; background: linear-gradient(90deg, var(--promo-accent), transparent 85%); transform-origin: left; opacity: .3; pointer-events: none; }
+.api-soon-workflow li > span { display: grid; place-items: center; width: 26px; height: 26px; border: 1px solid var(--soon-line); border-radius: 50%; font-size: 9px; letter-spacing: .02em; }
+.api-soon-workflow li:nth-child(1) { --step-delay: 170ms; }
+.api-soon-workflow li:nth-child(2) { --step-delay: 270ms; }
+.api-soon-workflow li:nth-child(3) { --step-delay: 370ms; }
+.api-promo-surface[data-motion='true'] .api-soon-workflow li { animation: api-promo-enter 650ms cubic-bezier(.2, .7, .2, 1) var(--step-delay) backwards; }
+.api-promo-surface[data-motion='true'] .api-soon-workflow li::after { animation: api-promo-rule 850ms cubic-bezier(.2, .7, .2, 1) var(--step-delay) backwards; }
+.api-soon-modalities > span { position: relative; padding: 4px 0; }
+.api-promo-surface[data-motion='true'] .api-soon-modalities > span { animation: api-promo-enter 600ms cubic-bezier(.2, .7, .2, 1) backwards; animation-delay: 180ms; }
+.api-promo-surface[data-motion='true'] .api-soon-modalities > span:nth-child(2) { animation-delay: 260ms; }
+.api-promo-surface[data-motion='true'] .api-soon-modalities > span:nth-child(3) { animation-delay: 340ms; }
+.api-promo-surface[data-motion='true'] .api-soon-modalities > span:nth-child(4) { animation-delay: 420ms; }
+
+.api-promo-number { display: inline-block; vertical-align: bottom; font-variant-numeric: tabular-nums; letter-spacing: -.055em; }
+.api-promo-number-columns { display: inline-flex; line-height: 1.12; }
+.api-promo-digit { display: inline-block; width: 1ch; height: 1.12em; overflow: hidden; }
+.api-promo-digit-track { display: block; transform: translateY(calc(var(--digit-end) * 1.12em)); }
+.api-promo-digit-track > span { display: block; height: 1.12em; line-height: 1.12; }
+.api-promo-surface[data-motion='true'] .api-promo-digit-track { animation: api-promo-digit 1200ms cubic-bezier(.16, 1, .3, 1) var(--digit-delay) backwards, var(--promo-digit-refresh, none); }
+
+.api-soon-modalities > span:nth-child(1) { --ambient-delay: 200ms; }
+.api-soon-modalities > span:nth-child(2) { --ambient-delay: 480ms; }
+.api-soon-modalities > span:nth-child(3) { --ambient-delay: 760ms; }
+.api-soon-modalities > span:nth-child(4) { --ambient-delay: 1040ms; }
+.api-soon-workflow li:nth-child(1) { --ambient-delay: 1100ms; }
+.api-soon-workflow li:nth-child(2) { --ambient-delay: 1500ms; }
+.api-soon-workflow li:nth-child(3) { --ambient-delay: 1900ms; }
+.api-soon-footer > p { --ambient-delay: 2500ms; }
+.api-metaso-duration { --ambient-delay: 300ms; }
+.api-metaso-prices > div:nth-child(1) { --ambient-delay: 1400ms; }
+.api-metaso-prices > div:nth-child(2) { --ambient-delay: 2800ms; }
+.api-promo-surface[data-motion='true'][data-ambient='true'] :is(.api-soon-capabilities > p, .api-soon-modalities .api-promo-ambient-copy, .api-soon-modalities svg, .api-soon-workflow strong, .api-soon-workflow p, .api-soon-footer > p, .api-metaso-intro h3, .api-metaso-duration > span, .api-metaso-resolution) { animation: api-promo-text-breathe 1800ms ease-in-out var(--ambient-delay, 0ms); }
+.api-promo-surface[data-motion='true'][data-ambient='true'] .api-promo-digit-track { --promo-digit-refresh: api-promo-digit-refresh 1100ms cubic-bezier(.22, .7, .25, 1) calc(var(--ambient-delay, 0ms) + var(--digit-delay)) backwards; }
+
+.api-promo-surface :is(.api-soon-footer, .api-metaso-footer) a { position: relative; overflow: hidden; }
+.api-promo-surface :is(.api-soon-footer, .api-metaso-footer) a::before { content: ''; position: absolute; inset: 0; pointer-events: none; opacity: 0; background: linear-gradient(110deg, transparent 25%, currentColor 50%, transparent 75%); transform: translateX(120%); }
+.api-promo-surface[data-motion='true'] :is(.api-soon-footer, .api-metaso-footer) a::before { animation: api-promo-sheen 1000ms ease 600ms backwards; }
+.api-promo-surface[data-motion='true'] :is(.api-soon-footer, .api-metaso-footer) a { transition: transform 200ms ease, opacity 200ms ease; }
+.api-promo-surface[data-motion='true'] :is(.api-soon-footer, .api-metaso-footer) a svg { transition: transform 200ms ease; }
+.api-promo-surface[data-motion='true'] :is(.api-soon-footer, .api-metaso-footer) a:is(:hover, :focus-visible) { transform: translateY(-2px); opacity: .94; }
+.api-promo-surface[data-motion='true'] :is(.api-soon-footer, .api-metaso-footer) a:is(:hover, :focus-visible) svg { transform: translate(2px, -2px); }
+@media (hover: hover) {
+    .api-promo-surface[data-motion='true'] :is(.api-soon-modalities svg, .api-metaso-features svg, .api-soon-workflow strong) { transition: transform 220ms ease; }
+    .api-promo-surface .api-soon-workflow li:hover { background: radial-gradient(ellipse 50% 50% at center, var(--promo-tint), transparent 100%); }
+    .api-promo-surface[data-motion='true'] .api-soon-workflow li:hover strong { transform: translateX(3px); }
+    .api-promo-surface[data-motion='true'] :is(.api-soon-modalities > span, .api-metaso-features > div):hover svg { transform: translateY(-2px); }
+}
+@keyframes api-promo-enter { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes api-promo-rule { from { transform: scaleX(0); opacity: 0; } to { transform: scaleX(1); opacity: .3; } }
+@keyframes api-promo-digit { from { transform: translateY(0); } to { transform: translateY(calc(var(--digit-end) * 1.12em)); } }
+@keyframes api-promo-text-breathe { 0%, 100% { opacity: 1; transform: translateY(0); } 40% { opacity: .76; transform: translateY(-1px); } }
+@keyframes api-promo-digit-refresh { from { transform: translateY(calc(var(--digit-end) * 1.12em)); } to { transform: translateY(calc((var(--digit-end) - 1) * 1.12em)); } }
+@keyframes api-promo-sheen { 0% { transform: translateX(-120%); opacity: 0; } 40% { opacity: .12; } 100% { transform: translateX(120%); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+    .api-promo-surface *, .api-promo-surface *::before, .api-promo-surface *::after { animation: none !important; transition: none !important; }
+}

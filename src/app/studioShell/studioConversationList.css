@@ -1,0 +1,26 @@
+.studio-conversation-list .studio-tree-folder > .studio-conversation-create { right: 30px; }
+.studio-conversation-list .studio-tree-folder:is(:hover, :focus-within, :has([data-canvas-menu-open])) .studio-tree-folder-title { padding-right: 56px; }
+.studio-conversation-list .studio-tree-folder:has([data-canvas-menu-open]) .studio-tree-action,
+.studio-conversation-list .studio-tree-canvas:has([data-canvas-menu-open]) .studio-tree-action { opacity: 1; pointer-events: auto; }
+.studio-conversation-list .studio-tree-canvas > .studio-conversation-restore { right: 30px; opacity: 1; pointer-events: auto; }
+.studio-conversation-list .studio-tree-canvas.is-archived .studio-project-item { opacity: .5; cursor: default; }
+.studio-conversation-list .studio-tree-canvas.is-archived .studio-project-item { padding-right: 32px; }
+.studio-conversation-list .studio-skill-threads .studio-tree-canvas .studio-project-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.studio-conversation-list .studio-skill-threads .studio-tree-canvas .studio-project-date { display: none; }
+.studio-conversation-list .studio-skill-threads .studio-tree-canvas.is-plain.is-archived .studio-project-item { padding-right: 56px; }
+.studio-conversation-list .studio-tree-canvas:is(:hover, :focus-within, :has([data-canvas-menu-open])) .studio-project-date { display: none; }
+.studio-conversation-list .studio-tree-canvas { box-sizing: border-box; padding-right: 4px; }
+.studio-conversation-list .studio-tree-canvas > .studio-tree-pin[type="button"],
+.studio-conversation-list .studio-tree-canvas > .studio-tree-action[type="button"] { width: 24px; padding: 0; }
+.studio-conversation-list .studio-tree-canvas > .studio-tree-pin { justify-content: center; }
+.studio-conversation-list .studio-tree-canvas .studio-tree-pin-label { display: none; }
+.studio-conversation-list .studio-tree-canvas > .studio-project-item[type="button"],
+.studio-conversation-list .studio-skill-threads .studio-tree-canvas.is-plain > .studio-project-item[type="button"] { width: auto; padding-right: 6px; }
+.studio-conversation-list .studio-tree-canvas:is(:hover, :focus-within, :has([data-canvas-menu-open])) > .studio-project-item[type="button"],
+.studio-conversation-list .studio-skill-threads .studio-tree-canvas.is-plain:is(:hover, :focus-within, :has([data-canvas-menu-open])) > .studio-project-item[type="button"] { width: auto; padding-right: 32px; }
+.studio-workspace-groups { display: flex; flex-direction: column; gap: 4px; }
+.studio-conversation-empty { padding: 4px 10px; font-size: 12px; color: var(--studio-text-3); }
+.studio-chat-group { display: flex; flex-direction: column; }
+.studio-conversation-menu { max-height: calc(100vh - 16px); overflow-y: auto; }
+.studio-conversation-menu .studio-conversation-menu-heading { padding: 8px 10px 4px; font-size: 11px; color: var(--studio-text-3); }
+.studio-conversation-menu button { min-height: 32px; }

@@ -1,0 +1,105 @@
+[package]
+name = "app"
+version = "1.4.0"
+description = "Atelier Canvas — AI-powered infinite canvas creative desktop studio"
+authors = ["桥豆麻衣酱工作室"]
+license = "MIT"
+repository = "https://github.com/zhengxinlan1995-code/Atelier-Canvas"
+edition = "2021"
+rust-version = "1.77.2"
+default-run = "app"
+
+# See more keys and their definitions at https://doc.rust-lang.org/cargo/reference/manifest.html
+
+[lib]
+name = "app_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[features]
+default = []
+
+[build-dependencies]
+tauri-build = { version = "2.5.3", features = [] }
+
+[dependencies]
+serde_json = "1.0"
+serde = { version = "1.0", features = ["derive"] }
+log = "0.4"
+tauri = { version = "2.9.5", features = ["protocol-asset", "unstable"] }
+tauri-plugin-log = "2"
+tauri-plugin-fs = "2"
+tauri-plugin-dialog = "2"
+tauri-plugin-notification = "2"
+tauri-plugin-opener = "2"
+tauri-plugin-http = "2"
+# 使用原生 TLS 而不是 rustls，可能更兼容
+reqwest = { version = "0.12", default-features = false, features = ["native-tls-alpn", "http2", "system-proxy", "charset", "json", "stream", "multipart", "gzip"] }
+futures-util = { version = "0.3", default-features = false, features = ["std"] }
+sha2 = "0.10"
+hex = "0.4"
+chrono = "0.4"
+base64 = "0.22"
+hmac = "0.12"
+sha1 = "0.10"
+urlencoding = "2.1"
+regex = "1.10"
+which = "6"
+uuid = { version = "1", features = ["v4"] }
+# 代理服务器依赖
+axum = "0.7"
+tokio = { version = "1", features = ["full"] }
+tower-http = { version = "0.5", features = ["cors"] }
+# 图片处理（多节点素材优化）
+image = "0.25"
+sysinfo = "0.30"
+fast_image_resize = { version = "5.1.4", features = ["image"] }
+# 生产历史全量元数据：按行 UPSERT / 分页查询（媒体仍走文件与 IndexedDB）
+rusqlite = { version = "0.32", features = ["bundled"] }
+
+[target.'cfg(windows)'.dependencies]
+tauri = { version = "2.9.5", features = ["tray-icon"] }
+tauri-plugin-single-instance = "=2.3.7"
+winreg = "0.52"
+tauri-winrt-notification = "0.8.1"
+# WebView2 完整内存回收（等效 DevTools 拍快照）：通过 CDP HeapProfiler.collectGarbage
+# 前端 window.gc() 在 WebView2 上不可靠（旧签名 gc(boolean) 静默 minor / stub），
+# 只有 CDP 的 collectGarbage 能做到 DevTools 拍快照同级的 full 回收。
+webview2-com = "0.38"
+windows-core = "0.61"
+windows = { version = "0.61", features = ["Win32_Foundation", "Win32_Graphics_Gdi", "Win32_UI_Shell", "Win32_UI_WindowsAndMessaging", "Win32_System_Com", "Win32_System_Ole", "Win32_System_Variant"] }
+# tauri dev：第三方依赖（image、rusqlite、reqwest、tokio…）也开优化，
+# 让 dev 下的解码 / 哈希 / SQLite 耗时接近正式包；本项目代码保持 debug 以便快速增量编译。
+# 只影响依赖首次编译时间，之后走缓存。
+[profile.dev.package."*"]
+opt-level = 2
+
+[profile.release]
+panic = "abort"
+codegen-units = 1
+lto = true
+opt-level = "z"
+strip = true
+
+# 图像热路径按包覆盖为速度优先（全局保持 "z" 体积优先）
+# 注意：lto = true 时跨 crate 内联仍按全局策略，但包内代码生成显著受益
+[profile.release.package.image]
+opt-level = 3
+[profile.release.package.fast_image_resize]
+opt-level = 3
+[profile.release.package.zune-jpeg]
+opt-level = 3
+[profile.release.package.png]
+opt-level = 3
+[profile.release.package.fdeflate]
+opt-level = 3
+[profile.release.package.miniz_oxide]
+opt-level = 3
+[profile.release.package.base64]
+opt-level = 3
+# SQLite 本体（bundled C 代码）、整文件 SHA-256、聊天/历史大 JSON 序列化也是热路径
+[profile.release.package.libsqlite3-sys]
+opt-level = 3
+[profile.release.package.sha2]
+opt-level = 3
+[profile.release.package.serde_json]
+opt-level = 3

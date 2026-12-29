@@ -1,0 +1,82 @@
+.material-library-sidebar button:focus-visible,
+.material-library-sidebar [role='button']:focus-visible {
+    outline: 2px solid #999;
+    outline-offset: -2px;
+}
+.material-library-scroll { scrollbar-width: none; overscroll-behavior: contain; }
+.material-library-scroll::-webkit-scrollbar { display: none; }
+.material-library-card { cursor: pointer; outline: none; }
+.material-library-card-media { transition: transform 200ms ease-out; }
+.material-library-card:hover .material-library-card-media { transform: scale(1.04); }
+.material-library-actions {
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 180ms ease-out;
+    backdrop-filter: blur(6px);
+}
+.material-library-card:hover .material-library-actions,
+.material-library-card:focus-within .material-library-actions {
+    opacity: 1;
+    pointer-events: auto;
+}
+.material-library-actions button { transition: transform 150ms, background-color 150ms; }
+.material-library-actions button:hover { background: #ffffff20; }
+.material-library-actions button:active { transform: scale(.92); }
+.material-library-folder:focus-within .material-library-folder-more { opacity: 1; pointer-events: auto; }
+.material-library-dialog { position: relative; }
+.material-library-dialog-body { display: flex; flex-direction: column; flex: 1; min-height: 0; }
+.material-library-header { padding-left: 14px; }
+.material-library-header .pose-wall-heading { min-width: 0; }
+.material-library-header-actions { display: flex; align-items: center; gap: 6px; margin-left: auto; }
+.material-library-links { display: flex; gap: 8px; margin-bottom: 8px; }
+.material-library-links .pose-wall-add { flex: 1; min-width: 0; }
+.material-library-add-menu { position: relative; }
+.material-library-add-options { position: absolute; right: 0; top: 38px; z-index: 20; width: 160px; padding: 5px; border: 1px solid var(--pw-line); border-radius: 9px; background: var(--pw-side); box-shadow: 0 12px 30px #0003; }
+.material-library-add-options button { display: flex; align-items: center; gap: 8px; width: 100%; padding: 9px; border-radius: 6px; text-align: left; }
+.material-library-add-options button:hover { background: var(--pw-hover); }
+.material-library-dialog .material-library-backup { position: absolute; z-index: 30; top: 70px; right: 20px; width: min(360px, calc(100% - 32px)); max-height: calc(100% - 90px); overflow: auto; border-color: var(--pw-line); border-radius: 10px; background: var(--pw-side); }
+.material-library-folder-heading { display: flex; align-items: center; gap: 3px; min-height: 44px; margin-top: 12px; color: var(--pw-muted); }
+.material-library-folder-heading > span { min-width: 0; flex: 1; padding-left: 8px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.material-library-navigation .material-library-virtual-list { padding: 4px 0; }
+.material-library-navigation .material-library-folder { gap: 6px; padding: 0 8px; border-radius: 7px; }
+.material-library-navigation .material-library-folder > svg { flex-shrink: 0; }
+.material-library-root { display: flex; align-items: center; gap: 7px; min-height: 38px; color: var(--pw-muted); font-size: 10px; }
+.material-library-root > svg { flex-shrink: 0; }
+.material-library-root > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.material-library-filter-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 16px; }
+.material-library-kinds { display: flex; gap: 4px; }
+.material-library-kinds button { padding: 6px 12px; color: var(--pw-muted); border-radius: 7px; }
+.material-library-kinds button:hover { background: var(--pw-hover); color: var(--pw-text); }
+.material-library-kinds button[aria-pressed="true"] { background: var(--pw-active); color: var(--pw-accent); }
+.material-library-apply-all { padding: 6px 11px; border: 1px solid var(--pw-line); border-radius: 7px; color: var(--pw-text); white-space: nowrap; }
+.material-library-apply-all:hover { background: var(--pw-hover); }
+.material-library-breadcrumb { gap: 7px; min-height: 30px; }
+.material-library-breadcrumb > button { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.material-library-breadcrumb > button:hover { color: var(--pw-text); }
+.material-library-breadcrumb > svg, .material-library-breadcrumb > span { flex-shrink: 0; }
+.material-library-breadcrumb small { padding-left: 8px; }
+.material-library-error { display: flex; align-items: center; gap: 8px; }
+.material-library-error span { flex: 1; }
+.material-library-content > .pose-wall-empty { flex: 1; height: auto; min-height: 0; }
+.material-library-dialog .material-library-scroll { scrollbar-width: thin; }
+.material-library-dialog .material-library-scroll::-webkit-scrollbar { display: block; width: 6px; }
+.material-library-dialog .material-library-scroll::-webkit-scrollbar-thumb { background: var(--pw-line); border-radius: 6px; }
+.material-library-dialog [aria-label^="素材预览："] { inset: 16px; border-radius: 12px; }
+.material-library-overlay.pose-wall-overlay.is-dragging .material-library-dialog { opacity: 1; background: transparent; border-color: transparent; box-shadow: none; }
+.material-library-overlay.is-dragging .material-library-header, .material-library-overlay.is-dragging .material-library-content { opacity: .12; }
+.material-library-overlay.is-dragging .material-library-navigation { pointer-events: auto; }
+@container (max-width: 680px) {
+    .material-library-header-actions { gap: 2px; }
+    .material-library-kinds { gap: 1px; }
+    .material-library-kinds button { padding: 5px 8px; }
+    .material-library-filter-row { gap: 6px; flex-wrap: wrap; }
+    .material-library-navigation .material-library-folder { gap: 4px; padding: 0 4px; }
+    .material-library-navigation .material-library-folder-more { width: 24px; }
+}
+@media (hover: none) {
+    .material-library-actions, .material-library-folder-more { opacity: 1; pointer-events: auto; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .material-library-sidebar *, .material-library-sidebar *::before { transition: none !important; animation: none !important; }
+    .material-library-card:hover .material-library-card-media { transform: none; }
+}

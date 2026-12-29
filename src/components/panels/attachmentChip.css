@@ -1,0 +1,18 @@
+.att-chip { position: relative; flex-shrink: 0; width: 56px; aspect-ratio: 1; container-type: inline-size; border-radius: 14%; border: 1px solid rgba(128, 128, 128, 0.28); background: rgba(128, 128, 128, 0.08); color: inherit; overflow: visible; animation: att-chip-in 160ms ease-out; }
+.att-chip__body { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6cqw; padding: 8cqw; border-radius: inherit; overflow: hidden; }
+.att-chip__glyph { display: block; width: 34cqw; height: 34cqw; opacity: 0.75; }
+.att-chip__name { max-width: 100%; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font-size: max(9px, 13cqw); line-height: 1.1; opacity: 0.7; }
+.att-chip__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border-radius: inherit; transition: opacity 160ms ease; }
+.att-chip.has-src.is-uploading .att-chip__img, .att-chip.has-src.is-error .att-chip__img { opacity: 0.3; }
+.att-chip.is-uploading .att-chip__body { opacity: 0.45; }
+.att-chip__arc { position: absolute; inset: -1px; width: calc(100% + 2px); height: calc(100% + 2px); pointer-events: none; overflow: visible; }
+.att-chip__arc path { stroke: var(--att-chip-accent, #3b82f6); transition: stroke-dashoffset 180ms ease-out; }
+.att-chip.is-error { border-color: transparent; }
+.att-chip.is-error .att-chip__arc path { stroke: #ef4444; }
+.att-chip.is-error .att-chip__name { color: #ef4444; opacity: 1; }
+.att-chip__arc.is-indeterminate { animation: att-chip-spin 1s linear infinite; transform-origin: 50% 50%; }
+.att-chip__pct { position: absolute; inset: 0; display: grid; place-items: center; font-size: max(10px, 20cqw); font-weight: 600; font-variant-numeric: tabular-nums; color: var(--att-chip-accent, #3b82f6); pointer-events: none; }
+.att-chip__remove { position: absolute; top: -5px; right: -5px; z-index: 2; display: grid; place-items: center; width: 18px; height: 18px; padding: 4px; border: 0; border-radius: 999px; background: rgba(0, 0, 0, 0.72); color: #fff; cursor: pointer; opacity: 0; transition: opacity 100ms ease; }
+.att-chip:hover .att-chip__remove, .att-chip__remove:focus-visible { opacity: 1; }
+@keyframes att-chip-in { from { opacity: 0; transform: scale(0.94); } to { opacity: 1; transform: none; } }
+@keyframes att-chip-spin { to { transform: rotate(360deg); } }

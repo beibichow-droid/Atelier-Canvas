@@ -1,0 +1,91 @@
+/* 生成秒表：纯排版。衬线斜体大数字 + 底部发丝线。动画仅用 opacity。 */
+.gen-timer-pill.gen-timer-pill {
+    --gen-timer-accent: #e8a58a;
+    --gen-timer-text: #fff4ec;
+    --gen-timer-text-2: #f0b99f;
+    --gen-timer-muted: rgba(255, 255, 255, 0.4);
+    position: relative;
+    display: inline-flex;
+    align-items: baseline;
+    padding: 0 2px 6px;
+    background: none;
+    border: 0;
+    border-radius: 0;
+    line-height: 1;
+    contain: layout paint;
+    animation: gen-timer-pill-in 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+:is(.theme-light, [data-theme="light"]) .gen-timer-pill.gen-timer-pill {
+    --gen-timer-accent: #d97757;
+    --gen-timer-text: #2b1a12;
+    --gen-timer-text-2: #c4623f;
+    --gen-timer-muted: rgba(43, 26, 18, 0.42);
+}
+
+/* 发丝线：中间亮、两端渐隐，缓慢呼吸 */
+.gen-timer-pill::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gen-timer-accent) 50%, transparent);
+    opacity: 0.55;
+    animation: gen-timer-line-breathe 3.2s ease-in-out infinite;
+    pointer-events: none;
+}
+
+.gen-timer-pill .gen-timer-text {
+    display: inline-flex;
+    align-items: baseline;
+    min-width: 4.6ch;
+    justify-content: center;
+    font-family: 'Iowan Old Style', 'Palatino Linotype', Georgia, 'Songti SC', 'Noto Serif SC', 'SimSun', serif;
+    font-style: italic;
+    font-variant-numeric: tabular-nums lining-nums;
+    letter-spacing: -0.01em;
+}
+
+.gen-timer-int {
+    font-size: 22px;
+    font-weight: 500;
+    color: var(--gen-timer-text);
+    background: linear-gradient(180deg, var(--gen-timer-text) 35%, var(--gen-timer-text-2) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.gen-timer-frac {
+    margin-left: 2px;
+    font-size: 11px;
+    font-weight: 400;
+    color: var(--gen-timer-muted);
+}
+
+@keyframes gen-timer-pill-in {
+    from { opacity: 0; transform: translateY(4px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes gen-timer-line-breathe {
+    0%, 100% { opacity: 0.25; }
+    50% { opacity: 0.8; }
+}
+
+/* 画布平移 / 缩放 / 拖拽 / 多任务高密度时暂停装饰动画，数字仍照常走时 */
+#canvas-bg.canvas-panning .gen-timer-pill::after,
+#canvas-bg.canvas-local-panning .gen-timer-pill::after,
+#canvas-bg.canvas-viewport-interacting .gen-timer-pill::after,
+#canvas-bg.canvas-node-dragging .gen-timer-pill::after,
+#canvas-bg.canvas-local-node-dragging .gen-timer-pill::after,
+body.generation-visual-density-high .gen-timer-pill::after {
+    animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .gen-timer-pill.gen-timer-pill { animation: none; }
+    .gen-timer-pill::after { animation: none; opacity: 0.5; }
+}

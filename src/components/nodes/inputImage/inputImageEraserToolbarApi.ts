@@ -1,0 +1,47 @@
+import type { Dispatch, MutableRefObject, RefObject, SetStateAction } from 'react';
+import type { CanvasNode } from '../../../types';
+import type { ApiConfig } from '../../../config/api.types';
+import type { MediaHostingProvider } from '../../../utils/mediaHostingOss';
+
+/** 图片输入节点橡皮擦侧栏 lazy chunk：由 InputImageNode 每帧组装后注入 */
+export type InputImageEraserToolbarApi = {
+    imageUrl: string;
+    isDark: boolean;
+    node: CanvasNode;
+    updateNode: (id: string, updates: Partial<CanvasNode>) => void;
+    setActiveDropdown?: Dispatch<SetStateAction<{ nodeId: string; type: string } | null>>;
+    suppressDropdownCloseBriefly: () => void;
+    setIsEraserToolOpen: Dispatch<SetStateAction<boolean>>;
+    setIsEraserPainting: Dispatch<SetStateAction<boolean>>;
+    setEraserMaskBlob: Dispatch<SetStateAction<Blob | null>>;
+    eraserActiveNodeId: string;
+    eraserImageConfigList: ApiConfig[];
+    eraserModelBtnRef: RefObject<HTMLButtonElement | null>;
+    eraserModelConfig?: ApiConfig;
+    isEraserModelDropdownOpen: boolean;
+    eraserModelId: string;
+    applyEraserModelSelection: (id: string) => void;
+    getEraserModelDisplayName: (c: ApiConfig) => string;
+    eraserModelMenuRef: RefObject<HTMLDivElement | null>;
+    eraserModelDropdownMenuWidth: number;
+    eraserGlobalOssEnabled: boolean;
+    eraserOssConfigured: boolean;
+    eraserMediaHostingProvider: MediaHostingProvider;
+    eraserGenUseAliyunOss: boolean;
+    setEraserGenUseAliyunOss: Dispatch<SetStateAction<boolean>>;
+    nodeSettingsRef: MutableRefObject<Record<string, unknown> | undefined>;
+    showEraserThirdPartyPlatformUi: boolean;
+    eraserPlatformGroup: string;
+    eraserResolution: string;
+    setEraserResolution: Dispatch<SetStateAction<string>>;
+    eraserResolutionBtnRef: RefObject<HTMLButtonElement | null>;
+    isEraserResolutionDropdownOpen: boolean;
+    eraserResolutionOptions: string[];
+    eraserResolutionMenuRef: RefObject<HTMLDivElement | null>;
+    eraserBrushWidth: number;
+    setEraserBrushWidth: Dispatch<SetStateAction<number>>;
+    eraseError: string | null;
+    eraserMaskBlob: Blob | null;
+    isErasing: boolean;
+    handleEraseUse: () => void | Promise<void>;
+};

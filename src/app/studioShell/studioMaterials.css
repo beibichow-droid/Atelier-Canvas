@@ -1,0 +1,1593 @@
+/* ── 素材管理：高级极简画廊布局（兼容亮/暗/自定义及预设主题） ── */
+
+.studio-page--materials {
+    overflow: hidden;
+    animation: none;
+}
+
+.studio-materials-page {
+    height: 100%;
+    min-height: 0;
+    overflow: hidden;
+}
+
+.materials-workspace,
+.materials-workspace-pane {
+    height: 100%;
+    min-height: 0;
+}
+
+.materials-workspace-pane[hidden] {
+    display: none !important;
+}
+
+/* 顶部工作区页签：下划线严格贴合顶栏底部分割线 */
+.materials-workspace-tabs {
+    display: inline-flex;
+    align-items: stretch;
+    gap: 24px;
+    height: 100%;
+    flex-shrink: 0;
+}
+
+.materials-workspace-tabs button {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    height: 100%;
+    border: 0;
+    background: transparent;
+    color: var(--lib-muted, var(--studio-content-text-3, #93939b));
+    padding: 0 2px;
+    font-size: 13.5px;
+    font-weight: 450;
+    letter-spacing: 0.01em;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: color 140ms ease;
+}
+
+.materials-workspace-tabs button:hover:not(:disabled) {
+    color: var(--lib-text, var(--studio-content-text-1, #f4f4f5));
+}
+
+.materials-workspace-tabs button[aria-selected="true"] {
+    color: var(--lib-text, var(--studio-content-text-1, #f4f4f5));
+    font-weight: 600;
+}
+
+.materials-workspace-tabs button[aria-selected="true"]::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 10px;
+    height: 1.5px;
+    border-radius: 2px;
+    background: currentColor;
+}
+
+.materials-workspace-tabs button:disabled {
+    opacity: .45;
+    cursor: default;
+}
+
+.studio-storage-library {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    background: var(--studio-content-bg, var(--lib-main));
+}
+
+.studio-storage-library > .studio-materials-heading {
+    display: flex;
+    justify-content: flex-start;
+    background: var(--studio-content-bg, var(--lib-main));
+    border-bottom: 1px solid var(--lib-line);
+}
+
+.studio-storage-library .materials-workspace-tabs button[aria-selected="true"]::after {
+    bottom: -1px;
+}
+
+.studio-storage-body {
+    flex: 1;
+    min-height: 0;
+    overflow: auto;
+    overscroll-behavior: contain;
+    padding: 0 28px 36px;
+}
+
+.studio-storage-body > .storage-manager {
+    padding-top: 24px;
+}
+
+.studio-storage-body > div {
+    max-width: 1500px;
+    margin-inline: auto;
+}
+
+/* 主题变量基础定义（未命中预设/全局主题时的回退） */
+#studio-materials-host .studio-materials-library {
+    position: relative;
+    width: 100%;
+    max-width: none;
+    height: 100%;
+    border: 0;
+    border-radius: 0;
+    background: var(--lib-panel);
+    animation: none;
+    --lib-panel: #f5f5f4;
+    --lib-main: #fafafa;
+    --lib-line: rgba(24, 24, 27, .08);
+    --lib-text: #18181b;
+    --lib-muted: rgba(82, 82, 91, .78);
+    --lib-active: rgba(24, 24, 27, .065);
+    --lib-active-text: #18181b;
+    --materials-control: rgba(24, 24, 27, .045);
+    --materials-selected: #2563eb;
+    --materials-card-radius: 10px;
+}
+
+#studio-materials-host .studio-materials-library.sketch-assets-modal-dark {
+    --lib-panel: #141416;
+    --lib-main: #111113;
+    --lib-line: rgba(255, 255, 255, .08);
+    --lib-text: #f4f4f5;
+    --lib-muted: rgba(161, 161, 170, .78);
+    --lib-active: rgba(255, 255, 255, .08);
+    --lib-active-text: #fafafa;
+    --materials-control: rgba(255, 255, 255, .05);
+    --materials-selected: #6b9fff;
+}
+
+html[data-studio-shell][data-studio-design="dark"] #studio-materials-host .studio-materials-library.sketch-assets-modal-dark {
+    --lib-panel: var(--lib-main);
+}
+
+/* ── 顶栏：三段式极简排版（与左侧栏融为一体，衬托右侧圆弧画廊区） ── */
+.studio-materials-heading {
+    display: grid;
+    grid-template-columns: auto minmax(200px, 1fr) auto;
+    align-items: center;
+    flex-shrink: 0;
+    gap: 24px;
+    height: 56px;
+    min-height: 56px;
+    padding: 0 24px;
+    background: var(--lib-panel);
+    border-bottom: 0;
+    color: var(--lib-text);
+}
+
+#studio-materials-host .studio-materials-library .sketch-assets-lib-search-top {
+    justify-self: center;
+    width: 100%;
+    max-width: 460px;
+    height: 34px;
+    border-radius: 999px;
+    border: 0;
+    background: color-mix(in srgb, var(--lib-text) 4.5%, transparent);
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--lib-text) 9%, transparent);
+    padding: 0 5px 0 13px;
+    gap: 8px;
+    transition: background-color 140ms ease, box-shadow 160ms ease;
+}
+
+#studio-materials-host .studio-materials-library .sketch-assets-lib-search-top:hover {
+    background: color-mix(in srgb, var(--lib-text) 6%, transparent);
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--lib-text) 14%, transparent);
+}
+
+#studio-materials-host .studio-materials-library .sketch-assets-lib-search-top:focus-within {
+    border-color: transparent;
+    background: color-mix(in srgb, var(--lib-text) 6.5%, transparent);
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--lib-text) 24%, transparent);
+}
+
+#studio-materials-host .studio-materials-library .sketch-assets-lib-search-top input {
+    font-size: 12.5px;
+    color: var(--lib-text);
+}
+
+#studio-materials-host .studio-materials-library .sketch-assets-lib-search-top input::placeholder {
+    color: var(--lib-muted);
+}
+
+#studio-materials-host .studio-materials-library .sketch-assets-lib-search-top input:focus,
+#studio-materials-host .studio-materials-library .sketch-assets-lib-search-top input:focus-visible {
+    outline: none !important;
+    box-shadow: none;
+    border: none;
+}
+
+.studio-materials-search-icon {
+    flex-shrink: 0;
+    color: var(--lib-muted);
+}
+
+.studio-materials-search-clear {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 20px;
+    height: 20px;
+    padding: 0;
+    border: 0;
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--lib-text) 8%, transparent);
+    color: var(--lib-muted);
+    cursor: pointer;
+    transition: background-color 120ms ease, color 120ms ease;
+}
+
+.studio-materials-search-clear:hover {
+    background: color-mix(in srgb, var(--lib-text) 14%, transparent);
+    color: var(--lib-text);
+}
+
+.studio-materials-search-kbd {
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 19px;
+    height: 19px;
+    padding: 0 5px;
+    border-radius: 5px;
+    font-family: inherit;
+    font-size: 10.5px;
+    line-height: 1;
+    color: var(--lib-muted);
+    background: color-mix(in srgb, var(--lib-text) 4%, transparent);
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--lib-text) 10%, transparent);
+}
+
+.studio-materials-search-divider {
+    flex-shrink: 0;
+    width: 1px;
+    height: 14px;
+    background: var(--lib-line);
+}
+
+#studio-materials-host .material-search-mode {
+    padding-left: 0;
+}
+
+#studio-materials-host .material-search-mode .material-search-mode-button {
+    height: 26px;
+    padding: 0 9px;
+    border-radius: 999px;
+    color: var(--lib-muted);
+    font-size: 12px;
+}
+
+#studio-materials-host .material-search-mode .material-search-mode-button:hover {
+    color: var(--lib-text);
+    background: color-mix(in srgb, var(--lib-text) 6%, transparent);
+}
+
+.studio-materials-header-actions {
+    display: inline-flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 4px;
+    min-width: 68px;
+}
+
+#studio-materials-host :is(.studio-materials-header-actions, .studio-materials-selection-dock) .sketch-assets-btn {
+    height: 30px;
+    border: 0;
+    border-radius: 8px;
+    background: transparent;
+    color: var(--lib-muted);
+    box-shadow: none;
+    font-size: 12px;
+    gap: 6px;
+    padding: 0 10px;
+    transition: background-color 140ms ease, color 140ms ease, opacity 140ms ease;
+}
+
+#studio-materials-host :is(.studio-materials-header-actions, .studio-materials-selection-dock) .sketch-assets-btn-icon {
+    width: 30px;
+    padding: 0;
+}
+
+#studio-materials-host :is(.studio-materials-header-actions, .studio-materials-selection-dock) .sketch-assets-btn:hover:not(:disabled) {
+    background: color-mix(in srgb, var(--lib-text) 8%, transparent);
+    color: var(--lib-text);
+}
+
+#studio-materials-host :is(.studio-materials-header-actions, .studio-materials-selection-dock) .sketch-assets-btn-danger:hover:not(:disabled) {
+    background: rgba(239, 68, 68, .12);
+    color: #ef4444;
+}
+
+/* ── 左侧导航栏与圆弧内嵌主画廊区 ── */
+#studio-materials-host .studio-materials-library .sketch-assets-lib-shell {
+    background: var(--lib-panel);
+}
+
+#studio-materials-host .studio-materials-library .sketch-assets-lib-sidebar {
+    width: 204px;
+    padding: 18px 12px 14px;
+    gap: 20px;
+    min-height: 0;
+    background: var(--lib-panel);
+    border-right: 0;
+}
+
+#studio-materials-host .studio-materials-library .sketch-assets-lib-main {
+    position: relative;
+    margin-bottom: 8px;
+    border-top: 1px solid var(--lib-line);
+    border-left: 1px solid var(--lib-line);
+    border-bottom: 1px solid var(--lib-line);
+    border-right: 0;
+    border-radius: 16px 0 0 16px;
+    background: var(--lib-main);
+    overflow: hidden;
+}
+
+#studio-materials-host .studio-materials-library .sketch-assets-lib-section:first-child {
+    flex-shrink: 0;
+}
+
+#studio-materials-host .studio-materials-library .sketch-assets-lib-section-head {
+    flex-shrink: 0;
+    padding: 0 10px 8px;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    color: var(--lib-muted);
+}
+
+.studio-materials-section-clear {
+    border: 0;
+    padding: 1px 6px;
+    border-radius: 5px;
+    background: transparent;
+    color: var(--lib-muted);
+    font-size: 11px;
+    letter-spacing: 0;
+    cursor: pointer;
+    transition: background-color 120ms ease, color 120ms ease;
+}
+
+.studio-materials-section-clear:hover {
+    background: color-mix(in srgb, var(--lib-text) 7%, transparent);
+    color: var(--lib-text);
+}
+
+#studio-materials-host .studio-materials-library .sketch-assets-lib-nav {
+    gap: 2px;
+    padding-right: 0;
+}
+
+#studio-materials-host .studio-materials-library .sketch-assets-lib-nav-item {
+    position: relative;
+    min-height: 34px;
+    padding: 6px 10px;
+    border-radius: 8px;
+    gap: 9px;
+    font-size: 13px;
+    font-weight: 450;
+    color: color-mix(in srgb, var(--lib-text) 76%, transparent);
+    transition: background-color 120ms ease, color 120ms ease;
+}
+
+#studio-materials-host .studio-materials-library .sketch-assets-lib-nav-item:hover {
+    background: color-mix(in srgb, var(--lib-text) 5%, transparent);
+    color: var(--lib-text);
+}
+
+#studio-materials-host .studio-materials-library .sketch-assets-lib-nav-item.active {
+    background: color-mix(in srgb, var(--lib-text) 8%, transparent);
+    color: var(--lib-active-text);
+    font-weight: 550;
+}
+
+#studio-materials-host .studio-materials-library .sketch-assets-lib-nav-item.active::before {
+    content: '';
+    position: absolute;
+    left: 2px;
+    top: 8px;
+    bottom: 8px;
+    width: 2px;
+    border-radius: 2px;
+    background: var(--lib-active-text);
+}
+
+#studio-materials-host .sketch-assets-lib-nav-item > svg {
+    flex-shrink: 0;
+    color: var(--lib-muted);
+    transition: color 120ms ease;
+}
+
+#studio-materials-host .sketch-assets-lib-nav-item.active > svg {
+    color: var(--lib-active-text);
+}
+
+#studio-materials-host .sketch-assets-lib-nav-item .lib-nav-count {
+    font-size: 11px;
+    font-weight: 450;
+    color: var(--lib-muted);
+    font-variant-numeric: tabular-nums;
+}
+
+#studio-materials-host .studio-materials-library .sketch-assets-lib-nav-item .lib-nav-count.is-alert {
+    color: var(--studio-content-error, #e07c72);
+    font-weight: 550;
+}
+
+#studio-materials-host .studio-materials-library .sketch-assets-lib-models {
+    flex: 0 1 auto;
+    overflow: hidden;
+    padding-top: 18px;
+    border-top: 1px solid var(--lib-line);
+}
+
+#studio-materials-host .studio-materials-library .sketch-assets-lib-models > .sketch-assets-lib-nav {
+    flex: 0 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-gutter: stable;
+}
+
+#studio-materials-host .studio-materials-library .sketch-assets-lib-models.is-expanded,
+#studio-materials-host .studio-materials-library .sketch-assets-lib-models.is-expanded > .sketch-assets-lib-nav {
+    flex: 1;
+}
+
+#studio-materials-host .studio-materials-library .sketch-assets-lib-models .sketch-assets-lib-nav-item {
+    min-height: 30px;
+    padding-block: 5px;
+    font-size: 12px;
+}
+
+#studio-materials-host .studio-materials-model-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-shrink: 0;
+    gap: 8px;
+    margin-top: 4px;
+    padding: 6px 10px;
+    border: 0;
+    border-radius: 7px;
+    background: transparent;
+    color: var(--lib-muted);
+    font-size: 11.5px;
+    cursor: pointer;
+    transition: background-color 120ms ease, color 120ms ease;
+}
+
+#studio-materials-host .studio-materials-model-toggle:hover {
+    background: color-mix(in srgb, var(--lib-text) 5%, transparent);
+    color: var(--lib-text);
+}
+
+.studio-materials-model-toggle svg {
+    transition: transform 160ms ease;
+}
+
+.studio-materials-model-toggle[aria-expanded="true"] svg {
+    transform: rotate(180deg);
+}
+
+.studio-materials-sidebar-hints {
+    margin-top: auto;
+    padding: 12px 10px 0;
+    border-top: 1px solid var(--lib-line);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 12px;
+    font-size: 11px;
+    color: var(--lib-muted);
+}
+
+.studio-materials-sidebar-hints > span {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    white-space: nowrap;
+}
+
+.studio-materials-sidebar-hints kbd {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 17px;
+    height: 17px;
+    padding: 0 4px;
+    border-radius: 4px;
+    font-family: inherit;
+    font-size: 10px;
+    line-height: 1;
+    color: color-mix(in srgb, var(--lib-text) 68%, transparent);
+    background: color-mix(in srgb, var(--lib-text) 4.5%, transparent);
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--lib-text) 10%, transparent);
+}
+
+/* ── 主区单行精简工具栏 ── */
+#studio-materials-host .studio-materials-library .sketch-assets-lib-topbar {
+    gap: 12px;
+    min-height: 52px;
+    padding: 10px 24px 8px;
+    background: transparent;
+    border: 0;
+}
+
+#studio-materials-host .sketch-assets-lib-type-counts {
+    gap: 2px;
+}
+
+#studio-materials-host .sketch-assets-lib-count-chip {
+    height: 30px;
+    padding: 0 11px;
+    gap: 6px;
+    border: 0;
+    border-radius: 8px;
+    color: var(--lib-muted);
+    font-size: 12.5px;
+    font-weight: 450;
+    transition: background-color 140ms ease, color 140ms ease;
+}
+
+#studio-materials-host .sketch-assets-lib-count-chip:hover {
+    background: color-mix(in srgb, var(--lib-text) 5%, transparent);
+    color: var(--lib-text);
+}
+
+#studio-materials-host .sketch-assets-lib-count-chip.active {
+    background: color-mix(in srgb, var(--lib-text) 9%, transparent);
+    color: var(--lib-text);
+    font-weight: 550;
+}
+
+#studio-materials-host .sketch-assets-lib-count-chip span {
+    color: var(--lib-muted);
+    font-size: 11px;
+    font-weight: 400;
+    font-variant-numeric: tabular-nums;
+}
+
+#studio-materials-host .sketch-assets-lib-count-chip.active span {
+    color: color-mix(in srgb, var(--lib-text) 62%, transparent);
+}
+
+#studio-materials-host .sketch-assets-lib-topbar-mid {
+    margin-left: auto;
+    gap: 6px;
+    align-items: center;
+}
+
+.studio-materials-live-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding-right: 6px;
+    font-size: 11.5px;
+    color: var(--lib-muted);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+
+.studio-materials-live-status.is-loading {
+    color: color-mix(in srgb, var(--lib-text) 72%, transparent);
+}
+
+.studio-materials-live-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 999px;
+    background: var(--materials-selected);
+}
+
+#studio-materials-host .sketch-assets-lib-topbar-mid .sketch-assets-lib-chip {
+    justify-content: center;
+    width: 30px;
+    height: 30px;
+    padding: 0;
+    border: 0;
+    border-radius: 8px;
+    color: var(--lib-muted);
+    transition: background-color 140ms ease, color 140ms ease;
+}
+
+#studio-materials-host .sketch-assets-lib-topbar-mid .sketch-assets-lib-chip:hover {
+    background: color-mix(in srgb, var(--lib-text) 6%, transparent);
+    color: var(--lib-text);
+}
+
+#studio-materials-host .sketch-assets-lib-topbar-mid .sketch-assets-lib-chip.active {
+    background: color-mix(in srgb, var(--lib-text) 9.5%, transparent);
+    color: var(--lib-text);
+}
+
+#studio-materials-host .sketch-assets-view-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    padding: 2px;
+    border: 0;
+    border-radius: 8px;
+    background: color-mix(in srgb, var(--lib-text) 4.5%, transparent);
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--lib-text) 7%, transparent);
+}
+
+#studio-materials-host .sketch-assets-view-btn {
+    width: 26px;
+    height: 26px;
+    border: 0;
+    border-radius: 6px;
+    color: var(--lib-muted);
+    transition: background-color 140ms ease, color 140ms ease;
+}
+
+#studio-materials-host .sketch-assets-view-btn:hover:not(.active) {
+    background: color-mix(in srgb, var(--lib-text) 5%, transparent);
+    color: var(--lib-text);
+}
+
+#studio-materials-host .sketch-assets-view-btn.active {
+    background: color-mix(in srgb, var(--lib-text) 11%, transparent);
+    color: var(--lib-text);
+    box-shadow: none;
+}
+
+.studio-materials-toolbar-divider {
+    width: 1px;
+    height: 16px;
+    margin: 0 2px;
+    background: var(--lib-line);
+    flex-shrink: 0;
+}
+
+#studio-materials-host .sketch-assets-lib-select-mode {
+    margin-left: 0;
+    gap: 7px;
+    font-size: 12px;
+    color: var(--lib-muted);
+    white-space: nowrap;
+}
+
+#studio-materials-host .sketch-assets-lib-switch {
+    width: 30px;
+    height: 16px;
+    background: color-mix(in srgb, var(--lib-text) 16%, transparent);
+}
+
+#studio-materials-host .sketch-assets-lib-switch.on {
+    background: var(--materials-selected);
+}
+
+#studio-materials-host .sketch-assets-lib-switch-knob {
+    top: 2px;
+    left: 2px;
+    width: 12px;
+    height: 12px;
+}
+
+#studio-materials-host .sketch-assets-lib-switch.on .sketch-assets-lib-switch-knob {
+    transform: translateX(14px);
+}
+
+/* ── 筛选按钮与毛玻璃弹层 ── */
+.studio-materials-filter-wrap {
+    position: relative;
+}
+
+#studio-materials-host .studio-materials-filter-button {
+    height: 30px;
+    padding: 0 10px;
+    border: 0;
+    border-radius: 8px;
+    background: transparent;
+    color: var(--lib-muted);
+    font-size: 12.5px;
+    gap: 6px;
+    box-shadow: none;
+    transition: background-color 140ms ease, color 140ms ease;
+}
+
+#studio-materials-host .studio-materials-filter-button:is(:hover, .active) {
+    background: color-mix(in srgb, var(--lib-text) 8%, transparent);
+    color: var(--lib-text);
+}
+
+.studio-materials-filter-count {
+    font-style: normal;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 16px;
+    height: 16px;
+    padding: 0 4px;
+    border-radius: 999px;
+    background: var(--lib-text);
+    color: var(--lib-main);
+    font-size: 10px;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+}
+
+.studio-materials-filters {
+    position: absolute;
+    z-index: 40;
+    top: calc(100% + 8px);
+    right: 0;
+    width: 316px;
+    max-width: calc(100vw - 48px);
+    padding: 16px;
+    border: 1px solid color-mix(in srgb, var(--lib-text) 14%, transparent);
+    border-radius: 14px;
+    background: color-mix(in srgb, var(--lib-main) 97%, var(--lib-text) 3%);
+    color: var(--lib-text);
+    box-shadow: 0 16px 40px rgba(0, 0, 0, .28);
+}
+
+.studio-materials-filter-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 14px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.studio-materials-filter-heading button,
+.studio-materials-filter-reset {
+    border: 0;
+    padding: 4px 6px;
+    border-radius: 6px;
+    background: transparent;
+    color: var(--lib-muted);
+    cursor: pointer;
+    transition: background-color 120ms ease, color 120ms ease;
+}
+
+.studio-materials-filter-heading button:hover,
+.studio-materials-filter-reset:hover {
+    background: color-mix(in srgb, var(--lib-text) 7%, transparent);
+    color: var(--lib-text);
+}
+
+.studio-materials-filters label {
+    display: grid;
+    grid-template-columns: 42px minmax(0, 1fr);
+    align-items: center;
+    gap: 10px;
+    margin-block: 11px;
+    font-size: 12px;
+    color: var(--lib-muted);
+}
+
+.studio-materials-filter-reset {
+    display: block;
+    margin: 12px 0 0 auto;
+    font-size: 12px;
+}
+
+/* ── 按需显示的条件活跃条 ── */
+#studio-materials-host .studio-materials-library .sketch-assets-lib-status {
+    padding: 0 24px 10px;
+    min-height: 0;
+    flex-wrap: wrap;
+}
+
+#studio-materials-host .sketch-assets-lib-status-line {
+    gap: 6px;
+    min-width: 0;
+    flex-wrap: wrap;
+}
+
+.studio-materials-filter-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    max-width: 260px;
+    height: 24px;
+    padding: 0 8px 0 9px;
+    border: 0;
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--lib-text) 6%, transparent);
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--lib-text) 8%, transparent);
+    color: var(--lib-text);
+    font-size: 11.5px;
+    cursor: pointer;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    transition: background-color 120ms ease;
+}
+
+.studio-materials-filter-tag:hover {
+    background: color-mix(in srgb, var(--lib-text) 10%, transparent);
+}
+
+.studio-materials-filter-tag.is-view {
+    background: color-mix(in srgb, var(--lib-text) 10%, transparent);
+    font-weight: 500;
+}
+
+.studio-materials-filter-tag.is-error {
+    background: rgba(239, 68, 68, .12);
+    color: #ef4444;
+    box-shadow: inset 0 0 0 1px rgba(239, 68, 68, .22);
+}
+
+.studio-materials-filter-tag svg {
+    flex-shrink: 0;
+    opacity: .65;
+}
+
+.studio-materials-clear-all {
+    border: 0;
+    height: 24px;
+    padding: 0 8px;
+    border-radius: 999px;
+    background: transparent;
+    color: var(--lib-muted);
+    font-size: 11.5px;
+    cursor: pointer;
+    transition: color 120ms ease, background-color 120ms ease;
+}
+
+.studio-materials-clear-all:hover {
+    color: var(--lib-text);
+    background: color-mix(in srgb, var(--lib-text) 6%, transparent);
+}
+
+/* ── 画廊滚动容器与日期编年头 ── */
+#studio-materials-host .studio-materials-library .sketch-assets-grid-wrap {
+    position: relative;
+    margin: 0;
+    overflow: hidden;
+}
+
+#studio-materials-host .studio-materials-library .sketch-assets-grid,
+#studio-materials-host .studio-materials-library .sketch-assets-list {
+    padding: 2px 0 36px;
+    scrollbar-gutter: stable;
+    scroll-behavior: auto;
+}
+
+#studio-materials-host .studio-materials-library.has-selection :is(.sketch-assets-grid, .sketch-assets-list) {
+    padding-bottom: 88px;
+}
+
+#studio-materials-host .studio-materials-library .sketch-assets-date-section {
+    padding: 4px 24px 16px;
+}
+
+#studio-materials-host .studio-materials-library .sketch-assets-date-head-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    height: 28px;
+    min-height: 28px;
+    margin: 4px 0 8px;
+}
+
+#studio-materials-host .studio-materials-library .sketch-assets-date-head {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    height: 26px;
+    padding: 0 4px 0 0;
+    border: 0;
+    border-radius: 6px;
+    background: transparent;
+    color: var(--lib-text);
+    font-size: 13px;
+    font-weight: 550;
+    letter-spacing: 0.01em;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: opacity 120ms ease;
+}
+
+#studio-materials-host .studio-materials-library .sketch-assets-date-head:hover {
+    opacity: .8;
+}
+
+#studio-materials-host .studio-materials-library .sketch-assets-date-head svg {
+    color: var(--lib-muted);
+}
+
+.sketch-assets-date-count {
+    font-style: normal;
+    font-size: 11.5px;
+    font-weight: 450;
+    color: var(--lib-muted);
+    font-variant-numeric: tabular-nums;
+}
+
+.sketch-assets-date-rule {
+    flex: 1;
+    height: 1px;
+    min-width: 12px;
+    background: var(--lib-line);
+}
+
+#studio-materials-host .studio-materials-library .sketch-assets-date-send {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    height: 24px;
+    padding: 0 9px;
+    border: 0;
+    border-radius: 999px;
+    background: transparent;
+    color: var(--lib-muted);
+    font-size: 11px;
+    font-weight: 450;
+    white-space: nowrap;
+    flex-shrink: 0;
+    opacity: 0;
+    transition: opacity 140ms ease, background-color 140ms ease, color 140ms ease;
+}
+
+#studio-materials-host .sketch-assets-date-head-row:is(:hover, :focus-within) .sketch-assets-date-send {
+    opacity: 1;
+}
+
+#studio-materials-host .studio-materials-library .sketch-assets-date-send:hover {
+    background: color-mix(in srgb, var(--lib-text) 7%, transparent);
+    color: var(--lib-text);
+}
+
+#studio-materials-host .studio-materials-library .sketch-assets-date-grid {
+    grid-template-columns: repeat(auto-fill, minmax(var(--materials-card-min), 1fr));
+    gap: var(--materials-card-gap);
+}
+
+/* ── 画廊级卡片：细腻内描边解决深图消失与白图刺眼 ── */
+#studio-materials-host .studio-materials-library .sketch-asset-card {
+    border: 0;
+    border-radius: var(--materials-card-radius, 10px);
+    background: transparent;
+    box-shadow: none;
+    overflow: hidden;
+    transition: none;
+}
+
+#studio-materials-host .studio-materials-library .sketch-asset-card:hover {
+    transform: none;
+    border-color: transparent;
+    box-shadow: none;
+}
+
+#studio-materials-host .studio-materials-library .sketch-asset-thumb {
+    border-radius: var(--materials-card-radius, 10px);
+    background: color-mix(in srgb, var(--lib-text) 4.5%, var(--lib-main));
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--lib-text) 8.5%, transparent);
+    transition: box-shadow 160ms ease;
+}
+
+#studio-materials-host .studio-materials-library .sketch-asset-thumb::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    z-index: 4;
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--lib-text) 9%, transparent);
+    transition: box-shadow 160ms ease;
+}
+
+#studio-materials-host .studio-materials-library .sketch-asset-card:hover .sketch-asset-thumb::after {
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--lib-text) 28%, transparent);
+}
+
+#studio-materials-host .studio-materials-library .is-waterfall .sketch-asset-thumb {
+    height: 100%;
+    aspect-ratio: auto;
+}
+
+#studio-materials-host .studio-materials-library .is-waterfall .sketch-asset-info {
+    display: none;
+}
+
+#studio-materials-host .studio-materials-library .is-waterfall :is(img, video) {
+    object-fit: contain;
+}
+
+#studio-materials-host .studio-materials-library .is-uniform-grid .sketch-asset-thumb {
+    aspect-ratio: 1 / 1;
+}
+
+#studio-materials-host .studio-materials-library .is-uniform-grid .sketch-asset-info {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    height: 50px;
+    min-height: 50px;
+    padding: 8px 2px 0;
+    gap: 2px;
+    box-sizing: border-box;
+}
+
+#studio-materials-host .studio-materials-library .is-uniform-grid .sketch-asset-title {
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--lib-text);
+}
+
+#studio-materials-host .studio-materials-library .is-uniform-grid .sketch-asset-meta {
+    font-size: 11px;
+    color: var(--lib-muted);
+}
+
+/* 卡片悬停快捷信息遮罩（瀑布流与日期分组网格） */
+.sketch-asset-hover-meta {
+    display: none;
+}
+
+#studio-materials-host .studio-materials-library :is(.is-waterfall, .sketch-assets-date-grid) .sketch-asset-hover-meta {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 6;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding: 26px 10px 8px;
+    background: linear-gradient(to top, rgba(8, 8, 10, .82) 0%, rgba(8, 8, 10, .4) 58%, transparent 100%);
+    pointer-events: none;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 150ms ease, visibility 0s linear 150ms;
+}
+
+#studio-materials-host .studio-materials-library :is(.is-waterfall, .sketch-assets-date-grid) .sketch-asset-card:hover .sketch-asset-hover-meta {
+    opacity: 1;
+    visibility: visible;
+    transition: opacity 150ms ease, visibility 0s linear 0s;
+}
+
+.sketch-asset-hover-title {
+    margin: 0;
+    font-size: 11.5px;
+    font-weight: 500;
+    line-height: 1.3;
+    color: rgba(255, 255, 255, .95);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.sketch-asset-hover-sub {
+    margin: 0;
+    font-size: 10.5px;
+    line-height: 1.25;
+    color: rgba(255, 255, 255, .7);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+}
+
+/* 视频角标：左下角半透深色胶囊（不使用 backdrop-filter，避免上百张画廊卡片叠加 RenderPass 触发 WebView2 黑屏闪屏） */
+.sketch-asset-video-pill {
+    position: absolute;
+    left: 8px;
+    bottom: 8px;
+    z-index: 7;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    min-width: 24px;
+    height: 22px;
+    padding: 0 7px;
+    border-radius: 999px;
+    background: rgba(10, 10, 14, .76);
+    color: rgba(255, 255, 255, .95);
+    font-size: 10.5px;
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .16);
+    pointer-events: none;
+    transition: opacity 150ms ease;
+}
+
+.sketch-asset-video-pill:not(.has-duration) {
+    width: 24px;
+    padding: 0;
+}
+
+.sketch-asset-video-pill svg {
+    margin-left: 1px;
+    flex-shrink: 0;
+}
+
+#studio-materials-host .studio-materials-library :is(.is-waterfall, .sketch-assets-date-grid) .sketch-asset-card:hover .sketch-asset-video-pill {
+    opacity: 0;
+}
+
+/* 收藏常驻微标（左上角；多选框出现时右移避让，零重叠） */
+.sketch-asset-fav-pin {
+    position: absolute;
+    top: 8px;
+    left: 8px;
+    z-index: 9;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 20px;
+    height: 20px;
+    border-radius: 999px;
+    background: rgba(10, 10, 14, .74);
+    color: #facc15;
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .16);
+    pointer-events: none;
+}
+
+.sketch-asset-fav-pin.is-shifted {
+    left: 36px;
+}
+
+/* 悬停操作圆钮：右上角统一半透深底（不使用 backdrop-filter，避免几百个常驻 DOM 按钮引发 GPU 合成层爆表） */
+#studio-materials-host .studio-materials-library .sketch-asset-hover-actions {
+    top: 8px;
+    right: 8px;
+    gap: 4px;
+    z-index: 12;
+}
+
+#studio-materials-host .studio-materials-library .sketch-asset-card .sketch-asset-action-btn {
+    width: 26px;
+    height: 26px;
+    border: 0;
+    border-radius: 999px;
+    background: rgba(14, 14, 18, .78);
+    color: rgba(255, 255, 255, .92);
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .16);
+    transition: background-color 120ms ease, transform 120ms ease;
+}
+
+#studio-materials-host .studio-materials-library .sketch-asset-card .sketch-asset-action-btn:hover {
+    background: rgba(22, 22, 28, .92);
+    transform: scale(1.04);
+}
+
+#studio-materials-host .studio-materials-library .sketch-asset-card .sketch-asset-action-btn.sketch-asset-action-fav.is-fav {
+    color: #facc15;
+}
+
+/* 多选复选框：统一放左上角，彻底避免与视频时长重叠 */
+#studio-materials-host .studio-materials-library .sketch-asset-card .sketch-asset-select-mark {
+    top: 8px;
+    left: 8px;
+    bottom: auto;
+    right: auto;
+    width: 22px;
+    height: 22px;
+    border: 1.5px solid rgba(255, 255, 255, .78);
+    background: rgba(10, 10, 14, .62);
+    color: transparent;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, .28);
+}
+
+#studio-materials-host .studio-materials-library .sketch-asset-card.selection-mode:hover .sketch-asset-select-mark {
+    background: rgba(10, 10, 14, .78);
+    color: rgba(255, 255, 255, .7);
+}
+
+#studio-materials-host .studio-materials-library :is(.sketch-asset-card, .sketch-asset-list-row).selected {
+    border: 0;
+    box-shadow: none;
+}
+
+#studio-materials-host .studio-materials-library .sketch-asset-card.selected .sketch-asset-thumb::after {
+    box-shadow: inset 0 0 0 2px var(--materials-selected);
+    background: color-mix(in srgb, var(--materials-selected) 8%, transparent);
+}
+
+#studio-materials-host .studio-materials-library :is(.sketch-asset-card, .sketch-asset-list-row).selected .sketch-asset-select-mark {
+    width: 22px;
+    height: 22px;
+    border: 1.5px solid var(--materials-selected);
+    background: var(--materials-selected);
+    color: #fff;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, .3);
+}
+
+/* ── 音频卡片：简约唱片徽记 ── */
+.sketch-asset-audio-cover {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    padding: 20px 14px 16px;
+    color: var(--lib-muted);
+    background: radial-gradient(circle at 50% 40%, color-mix(in srgb, var(--lib-text) 6%, transparent) 0%, transparent 72%);
+}
+
+.sketch-asset-audio-disc {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--lib-text) 6%, transparent);
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--lib-text) 12%, transparent), 0 0 0 6px color-mix(in srgb, var(--lib-text) 3%, transparent);
+    color: color-mix(in srgb, var(--lib-text) 82%, transparent);
+}
+
+.sketch-asset-audio-name {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    overflow-wrap: anywhere;
+    text-align: center;
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 1.45;
+    color: var(--lib-text);
+}
+
+.sketch-asset-audio-duration {
+    font-size: 11px;
+    color: var(--lib-muted);
+    font-variant-numeric: tabular-nums;
+}
+
+/* ── 列表视图：极简表格式细线行 ── */
+#studio-materials-host .studio-materials-library .sketch-asset-list-row {
+    border: 0;
+    border-bottom: 1px solid var(--lib-line);
+    border-radius: 0;
+    padding: 0 24px;
+    gap: 16px;
+    background: transparent;
+    box-shadow: none;
+    transition: background-color 120ms ease;
+}
+
+#studio-materials-host .studio-materials-library .sketch-asset-list-row:hover {
+    background: color-mix(in srgb, var(--lib-text) 3.5%, transparent);
+    box-shadow: none;
+}
+
+#studio-materials-host .studio-materials-library .sketch-asset-list-row.selected {
+    background: color-mix(in srgb, var(--materials-selected) 8%, transparent);
+}
+
+#studio-materials-host .studio-materials-library .sketch-asset-list-thumb {
+    width: 80px;
+    height: 48px;
+    border-radius: 7px;
+    background: color-mix(in srgb, var(--lib-text) 5%, var(--lib-main));
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--lib-text) 9%, transparent);
+}
+
+#studio-materials-host .studio-materials-library .sketch-asset-list-thumb.is-audio {
+    width: 48px;
+    height: 48px;
+}
+
+.sketch-asset-list-thumb .sketch-asset-audio-cover {
+    padding: 4px;
+    background: none;
+}
+
+.sketch-asset-list-thumb .sketch-asset-audio-disc {
+    width: 30px;
+    height: 30px;
+    box-shadow: none;
+}
+
+.sketch-asset-list-thumb :is(.sketch-asset-audio-name, .sketch-asset-audio-duration) {
+    display: none;
+}
+
+.sketch-asset-list-thumb .sketch-asset-video-pill {
+    left: 4px;
+    bottom: 4px;
+    min-width: 18px;
+    width: 18px;
+    height: 18px;
+    padding: 0;
+}
+
+.sketch-asset-list-thumb .sketch-asset-video-pill span {
+    display: none;
+}
+
+#studio-materials-host .studio-materials-library .sketch-asset-list-body .sketch-asset-title {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--lib-text);
+}
+
+.sketch-asset-list-fav {
+    flex-shrink: 0;
+    color: #facc15;
+}
+
+#studio-materials-host .studio-materials-library .sketch-asset-list-body .sketch-asset-meta {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 11.5px;
+    color: var(--lib-muted);
+}
+
+.sketch-asset-list-err {
+    color: var(--studio-content-error, #e07c72);
+    font-weight: 500;
+}
+
+.sketch-asset-list-spec,
+.sketch-asset-list-type,
+.sketch-asset-list-time {
+    flex-shrink: 0;
+    font-size: 12px;
+    color: var(--lib-muted);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+
+.sketch-asset-list-spec {
+    width: 100px;
+    text-align: right;
+}
+
+.sketch-asset-list-type {
+    width: 44px;
+    text-align: center;
+}
+
+.sketch-asset-list-time {
+    width: 132px;
+    text-align: right;
+}
+
+#studio-materials-host .studio-materials-library .sketch-asset-list-side {
+    min-width: 122px;
+    justify-content: flex-end;
+    gap: 8px;
+}
+
+#studio-materials-host .studio-materials-library .sketch-asset-list-row .sketch-asset-action-btn {
+    border: 0;
+    background: transparent;
+    color: var(--lib-muted);
+    box-shadow: none;
+}
+
+#studio-materials-host .studio-materials-library .sketch-asset-list-row .sketch-asset-action-btn:hover {
+    background: color-mix(in srgb, var(--lib-text) 8%, transparent);
+    color: var(--lib-text);
+}
+
+#studio-materials-host .studio-materials-library .sketch-asset-list-row .sketch-asset-select-mark {
+    border: 1.5px solid color-mix(in srgb, var(--lib-text) 32%, transparent);
+    background: transparent;
+}
+
+/* ── 居中悬浮批量操作坞（高不透明度实感底面，滚动画廊时零背景重采样开销） ── */
+.studio-materials-selection-dock {
+    position: absolute;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 30;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    max-width: calc(100% - 32px);
+    padding: 6px 8px 6px 14px;
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--lib-main) 95%, var(--lib-text) 5%);
+    box-shadow: 0 12px 36px rgba(0, 0, 0, .36), inset 0 0 0 1px color-mix(in srgb, var(--lib-text) 14%, transparent);
+    animation: studio-materials-dock-in 180ms cubic-bezier(.22, 1, .36, 1);
+}
+
+@keyframes studio-materials-dock-in {
+    from { opacity: 0; transform: translate(-50%, 10px) scale(.98); }
+    to { opacity: 1; transform: translate(-50%, 0) scale(1); }
+}
+
+.studio-materials-selection-count {
+    font-size: 12px;
+    font-weight: 550;
+    color: var(--lib-text);
+    white-space: nowrap;
+    padding-right: 4px;
+    font-variant-numeric: tabular-nums;
+}
+
+.studio-materials-dock-divider {
+    width: 1px;
+    height: 16px;
+    margin: 0 4px;
+    background: var(--lib-line);
+    flex-shrink: 0;
+}
+
+#studio-materials-host .studio-materials-selection-dock .studio-materials-dock-primary {
+    border-radius: 999px;
+    background: var(--lib-text);
+    color: var(--lib-main);
+    font-weight: 550;
+    padding: 0 12px;
+}
+
+#studio-materials-host .studio-materials-selection-dock .studio-materials-dock-primary:hover:not(:disabled) {
+    background: color-mix(in srgb, var(--lib-text) 88%, transparent);
+    color: var(--lib-main);
+}
+
+#studio-materials-host .sketch-assets-more-menu.is-upwards {
+    top: auto;
+    bottom: calc(100% + 10px);
+}
+
+/* ── 悬浮回到顶部按钮 ── */
+.studio-materials-backtop {
+    position: absolute;
+    right: 24px;
+    bottom: 24px;
+    z-index: 20;
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    border: 0;
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--lib-main) 94%, var(--lib-text) 6%);
+    color: var(--lib-text);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, .3), inset 0 0 0 1px color-mix(in srgb, var(--lib-text) 14%, transparent);
+    cursor: pointer;
+    transition: transform 140ms ease, background-color 140ms ease;
+}
+
+.studio-materials-backtop:hover {
+    transform: translateY(-2px);
+    background: color-mix(in srgb, var(--lib-main) 88%, var(--lib-text) 12%);
+}
+
+#studio-materials-host .has-selection .studio-materials-backtop {
+    bottom: 82px;
+}
+
+/* ── 骨架屏与空状态 ── */
+#studio-materials-host .sketch-assets-lib-body-skeleton {
+    padding: 8px 24px 24px;
+}
+
+#studio-materials-host .sketch-assets-lib-skel-grid {
+    grid-template-columns: repeat(auto-fill, minmax(var(--materials-card-min, 176px), 1fr));
+    gap: var(--materials-card-gap, 12px);
+}
+
+#studio-materials-host .sketch-assets-lib-skel-card {
+    border-radius: var(--materials-card-radius, 10px);
+}
+
+#studio-materials-host .sketch-assets-empty {
+    flex-direction: column;
+    gap: 12px;
+    color: var(--lib-muted);
+}
+
+#studio-materials-host .sketch-assets-empty p {
+    margin: 0;
+}
+
+.studio-materials-empty-reset {
+    height: 32px;
+    padding: 0 14px;
+    border: 0;
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--lib-text) 8%, transparent);
+    color: var(--lib-text);
+    font-size: 12px;
+    cursor: pointer;
+    transition: background-color 140ms ease;
+}
+
+.studio-materials-empty-reset:hover {
+    background: color-mix(in srgb, var(--lib-text) 14%, transparent);
+}
+
+.studio-materials-loading {
+    display: grid;
+    height: 100%;
+    place-content: center;
+    color: var(--studio-content-text-3, #888);
+    font-size: 13px;
+}
+
+/* ── 焦点态与无障碍 ── */
+#studio-materials-host .studio-materials-library :is(button, input):focus-visible {
+    outline: 2px solid color-mix(in srgb, var(--lib-text) 62%, transparent);
+    outline-offset: 2px;
+}
+
+/* ── 响应式适配 ── */
+@media (max-width: 1080px) {
+    #studio-materials-host .studio-materials-library .sketch-assets-lib-topbar {
+        flex-wrap: wrap;
+        padding-inline: 18px;
+    }
+    .sketch-asset-list-spec,
+    .sketch-asset-list-type {
+        display: none;
+    }
+}
+
+@media (max-width: 840px) {
+    .studio-materials-heading {
+        padding: 0 16px;
+        gap: 14px;
+    }
+    #studio-materials-host .studio-materials-library .sketch-assets-lib-sidebar {
+        width: 172px;
+        padding-inline: 8px;
+    }
+    .studio-materials-sidebar-hints {
+        display: none;
+    }
+    .studio-materials-filters {
+        right: -60px;
+        width: 276px;
+    }
+    .sketch-asset-list-time {
+        display: none;
+    }
+    .studio-materials-selection-dock {
+        padding: 6px;
+        overflow-x: auto;
+    }
+}
+
+@media (max-width: 640px) {
+    .studio-materials-heading {
+        grid-template-columns: auto 1fr auto;
+        gap: 10px;
+        padding: 0 12px;
+    }
+    .studio-materials-search-kbd {
+        display: none;
+    }
+    #studio-materials-host .studio-materials-library .sketch-assets-lib-sidebar {
+        width: 140px;
+    }
+    #studio-materials-host .sketch-assets-lib-count-chip {
+        padding: 0 7px;
+        gap: 4px;
+    }
+    .studio-materials-density-toggle {
+        display: none;
+    }
+    #studio-materials-host .studio-materials-library .sketch-assets-lib-topbar-mid {
+        margin-left: 0;
+        flex-wrap: wrap;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .studio-materials-live-dot,
+    .studio-materials-selection-dock {
+        animation: none;
+    }
+    #studio-materials-host .studio-materials-library *,
+    .studio-materials-backtop {
+        transition: none !important;
+    }
+}

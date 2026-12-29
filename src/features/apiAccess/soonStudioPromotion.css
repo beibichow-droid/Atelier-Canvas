@@ -1,0 +1,34 @@
+.api-soon-logo { display: block; width: 28px; height: 28px; flex-shrink: 0; object-fit: contain; }
+.api-soon { --soon-ink: #282724; --soon-muted: #77756f; --soon-line: #e1dfd9; --soon-accent: #5f5c55; --soon-button: #2d2c29; --soon-button-ink: #fafaf8; color: var(--soon-ink); background: #f5f4f1; border: 1px solid var(--soon-line); border-radius: 16px; padding: 26px; }
+.api-access.is-dark .api-soon { --soon-ink: #eeedea; --soon-muted: #a3a099; --soon-line: #3d3b37; --soon-accent: #c2bfb7; --soon-button: #e9e8e4; --soon-button-ink: #262522; background: #252422; }
+.api-soon-brand { display: flex; align-items: center; gap: 11px; }
+.api-soon-brand .api-soon-logo { width: 34px; height: 34px; }
+.api-soon-brand strong { font-size: 17px; font-weight: 600; letter-spacing: -.04em; }
+.api-soon-brand strong > span { color: var(--soon-accent); font-weight: 400; }
+.api-soon-brand p { margin-top: 4px; font-size: 9px; letter-spacing: .06em; color: var(--soon-muted); }
+.api-soon-ad-label { margin-left: auto; color: var(--soon-muted); font-size: 9px; letter-spacing: .08em; }
+.api-soon-intro { display: grid; grid-template-columns: minmax(0, 1fr) 144px; align-items: center; gap: 24px; padding: 32px 0 28px; }
+.api-soon-intro h3 { margin: 0; font-size: clamp(28px, 2.7vw, 36px); font-weight: 550; line-height: 1.4; letter-spacing: -.045em; }
+.api-soon-intro .api-promo-line + .api-promo-line { color: var(--soon-accent); font-weight: 400; }
+.api-soon-intro .api-promo-copy:lang(en) .api-promo-line > span { font-size: .84em; letter-spacing: -.025em; }
+.api-soon-intro .api-promo-copy:lang(ko) .api-promo-line > span { font-size: .9em; }
+.api-soon-description { margin-top: 14px; color: var(--soon-muted); font-size: 11px; line-height: 1.8; }
+.api-soon-capabilities { padding-left: 20px; border-left: 1px solid var(--soon-line); }
+.api-soon-capabilities > p { margin-bottom: 18px; color: var(--soon-muted); font-size: 9px; letter-spacing: .12em; }
+.api-soon-modalities { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 14px; }
+.api-soon-modalities > span { display: flex; align-items: center; gap: 7px; white-space: nowrap; font-size: 11px; }
+.api-soon-modalities svg { flex-shrink: 0; color: var(--soon-accent); stroke-width: 1.5; }
+.api-soon-workflow { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--soon-line); }
+.api-soon-workflow li { display: grid; grid-template-columns: 28px 100px minmax(0, 1fr); gap: 18px; align-items: baseline; padding: 20px 0; border-bottom: 1px solid var(--soon-line); }
+.api-soon-workflow li > span { color: var(--soon-muted); font-size: 10px; font-variant-numeric: tabular-nums; }
+.api-soon-workflow strong { font-size: 13px; font-weight: 500; letter-spacing: .03em; }
+.api-soon-workflow p { color: var(--soon-muted); font-size: 11px; line-height: 1.7; }
+.api-soon-footer { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 20px; padding-top: 24px; }
+.api-soon-footer p { color: var(--soon-muted); font-size: 10px; line-height: 1.8; }
+.api-soon-footer strong { color: var(--soon-ink); font-size: 12px; font-weight: 500; }
+.api-soon-footer a { display: inline-flex; align-items: center; justify-content: space-between; gap: 24px; padding: 12px 16px; border-radius: 7px; color: var(--soon-button-ink); background: var(--soon-button); font-size: 11px; font-weight: 550; text-decoration: none; }
+.api-soon-footer a:hover { opacity: .85; }
+.api-soon-footer a:focus-visible { outline: 2px solid var(--soon-accent); outline-offset: 4px; }
+.api-soon-error { margin-top: 12px; color: #d16c60; font-size: 11px; line-height: 1.7; }
+@media (min-width: 761px) and (max-width: 1050px) { .api-soon-entry .api-soon-logo { width: 24px; height: 24px; } .api-soon-intro { grid-template-columns: minmax(0, 1fr); gap: 20px; } .api-soon-capabilities { padding: 0; border: 0; } .api-soon-capabilities > p { display: none; } .api-soon-modalities { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; } .api-soon-workflow li { grid-template-columns: 24px 76px minmax(0, 1fr); gap: 12px; } }
+@media (max-width: 540px) { .api-soon { padding: 22px 18px; border-radius: 12px; } .api-soon-intro { grid-template-columns: minmax(0, 1fr); gap: 24px; padding: 28px 0 24px; } .api-soon-intro h3 { font-size: 30px; } .api-soon-capabilities { padding: 0; border: 0; } .api-soon-capabilities > p { display: none; } .api-soon-modalities { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; } .api-soon-workflow li { grid-template-columns: 22px minmax(0, 1fr); gap: 6px 14px; padding: 16px 0; } .api-soon-workflow p { grid-column: 2; } .api-soon-footer { padding-top: 20px; gap: 14px; } }

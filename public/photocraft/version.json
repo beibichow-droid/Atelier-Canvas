@@ -1,0 +1,8 @@
+{
+  "version": "0.20.2",
+  "revision": "7c12f647150f8e7b2e07718f7993b1fcaa57fefe",
+  "wasmBindgen": "0.2.129",
+  "wasmSha256": "7e760a10b4316fef156ca0f06d2f113f7322517ea2730374380870bb4671601b",
+  "fontSha256": "518b90dd85f178f7c360ada4518ffd037a2936acb094da0e46cf5a748d86e116",
+  "modifications": "Atelier local import, selection-scoped generative fill, snapshot, PSD export, palette and Chinese font bridge"
+}

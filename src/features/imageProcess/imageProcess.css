@@ -1,0 +1,46 @@
+.image-process-dialog { --ip-bg: #fff; --ip-field: #f6f6f6; --ip-border: #e2e2e2; --ip-text: #202020; --ip-muted: #727272; margin: auto; padding: 0; width: 680px; max-width: calc(100vw - 24px); max-height: calc(100dvh - 32px); border: 1px solid var(--ip-border); border-radius: 20px; background: var(--ip-bg); color: var(--ip-text); box-shadow: 0 24px 100px #0006; overflow: hidden; color-scheme: light; }
+.image-process-dialog.is-dark { --ip-bg: #171717; --ip-field: #222; --ip-border: #343434; --ip-text: #ededed; --ip-muted: #999; color-scheme: dark; }
+.image-process-dialog::backdrop { background: #0009; backdrop-filter: blur(6px); }
+.image-process-dialog form { display: flex; flex-direction: column; max-height: calc(100dvh - 34px); }
+.image-process-dialog header { display: flex; justify-content: space-between; gap: 16px; padding: 22px 24px 0; flex-shrink: 0; }
+.image-process-dialog h2 { margin: 0; font-size: 19px; font-weight: 600; }
+.image-process-dialog p { margin: 7px 0 0; font-size: 13px; line-height: 1.6; color: var(--ip-muted); }
+.image-process-dialog button { cursor: pointer; }
+.image-process-dialog button:disabled, .image-process-dialog fieldset:disabled { opacity: .5; cursor: default; }
+.image-process-dialog :is(button, input, :is(select, .rounded-select)):focus-visible { outline: 2px solid var(--ip-muted); outline-offset: 3px; }
+.image-process-close { align-self: flex-start; padding: 3px; border-radius: 6px; }
+.image-process-body { padding: 22px 24px; overflow-y: auto; min-height: 0; }
+.image-process-source { display: flex; align-items: center; gap: 12px; padding: 10px; border: 1px solid var(--ip-border); border-radius: 15px; }
+.image-process-source img { width: 48px; height: 48px; object-fit: contain; border-radius: 9px; background: var(--ip-field); }
+.image-process-source > div { min-width: 0; }
+.image-process-source strong { display: block; font-size: 14px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.image-process-source p { margin-top: 2px; font-variant-numeric: tabular-nums; }
+.image-process-dialog fieldset { display: grid; gap: 22px; margin: 24px 0 0; padding: 0; border: 0; min-width: 0; }
+.image-process-field > label, .image-process-label { display: flex; margin-bottom: 9px; font-size: 14px; font-weight: 600; }
+.image-process-label { justify-content: space-between; align-items: center; }
+.image-process-muted { display: inline-flex; align-items: center; gap: 5px; font-size: 11px; font-weight: 400; color: var(--ip-muted); }
+.image-process-dialog :is(select, .rounded-select), .image-process-target, .image-process-dimensions label { width: 100%; border: 1px solid var(--ip-border); border-radius: 10px; background: var(--ip-field); padding: 9px 12px; font-size: 14px; }
+.image-process-dialog :is(select, .rounded-select) { color: var(--ip-text); }
+.image-process-dimensions { display: flex; align-items: center; gap: 10px; }
+.image-process-dimensions label, .image-process-target { display: flex; align-items: center; gap: 10px; color: var(--ip-muted); min-width: 0; }
+.image-process-dialog input[type=number] { background: transparent; color: var(--ip-text); width: 100%; min-width: 0; outline-offset: 1px; font-variant-numeric: tabular-nums; }
+.image-process-dialog input[type=number]:focus { outline: none; box-shadow: none; }
+.image-process-dialog input::placeholder { color: var(--ip-muted); }
+.image-process-presets { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 9px; align-items: center; font-size: 11px; }
+.image-process-presets button { padding: 4px 10px; border: 1px solid var(--ip-border); border-radius: 6px; background: var(--ip-field); }
+.image-process-presets span { color: var(--ip-muted); }
+.image-process-label output { border: 1px solid var(--ip-border); border-radius: 20px; padding: 0 8px; font-size: 12px; font-variant-numeric: tabular-nums; }
+.image-process-dialog input[type=range] { appearance: none; -webkit-appearance: none; display: block; width: 100%; height: 20px; margin: 0; padding: 0; border: 0; background: transparent; cursor: pointer; }
+.image-process-dialog input[type=range]:focus { outline: none; box-shadow: none; }
+.image-process-dialog input[type=range]::-webkit-slider-runnable-track { height: 5px; border: 0; border-radius: 999px; background: linear-gradient(to right, var(--ip-text) var(--image-process-progress), var(--ip-border) var(--image-process-progress)); }
+.image-process-dialog input[type=range]::-webkit-slider-thumb { appearance: none; -webkit-appearance: none; width: 14px; height: 14px; margin-top: -4.5px; border: 0; border-radius: 50%; background: var(--ip-text); box-shadow: none; }
+.image-process-dialog input[type=range]::-moz-range-track { height: 5px; border: 0; border-radius: 999px; background: linear-gradient(to right, var(--ip-text) var(--image-process-progress), var(--ip-border) var(--image-process-progress)); }
+.image-process-dialog input[type=range]::-moz-range-thumb { width: 14px; height: 14px; border: 0; border-radius: 50%; background: var(--ip-text); box-shadow: none; }
+.image-process-dialog input[type=range]:focus-visible::-webkit-slider-thumb { transform: scale(1.15); }
+.image-process-dialog input[type=range]:focus-visible::-moz-range-thumb { transform: scale(1.15); }
+.image-process-dialog p.image-process-error { color: #e97466; margin-top: 14px; }
+.image-process-dialog footer { display: flex; align-items: center; gap: 10px; padding: 16px 24px; background: var(--ip-field); border-top: 1px solid var(--ip-border); flex-shrink: 0; }
+.image-process-dialog footer > span { margin-right: auto; font-size: 11px; color: var(--ip-muted); }
+.image-process-dialog footer button { flex-shrink: 0; border: 1px solid var(--ip-border); border-radius: 11px; padding: 8px 13px; font-size: 14px; font-weight: 600; }
+.image-process-dialog footer .image-process-submit { display: flex; gap: 6px; align-items: center; background: var(--ip-text); color: var(--ip-bg); border-color: transparent; }
+@media (max-width: 480px) { .image-process-dialog header { padding: 18px 16px 0; } .image-process-body { padding: 18px 16px; } .image-process-dialog footer { padding: 14px 16px; } .image-process-dialog footer > span { max-width: 110px; } }

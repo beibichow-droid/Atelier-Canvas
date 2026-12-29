@@ -1,0 +1,474 @@
+/* Home/projects navigation follows the global interface palette. */
+.studio-root[data-studio-view] .studio-center-nav__bar { background: var(--studio-content-surface); border-color: var(--studio-content-border); }
+.studio-root[data-studio-view] .studio-center-nav__item { color: var(--studio-content-text-2); }
+.studio-root[data-studio-view] .studio-center-nav__item:is(:hover, .is-active) { color: var(--studio-content-text-1); }
+.studio-root[data-studio-view] .studio-center-nav__glow { background: var(--studio-content-hover); box-shadow: inset 0 0 0 1px var(--studio-content-border); }
+
+/* Sidebar menus and project dialogs also live outside the themed main content. */
+html[data-studio-shell]:is([data-studio-design="light"], [data-studio-design="custom"]) :is(.studio-project-menu, .studio-project-dialog, .studio-profile-menu, .studio-organize-sub) { background: var(--studio-content-surface); color: var(--studio-content-text-1); border-color: var(--studio-content-border); color-scheme: var(--studio-content-scheme); }
+html[data-studio-shell]:is([data-studio-design="light"], [data-studio-design="custom"]) :is(.studio-project-menu button:is(:hover, :focus-visible), .studio-organize-row:is(:hover, .is-open)) { background: var(--studio-content-hover); }
+html[data-studio-shell]:is([data-studio-design="light"], [data-studio-design="custom"]) .studio-project-menu [role="separator"] { background: var(--studio-content-border); }
+html[data-studio-shell]:is([data-studio-design="light"], [data-studio-design="custom"]) :is(.studio-conversation-menu-heading, .studio-project-dialog label, .studio-project-dialog p) { color: var(--studio-content-text-2); }
+html[data-studio-shell]:is([data-studio-design="light"], [data-studio-design="custom"]) .studio-project-dialog :is(input:not([type="checkbox"]), :is(select, .rounded-select)) { background: var(--studio-content-raised); color: var(--studio-content-text-1); border-color: var(--studio-content-border-strong); }
+html[data-studio-shell]:is([data-studio-design="light"], [data-studio-design="custom"]) .studio-project-dialog .studio-project-check { background: var(--studio-content-raised); border-color: var(--studio-content-border); }
+html[data-studio-shell]:is([data-studio-design="light"], [data-studio-design="custom"]) .studio-project-dialog .studio-project-check-copy strong { color: var(--studio-content-text-1); }
+html[data-studio-shell]:is([data-studio-design="light"], [data-studio-design="custom"]) .studio-project-dialog .studio-project-check-copy small { color: var(--studio-content-text-3); }
+html[data-studio-shell]:is([data-studio-design="light"], [data-studio-design="custom"]) .studio-project-progress-row { color: var(--studio-content-text-2); }
+html[data-studio-shell]:is([data-studio-design="light"], [data-studio-design="custom"]) .studio-project-progress-row em { color: var(--studio-content-text-1); }
+html[data-studio-shell]:is([data-studio-design="light"], [data-studio-design="custom"]) .studio-project-progress-track { background: var(--studio-content-border); }
+html[data-studio-shell]:is([data-studio-design="light"], [data-studio-design="custom"]) .studio-project-dialog-actions button { background: var(--studio-content-hover); color: var(--studio-content-text-1); border-color: var(--studio-content-border-strong); }
+html[data-studio-shell]:is([data-studio-design="light"], [data-studio-design="custom"]) .studio-project-dialog-actions .is-primary { background: var(--studio-content-text-1); color: var(--studio-content-surface); }
+html[data-studio-shell]:is([data-studio-design="light"], [data-studio-design="custom"]) :is(.studio-project-menu .is-danger, .studio-project-dialog .is-danger, .studio-project-dialog .studio-project-error) { color: var(--studio-content-error); }
+html[data-studio-shell]:is([data-studio-design="light"], [data-studio-design="custom"]) :is(.studio-project-menu button, .studio-project-dialog button, .studio-project-dialog input, .studio-project-dialog :is(select, .rounded-select)):focus-visible { outline: 2px solid var(--studio-content-border-strong); outline-offset: 2px; }
+
+/* Settings follow the interface theme, including native input and scrollbar colors. */
+html[data-studio-shell] .settings-workspace { color-scheme: var(--studio-content-scheme); }
+
+html[data-studio-shell]:not([data-studio-preset]) :is(.sketch-assets-modal, #studio-materials-host .studio-materials-library) {
+    --lib-panel: var(--studio-content-raised);
+    --lib-main: var(--studio-content-bg);
+    --lib-text: var(--studio-content-text-1);
+    --lib-muted: var(--studio-content-text-3);
+    --lib-line: var(--studio-content-border);
+    --lib-active: var(--studio-content-hover);
+    --lib-active-text: var(--studio-content-text-1);
+    --materials-control: var(--studio-content-hover);
+}
+
+/* Custom base themes also reach the settings body portal. Light/dark use the existing palettes. */
+html[data-studio-shell][data-studio-design="custom"] .settings-workspace {
+    background: var(--studio-content-surface);
+    color: var(--studio-content-text-1);
+    border-color: var(--studio-content-border);
+    color-scheme: var(--studio-content-scheme);
+}
+html[data-studio-shell][data-studio-design="custom"] .settings-workspace :is(.settings-workspace-page-title, .settings-pref-title, .settings-stat-value, .sketch-section-label, .sketch-field-label) { color: var(--studio-content-text-1); }
+html[data-studio-shell][data-studio-design="custom"] .settings-workspace .settings-notify-label { color: var(--studio-content-text-2); }
+html[data-studio-shell][data-studio-design="custom"] .settings-workspace :is(.settings-workspace-brand, .settings-workspace-nav-item, .settings-workspace-nav-count, .settings-workspace-close, .settings-pref-desc, .settings-privacy-notes li, .settings-stat-row, .sketch-hint) { color: var(--studio-content-text-3); }
+html[data-studio-shell][data-studio-design="custom"] .settings-workspace :is(.settings-workspace-nav-item, .settings-workspace-close, .settings-pill-btn):hover { background: var(--studio-content-hover); }
+html[data-studio-shell][data-studio-design="custom"] .settings-workspace :is(.settings-workspace-nav-item, .settings-pill-btn).is-active { background: var(--studio-content-hover); color: var(--studio-content-text-1); }
+html[data-studio-shell][data-studio-design="custom"] .settings-workspace :is(.sketch-section-card, .sketch-nested-panel, .settings-path-field, .settings-notice, .settings-model-filter-bar, .settings-pill-btn):not(.is-warn):not(.settings-pill-btn-danger) { background: var(--studio-content-raised); color: var(--studio-content-text-2); border-color: var(--studio-content-border); }
+html[data-studio-shell][data-studio-design="custom"] .settings-workspace :is(.sketch-input-block, .sketch-input-inline, .sketch-dropdown) { background: var(--studio-content-raised); color: var(--studio-content-text-1); border-color: var(--studio-content-border-strong); }
+html[data-studio-shell][data-studio-design="custom"] .settings-workspace .settings-model-config {
+    --model-card-bg: var(--studio-content-surface);
+    --model-field-bg: var(--studio-content-raised);
+    --model-border: var(--studio-content-border-strong);
+    --model-label: var(--studio-content-text-3);
+    --model-text: var(--studio-content-text-1);
+    --model-button-bg: var(--studio-content-hover);
+    --model-focus: var(--studio-content-text-2);
+}
+html[data-studio-shell][data-studio-design="custom"] :is(.api-access, .api-provider-dialog) {
+    --access-border: var(--studio-content-border-strong);
+    --access-card: var(--studio-content-raised);
+    --access-input: var(--studio-content-surface);
+    --access-muted: var(--studio-content-text-3);
+    color: var(--studio-content-text-1);
+    color-scheme: var(--studio-content-scheme);
+}
+html[data-studio-shell][data-studio-design="custom"] .api-provider-dialog { background: var(--studio-content-surface); }
+html[data-studio-shell][data-studio-design="custom"] :is(.api-metaso, .api-soon) {
+    --metaso-ink: var(--studio-content-text-1); --soon-ink: var(--studio-content-text-1);
+    --metaso-muted: var(--studio-content-text-3); --soon-muted: var(--studio-content-text-3);
+    --metaso-line: var(--studio-content-border); --soon-line: var(--studio-content-border);
+    --metaso-accent: var(--studio-content-text-2); --soon-accent: var(--studio-content-text-2);
+    --metaso-button: var(--studio-content-text-1); --soon-button: var(--studio-content-text-1);
+    --metaso-button-ink: var(--studio-content-surface); --soon-button-ink: var(--studio-content-surface);
+    background: var(--studio-content-raised);
+}
+html[data-studio-shell][data-studio-design="custom"] :is(.api-metaso-entry, .api-soon-entry) { background: var(--studio-content-raised); color: var(--studio-content-text-1); }
+html[data-studio-shell][data-studio-design="custom"] :is(.api-metaso-entry, .api-soon-entry):is(:hover, .is-selected) { background: var(--studio-content-hover); }
+html[data-studio-shell][data-studio-design="custom"] :is(.api-metaso-entry, .api-soon-entry) :is(small, .api-metaso-entry-price) { color: var(--studio-content-text-3); }
+
+/* Shared by Studio pages and their body portals. */
+.studio-root[data-studio-view] .studio-main[data-studio-content],
+.studio-content-menu,
+.studio-plugin-modal-backdrop,
+html[data-studio-shell] .sg-popup,
+html[data-studio-shell] .sg-mention-menu {
+    --studio-bg: var(--studio-content-bg);
+    --studio-surface: var(--studio-content-surface);
+    --studio-surface-2: var(--studio-content-raised);
+    --studio-input: var(--studio-content-surface);
+    --studio-text-1: var(--studio-content-text-1);
+    --studio-text-2: var(--studio-content-text-2);
+    --studio-text-3: var(--studio-content-text-3);
+    --studio-text-4: var(--studio-content-text-4);
+    --studio-border: var(--studio-content-border);
+    --studio-border-strong: var(--studio-content-border-strong);
+    color: var(--studio-text-1);
+    color-scheme: var(--studio-content-scheme);
+    font-family: inherit;
+}
+
+.studio-root[data-studio-view] .studio-main[data-studio-content] {
+    --studio-workspace-bg: var(--studio-content-bg);
+    background: var(--studio-bg);
+}
+.studio-root[data-studio-view] .studio-main[data-studio-content]::after { border-color: var(--studio-border); }
+.studio-root .studio-main[data-studio-content="dark"] :is(
+    .studio-home.is-chatting,
+    .studio-bot-conversation,
+    .studio-bot-settings,
+    .studio-bot-tools
+) { border-color: #ffffff30; }
+.studio-main[data-studio-content] :where(button, input, textarea, :is(select, .rounded-select)),
+.studio-content-menu :where(button, input, textarea, :is(select, .rounded-select)),
+.studio-plugin-modal :where(button, input, textarea, :is(select, .rounded-select)) { font-family: inherit; }
+
+.studio-root[data-studio-view] .studio-main[data-studio-content] .studio-page--home-landing {
+    --home-surface: var(--studio-surface);
+    --home-surface-soft: var(--studio-bg);
+    --home-edge: var(--studio-border);
+    --home-edge-hover: var(--studio-border-strong);
+    --home-highlight: var(--studio-content-hover);
+}
+.studio-root[data-studio-view] .studio-main[data-studio-content] :is(.studio-composer__box, .studio-card) {
+    background: var(--studio-surface);
+    border-color: var(--studio-border);
+    box-shadow: 0 2px 10px #0000000a;
+}
+.studio-root[data-studio-view] .studio-main[data-studio-content] .studio-composer__box:focus-within { border-color: var(--studio-border-strong); }
+.studio-root[data-studio-view] .studio-main[data-studio-content] .studio-composer-dock { background: var(--studio-bg); border-color: var(--studio-border); }
+.studio-root[data-studio-view] .studio-main[data-studio-content]:not([data-studio-content="dark"]) .studio-page--home-landing .studio-composer-dock {
+    background: color-mix(in srgb, var(--home-surface-soft, var(--studio-bg)) 68%, transparent);
+    backdrop-filter: blur(18px) saturate(130%);
+    -webkit-backdrop-filter: blur(18px) saturate(130%);
+    border-color: var(--home-edge, var(--studio-border));
+    box-shadow: inset 0 16px 16px -12px var(--home-tray-ao, rgba(20, 22, 32, 0.12)), 0 14px 32px -20px rgba(20, 22, 32, 0.16);
+}
+.studio-root[data-studio-view] .studio-main[data-studio-content] :is(.studio-home-title, .studio-composer textarea, .studio-composer [data-prompt-editor-area="true"], .studio-home-mode__item.is-active) { color: var(--studio-text-1); caret-color: var(--studio-text-1); }
+.studio-root[data-studio-view] .studio-main[data-studio-content] :is(.studio-pill, .studio-icon-btn, .studio-home-model-picker .node-dropdown-button, .studio-home-effort-picker, .studio-home-key-picker button, .studio-home-mode__item, .studio-composer-bar-right button) { color: var(--studio-text-2); }
+.studio-root[data-studio-view] .studio-main[data-studio-content] :is(.studio-home-kicker, .studio-composer-placeholder, .studio-empty, .studio-composer-hint) { color: var(--studio-text-3); }
+.studio-main[data-studio-content] .studio-composer textarea::placeholder { color: var(--studio-text-3); }
+.studio-root[data-studio-view] .studio-main[data-studio-content] :is(.studio-pill:hover, .studio-icon-btn:hover, .studio-home-model-picker .node-dropdown-button:hover, .studio-home-effort-picker:hover) { background: var(--studio-content-hover); color: var(--studio-text-1); }
+.studio-root[data-studio-view] .studio-main[data-studio-content] .studio-composer .sketch-chat-web-chip,
+.studio-root[data-studio-view] .studio-main[data-studio-content] .studio-composer .sketch-chat-web-chip:is(:hover, :active, :focus-within, :has(input:checked)) {
+    color: var(--studio-text-2);
+    background: transparent !important;
+    border-color: transparent !important;
+    box-shadow: none !important;
+    outline: none;
+    transition: none;
+}
+.studio-root[data-studio-view] .studio-main[data-studio-content] .studio-composer .sketch-chat-web-chip:has(input:focus-visible) {
+    outline: 1px solid var(--studio-content-border-strong);
+    outline-offset: 1px;
+}
+.studio-root[data-studio-view] .studio-main[data-studio-content] .studio-composer .sketch-chat-web-chip > span::before,
+.studio-root[data-studio-view] .studio-main[data-studio-content] .studio-composer .sketch-chat-web-chip:has(input:checked) > span::before {
+    border-color: currentColor;
+    background: transparent;
+    box-shadow: none;
+    transition: background-color 120ms ease;
+}
+.studio-root[data-studio-view] .studio-main[data-studio-content] .studio-composer .sketch-chat-web-chip:has(input:checked) > span::before {
+    background: currentColor;
+}
+.studio-root[data-studio-view] .studio-main[data-studio-content] .studio-composer .studio-send,
+.studio-main[data-studio-content] .studio-generation .sg-submit { background: var(--studio-text-1); color: var(--studio-bg); box-shadow: none; }
+.studio-root[data-studio-view] .studio-main[data-studio-content] .studio-composer .studio-send:hover:not(:disabled),
+.studio-main[data-studio-content] .studio-generation .sg-submit:hover:not(:disabled) { background: var(--studio-text-2); color: var(--studio-bg); }
+.studio-root[data-studio-view] .studio-main[data-studio-content] .studio-composer .studio-send:disabled,
+.studio-main[data-studio-content] .studio-generation .sg-submit:disabled { background: var(--studio-content-hover); color: var(--studio-text-3); box-shadow: none; }
+.studio-root[data-studio-view] .studio-main[data-studio-content] .studio-home-thread .sketch-chat-message--user { background: var(--studio-surface-2); color: var(--studio-text-1); border: 0; border-radius: 16px; padding: 10px 16px; line-height: 1.6; }
+.studio-root[data-studio-view]:not([data-canvas-chrome="light"]) .studio-main[data-studio-content] :is(.studio-home-thread .sketch-chat-message--user, .studio-bot-user-message) { background: #222222; color: #ececec; }
+.studio-root[data-studio-view] .studio-main[data-studio-content] :is(.studio-home-thread, .studio-home-activity) .chat-markdown,
+.studio-root[data-studio-view] .studio-main[data-studio-content] :is(.studio-home-thread, .studio-home-activity) .chat-markdown :where(p, li, ul, ol, h1, h2, h3, h4, h5, h6, strong, em, span, a, td, th, blockquote) { color: var(--studio-text-1) !important; }
+
+.studio-main[data-studio-content] .studio-generation {
+    --sg-background: var(--studio-content-bg);
+    --sg-border: var(--studio-content-border);
+    --sg-muted: var(--studio-content-text-3);
+    color: var(--studio-content-text-1);
+    background: var(--sg-background);
+}
+.studio-main[data-studio-content] .studio-generation :is(.sg-starters button, .sg-task-dock, .sg-placeholder, .sg-audio, .sg-media-button) { background: var(--studio-surface); border-color: var(--sg-border); color: var(--studio-text-1); }
+.studio-main[data-studio-content] .studio-generation .sg-media-button { border-color: color-mix(in srgb, var(--studio-text-1) 6%, transparent); }
+.studio-main[data-studio-content] .studio-generation .sg-results:not(:has(> :nth-child(2))) .sg-result:not(:has(.sg-result-media > :nth-child(2))) .sg-media-button:not(:has(.sg-video-cover)):not(:has(.sg-media-unavailable)) { background: transparent; border-color: transparent; }
+.studio-main[data-studio-content] .studio-generation .sg-composer {
+    background: color-mix(in srgb, var(--studio-content-surface) 92%, var(--studio-content-text-1) 3%);
+    border-color: color-mix(in srgb, var(--studio-content-text-1) 8%, transparent);
+    color: var(--studio-content-text-1);
+    box-shadow: 0 4px 18px -6px #0003;
+}
+.studio-main[data-studio-content] .studio-generation .sg-composer:focus-within {
+    background: var(--studio-content-surface);
+    border-color: color-mix(in srgb, var(--studio-content-text-1) 20%, transparent);
+}
+.studio-main[data-studio-content] .studio-generation .sg-round-actions button { background: transparent; border-color: transparent; color: var(--studio-text-2); }
+.studio-main[data-studio-content] .studio-generation .sg-round-actions button:hover:not(:disabled) { color: var(--studio-text-1); }
+.studio-main[data-studio-content] .studio-generation .sg-composer { box-shadow: none; }
+.studio-main[data-studio-content] .studio-generation .sg-composer:focus-within { border-color: var(--studio-border-strong); }
+.studio-main[data-studio-content] .studio-generation .sg-composer-dock { background: transparent; border-color: var(--sg-border); }
+.studio-main[data-studio-content] .studio-generation :is(.sg-model-picker, .sg-kind-picker, .sg-image-parameters) .node-dropdown-button,
+.studio-main[data-studio-content] .studio-generation :is(.sg-prompt-copy, .sg-parameter-summary, .sg-kind-input) { color: var(--studio-text-1); }
+.studio-main[data-studio-content] .studio-generation .sg-round-meta .sg-model-name { color: var(--studio-text-2); }
+.studio-main[data-studio-content] .studio-generation :is(.sg-icon-button, .sg-b64-toggle, .sg-key-picker, .sg-round-meta, .sg-round-meta .sg-model-kind, .sg-result-actions button, .sg-result-actions time, .sg-footer, .sg-footer .sg-notice, .sg-mode button, .sg-asset-tabs button, .sg-asset-types button, .sg-asset-search, .sg-reference-count, .sg-reference-info .node-dropdown-button) { color: var(--studio-text-2); }
+.studio-main[data-studio-content] .studio-generation .sg-b64-toggle input:checked + span { color: var(--studio-text-1); }
+.studio-main[data-studio-content] .studio-generation :is(.sg-round-meta i, .sg-round-meta time) { color: var(--studio-text-3); }
+.studio-main[data-studio-content] .studio-generation :is(.sg-empty > p, .sg-starters button span:last-child, .sg-parameter-summary b, .sg-asset-empty, .sg-import-tile > span, .sg-placeholder details, .sg-placeholder.is-error p) { color: var(--studio-text-3); }
+.studio-main[data-studio-content] .studio-generation .sg-rich-prompt [data-prompt-editor-area] { color: var(--studio-text-1) !important; caret-color: var(--studio-text-1); }
+.studio-main[data-studio-content] .studio-generation .sg-rich-prompt [data-prompt-editor-area] + .pointer-events-none,
+.studio-main[data-studio-content] .studio-generation input::placeholder { color: var(--studio-text-3); }
+.studio-main[data-studio-content] .studio-generation :is(.sg-toolbar-divider, .sg-key-picker, .sg-asset-search) { border-color: var(--studio-border); }
+.studio-main[data-studio-content] .studio-generation .sg-kind-input { background: var(--studio-bg); border-color: var(--studio-border); }
+.studio-main[data-studio-content] .studio-generation .sg-mode { background: transparent; border: 0; }
+.studio-main[data-studio-content] .studio-generation .sg-mode button[aria-pressed=true] { background: var(--studio-content-hover); border-color: transparent; color: var(--studio-text-1); }
+.studio-main[data-studio-content] .studio-generation :is(.sg-asset-tabs button[aria-pressed=true], .sg-kind-input:focus) { background: var(--studio-surface-2); border-color: var(--studio-border); color: var(--studio-text-1); }
+.studio-main[data-studio-content] .studio-generation .sg-asset-types button[aria-pressed=true] { color: var(--studio-text-1); border-bottom-color: var(--studio-text-1); }
+.studio-main[data-studio-content] .studio-generation .sg-asset-grid > button { background: var(--studio-surface); color: var(--studio-text-2); }
+.studio-main[data-studio-content] .studio-generation .sg-latest { background: var(--studio-surface) !important; border-color: var(--sg-border) !important; color: var(--studio-text-1); }
+.studio-main[data-studio-content] .studio-generation .sg-latest:hover { background: color-mix(in srgb, var(--studio-surface) 93%, var(--studio-text-1)) !important; border-color: var(--studio-border-strong) !important; }
+.studio-main[data-studio-content] .studio-generation .sg-drop-hint { background: var(--studio-surface-2); color: var(--studio-text-1); }
+.studio-main[data-studio-content] .studio-generation .sg-image-tool-bar { background: color-mix(in srgb, var(--studio-surface) 90%, transparent); border-color: color-mix(in srgb, var(--studio-text-1) 12%, transparent); }
+.studio-main[data-studio-content] .studio-generation .sg-image-tool-bar button { color: var(--studio-text-1); }
+.studio-main[data-studio-content] .studio-generation .sg-image-tool-bar button:is(:hover, :focus-visible) { background: var(--studio-content-hover); outline-color: var(--studio-border-strong) !important; }
+.studio-main[data-studio-content] .studio-generation button:hover:not(:disabled):not(.sg-reference-thumb) { background-color: var(--studio-content-hover); }
+.studio-main[data-studio-content] .studio-generation button:focus-visible { outline-color: var(--studio-text-2); }
+
+html[data-studio-shell] .sg-popup.sg-popup,
+html[data-studio-shell] .sg-mention-menu.sg-mention-menu,
+html[data-studio-shell] .studio-content-menu.studio-content-menu,
+html[data-studio-shell] .studio-home-font-menu,
+html[data-studio-shell] .studio-home-tools-menu { background: var(--studio-surface) !important; color: var(--studio-text-1) !important; border-color: var(--studio-border) !important; box-shadow: none !important; color-scheme: var(--studio-content-scheme); }
+html[data-studio-shell] .sg-mention-menu.sg-mention-menu { box-shadow: none !important; }
+html[data-studio-shell] .sg-popup :is(button, legend),
+html[data-studio-shell] .sg-mention-menu :is(button, .sg-mention-heading),
+.studio-content-menu :is(button, input, label) { color: var(--studio-text-2) !important; }
+html[data-studio-shell] .sg-popup :is(.sg-ratio-options, .sg-param-options) { background: var(--studio-bg); }
+html[data-studio-shell] .sg-popup button[aria-pressed="true"],
+html[data-studio-shell] .sg-popup [data-dropdown-option-selected="true"] { background: var(--studio-surface-2) !important; color: var(--studio-text-1) !important; }
+html[data-studio-shell] .studio-content-menu [data-dropdown-option-selected="true"] { background: var(--studio-content-hover) !important; color: var(--studio-text-1) !important; }
+html[data-studio-shell] .sg-popup button:hover,
+html[data-studio-shell] .sg-mention-menu [data-at-mention-nav-key]:hover,
+.studio-content-menu button:hover { background-color: var(--studio-content-hover) !important; }
+html[data-studio-shell] .studio-content-menu.harness-picker {
+    --picker-text: var(--studio-text-1);
+    --picker-muted: var(--studio-text-3);
+    --picker-line: var(--studio-border-strong);
+    --picker-hover: var(--studio-content-hover);
+    --picker-selected: var(--studio-content-hover);
+}
+.studio-plugin-modal { color: var(--studio-text-1); }
+.studio-plugin-content :is(input, textarea)::placeholder { color: var(--studio-text-3); }
+.studio-plugin-content .studio-plugin-search:focus-within { border-color: var(--studio-border-strong); }
+.studio-plugin-content :is(button, input):focus-visible { outline: 2px solid var(--studio-text-2); outline-offset: 2px; }
+
+.studio-main[data-studio-content] .studio-generation :is(.sg-heading .node-dropdown-button, .sg-header-actions, .sg-key-picker .node-dropdown-button, .sg-key-picker .node-dropdown-button span) { color: var(--studio-text-2); }
+.studio-home-font-menu.studio-content-menu { --font-ink: var(--studio-text-1); --font-muted: var(--studio-text-2); --font-line: var(--studio-border-strong); }
+.studio-root[data-studio-view] .studio-main[data-studio-content] .studio-page.is-local-skill {
+    --harness-message-color: var(--studio-text-1);
+    --harness-message-strong: var(--studio-text-1);
+    --harness-message-muted: var(--studio-text-2);
+    --harness-message-line: var(--studio-border);
+    --harness-code-bg: var(--studio-surface);
+    font-family: inherit;
+}
+.studio-main[data-studio-content] .workspace-switcher { background: var(--studio-surface); border-color: var(--studio-border); }
+.studio-main[data-studio-content]:not([data-studio-content="dark"]) :is(.studio-harness-tasks, .studio-harness-goal, .studio-harness-approval, .harness-plugin-card) { background: var(--studio-surface); color: var(--studio-text-1); border-color: var(--studio-border); }
+.studio-main[data-studio-content]:not([data-studio-content="dark"]) :is(.studio-harness-tasks button > span, .studio-harness-goal span, .studio-harness-approval .agent-runtime-approval__copy span, .harness-plugin-card span) { color: var(--studio-text-2); }
+.studio-main[data-studio-content]:not([data-studio-content="dark"]) .harness-plugin-card strong { color: var(--studio-text-1); }
+.studio-main[data-studio-content] .workspace-switcher :is(button, span, svg) { color: var(--studio-text-2); }
+.studio-main[data-studio-content] .studio-home-switch-menu { background: var(--studio-surface); border-color: var(--studio-border); color: var(--studio-text-1); }
+.studio-root[data-studio-view] .studio-main[data-studio-content] .chat-markdown :is(.chat-md-code-card, pre, :not(pre) > code) { background: var(--studio-surface) !important; border-color: var(--studio-border) !important; color: var(--studio-text-1) !important; }
+.studio-root[data-studio-view] .studio-main[data-studio-content] .chat-markdown pre code { color: var(--studio-text-1) !important; }
+.studio-root[data-studio-view] .studio-main[data-studio-content] .chat-markdown :is(.tok-cmt) { color: #8b8b96 !important; }
+.studio-root[data-studio-view] .studio-main[data-studio-content] .chat-markdown :is(.tok-str, .tok-id-1) { color: #7dcea0 !important; }
+.studio-root[data-studio-view] .studio-main[data-studio-content] .chat-markdown :is(.tok-num) { color: #d19a66 !important; }
+.studio-root[data-studio-view] .studio-main[data-studio-content] .chat-markdown :is(.tok-key, .tok-id-3) { color: #c678dd !important; }
+.studio-root[data-studio-view] .studio-main[data-studio-content] .chat-markdown .tok-id-0 { color: #e06c75 !important; }
+.studio-root[data-studio-view] .studio-main[data-studio-content] .chat-markdown .tok-id-2 { color: #61afef !important; }
+.studio-root[data-studio-view] .studio-main[data-studio-content] .chat-markdown.is-error,
+.studio-root[data-studio-view] .studio-main[data-studio-content] .chat-markdown.is-error :is(p, span, strong, code, pre) { color: var(--studio-content-error) !important; }
+.studio-main[data-studio-content] .sg-placeholder.is-error,
+.studio-plugin-content :is(.studio-plugin-error, [data-status="error"]) { color: var(--studio-content-error); }
+.studio-plugin-content :is(.studio-plugin-notice, .studio-plugin-status[data-status="ready"]) { color: var(--studio-content-success); }
+.studio-plugin-content .studio-plugin-status[data-status="blocked"] { color: var(--studio-content-warning); }
+
+/* Toolbox workspaces follow the interface palette instead of a hardcoded dark skin. */
+.studio-main[data-studio-content] :is(.studio-motion, .studio-toolbox, .studio-fal, .studio-tile, .st-workspace) {
+    --motion-line: var(--studio-border);
+    --motion-muted: var(--studio-text-3);
+    --tb-border: var(--studio-border);
+    --tb-muted: var(--studio-text-3);
+    background-color: var(--studio-bg);
+    color: var(--studio-text-1);
+    color-scheme: var(--studio-content-scheme);
+}
+.studio-main[data-studio-content]:not([data-studio-content="dark"]) .studio-toolbox {
+    background-image: conic-gradient(#00000008 25%, transparent 0 50%, #00000008 0 75%, transparent 0);
+}
+.studio-main[data-studio-content] :is(.motion-composer, .motion-asset-picker, .tb-layers, .tb-history, .tb-composer, .tb-layer-row) {
+    background: var(--studio-surface);
+    border-color: var(--studio-border);
+    color: var(--studio-text-1);
+}
+.studio-main[data-studio-content] :is(.motion-dock, .studio-motion .motion-history, .tb-params) {
+    background: var(--studio-surface-2);
+    border-color: var(--studio-border);
+    color: var(--studio-text-2);
+}
+.studio-main[data-studio-content] :is(.motion-composer textarea, .tb-composer textarea) {
+    color: var(--studio-text-1);
+    background: transparent;
+    color-scheme: inherit;
+}
+.studio-main[data-studio-content] :is(.motion-composer textarea, .tb-composer textarea)::placeholder { color: var(--studio-text-3); }
+.studio-main[data-studio-content] :is(.motion-empty h2, .sf-source-pair strong, .sf-round-heading p, .tb-upload, .motion-model-label) { color: var(--studio-text-1); }
+.studio-main[data-studio-content] :is(.motion-icon, .motion-history-toggle, .motion-empty, .motion-empty-mark, .sf-channel, .sf-footer, .sf-frame-label, .sf-text-action, .tb-empty-note, .tb-count, .tb-footer) { color: var(--studio-text-3); }
+.studio-main[data-studio-content] :is(.sf-source-pair > button, .st-add, .tb-upload-action) {
+    background: var(--studio-surface);
+    border-color: var(--studio-border-strong);
+    color: var(--studio-text-1);
+}
+.studio-main[data-studio-content] .sf-source-pair > button:hover { background: var(--studio-content-hover); border-color: var(--studio-text-3); }
+.studio-main[data-studio-content] :is(.motion-submit, .tb-send) { background: var(--studio-text-1); color: var(--studio-bg); }
+.studio-main[data-studio-content] :is(.motion-submit, .tb-send):disabled { background: var(--studio-content-hover); color: var(--studio-text-3); }
+.studio-main[data-studio-content] :is(.tb-toolbar, .tb-pill, .tb-close, .tb-export, .tb-zoom, .tb-selection-ratio, .tb-rail-button, .tb-image-strip) {
+    background: var(--studio-surface);
+    border-color: var(--studio-border);
+    color: var(--studio-text-1);
+}
+.studio-main[data-studio-content] :is(.motion-icon:hover, .studio-motion button.is-active, .tb-tool.is-on, .tb-toolbar button.is-on) {
+    background: var(--studio-content-hover);
+    color: var(--studio-text-1);
+}
+.studio-main[data-studio-content] .studio-layer-split :is(.ls-count, .ls-model-label, .ls-chips button) { color: var(--studio-text-3); }
+.studio-main[data-studio-content] .studio-layer-split .ls-range::before { background: var(--studio-border-strong); }
+.studio-main[data-studio-content] .studio-layer-split .ls-range::after { background: var(--studio-text-1); }
+.studio-main[data-studio-content] .studio-layer-split .ls-chips input { background: var(--studio-surface-2); color: var(--studio-text-1); }
+.studio-main[data-studio-content] .studio-layer-split .ls-chips button[aria-pressed="true"] { background: var(--studio-content-hover); color: var(--studio-text-1); }
+html[data-studio-shell] :is(.sf-advanced, .motion-asset-picker, .motion-trim) {
+    background: var(--studio-content-surface);
+    color: var(--studio-content-text-1);
+    border-color: var(--studio-content-border);
+    color-scheme: var(--studio-content-scheme);
+}
+html[data-studio-shell] .sf-advanced :is(p, small) { color: var(--studio-content-text-3); }
+html[data-studio-shell] .sf-advanced input:not([type=checkbox]) {
+    background: var(--studio-content-raised);
+    color: var(--studio-content-text-1);
+    border-color: var(--studio-content-border-strong);
+}
+
+/* Dark landing surfaces; conversation pages and other themes keep the adaptive palette. */
+.studio-root[data-studio-view] .studio-main[data-studio-content="dark"] .studio-page--home-landing {
+    --studio-content-max: 860px;
+    --studio-surface: #1d1d1d;
+    --home-surface-top: #1d1d1d;
+    --home-surface-bot: #1a1a1a;
+    --home-surface-soft: #141414;
+    --home-tray-bg: rgba(20, 20, 20, 0.56);
+    --home-edge: rgba(255, 255, 255, 0.08);
+    --home-edge-mid: rgba(255, 255, 255, 0.11);
+    --home-edge-hover: rgba(255, 255, 255, 0.2);
+    --home-spec: rgba(255, 255, 255, 0.18);
+    --home-highlight: rgba(255, 255, 255, 0.045);
+    --home-tray-ao: rgba(0, 0, 0, 0.78);
+}
+.studio-root[data-studio-view] .studio-main[data-studio-content="dark"] .studio-page--home-landing .studio-composer__box {
+    min-height: 120px;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 16px 18px 11px;
+    border-radius: 22px;
+    border-color: var(--home-edge-mid);
+    background: var(--studio-surface);
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.08),
+        inset 0 -1px 0 rgba(0, 0, 0, 0.32),
+        0 14px 32px -12px rgba(0, 0, 0, 0.88),
+        0 3px 10px -2px rgba(0, 0, 0, 0.65);
+}
+.studio-root[data-studio-view] .studio-main[data-studio-content="dark"] .studio-page--home-landing .studio-composer__box:focus-within {
+    border-color: var(--home-edge-hover);
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.12),
+        inset 0 -1px 0 rgba(0, 0, 0, 0.32),
+        0 18px 40px -12px rgba(0, 0, 0, 0.92),
+        0 0 0 1px rgba(255, 255, 255, 0.07);
+}
+.studio-root[data-studio-view] .studio-main[data-studio-content="dark"] .studio-page--home-landing .studio-composer[data-composer-drag-active="true"] .studio-composer__box { border-color: rgba(255, 255, 255, 0.28); }
+.studio-root[data-studio-view] .studio-main[data-studio-content="dark"] .studio-page--home-landing .studio-composer-dock {
+    margin: -18px 16px 0;
+    padding: 25px 14px 8px;
+    border-radius: 0 0 18px 18px;
+    border-color: rgba(255, 255, 255, 0.09);
+    border-top: 0;
+    background: rgba(20, 20, 20, 0.56);
+    backdrop-filter: blur(18px) saturate(120%);
+    -webkit-backdrop-filter: blur(18px) saturate(120%);
+    box-shadow:
+        inset 0 18px 20px -12px rgba(0, 0, 0, 0.76),
+        inset 0 -1px 0 rgba(255, 255, 255, 0.045),
+        0 18px 40px -22px rgba(0, 0, 0, 0.86);
+}
+.studio-main[data-studio-content="dark"] .studio-page--home-landing .studio-composer-bar-left > .studio-icon-btn {
+    width: 28px;
+    height: 28px;
+    border-radius: 7px;
+    background: transparent;
+}
+.studio-main[data-studio-content="dark"] .studio-page--home-landing .studio-composer-bar-left > .studio-icon-btn:hover {
+    background: var(--studio-content-hover);
+}
+.studio-main[data-studio-content="dark"] .studio-page--home-landing .studio-recent { gap: 12px; margin-top: 32px; }
+.studio-root[data-studio-view] .studio-main[data-studio-content="dark"] .studio-page--home-landing :is(.studio-card, .studio-card-new) {
+    aspect-ratio: 0.94;
+    padding: 7px;
+    border-radius: 14px;
+    border-color: var(--home-edge);
+    background: linear-gradient(165deg, #1d1d1d 0%, #171717 100%);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.045), 0 12px 28px -20px rgba(0, 0, 0, 0.9);
+}
+.studio-root[data-studio-view] .studio-main[data-studio-content="dark"] .studio-page--home-landing :is(.studio-card, .studio-card-new):hover {
+    transform: translateY(-3px);
+    border-color: var(--home-edge-mid);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1), 0 20px 38px -18px rgba(0, 0, 0, 0.92);
+}
+.studio-root[data-studio-view] .studio-main[data-studio-content="dark"] .studio-page--home-landing .studio-card-new {
+    background: rgba(255, 255, 255, 0.012);
+    border-style: dashed;
+    border-color: var(--home-edge-mid);
+    box-shadow: none;
+}
+.studio-root[data-studio-view] .studio-main[data-studio-content="dark"] .studio-page--home-landing .studio-card-new:hover {
+    background: var(--home-highlight);
+    border-color: rgba(255, 255, 255, 0.24);
+    box-shadow: none;
+}
+.studio-main[data-studio-content="dark"] .studio-page--home-landing .studio-card-new > svg {
+    box-sizing: content-box;
+    padding: 10px;
+    border: 1px solid var(--home-edge-mid);
+    border-radius: 50%;
+    background: transparent;
+    transition: transform 320ms var(--studio-ease), border-color 200ms ease, color 200ms ease;
+}
+.studio-main[data-studio-content="dark"] .studio-page--home-landing .studio-card-new:hover > svg {
+    transform: rotate(90deg);
+    border-color: rgba(255, 255, 255, 0.32);
+}
+.studio-main[data-studio-content="dark"] .studio-page--home-landing .studio-card-thumb { border-radius: 8px; }
+.studio-main[data-studio-content="dark"] .studio-page--home-landing .studio-card:hover .studio-card-thumb img { transform: scale(1.03); }
+
+@media (max-width: 600px) {
+    .studio-main[data-studio-content="dark"] .studio-page--home-landing .studio-recent { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .studio-root[data-studio-view] .studio-main[data-studio-content="dark"] .studio-page--home-landing :is(.studio-card, .studio-card-new) { aspect-ratio: auto; min-height: 176px; }
+    .studio-main[data-studio-content="dark"] .studio-page--home-landing .studio-card-thumb { flex: none; aspect-ratio: 16 / 10; }
+    .studio-main[data-studio-content="dark"] .studio-page--home-landing .studio-composer-bar { flex-wrap: wrap; gap: 8px; }
+    .studio-main[data-studio-content="dark"] .studio-page--home-landing .studio-composer-bar-right { margin-left: auto; }
+}
+
+.studio-main[data-studio-content="dark"] .studio-generation { --studio-surface: #1e1e1e; }
+.studio-main[data-studio-content="dark"] .studio-generation .sg-composer-dock { background: transparent; border-bottom-color: rgba(255, 255, 255, 0.06); }
+.studio-main[data-studio-content="dark"] .studio-generation .sg-b64-toggle input:checked + span { color: var(--studio-text-1); }
+.studio-main[data-studio-content="dark"] .studio-generation .sg-starters button { background: #141416; }
+.studio-main[data-studio-content="dark"] .studio-tools-page { --studio-bg: #0c0c0e; --studio-surface: #151518; --studio-surface-2: #1c1c21; }
+.studio-main[data-studio-content="dark"] .tb-home { --studio-surface: #151518; --studio-surface-2: #1c1c21; }
+
+/* Question card on light content themes. */
+.studio-main[data-studio-content]:not([data-studio-content="dark"]) .studio-harness-questions.qcard { background: var(--studio-surface); color: var(--studio-text-1); border-color: var(--studio-border); }
+.studio-main[data-studio-content]:not([data-studio-content="dark"]) .qcard :is(legend em, .qcard__options label small) { color: var(--studio-text-2); }
+.studio-main[data-studio-content]:not([data-studio-content="dark"]) .qcard .qcard__options label { border-color: var(--studio-border); }

@@ -1,0 +1,38 @@
+:root {
+    color-scheme: dark;
+    --studio-content-surface: #1d1d1d;
+    --studio-content-text-1: #fafafa;
+    --studio-content-text-3: #aaa;
+    --studio-content-border: #ffffff14;
+    --studio-content-hover: #ffffff0f;
+    --studio-content-success: #7bbe9c;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; width: 100%; height: 100%; background: transparent; overflow: hidden; }
+body { padding: 8px; font: 12px/1.5 "Segoe UI", "Microsoft YaHei", sans-serif; user-select: none; }
+.tray-panel {
+    height: 100%; display: flex; flex-direction: column; overflow: hidden;
+    color: var(--studio-content-text-1); background: var(--studio-content-surface);
+    border: 1px solid var(--studio-content-border); border-radius: 14px;
+    box-shadow: 0 3px 9px #0003;
+}
+header { display: flex; align-items: center; justify-content: space-between; padding: 13px 16px 10px; flex-shrink: 0; }
+header > span:first-child { font-weight: 600; font-size: 13px; letter-spacing: .2px; }
+.subtitle, .group-title, .hint, .empty { color: var(--studio-content-text-3); font-size: 11px; }
+main { min-height: 0; overflow-y: auto; scrollbar-width: thin; flex: 1; }
+.group { padding: 4px 7px 6px; border-top: 1px solid var(--studio-content-border); }
+.group-title { margin: 4px 9px; font-weight: 400; }
+button {
+    font: inherit; border: 0; color: inherit; background: transparent;
+    display: flex; align-items: center; gap: 9px; width: 100%; height: 32px;
+    padding: 0 9px; border-radius: 7px; text-align: left; cursor: pointer;
+}
+button:hover, button:focus-visible { background: var(--studio-content-hover); outline: none; }
+button:focus-visible { box-shadow: inset 0 0 0 1px var(--studio-content-text-3); }
+.item-title { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; flex: 1; }
+.dot { width: 5px; height: 5px; border-radius: 50%; background: var(--studio-content-text-3); opacity: .5; flex-shrink: 0; }
+.is-busy .dot { opacity: 1; background: var(--studio-content-success); }
+.hint { margin-left: auto; flex-shrink: 0; }
+.empty { height: 32px; padding: 7px 9px; }
+footer { border-top: 1px solid var(--studio-content-border); padding: 6px 7px; flex-shrink: 0; }
+#error { padding: 6px 16px; color: var(--studio-content-error, #e89090); font-size: 11px; }

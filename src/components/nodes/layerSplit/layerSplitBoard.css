@@ -1,0 +1,60 @@
+.split-board { --board-panel:#252525; --board-text:#eee; --board-border:#424242; position:relative; width:100%; height:100%; border-radius:16px; color:var(--board-text); font:12px/1.4 system-ui,sans-serif; }
+.split-board.light { --board-panel:#fff; --board-text:#202020; --board-border:#d4d4d4; }
+.split-board button { display:inline-flex; align-items:center; justify-content:center; gap:5px; min-width:28px; min-height:28px; border:0; border-radius:7px; color:inherit; background:transparent; cursor:pointer; }
+.split-board button:hover { background:#8883; }
+.split-board button:focus-visible { outline:2px solid #009efa; }
+.split-board button:disabled { opacity:.3; cursor:default; }
+.split-board-stage { position:relative; width:100%; height:100%; overflow:hidden; border-radius:16px; background-color:#353535; background-image:conic-gradient(#444 25%,transparent 0 50%,#444 0 75%,transparent 0); background-size:16px 16px; }
+.split-board-layer { position:absolute; touch-action:none; cursor:move; }
+.split-board-layer.locked { cursor:grab; }
+.split-board-layer.selected { outline:1.5px solid #009efa; outline-offset:0; }
+.split-board-layer img { width:100%; height:100%; object-fit:fill; user-select:none; pointer-events:none; }
+.split-board-image-loading { color:#aaa; font-size:10px; }
+.split-board .split-board-handle { position:absolute; min-width:8px; min-height:8px; width:8px; height:8px; border:1px solid #009efa; background:white; border-radius:50%; padding:0; touch-action:none; }
+.split-board-handle.nw { left:-4px; top:-4px; cursor:nwse-resize; }
+.split-board-handle.ne { right:-4px; top:-4px; cursor:nesw-resize; }
+.split-board-handle.sw { left:-4px; bottom:-4px; cursor:nesw-resize; }
+.split-board-handle.se { right:-4px; bottom:-4px; cursor:nwse-resize; }
+.split-board-badges { position:absolute; top:8px; right:8px; display:flex; gap:5px; }
+.split-board-badges button { background:#222b; color:white; padding:4px 8px; }
+.split-board-popover { position:absolute; left:calc(100% + 12px); top:0; z-index:85; width:240px; }
+.split-board-list { background:var(--board-panel); border:1px solid var(--board-border); border-radius:14px; padding:8px; max-height:420px; overflow:auto; }
+.split-board-list-title { padding:5px 7px 10px; color:#999; }
+.split-board-row { display:flex; align-items:center; gap:2px; min-height:48px; border-radius:9px; }
+.split-board-row.selected { background:#8883; }
+.split-board .split-board-row-main { flex:1; justify-content:flex-start; min-width:0; padding:4px; text-align:left; }
+.split-board-row-main > span:last-child { white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.split-board-thumb { width:32px; height:32px; flex-shrink:0; background:#171717; border-radius:5px; overflow:hidden; }
+.split-board-thumb img { width:100%; height:100%; object-fit:contain; }
+.split-board-inline-tools { position:absolute; top:calc(100% + 10px); left:50%; transform:translateX(-50%); min-width:100%; width:max-content; z-index:80; display:flex; flex-direction:column; gap:6px; }
+.split-board-toolbar { display:flex; justify-content:center; align-items:center; gap:2px; padding:5px; border-radius:12px; background:var(--board-panel); border:1px solid var(--board-border); }
+.split-board-divider { height:16px; width:1px; margin:0 3px; background:var(--board-border); }
+.split-board-footer { display:flex; align-items:center; justify-content:space-between; gap:12px; background:var(--board-panel); padding:6px 6px 6px 12px; border-radius:12px; border:1px solid var(--board-border); }
+.split-board-footer > span { color:#999; font-size:11px; }
+.split-board-footer > button { padding:4px 18px; background:#fafafa; color:#222; }
+.split-board-status { height:100%; min-height:120px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:14px; padding:20px; background:var(--board-panel); border-radius:16px; text-align:center; }
+.split-board-status span { color:#999; overflow-wrap:anywhere; }
+.split-board-dialog { position:fixed; z-index:10050; margin:0; padding:0; border:0; border-radius:16px; overflow:hidden; background:#111; color:var(--board-text); display:flex; flex-direction:column; outline:none; }
+.split-board-dialog.light { background:#eee; }
+.split-board-dialog > header { display:flex; align-items:center; gap:18px; padding:12px 18px; height:58px; flex-shrink:0; }
+.split-board-dialog > header span { color:#888; }
+.split-board-dialog > header button { margin-left:auto; }
+.split-board-workspace { display:flex; flex:1; min-height:0; gap:16px; padding:0 12px; }
+.split-board-workspace aside { width:240px; flex-shrink:0; }
+.split-board-workspace aside .split-board-list { height:100%; max-height:100%; }
+.split-board-workspace main { flex:1; min-width:0; position:relative; display:flex; align-items:center; justify-content:center; overflow:auto; padding:64px 24px; }
+.split-board-workspace main > .split-board-toolbar { position:absolute; top:8px; left:50%; transform:translateX(-50%); z-index:5; }
+.split-board-full-stage { width:min(100%, calc(var(--board-stage-height, 500px) * var(--board-ratio))); flex-shrink:0; transform-origin:center; }
+.split-board-full-stage .split-board-stage { height:auto; }
+.split-board-zoom { position:absolute; bottom:8px; display:flex; background:var(--board-panel); border-radius:9px; padding:3px; }
+.split-board-dialog > .split-board-footer { margin:10px 12px; justify-content:flex-end; flex-shrink:0; }
+@media (max-width:700px) { .split-board-workspace aside { width:160px; } .split-board-workspace { gap:6px; } .split-board-row { flex-wrap:wrap; } }
+.split-board-status:active { cursor:grabbing; }
+.split-board-status { cursor:grab; }
+.split-board-return-hint { display:none; position:absolute; z-index:90; bottom:8px; left:8px; padding:6px 10px; border-radius:7px; color:#fff; background:#007dcb; opacity:1; font-weight:500; white-space:nowrap; pointer-events:none; }
+.split-board-attach-target { outline:3px solid #009efa; outline-offset:3px; }
+.split-board-attach-target > .split-board-return-hint { display:block; }
+.split-board-drag-ghost { position:fixed; z-index:10101; pointer-events:none; padding:4px 8px; border:1px solid #009efa; border-radius:8px; background:#222e; color:white; font:11px/1.4 system-ui,sans-serif; white-space:nowrap; box-shadow:0 8px 30px #0006; }
+.split-board-drag-ghost-layer { position:fixed; z-index:10100; pointer-events:none; outline:1px solid #009efa; filter:drop-shadow(0 8px 20px #0008); }
+.split-board-drag-ghost-layer img { width:100%; height:100%; object-fit:fill; display:block; }
+.split-board-detached-row { justify-content:space-between; color:#aaa; padding:4px; }

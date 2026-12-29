@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Atelier 托盘</title>
+    <link rel="stylesheet" href="system-tray.css">
+</head>
+<body>
+    <div class="tray-panel" role="menu" aria-label="Atelier 快捷菜单">
+        <header><span>Atelier</span><span class="subtitle">随时继续创作</span></header>
+        <main id="recent-items"></main>
+        <footer>
+            <button role="menuitem" data-kind="quit">退出 Atelier</button>
+        </footer>
+        <div id="error" role="status" hidden></div>
+    </div>
+    <script src="system-tray.js" type="module"></script>
+</body>
+</html>
