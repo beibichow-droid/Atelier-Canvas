@@ -199,29 +199,31 @@ Atelier Canvas 的实现集成、借鉴或索引了众多优秀的开源项目�
 
 | 开源项目 | 作者 / 组织 | 用途说明 | 许可证 |
 | --- | --- | --- | --- |
-| [storytold/photocraft](https://github.com/storytold/photocraft) | @storytold & ArtCraft Team | 内置本地 WASM 图像编辑器（v0.20.2，含 [storytold/egui](https://github.com/storytold/egui)、[storytold/craft-fonts](https://github.com/storytold/craft-fonts)、[rsms/inter](https://github.com/rsms/inter)、[JetBrains/JetBrainsMono](https://github.com/JetBrains/JetBrainsMono)、[lucide-icons/lucide](https://github.com/lucide-icons/lucide)、[feathericons/feather](https://github.com/feathericons/feather)、[ShiqiYu/libfacedetection](https://github.com/ShiqiYu/libfacedetection) 等，详见 `public/photocraft/ATTRIBUTION.md` 与 `public/photocraft/NOTICE`） | MIT / Apache-2.0 |
-| [ZyFou/ProceduralTerrains](https://github.com/ZyFou/ProceduralTerrains) | @ZyFou | 内置 3D 地形编辑器（v2.0.1，见 `third_party/procedural-terrains/`） | MIT |
-| [komoot/photon](https://github.com/komoot/photon) | @komoot | 地形编辑器内嵌地名检索服务 | Apache-2.0 |
-| [Fei2411/DeepSeek-Bot](https://github.com/Fei2411/DeepSeek-Bot) | @Fei2411 | Bot 角色矢量形象路径数据（详见 `public/third-party/ds-bot/NOTICE.txt`） | Apache-2.0 |
-| [deepseek-ai/deepseek-harness](https://github.com/deepseek-ai/deepseek-harness) | @deepseek-ai | Studio Harness 预设规范与插件结构参考 | MIT |
-| [shitagaki-lab/see-through](https://github.com/shitagaki-lab/see-through) | @shitagaki-lab | 角色透明图层分层与遮挡补全模型 | 见原仓库许可 |
-| [jtydhr88/ComfyUI-See-through](https://github.com/jtydhr88/ComfyUI-See-through) | @jtydhr88 | 角色分层本地 ComfyUI 节点集成 | 见原仓库许可 |
-| [jtydhr88/ComfyUI-qwenmultiangle](https://github.com/jtydhr88/ComfyUI-qwenmultiangle) | @jtydhr88 | Qwen 多角度 3D 机位控制参数与交互参考 | 见原仓库许可 |
-| [Comfy-Org/ComfyUI](https://github.com/Comfy-Org/ComfyUI) | @Comfy-Org | 本地图像放大与模型工作流运行时（按需下载） | GPL-3.0 |
-| [xinntao/Real-ESRGAN](https://github.com/xinntao/Real-ESRGAN) | @xinntao | 本地图像超分模型权重与 Vulkan 引擎（按需下载） | BSD-3-Clause |
-| [city96/ComfyUI-GGUF](https://github.com/city96/ComfyUI-GGUF) | @city96 | 本地超分 GGUF 量化推理节点（按需下载） | Apache-2.0 |
-| [ssitu/ComfyUI_UltimateSDUpscale](https://github.com/ssitu/ComfyUI_UltimateSDUpscale) & [Coyote-A/ultimate-upscale-for-automatic1111](https://github.com/Coyote-A/ultimate-upscale-for-automatic1111) | @ssitu · @Coyote-A | 本地分块重绘超分工作流（按需下载） | GPL-3.0 |
-| [KnifeLemon/Filee](https://github.com/KnifeLemon/Filee) | @KnifeLemon | 本地文件格式转换基础组件（按需下载） | 见原仓库许可 |
-| [GyanD/codexffmpeg](https://github.com/GyanD/codexffmpeg) | @GyanD | 本地音视频转码 FFmpeg 组件（按需下载） | GPL / LGPL |
-| [ip7z/7zip](https://github.com/ip7z/7zip) | @ip7z | 本地组件包解压工具（按需下载） | LGPL / BSD |
-| [ARahim3/DigUp](https://github.com/ARahim3/DigUp) | @ARahim3 | 本地素材检索组件集成 | 见原仓库许可 |
-| [ggml-org/llama.cpp](https://github.com/ggml-org/llama.cpp) & [ollama/ollama](https://github.com/ollama/ollama) | @ggml-org · @ollama | 本地大语言模型推理接入支持 | MIT |
-| [lobehub/lobe-icons](https://github.com/lobehub/lobe-icons) | @lobehub | 厂商与模型透明单色图标（见 `src/features/apiAccess/logos/LOBE-ICONS-LICENSE`） | MIT |
-| [CherryHQ/cherry-studio](https://github.com/CherryHQ/cherry-studio) | @CherryHQ | 部分服务商图标来源（见 `src/features/apiAccess/logos/CHERRY-STUDIO-LICENSE`） | Apache-2.0 |
-| [YahiaAngelo/Film-Luts](https://github.com/YahiaAngelo/Film-Luts) | @YahiaAngelo | 电影胶片调色 LUT 目录来源 | 见原仓库许可 |
-| [CookSleep/gpt_image_playground](https://github.com/CookSleep/gpt_image_playground) | @CookSleep | 自定义模型 `submit/poll/result` 声明式映射设计思路参考 | 见原仓库许可 |
-| [K-Dense-AI/claude-scientific-skills](https://github.com/K-Dense-AI/claude-scientific-skills) | @K-Dense-AI | Skill 创作规范示例参考 | 见原仓库许可 |
-| [google/fonts](https://github.com/google/fonts)（Noto Sans SC） | @google | 内置中文字体支持 | SIL OFL 1.1 |
+| [storytold/photocraft](https://github.com/storytold/photocraft) | [@storytold](https://github.com/storytold) & ArtCraft Team | 内置本地 WASM 图像编辑器 v0.20.2（上游子依赖详见 `public/photocraft/ATTRIBUTION.md`） | MIT / Apache-2.0 |
+| [ZyFou/ProceduralTerrains](https://github.com/ZyFou/ProceduralTerrains) | [@ZyFou](https://github.com/ZyFou) | 内置 3D 地形编辑器 v2.0.1（`third_party/procedural-terrains/`） | MIT |
+| [komoot/photon](https://github.com/komoot/photon) | [@komoot](https://github.com/komoot) | 地形编辑器内嵌地名检索服务 | Apache-2.0 |
+| [Fei2411/DeepSeek-Bot](https://github.com/Fei2411/DeepSeek-Bot) | [@Fei2411](https://github.com/Fei2411) | Bot 角色矢量形象路径数据（`public/third-party/ds-bot/NOTICE.txt`） | Apache-2.0 |
+| [deepseek-ai/deepseek-harness](https://github.com/deepseek-ai/deepseek-harness) | [@deepseek-ai](https://github.com/deepseek-ai) | Studio Harness 预设规范与插件结构参考 | MIT |
+| [shitagaki-lab/see-through](https://github.com/shitagaki-lab/see-through) | [@shitagaki-lab](https://github.com/shitagaki-lab) | 角色透明图层分层与遮挡补全模型 | 见原仓库 |
+| [jtydhr88/ComfyUI-See-through](https://github.com/jtydhr88/ComfyUI-See-through) | [@jtydhr88](https://github.com/jtydhr88) | 角色分层本地 ComfyUI 节点集成 | 见原仓库 |
+| [jtydhr88/ComfyUI-qwenmultiangle](https://github.com/jtydhr88/ComfyUI-qwenmultiangle) | [@jtydhr88](https://github.com/jtydhr88) | Qwen 多角度 3D 机位控制参数与交互参考 | 见原仓库 |
+| [Comfy-Org/ComfyUI](https://github.com/Comfy-Org/ComfyUI) | [@Comfy-Org](https://github.com/Comfy-Org) | 本地图像放大与模型工作流运行时（按需下载） | GPL-3.0 |
+| [xinntao/Real-ESRGAN](https://github.com/xinntao/Real-ESRGAN) | [@xinntao](https://github.com/xinntao) | 本地图像超分模型权重与 Vulkan 引擎（按需下载） | BSD-3-Clause |
+| [city96/ComfyUI-GGUF](https://github.com/city96/ComfyUI-GGUF) | [@city96](https://github.com/city96) | 本地超分 GGUF 量化推理节点（按需下载） | Apache-2.0 |
+| [ssitu/ComfyUI_UltimateSDUpscale](https://github.com/ssitu/ComfyUI_UltimateSDUpscale) & [Coyote-A/ultimate-upscale](https://github.com/Coyote-A/ultimate-upscale-for-automatic1111) | [@ssitu](https://github.com/ssitu) · [@Coyote-A](https://github.com/Coyote-A) | 本地分块重绘超分工作流（按需下载） | GPL-3.0 |
+| [KnifeLemon/Filee](https://github.com/KnifeLemon/Filee) | [@KnifeLemon](https://github.com/KnifeLemon) | 本地文件格式转换基础组件（按需下载） | 见原仓库 |
+| [GyanD/codexffmpeg](https://github.com/GyanD/codexffmpeg) | [@GyanD](https://github.com/GyanD) | 本地音视频转码 FFmpeg 组件（按需下载） | GPL / LGPL |
+| [ip7z/7zip](https://github.com/ip7z/7zip) | [@ip7z](https://github.com/ip7z) | 本地组件包解压工具（按需下载） | LGPL / BSD |
+| [ARahim3/DigUp](https://github.com/ARahim3/DigUp) | [@ARahim3](https://github.com/ARahim3) | 本地素材检索组件集成 | 见原仓库 |
+| [ggml-org/llama.cpp](https://github.com/ggml-org/llama.cpp) & [ollama/ollama](https://github.com/ollama/ollama) | [@ggml-org](https://github.com/ggml-org) · [@ollama](https://github.com/ollama) | 本地大语言模型推理接入支持 | MIT |
+| [lobehub/lobe-icons](https://github.com/lobehub/lobe-icons) | [@lobehub](https://github.com/lobehub) | 厂商与模型透明单色图标（`LOBE-ICONS-LICENSE`） | MIT |
+| [CherryHQ/cherry-studio](https://github.com/CherryHQ/cherry-studio) | [@CherryHQ](https://github.com/CherryHQ) | 部分服务商图标来源（`CHERRY-STUDIO-LICENSE`） | Apache-2.0 |
+| [YahiaAngelo/Film-Luts](https://github.com/YahiaAngelo/Film-Luts) | [@YahiaAngelo](https://github.com/YahiaAngelo) | 电影胶片调色 LUT 目录来源 | 见原仓库 |
+| [CookSleep/gpt_image_playground](https://github.com/CookSleep/gpt_image_playground) | [@CookSleep](https://github.com/CookSleep) | 自定义模型声明式 `submit/poll/result` 映射参考 | 见原仓库 |
+| [K-Dense-AI/claude-scientific-skills](https://github.com/K-Dense-AI/claude-scientific-skills) | [@K-Dense-AI](https://github.com/K-Dense-AI) | Skill 创作规范示例参考 | 见原仓库 |
+| [google/fonts](https://github.com/google/fonts)（Noto Sans SC） | [@google](https://github.com/google) | 内置中文字体支持 | SIL OFL 1.1 |
+
+> PhotoCraft 内置上游依赖还包含 [@storytold](https://github.com/storytold)（`egui`、`craft-fonts`）、[@rsms](https://github.com/rsms)（`inter`）、[@JetBrains](https://github.com/JetBrains)（`JetBrainsMono`）、[@lucide-icons](https://github.com/lucide-icons)（`lucide`）、[@feathericons](https://github.com/feathericons)（`feather`）与 [@ShiqiYu](https://github.com/ShiqiYu)（`libfacedetection`），完整版权清单见 [`public/photocraft/ATTRIBUTION.md`](public/photocraft/ATTRIBUTION.md) 与 [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md)。
 
 ### 灵感库社区 GitHub 来源声明
 
@@ -229,17 +231,17 @@ Atelier Canvas 的实现集成、借鉴或索引了众多优秀的开源项目�
 
 | 灵感来源仓库 | 作者 / 组织 | 类别 | 许可说明 |
 | --- | --- | --- | --- |
-| [YouMind-OpenLab/awesome-seedance-2-prompts](https://github.com/YouMind-OpenLab/awesome-seedance-2-prompts) | @YouMind-OpenLab | Seedance 2.0 视频提示词 | CC BY 4.0 |
-| [YouMind-OpenLab/awesome-gpt-image-2](https://github.com/YouMind-OpenLab/awesome-gpt-image-2) | @YouMind-OpenLab | GPT Image 2 提示词 | CC BY 4.0 |
-| [YouMind-OpenLab/awesome-nano-banana-pro-prompts](https://github.com/YouMind-OpenLab/awesome-nano-banana-pro-prompts) | @YouMind-OpenLab | Nano Banana Pro 提示词 | CC BY 4.0 |
-| [YouMind-OpenLab/awesome-gemini-3-prompts](https://github.com/YouMind-OpenLab/awesome-gemini-3-prompts) | @YouMind-OpenLab | Gemini 3 图像提示词 | CC BY 4.0 |
-| [YouMind-OpenLab/awesome-grok-imagine-prompts](https://github.com/YouMind-OpenLab/awesome-grok-imagine-prompts) | @YouMind-OpenLab | Grok Imagine 视频提示词 | CC BY 4.0 |
-| [glidea/banana-prompt-quicker](https://github.com/glidea/banana-prompt-quicker) | @glidea | Nano Banana 提示词库 | MIT |
-| [freestylefly/awesome-gpt-image-2](https://github.com/freestylefly/awesome-gpt-image-2) | @freestylefly | GPT Image 2 案例库 | MIT |
-| [ZeroLu/awesome-gpt-image](https://github.com/ZeroLu/awesome-gpt-image) & [ZeroLu/awesome-nanobanana-pro](https://github.com/ZeroLu/awesome-nanobanana-pro) | @ZeroLu | GPT Image / Nano Banana Pro 提示词 | MIT / 见原仓库许可 |
-| [PicoTrex/Awesome-Nano-Banana-images](https://github.com/PicoTrex/Awesome-Nano-Banana-images) | @PicoTrex | Nano Banana 案例图集 | Apache-2.0 |
-| [anhao/ai-pose-gallery-zh](https://github.com/anhao/ai-pose-gallery-zh) | @anhao | 姿势参考库 | 代码 MIT（图片及原始数据归原作者所有，仅限非商业用途） |
-| [yang0/handraw-style](https://github.com/yang0/handraw-style) | @yang0 | 手绘风格提示词库 | 使用时请保留作者 @yang0 与原仓库链接 |
+| [YouMind-OpenLab/awesome-seedance-2-prompts](https://github.com/YouMind-OpenLab/awesome-seedance-2-prompts) | [@YouMind-OpenLab](https://github.com/YouMind-OpenLab) | Seedance 2.0 视频提示词 | CC BY 4.0 |
+| [YouMind-OpenLab/awesome-gpt-image-2](https://github.com/YouMind-OpenLab/awesome-gpt-image-2) | [@YouMind-OpenLab](https://github.com/YouMind-OpenLab) | GPT Image 2 提示词 | CC BY 4.0 |
+| [YouMind-OpenLab/awesome-nano-banana-pro-prompts](https://github.com/YouMind-OpenLab/awesome-nano-banana-pro-prompts) | [@YouMind-OpenLab](https://github.com/YouMind-OpenLab) | Nano Banana Pro 提示词 | CC BY 4.0 |
+| [YouMind-OpenLab/awesome-gemini-3-prompts](https://github.com/YouMind-OpenLab/awesome-gemini-3-prompts) | [@YouMind-OpenLab](https://github.com/YouMind-OpenLab) | Gemini 3 图像提示词 | CC BY 4.0 |
+| [YouMind-OpenLab/awesome-grok-imagine-prompts](https://github.com/YouMind-OpenLab/awesome-grok-imagine-prompts) | [@YouMind-OpenLab](https://github.com/YouMind-OpenLab) | Grok Imagine 视频提示词 | CC BY 4.0 |
+| [glidea/banana-prompt-quicker](https://github.com/glidea/banana-prompt-quicker) | [@glidea](https://github.com/glidea) | Nano Banana 提示词库 | MIT |
+| [freestylefly/awesome-gpt-image-2](https://github.com/freestylefly/awesome-gpt-image-2) | [@freestylefly](https://github.com/freestylefly) | GPT Image 2 案例库 | MIT |
+| [ZeroLu/awesome-gpt-image](https://github.com/ZeroLu/awesome-gpt-image) & [ZeroLu/awesome-nanobanana-pro](https://github.com/ZeroLu/awesome-nanobanana-pro) | [@ZeroLu](https://github.com/ZeroLu) | GPT Image / Nano Banana Pro 提示词 | MIT / 见原仓库 |
+| [PicoTrex/Awesome-Nano-Banana-images](https://github.com/PicoTrex/Awesome-Nano-Banana-images) | [@PicoTrex](https://github.com/PicoTrex) | Nano Banana 案例图集 | Apache-2.0 |
+| [anhao/ai-pose-gallery-zh](https://github.com/anhao/ai-pose-gallery-zh) | [@anhao](https://github.com/anhao) | 姿势参考库 | 代码 MIT（素材归原作者，非商） |
+| [yang0/handraw-style](https://github.com/yang0/handraw-style) | [@yang0](https://github.com/yang0) | 手绘风格提示词库 | 请保留 [@yang0](https://github.com/yang0) 与原仓库链接 |
 
 ### 专项运行时许可提示（Spine Runtimes）
 
