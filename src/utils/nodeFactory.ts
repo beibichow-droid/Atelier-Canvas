@@ -73,6 +73,7 @@ import { normalizeSeedance20FastFalNodeSettings } from './seedance20FastFal';
 import { normalizeSeedance25FlashFalNodeSettings } from './seedance25FlashFal';
 import { normalizeSeedance25FalNodeSettings } from './seedance25Fal';
 import { normalizeSeedance26FalNodeSettings } from './seedance26Fal';
+import { isGoogleOmniOfficialModel } from '../config/googleOfficialModels';
 import { isGeminiOmniFlashFalModel, isGeminiOmniFlashSoonModel, isKlingO3FalFamily, isFlux3VideoFalModel, isHappyHorseFalModel, isKlingV4FalModel, isViduQ3MixFalModel, isViduQ3VideoFalModel, isViduQ4FalModel } from '../config/api.constants';
 import { normalizeGeminiOmniFlashFalNodeSettings } from './geminiOmniFlashFal';
 import { normalizeGeminiOmniFlashSoonNodeSettings } from './geminiOmniFlashSoon';
@@ -577,7 +578,7 @@ export function createNode(
         }
         if (isGeminiOmniFlashSoonModel(mid)) {
             normalizeGeminiOmniFlashSoonNodeSettings(settings as Record<string, unknown>);
-        } else if (isGeminiOmniFlashFalModel(mid)) {
+        } else if (isGeminiOmniFlashFalModel(mid) || isGoogleOmniOfficialModel(mid)) {
             normalizeGeminiOmniFlashFalNodeSettings(settings as Record<string, unknown>, mid);
         }
         if (isKlingO3FalFamily(mid)) {

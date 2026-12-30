@@ -392,7 +392,17 @@ import {
     buildGeminiVeoOfficialPayload,
     pickGeminiVeoOfficialRawInputs,
     planGeminiVeoOfficialRequest,
+    resolveGeminiVeoOfficialWorkflowMode,
+    type GeminiVeoOfficialVideo,
 } from './geminiVeoOfficialRequestAdapter';
+import {
+    buildGeminiOmniOfficialPayload,
+    convertGeminiOmniOfficialPromptTags,
+    extractGeminiOmniOfficialVideoResult,
+    planGeminiOmniOfficialRequest,
+    type GeminiOmniOfficialImageInputPart,
+    type GeminiOmniOfficialVideoInputPart,
+} from './geminiOmniOfficialRequestAdapter';
 import {
     buildVeoGatewayVideoPayload,
     hasVeoGatewayFrames,
@@ -699,11 +709,25 @@ import {
 } from './wan26ImageOfficialRequestAdapter';
 import {
     buildGeminiImageOfficialPayload,
+    extractGeminiImageOfficialOutput,
     pickGeminiImageOfficialSourceImages,
     planGeminiImageOfficialRequest,
     toGeminiImageOfficialInlineData,
+    type GeminiImageOfficialContentPart,
     type GeminiImageOfficialInlineDataPart,
 } from './geminiImageOfficialRequestAdapter';
+import {
+    googleImageOfficialSupportsVideoInput,
+    isGoogleOfficialModel,
+    isGoogleOmniOfficialModel,
+    normalizeGoogleOfficialBaseUrl,
+} from '../../config/googleOfficialModels';
+import {
+    blobToPureBase64,
+    downloadGoogleOfficialFileBlob,
+    prepareGoogleOfficialVideoInput,
+    resolveCanvasMediaBlobForGoogleOfficial,
+} from '../../utils/googleOfficialFilesApi';
 import {
     buildSeedreamJsonPayload,
     pickSeedreamSourceImages,
@@ -5536,6 +5560,7 @@ export const useGeneration = ({
             currentModel.includes('mj') || currentModel.toLowerCase().includes('midjourney');
         const needsMjGridSplit = isMidjourney;
         const isNanoBanana2 =
+            !isGeminiImageOfficialModel(currentModel) &&
             !isNanoBanana2FalModel(currentModel) &&
             !isGeminiNanoBanana21FalModel(currentModel) &&
             !isNanoBanana3FalModel(currentModel) &&
@@ -6371,7 +6396,7 @@ export const useGeneration = ({
             };
             await yieldToMain();
             setHistory((prev) => [newHistoryItem, ...prev]);
-            if (!config?.localComfy && !isGeminiImageOfficialModel(currentModel)) {
+            if (!config?.localComfy && !isGeminiImageOfficialModel(currentModel) && !isGoogleOmniOfficialModel(currentModel)) {
                 startHistorySimulatedProgress(
                     taskId,
                     node.id,
@@ -6828,26 +6853,17 @@ export const useGeneration = ({
                 Object.assign(headers, openRouterVideoRequestHeaders(String((payload as { model?: string }).model || '')));
             }
             
-            // 谷歌 Gemini 图片官方 API：仅当目标 BASE URL 为官方域名时才使用 x-goog-api-key
+            // 谷歌官方 API（Image / Veo / Omni）：仅当目标 BASE URL 为官方域名时才使用 x-goog-api-key
             if (
-                isGeminiImageOfficialModel(currentModel) &&
+                (isGoogleOfficialModel(currentModel) ||
+                    isGeminiImageOfficialModel(currentModel) ||
+                    isGeminiVeoOfficialModel(currentModel)) &&
                 String(baseUrl || '').includes('generativelanguage.googleapis.com')
             ) {
                 headers['Content-Type'] = 'application/json';
                 headers['x-goog-api-key'] = apiKey;
                 delete headers['Authorization'];
-                console.log('[Gemini Image] 使用 x-goog-api-key 请求头（官方域名）');
-            }
-            // 谷歌 Veo 官方视频 API：仅当目标 BASE URL 为官方域名时才使用 x-goog-api-key
-            // 这样当用户把 BASE URL 指向自建代理/第三方时，仍可用 Authorization Bearer {apiKey}
-            if (
-                isGeminiVeoOfficialModel(currentModel) &&
-                String(baseUrl || '').includes('generativelanguage.googleapis.com')
-            ) {
-                headers['Content-Type'] = 'application/json';
-                headers['x-goog-api-key'] = apiKey;
-                delete headers['Authorization'];
-                console.log('[Gemini Veo] 使用 x-goog-api-key 请求头（官方域名）');
+                console.log('[Google Official] 使用 x-goog-api-key 请求头（官方域名）');
             }
             
             // 百炼官方视频 API 使用异步任务。
@@ -6940,8 +6956,8 @@ export const useGeneration = ({
                 console.log('[Kling O1] ==========================================');
             }
 
-            // 谷歌图片官方 API 为同步回图，请求期间显示模拟进度
-            if (isGeminiImageOfficialModel(currentModel) && taskId) {
+            // 谷歌图片官方 API 与 Omni 1.2 Flash Interactions API 为同步返回，请求期间显示模拟进度
+            if ((isGeminiImageOfficialModel(currentModel) || isGoogleOmniOfficialModel(currentModel)) && taskId) {
                 const geminiProgressTaskId = taskId;
                 const steps = [10, 25, 40, 55, 70, 85];
                 let idx = 0;
@@ -8505,6 +8521,14 @@ export const useGeneration = ({
             : { 'Content-Type': 'application/json', 'Authorization': `Bearer ${apiKey}` };
         Object.assign(headers, buildResult.headers);
                 appendRequestHeaders(headers, config?.requestHeaders);
+        if (
+            (isGoogleOfficialModel(currentModel) || isGeminiImageOfficialModel(currentModel)) &&
+            String(endpoint || baseUrl || '').includes('generativelanguage.googleapis.com')
+        ) {
+            headers['Content-Type'] = 'application/json';
+            headers['x-goog-api-key'] = apiKey;
+            delete headers['Authorization'];
+        }
         notifyApiTaskSent(endpoint);
         let response = config.localComfy ? await localComfyResponse(config, payload, { taskId: editTaskId, nodeId: editTaskId, onProgress: (progress) => options?.onProgress?.(progress), isCurrent: currentDocument }) : await fetchWithTauriProxy(endpoint, {
             method: 'POST',
@@ -8858,6 +8882,14 @@ export const useGeneration = ({
                     : { 'Content-Type': 'application/json', 'Authorization': `${authScheme} ${apiKey}` };
                 Object.assign(headers, buildResult.headers);
                 appendRequestHeaders(headers, config?.requestHeaders);
+                if (
+                    (isGoogleOfficialModel(currentModel) || isGeminiImageOfficialModel(currentModel)) &&
+                    String(endpoint || baseUrl || '').includes('generativelanguage.googleapis.com')
+                ) {
+                    headers['Content-Type'] = 'application/json';
+                    headers['x-goog-api-key'] = apiKey;
+                    delete headers['Authorization'];
+                }
 
                 const requestBody = useMultipart ? (payload as FormData) : await stringifyPayload(payload);
                 if (!writes.isCurrent()) throw new Error('画布或分镜任务已失效，未提交请求');
@@ -11347,6 +11379,143 @@ async function buildRequest(params: BuildRequestParams): Promise<{ endpoint: str
                     ? h3Payload.camera_trajectory.length
                     : 0,
             });
+        } else if (isGoogleOmniOfficialModel(currentModel)) {
+            // =========================
+            // Google Gemini Omni 1.2 Flash Official (Interactions API)
+            // POST https://generativelanguage.googleapis.com/v1beta/interactions
+            // 支持：文生视频 / 图生与首尾帧 / 视频参考(最多6图+3视频) / 视频编辑 / 视频延长 / 视频超分
+            // =========================
+            const { imageRefs, videoRefs, strip } = collectGeminiOmniFlashFalRefs({
+                refImages,
+                refMetaByRawUrl,
+            });
+            const { isFramesMode } = resolveGeminiOmniFlashFalRequestFlags(
+                (node.settings || {}) as Record<string, unknown>,
+                currentModel,
+            );
+            const startFrame = isFramesMode ? getConnectedImageForInput(node.id, 'veo_start') : null;
+            const endFrame = isFramesMode ? getConnectedImageForInput(node.id, 'veo_end') : null;
+            const omniPlan = planGeminiOmniOfficialRequest({
+                currentModel,
+                baseUrl,
+                modelName: config?.modelName,
+                settings: (node.settings || {}) as Record<string, unknown>,
+                durationNum,
+                ratio,
+                resolution,
+                imageCount: imageRefs.length,
+                hasStart: !!startFrame,
+                hasEnd: !!endFrame,
+            })!;
+            endpoint = omniPlan.endpoint;
+
+            if (omniPlan.needsSourceVideo && videoRefs.length === 0) {
+                const err =
+                    omniPlan.mode === 'extend'
+                        ? GEMINI_OMNI_FLASH_FAL_EXTEND_NEED_VIDEO_ERROR
+                        : omniPlan.mode === 'upscale'
+                          ? GEMINI_OMNI_FLASH_FAL_UPSCALE_NEED_VIDEO_ERROR
+                          : GEMINI_OMNI_FLASH_FAL_NEED_SOURCE_VIDEO_ERROR;
+                alert(tUi(err));
+                updateNode(node.id, { isGenerating: false, errorMsg: err });
+                return null;
+            }
+            if (omniPlan.mode === 'r2v' && imageRefs.length === 0 && videoRefs.length === 0) {
+                const err = GEMINI_OMNI_FLASH_FAL_R2V_NEED_REF_ERROR;
+                alert(tUi(err));
+                updateNode(node.id, { isGenerating: false, errorMsg: err });
+                return null;
+            }
+
+            const toOmniImagePart = async (imgUrl: string): Promise<GeminiOmniOfficialImageInputPart> => {
+                const blob = await processImageForAPI(imgUrl);
+                const mimeType = blob.type || 'image/png';
+                const dataUrl = await blobToDataURL(blob);
+                const base64 = toPureBase64(dataUrl) || '';
+                if (!base64) throw new Error('参考图转换 Base64 失败');
+                return { type: 'image', data: base64, mime_type: mimeType };
+            };
+
+            const toOmniVideoPart = async (vidUrl: string): Promise<GeminiOmniOfficialVideoInputPart> => {
+                const prepared = await prepareGoogleOfficialVideoInput({
+                    rawUrl: vidUrl,
+                    baseUrl,
+                    apiKey,
+                });
+                if (prepared.kind === 'inline') {
+                    return {
+                        type: 'video',
+                        data: prepared.base64,
+                        mime_type: prepared.mimeType,
+                    };
+                }
+                return {
+                    type: 'video',
+                    uri: prepared.uri,
+                };
+            };
+
+            let startImage: GeminiOmniOfficialImageInputPart | undefined;
+            let endImage: GeminiOmniOfficialImageInputPart | undefined;
+            let referenceImages: GeminiOmniOfficialImageInputPart[] | undefined;
+            let referenceVideos: GeminiOmniOfficialVideoInputPart[] | undefined;
+            let sourceVideo: GeminiOmniOfficialVideoInputPart | undefined;
+
+            if (omniPlan.mode === 'i2v') {
+                const { startSource, endSource } = pickGeminiOmniFlashFalFrameSources({
+                    mode: omniPlan.mode,
+                    isFramesMode: omniPlan.isFramesMode,
+                    startFrame,
+                    endFrame,
+                    imageRefs,
+                });
+                if (!startSource && !endSource) {
+                    const err = omniPlan.isFramesMode
+                        ? GEMINI_OMNI_FLASH_FAL_I2V_NEED_FRAME_ERROR
+                        : GEMINI_OMNI_FLASH_FAL_UNREADABLE_IMAGE_ERROR;
+                    updateNode(node.id, { isGenerating: false, errorMsg: err });
+                    setHistory((prev) =>
+                        prev.map((h) =>
+                            h.id === taskId ? { ...h, status: 'failed', progress: 0, errorMsg: err } : h,
+                        ),
+                    );
+                    return null;
+                }
+                if (startSource) startImage = await toOmniImagePart(startSource);
+                if (endSource) endImage = await toOmniImagePart(endSource);
+            } else if (omniPlan.mode === 'r2v') {
+                const pickedImgs = imageRefs.slice(0, omniPlan.maxRefImages);
+                const pickedVids = videoRefs.slice(0, omniPlan.maxRefVideos);
+                if (pickedImgs.length > 0) {
+                    referenceImages = await Promise.all(pickedImgs.map((u) => toOmniImagePart(u)));
+                }
+                if (pickedVids.length > 0) {
+                    referenceVideos = await Promise.all(pickedVids.map((u) => toOmniVideoPart(u)));
+                }
+            } else if (omniPlan.needsSourceVideo) {
+                sourceVideo = await toOmniVideoPart(videoRefs[0]);
+                if (omniPlan.mode !== 'upscale' && imageRefs.length > 0) {
+                    const pickedImgs = imageRefs.slice(0, omniPlan.maxRefImages);
+                    referenceImages = await Promise.all(pickedImgs.map((u) => toOmniImagePart(u)));
+                }
+            }
+
+            const finalOmniPrompt = convertGeminiOmniOfficialPromptTags(prompt, strip);
+            payload = buildGeminiOmniOfficialPayload({
+                modelName: omniPlan.modelName,
+                mode: omniPlan.mode,
+                prompt: finalOmniPrompt,
+                aspectRatio: omniPlan.aspectRatio,
+                resolution: omniPlan.resolutionStr,
+                durationSec: omniPlan.durationSec,
+                startImage,
+                endImage,
+                referenceImages,
+                referenceVideos,
+                sourceVideo,
+            });
+            useMultipart = false;
+            console.log('[Gemini Omni 1.2 Official] 请求模式:', omniPlan.mode, '分辨率:', omniPlan.resolutionStr, '时长:', omniPlan.durationSec);
         } else if (isGeminiOmniFlashCanvasModel(currentModel)) {
             const { imageRefs, videoRefs, strip } = collectGeminiOmniFlashFalRefs({
                 refImages,
@@ -14691,19 +14860,40 @@ async function buildRequest(params: BuildRequestParams): Promise<{ endpoint: str
             console.log('[Kling v3] 请求参数:', JSON.stringify(klingV3Payload, null, 2));
         } else if (isGeminiVeoOfficialModel(currentModel)) {
             // =========================
-            // Google Veo Official (Gemini API)
+            // Google Veo Official (Gemini API: Veo 3.1 / Fast / Lite)
             // - 文生视频：instances[0].prompt
-            // - 图生视频：instances[0].image + prompt
+            // - 图生与首尾帧：instances[0].image (+ lastFrame)
+            // - 参考生视频（Veo 3.1 / Fast）：instances[0].referenceImages（最多 3 张资产图，固定 8s）
+            // - 延长视频（Veo 3.1 / Fast）：instances[0].video（固定 720p · 8s）
             // - 异步：predictLongRunning -> operation.name -> GET operation -> 下载 video.uri
-            // 文档：https://ai.google.dev/gemini-api/docs/video
+            // 文档：https://aistudio.google.com/docs/veo
             // =========================
-            const isFramesMode = !!node.settings?.veoFramesMode;
+            const veoWorkflowMode = resolveGeminiVeoOfficialWorkflowMode(
+                (node.settings || {}) as Record<string, unknown>,
+                currentModel,
+            );
+            const isFramesMode = veoWorkflowMode === 't2v' && !!node.settings?.veoFramesMode;
+            const veoBundle = collectHappyHorseFalRefs({ refImages, refMetaByRawUrl });
             const veoRaw = pickGeminiVeoOfficialRawInputs({
                 framesMode: isFramesMode,
                 startPort: getConnectedImageForInput(node.id, 'veo_start'),
                 endPort: getConnectedImageForInput(node.id, 'veo_end'),
-                refImages,
+                refImages: veoBundle.imageRefs,
+                workflowMode: veoWorkflowMode,
+                refVideos: veoBundle.videoRefs,
             });
+            if (veoWorkflowMode === 'extend' && !veoRaw.videoUrl) {
+                const err = '延长视频模式需先连接一条源视频节点';
+                alert(tUi(err));
+                updateNode(node.id, { isGenerating: false, errorMsg: err });
+                return null;
+            }
+            if (veoWorkflowMode === 'r2v' && veoRaw.referenceUrls.length === 0) {
+                const err = '参考生视频模式需连接 1–3 张参考图片';
+                alert(tUi(err));
+                updateNode(node.id, { isGenerating: false, errorMsg: err });
+                return null;
+            }
             const veoOfficialPlan = planGeminiVeoOfficialRequest({
                 currentModel,
                 baseUrl,
@@ -14712,21 +14902,10 @@ async function buildRequest(params: BuildRequestParams): Promise<{ endpoint: str
                 resolution,
                 durationNum,
                 isFramesMode,
+                workflowMode: veoWorkflowMode,
             })!;
             endpoint = veoOfficialPlan.endpoint;
 
-            /**
-             * Veo 官方接口（predictLongRunning）在部分网关/地区会拒绝 instances.image.inlineData
-             * 报错：`inlineData isn't supported by this model`
-             * 因此这里统一把图片准备为 Veo 支持的结构：
-             * - image: { mimeType, bytesBase64Encoded }
-             * - lastFrame: { mimeType, bytesBase64Encoded }
-             * - referenceImages[].image: { mimeType, bytesBase64Encoded }
-             *
-             * 说明：
-             * - 你当前环境已验证 `fileData` / `uri` 都会被 Veo 拒绝（400 INVALID_ARGUMENT）
-             * - `inlineData` 不是 Veo 的字段（是 generateContent 的字段），会报 “inlineData isn't supported…”
-             */
             const toVeoImageObject = async (imgUrl: string): Promise<{ mimeType: string; bytesBase64Encoded: string }> => {
                 const blob = await processImageForAPI(imgUrl);
                 const mimeType = blob.type || 'image/png';
@@ -14739,29 +14918,49 @@ async function buildRequest(params: BuildRequestParams): Promise<{ endpoint: str
             let image: { mimeType: string; bytesBase64Encoded: string } | undefined;
             let lastFrame: { mimeType: string; bytesBase64Encoded: string } | undefined;
             let referenceImages: Array<{ image: { mimeType: string; bytesBase64Encoded: string }; referenceType: 'asset' }> | undefined;
+            let video: GeminiVeoOfficialVideo | undefined;
 
-            if (veoRaw.startUrl) {
-                image = await toVeoImageObject(veoRaw.startUrl);
-                console.log('[Gemini Veo Official] 首尾帧：已添加首帧 image');
-            }
-            if (veoRaw.endUrl) {
-                lastFrame = await toVeoImageObject(veoRaw.endUrl);
-                console.log('[Gemini Veo Official] 首尾帧：已添加尾帧 lastFrame');
-            }
+            if (veoWorkflowMode === 'extend' && veoRaw.videoUrl) {
+                const { blob: videoBlob, mimeType } = await resolveCanvasMediaBlobForGoogleOfficial(
+                    veoRaw.videoUrl,
+                    'video',
+                );
+                const bytesBase64Encoded = await blobToPureBase64(videoBlob);
+                if (!bytesBase64Encoded) throw new Error('源视频处理失败：无法转换为 Base64');
+                video = { mimeType, bytesBase64Encoded };
+                console.log('[Gemini Veo Official] 延长视频：已接入源视频 video');
+            } else if (veoWorkflowMode === 'r2v') {
+                referenceImages = await Promise.all(
+                    veoRaw.referenceUrls.map(async (u) => ({
+                        image: await toVeoImageObject(u),
+                        referenceType: 'asset' as const,
+                    })),
+                );
+                console.log('[Gemini Veo Official] 参考生视频：已添加', referenceImages.length, '张资产参考图');
+            } else {
+                if (veoRaw.startUrl) {
+                    image = await toVeoImageObject(veoRaw.startUrl);
+                    console.log('[Gemini Veo Official] 首尾帧：已添加首帧 image');
+                }
+                if (veoRaw.endUrl) {
+                    lastFrame = await toVeoImageObject(veoRaw.endUrl);
+                    console.log('[Gemini Veo Official] 首尾帧：已添加尾帧 lastFrame');
+                }
 
-            if (!veoRaw.startUrl && !veoRaw.endUrl) {
-                if (veoRaw.imageUrl != null) {
-                    image = await toVeoImageObject(veoRaw.imageUrl);
-                    console.log('[Gemini Veo Official] image2video：已添加起始帧 image');
-                    if (veoRaw.referenceUrls.length > 0) {
-                        referenceImages = await Promise.all(veoRaw.referenceUrls.map(async (u) => ({
-                            image: await toVeoImageObject(u),
-                            referenceType: 'asset' as const,
-                        })));
-                        console.log('[Gemini Veo Official] referenceImages：已添加', referenceImages.length, '张');
+                if (!veoRaw.startUrl && !veoRaw.endUrl) {
+                    if (veoRaw.imageUrl != null) {
+                        image = await toVeoImageObject(veoRaw.imageUrl);
+                        console.log('[Gemini Veo Official] image2video：已添加起始帧 image');
+                        if (veoRaw.referenceUrls.length > 0) {
+                            referenceImages = await Promise.all(veoRaw.referenceUrls.map(async (u) => ({
+                                image: await toVeoImageObject(u),
+                                referenceType: 'asset' as const,
+                            })));
+                            console.log('[Gemini Veo Official] referenceImages：已添加', referenceImages.length, '张');
+                        }
+                    } else {
+                        console.log('[Gemini Veo Official] text2video：仅 prompt');
                     }
-                } else {
-                    console.log('[Gemini Veo Official] text2video：仅 prompt');
                 }
             }
 
@@ -14769,10 +14968,14 @@ async function buildRequest(params: BuildRequestParams): Promise<{ endpoint: str
                 prompt,
                 aspectRatio: veoOfficialPlan.aspectRatio,
                 resolution: veoOfficialPlan.parameterResolution,
-                durationSeconds: veoOfficialPlan.durationSeconds,
+                durationSeconds:
+                    referenceImages && referenceImages.length > 0
+                        ? 8
+                        : veoOfficialPlan.durationSeconds,
                 image,
                 lastFrame,
                 referenceImages,
+                video,
             });
             useMultipart = false;
         } else if (isVeoModel(currentModel)) {
@@ -17970,23 +18173,31 @@ async function buildRequest(params: BuildRequestParams): Promise<{ endpoint: str
             wan26ImagePlan.useStream,
         );
     } else if (isGeminiImageOfficialModel(currentModel)) {
-        // 谷歌 Gemini 图片生成官方 API（Nano Banana 官方接口）
-        // 文档：https://ai.google.dev/gemini-api/docs/image-generation
+        // 谷歌 Gemini 图片生成官方 API（Nano Banana 3 / 2.1 / 2 / 2 Lite / Pro / 1 官方接口）
+        // 文档：https://aistudio.google.com/docs/image-generation
         // 同步调用，URL: https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent
+        const geminiBundle = googleImageOfficialSupportsVideoInput(currentModel)
+            ? collectHappyHorseFalRefs({ refImages, refMetaByRawUrl })
+            : { imageRefs: refImages, videoRefs: [] as string[], audioRefs: [] as string[] };
+        const hasImageRef = hasReferenceImage && geminiBundle.imageRefs.length > 0;
         const geminiImagePlan = planGeminiImageOfficialRequest({
             currentModel,
             baseUrl,
             modelName: config?.modelName,
             ratio,
             resolution,
+            settings: (node.settings || {}) as Record<string, unknown>,
+            hasReferenceImage: hasImageRef,
         })!;
         endpoint = geminiImagePlan.endpoint;
 
-        if (hasReferenceImage && refImages.length > geminiImagePlan.maxRefs) throw new Error(`该 Gemini 官方模型最多支持 ${geminiImagePlan.maxRefs} 张参考图`);
+        if (hasImageRef && geminiBundle.imageRefs.length > geminiImagePlan.maxRefs) {
+            throw new Error(`该 Gemini 官方模型最多支持 ${geminiImagePlan.maxRefs} 张参考图`);
+        }
         const geminiInlineParts: GeminiImageOfficialInlineDataPart[] = [];
         const geminiRawImages = pickGeminiImageOfficialSourceImages({
-            hasReferenceImage,
-            refImages,
+            hasReferenceImage: hasImageRef,
+            refImages: geminiBundle.imageRefs,
             maxRefs: geminiImagePlan.maxRefs,
         });
         if (geminiRawImages.length > 0) {
@@ -17997,12 +18208,60 @@ async function buildRequest(params: BuildRequestParams): Promise<{ endpoint: str
             console.log('[Gemini Image Official] 图生图，已添加', geminiInlineParts.length, '张参考图');
         }
 
+        const geminiVideoParts: GeminiImageOfficialContentPart[] = [];
+        if (geminiImagePlan.supportsVideoInput && geminiBundle.videoRefs.length > 0) {
+            const preparedVideo = await prepareGoogleOfficialVideoInput({
+                rawUrl: geminiBundle.videoRefs[0],
+                baseUrl,
+                apiKey,
+            });
+            if (preparedVideo.kind === 'inline') {
+                geminiVideoParts.push({
+                    inline_data: {
+                        mime_type: preparedVideo.mimeType,
+                        data: preparedVideo.base64,
+                    },
+                });
+            } else {
+                geminiVideoParts.push({
+                    file_data: {
+                        file_uri: preparedVideo.uri,
+                        mime_type: preparedVideo.mimeType,
+                    },
+                });
+            }
+            console.log('[Gemini Image Official] 视频生图，已接入视频参考:', preparedVideo.kind);
+        }
+
+        let geminiMaskPart: GeminiImageOfficialInlineDataPart | undefined;
+        if (markerMasks && markerMasks.length > 0 && markerMasks[0]?.mask && geminiInlineParts.length > 0) {
+            if (geminiImagePlan.supportsHardMask) {
+                const maskRaw = markerMasks[0].mask.startsWith('data:')
+                    ? markerMasks[0].mask
+                    : `data:image/png;base64,${markerMasks[0].mask}`;
+                geminiMaskPart = toGeminiImageOfficialInlineData(maskRaw);
+                console.log('[Gemini Image Official] Nano Banana 3 启用像素锁定 BASE_IMAGE + MASK 硬蒙版编辑');
+            } else {
+                const maskRaw = markerMasks[0].mask.startsWith('data:')
+                    ? markerMasks[0].mask
+                    : `data:image/png;base64,${markerMasks[0].mask}`;
+                geminiInlineParts.push(toGeminiImageOfficialInlineData(maskRaw));
+            }
+        }
+
         payload = buildGeminiImageOfficialPayload({
             prompt,
             aspectRatio: geminiImagePlan.aspectRatio,
             imageSize: geminiImagePlan.imageSize,
             includeImageSize: geminiImagePlan.includeImageSize,
             inlineDataParts: geminiInlineParts,
+            videoParts: geminiVideoParts.length > 0 ? geminiVideoParts : undefined,
+            maskPart: geminiMaskPart,
+            background: geminiImagePlan.background,
+            thinkingLevel: geminiImagePlan.thinkingLevel,
+            task: geminiImagePlan.task,
+            enableWebSearch: geminiImagePlan.enableWebSearch,
+            enableImageSearch: geminiImagePlan.enableImageSearch,
         });
         console.log(
             '[Gemini Image Official] 官方 API Payload (generationConfig):',
@@ -18582,7 +18841,7 @@ async function buildRequest(params: BuildRequestParams): Promise<{ endpoint: str
     }
     
     // 【新增】在所有 payload 中添加 angle_parameters（如果有）
-    if (angleMetadata && !isSeedreamSoonModel(currentModel) && !isGeminiNanoBanana3SoonModel(currentModel) && !isOpenAiImageOfficialModel(currentModel) && !isKling40VideoModel(currentModel) && !isMuseVideoModel(currentModel) && !isSandAiMagi2Model(currentModel) && !isSeedance26SoonModel(currentModel) && !isGeminiOmniFlashSoonModel(currentModel)) {
+    if (angleMetadata && !isGoogleOfficialModel(currentModel) && !isGeminiImageOfficialModel(currentModel) && !isGeminiVeoOfficialModel(currentModel) && !isSeedreamSoonModel(currentModel) && !isGeminiNanoBanana3SoonModel(currentModel) && !isOpenAiImageOfficialModel(currentModel) && !isKling40VideoModel(currentModel) && !isMuseVideoModel(currentModel) && !isSandAiMagi2Model(currentModel) && !isSeedance26SoonModel(currentModel) && !isGeminiOmniFlashSoonModel(currentModel)) {
         if (useMultipart && payload instanceof FormData) {
             // FormData 格式：添加为 JSON 字符串
             payload.append('angle_parameters', JSON.stringify(angleMetadata));
@@ -22411,6 +22670,117 @@ async function handleResponse(params: HandleResponseParams) {
             node: { ...node, settings: { ...node.settings, kling45FalDraft: draft } }, updateAllConnectedPreviews,
         });
     };
+    const completeGoogleOmniOfficialVideo = async (omniRaw: Record<string, unknown>): Promise<boolean> => {
+        const extracted = extractGeminiOmniOfficialVideoResult(omniRaw);
+        if (extracted.errorMessage) {
+            setTerminalHistoryItem((h) =>
+                h.id === taskId ? { ...h, status: 'failed', progress: 0, errorMsg: extracted.errorMessage } : h,
+            );
+            updateNode(node.id, { isGenerating: false, errorMsg: extracted.errorMessage });
+            return true;
+        }
+        if (!extracted.videoBase64 && !extracted.videoUri) {
+            return false;
+        }
+        try {
+            let blob: Blob;
+            let sourceRef = extracted.videoUri || `omni://${extracted.interactionId || taskId}.mp4`;
+            if (extracted.videoBase64) {
+                const binary = atob(extracted.videoBase64);
+                const bytes = new Uint8Array(binary.length);
+                for (let i = 0; i < binary.length; i++) {
+                    bytes[i] = binary.charCodeAt(i);
+                }
+                blob = new Blob([bytes], { type: extracted.mimeType || 'video/mp4' });
+            } else {
+                const downloaded = await downloadGoogleOfficialFileBlob({
+                    baseUrl,
+                    apiKey,
+                    uriOrFileName: extracted.videoUri!,
+                    checkFileActive: true,
+                });
+                blob = downloaded.blob;
+                sourceRef = downloaded.downloadUrl;
+            }
+
+            const assetId = `${taskId}_video`;
+            await assetStore.saveBlobAsset(assetId, blob, sourceRef);
+            const blobUrl = await assetStore.getAssetUrl(assetId);
+            if (!blobUrl) throw new Error('保存 Omni 官方视频到本地缓存失败（无法获取 blob URL）');
+
+            const {
+                adoptVideoBlobToGlobalOss,
+                historyPatchFromAdoptedVideo,
+                pickGenVideoPlaybackUrl,
+            } = await import('../../utils/globalOssMaterial');
+            const omniPack = await adoptVideoBlobToGlobalOss(blob, taskId, sourceRef);
+            const playback = omniPack
+                ? pickGenVideoPlaybackUrl(omniPack, sourceRef, blobUrl) || blobUrl
+                : blobUrl;
+
+            setTerminalHistoryItem((h) => {
+                if (h.id !== taskId) return h;
+                const durationMs = h.startTime ? Date.now() - h.startTime : undefined;
+                return {
+                    ...h,
+                    status: 'completed',
+                    progress: 100,
+                    durationMs,
+                    ...(extracted.interactionId ? { remoteTaskId: extracted.interactionId } : {}),
+                    ...(omniPack
+                        ? historyPatchFromAdoptedVideo(omniPack, sourceRef)
+                        : { url: blobUrl, _assetId: assetId }),
+                };
+            });
+
+            updateNode(node.id, {
+                isGenerating: false,
+                content: playback,
+                settings: {
+                    ...node.settings,
+                    isGenerating: false,
+                    progress: 100,
+                    error: null,
+                    ...(extracted.interactionId ? { omniInteractionId: extracted.interactionId } : {}),
+                    ...(omniPack?.ossSettings || {}),
+                },
+            });
+
+            await updateAllConnectedPreviews(playback, 'video', {
+                sourceNodeName,
+                previewSourceModel: currentModel,
+                ...(playback ? { previewOssRemoteUrl: playback } : {}),
+            });
+            if (!omniPack) {
+                void import('../../utils/historyOssBackup')
+                    .then(({ scheduleHistoryOssAutoUpload }) => scheduleHistoryOssAutoUpload(taskId, [assetId]))
+                    .catch(() => {});
+            }
+            return true;
+        } catch (err: any) {
+            const errorMsg = err?.message || String(err);
+            setTerminalHistoryItem((h) =>
+                h.id === taskId ? { ...h, status: 'failed', progress: 0, errorMsg } : h,
+            );
+            updateNode(node.id, { isGenerating: false, errorMsg });
+            return true;
+        }
+    };
+
+    if (isGoogleOmniOfficialModel(currentModel) && isVideoGeneration) {
+        const finishedImmediately = await completeGoogleOmniOfficialVideo(result);
+        if (finishedImmediately) return;
+        const pendingOmni = extractGeminiOmniOfficialVideoResult(result);
+        if (!pendingOmni.interactionId) {
+            const errorMsg = 'Omni 1.2 Flash 官方接口未返回视频内容或交互 ID';
+            setTerminalHistoryItem((h) =>
+                h.id === taskId ? { ...h, status: 'failed', progress: 0, errorMsg } : h,
+            );
+            updateNode(node.id, { isGenerating: false, errorMsg });
+            return;
+        }
+    }
+
     if ((isKling45Aggregator(currentModel) || isKling45ComflyModel(currentModel)) && result.status === 'SUCCESS') {
         return completeKling45(String(readCustomMediaPath(result, 'data.0.url')[0]), rawResult, Date.now());
     }
@@ -22444,6 +22814,13 @@ async function handleResponse(params: HandleResponseParams) {
         setTerminalHistoryItem(h => h.id === taskId ? { ...h, status: 'failed', progress: 0, errorMsg: errMsg } : h);
         updateNode(node.id, { isGenerating: false, errorMsg: errMsg });
         return;
+    }
+    if (!remoteTaskId && isVideoGeneration && isGoogleOmniOfficialModel(currentModel)) {
+        const pendingOmni = extractGeminiOmniOfficialVideoResult(result);
+        if (pendingOmni.interactionId) {
+            remoteTaskId = pendingOmni.interactionId;
+            console.log('[Gemini Omni Official] 进入异步轮询 interactionId:', remoteTaskId);
+        }
     }
     // Gemini Veo Official：predictLongRunning 返回 operation.name（形如 "operations/xxx"）
     if (!remoteTaskId && isVideoGeneration && isGeminiVeoOfficialModel(currentModel)) {
@@ -22790,6 +23167,8 @@ async function handleResponse(params: HandleResponseParams) {
                             ? 'image2video'
                             : 'text2video';
                         pollUrl = `${baseUrl}/kling/v1/videos/${klingSeg}/${encodeURIComponent(remoteTaskId as string)}`;
+                    } else if (isGoogleOmniOfficialModel(currentModel)) {
+                        pollUrl = `${normalizeGoogleOfficialBaseUrl(baseUrl)}/v1beta/interactions/${encodeURIComponent(String(remoteTaskId))}`;
                     } else if (isGeminiVeoOfficialModel(currentModel)) {
                         // Gemini Veo Official：GET /v1beta/{operation.name}
                         pollUrl = `${baseUrl.replace(/\/+$/, '')}/v1beta/${encodeOperationNameForPath(String(remoteTaskId))}`;
@@ -22899,8 +23278,8 @@ async function handleResponse(params: HandleResponseParams) {
                 }
                 
                 const pollHeaders: Record<string, string> = {};
-                // Gemini 官方（图片/视频）使用 x-goog-api-key
-                if (isGeminiVeoOfficialModel(currentModel) || isGeminiImageOfficialModel(currentModel)) {
+                // Gemini 官方（图片/视频/Omni）使用 x-goog-api-key
+                if (isGeminiVeoOfficialModel(currentModel) || isGeminiImageOfficialModel(currentModel) || isGoogleOmniOfficialModel(currentModel)) {
                     pollHeaders['x-goog-api-key'] = apiKey;
                 } else {
                     // Vidu 使用 Token 认证，其他模型使用 Bearer
@@ -23024,6 +23403,18 @@ async function handleResponse(params: HandleResponseParams) {
                     return;
                 }
                 
+                if (isGoogleOmniOfficialModel(currentModel) && isVideoGeneration) {
+                    const finished = await completeGoogleOmniOfficialVideo(pollData);
+                    if (finished) return;
+                    const progress = Math.min(10 + attempt * 3, 92);
+                    if (progress !== lastProgress) {
+                        setHistoryProgressDeferred(taskId, progress);
+                        updateGenerationProgress(taskId, node.id, progress);
+                    }
+                    scheduleNextPoll(attempt + 1, progress);
+                    return;
+                }
+
                 // =========================
                 // Gemini Veo Official polling & download
                 // =========================
@@ -23069,14 +23460,13 @@ async function handleResponse(params: HandleResponseParams) {
                         return;
                     }
 
-                    // 下载视频字节（需要 x-goog-api-key），并保存到 assetStore，生成 blob URL 供本地预览/导出
+                    // 下载视频字节（需要 x-goog-api-key，经流式二进制代理避免 UTF-8 损坏），保存到 assetStore
                     try {
-                        const videoResp = await fetchWithTauriProxy(videoUri, { headers: { 'x-goog-api-key': apiKey } });
-                        if (!videoResp.ok) {
-                            const errorText = await videoResp.text();
-                            throw new Error(`下载视频失败: HTTP ${videoResp.status}: ${errorText}`);
-                        }
-                        const blob = await videoResp.blob();
+                        const { blob } = await downloadGoogleOfficialFileBlob({
+                            baseUrl,
+                            apiKey,
+                            uriOrFileName: videoUri,
+                        });
                         const assetId = `${taskId}_video`;
                         await assetStore.saveBlobAsset(assetId, blob, videoUri);
                         const blobUrl = await assetStore.getAssetUrl(assetId);
@@ -25692,45 +26082,32 @@ async function handleResponse(params: HandleResponseParams) {
         }
     } else if (isGeminiImageOfficialModel(currentModel)) {
         // 谷歌 Gemini 图片官方 API 响应：candidates[0].content.parts[].inline_data（REST 蛇形）或 inlineData（驼峰）
-        // 文档：https://ai.google.dev/gemini-api/docs/image-generation
-        // 思考模型可能返回 thought: true 的中间图，取最后一张非 thought 的图或最后一张图作为主图
+        // 文档：https://aistudio.google.com/docs/image-generation
+        // 自动过滤 thought: true 的思考草稿图，并拆分 Nano Banana 3 SVG_LAYERING 的 image/svg+xml
         const candidates = (result as any).candidates;
+        const extractedGemini = extractGeminiImageOfficialOutput(result);
+        const imageUrls = extractedGemini.imageDataUrls;
+        const geminiSvgUrl = extractedGemini.svgDataUrl;
+        const extractedPrimaryIndex = extractedGemini.primaryIndex;
         console.log('[Gemini Image Official] 处理响应摘要', {
             candidateCount: Array.isArray(candidates) ? candidates.length : 0,
+            imageCount: imageUrls.length,
+            hasSvgLayering: Boolean(geminiSvgUrl),
             responseKeys: result && typeof result === 'object' ? Object.keys(result) : [],
         });
-        let imageUrls: string[] = [];
-        if (candidates && candidates.length > 0) {
+        if (candidates && candidates.length > 0 && imageUrls.length === 0) {
             const content = candidates[0].content;
             const rawParts = content?.parts;
-            if (rawParts && Array.isArray(rawParts) && rawParts.length > 0) {
-                // 收集所有图片 part，支持 inline_data（REST）与 inlineData（驼峰）
-                const allImageParts: { data: string; mime: string }[] = [];
-                for (const part of rawParts) {
-                    const inline = part.inline_data ?? (part as any).inlineData;
-                    if (inline && inline.data) {
-                        const mime = inline.mime_type ?? (inline as any).mimeType ?? 'image/png';
-                        allImageParts.push({ data: inline.data, mime });
-                    }
-                }
-                // 思考模型可能先返回中间图再返回最终图，主图取最后一张（与官方文档一致）
-                if (allImageParts.length > 0) {
-                    imageUrls = allImageParts.map((p) => `data:${p.mime};base64,${p.data}`);
-                    // 思考模型可能先返回中间图再返回最终图，主图取最后一张（与官方文档一致）
-                }
-            }
-            if (imageUrls.length === 0) {
-                const firstPart = content?.parts?.[0];
-                const partKeys = firstPart ? Object.keys(firstPart) : [];
-                console.warn(
-                    '[Gemini Image Official] 响应中未找到图片 part。candidates[0].content.parts 长度:',
-                    rawParts?.length ?? 0,
-                    '首个 part 的 keys:',
-                    partKeys,
-                    'content keys:',
-                    content && typeof content === 'object' ? Object.keys(content) : []
-                );
-            }
+            const firstPart = content?.parts?.[0];
+            const partKeys = firstPart ? Object.keys(firstPart) : [];
+            console.warn(
+                '[Gemini Image Official] 响应中未找到图片 part。candidates[0].content.parts 长度:',
+                rawParts?.length ?? 0,
+                '首个 part 的 keys:',
+                partKeys,
+                'content keys:',
+                content && typeof content === 'object' ? Object.keys(content) : []
+            );
         }
         if (imageUrls.length > 0) {
             const { resolveGenImageCompletion, buildHistoryItemPatchFromGlobalOss, isGlobalOssUploadEnabled } =
@@ -25743,7 +26120,7 @@ async function handleResponse(params: HandleResponseParams) {
                 });
                 if (gemResolved.usedOss && gemResolved.ossPack) {
                     geminiHandledByGlobalOss = true;
-                    const primaryIndex = imageUrls.length > 1 ? imageUrls.length - 1 : 0;
+                    const primaryIndex = extractedPrimaryIndex;
                     const urlsForDisplay = gemResolved.displayUrls;
                     const primaryDisplayUrl = urlsForDisplay[primaryIndex] || gemResolved.primaryDisplayUrl;
                     const isBatchSlotGemini = batchAccumulator !== undefined && batchIndex !== undefined;
@@ -25764,6 +26141,7 @@ async function handleResponse(params: HandleResponseParams) {
                                       progress: 100,
                                       selectedMjImageIndex: 0,
                                       durationMs: h.startTime ? Date.now() - h.startTime : undefined,
+                                      ...(geminiSvgUrl ? { nb3SvgUrl: geminiSvgUrl } : {}),
                                       ...buildHistoryItemPatchFromGlobalOss(gemResolved.ossPack!, {
                                           type: 'image',
                                           mjImages: urlsForDisplay.length > 1 ? urlsForDisplay : undefined,
@@ -25784,6 +26162,7 @@ async function handleResponse(params: HandleResponseParams) {
                             progress: 100,
                             error: null,
                             generatedImages: gemResolved.generatedImages,
+                            ...(geminiSvgUrl ? { nb3LastSvgUrl: geminiSvgUrl } : {}),
                             ...gemResolved.ossPack!.ossSettings,
                             ...(isBatchSlotGemini && currentBatchImagesGemini.length > 1
                                 ? { mjImages: currentBatchImagesGemini }
@@ -25829,8 +26208,8 @@ async function handleResponse(params: HandleResponseParams) {
             }
 
             if (!geminiHandledByGlobalOss) {
-            const primaryUrl = imageUrls.length > 1 ? imageUrls[imageUrls.length - 1] : imageUrls[0];
-            const primaryIndex = imageUrls.length > 1 ? imageUrls.length - 1 : 0;
+            const primaryIndex = extractedPrimaryIndex;
+            const primaryUrl = imageUrls[primaryIndex] || imageUrls[0];
             const primaryAssetId = `${taskId}_${primaryIndex}`;
             const allAssetIds = imageUrls.map((_, i) => `${taskId}_${i}`);
             // 批量槽位：在缩略图就绪后写入 display URL（与预览累加器一致），见下方 batch 合并 updateNode
@@ -25881,6 +26260,7 @@ async function handleResponse(params: HandleResponseParams) {
                         selectedMjImageIndex: 0,
                         durationMs,
                         _assetId: primaryAssetId,
+                        ...(geminiSvgUrl ? { nb3SvgUrl: geminiSvgUrl } : {}),
                         ...(imageUrls.length > 1 ? { _mjAssetIds: allAssetIds } : {}),
                     };
                 }
@@ -25915,6 +26295,7 @@ async function handleResponse(params: HandleResponseParams) {
                     progress: 100,
                     error: null,
                     generatedImages: generatedImagesGemini,
+                    ...(geminiSvgUrl ? { nb3LastSvgUrl: geminiSvgUrl } : {}),
                     ...(isBatchSlotGemini && currentBatchImagesGemini.length > 1
                         ? { mjImages: currentBatchImagesGemini }
                         : !isBatchSlotGemini && imageUrls.length > 1

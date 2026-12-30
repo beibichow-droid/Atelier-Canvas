@@ -1,5 +1,6 @@
 import { getKlingOfficialModel, resolveKlingOfficialMode } from '../../../config/klingOfficial';
 import { isKling45Model } from '../../../utils/kling45Fal';
+import { isGoogleImageOfficialModel } from '../../../config/googleOfficialModels';
 import { normalizeGenProviderModelSelection } from './normalizeGenProviderModelSelection';
 import { normalizeGenVideoModelSelection } from './normalizeGenVideoModelSelection';
 import { getModelSettings, applyImageModelMemoryToNodeSettings, applyPlatformGroupMemoryToSettings } from '../../../utils/modelSettingsMemory';
@@ -39,6 +40,7 @@ export function prepareGenModelSelection(nodeType: CanvasNode['type'], settings:
     if (nodeType === 'gen-video') {
         delete newSettings.customVideoMode;
         delete newSettings.customVideoAudio;
+        delete newSettings.veoOfficialWorkflowMode;
         newSettings.veoFramesMode = false;
         newSettings.metasoMixedReferences = false;
         newSettings.metasoRegenerationMode = undefined;
@@ -150,7 +152,7 @@ export function prepareGenModelSelection(nodeType: CanvasNode['type'], settings:
             GROK_IMAGINE_IMAGE_FAL_MODEL_ID,
             GROK_IMAGINE_IMAGE_QUALITY_FAL_MODEL_ID,
         ];
-        if (!batchCapableModels.includes(modelId) && !isGrokImagineImage20UiModel(modelId)) {
+        if (!batchCapableModels.includes(modelId) && !isGrokImagineImage20UiModel(modelId) && !isGoogleImageOfficialModel(modelId)) {
             newSettings.batchSize = 1;
             newSettings.batchCount = 1;
         }

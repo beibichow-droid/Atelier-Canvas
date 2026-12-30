@@ -8,6 +8,7 @@ import {
     type ReasoningEffort,
 } from './reasoningEffort';
 import { isOpenRouterModel } from '../config/openRouterModels';
+import { isGoogleChatOfficialModel } from '../config/googleOfficialModels';
 import { isRunwareModel } from './runwareSoon';
 import { isRunningHubModel } from './runningHubApi';
 
@@ -28,8 +29,8 @@ type GeminiContentPart =
     | { fileData: { mimeType: string; fileUri: string } };
 
 export function isGeminiChatModel(modelId: string | undefined | null, modelName?: string | null): boolean {
-    // OpenRouter 的 Gemini 固定走兼容接口，不参与原生 Gemini 格式切换。
-    if (isOpenRouterModel(modelId) || isRunwareModel(modelId) || isRunningHubModel(modelId)) return false;
+    // OpenRouter / Google 官方直连固定走各自协议，不参与第三方中转的 Gemini 格式切换下拉。
+    if (isOpenRouterModel(modelId) || isGoogleChatOfficialModel(modelId) || isRunwareModel(modelId) || isRunningHubModel(modelId)) return false;
     const id = String(modelId || '').trim().toLowerCase();
     const name = String(modelName || '').trim().toLowerCase();
     return id.includes('gemini') || name.includes('gemini') || name.startsWith('google/gemini');

@@ -133,6 +133,11 @@ describe('layerSplit', () => {
         expect(layerSplitFalPath('fal')).toBe(LAYER_SPLIT_FAL_PATH);
         expect(layerSplitFalPath('fal55')).toBe(LAYER_SPLIT_FAL55_PATH);
         expect(layerSplitChannelEndpointLabel('fal55')).toBe(LAYER_SPLIT_FAL55_PATH);
+        expect(normalizeLayerSplitChannel('nb3-google')).toBe('nb3-google');
+        expect(layerSplitCredentialModelId('nb3-google')).toBe('gemini-nano-banana-3-official');
+        expect(layerSplitHistoryModelName('nb3-google')).toBe('图层分解 · Nano Banana 3 · Google');
+        expect(layerSplitMissingKeyMessage('nb3-google')).toContain('Google');
+        expect(isLayerSplitFalChannel('nb3-google')).toBe(false);
     });
 
     it('builds 5.0 and 5.5 Fal layerize payloads from the documented schema', () => {

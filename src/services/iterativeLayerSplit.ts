@@ -9,7 +9,13 @@ import { requestCommerceVision } from '../features/commerce/commerceAnalysis';
 import { getBlobFromUrl } from '../hooks/useGeneration/helpers';
 import { blobToDataURL } from './imageGeneration';
 import { getFalPrefix } from '../utils/falComflyApi';
-import { layerSplitMissingKeyMessage } from '../utils/layerSplit';
+import { GOOGLE_OFFICIAL_BASE_URL, normalizeGoogleOfficialBaseUrl } from '../config/googleOfficialModels';
+import {
+    extractGeminiImageOfficialOutput,
+    toGeminiImageOfficialInlineData,
+} from '../hooks/useGeneration/geminiImageOfficialRequestAdapter';
+import { fetchWithTauriProxy } from '../utils/tauriProxy';
+import { describeLayerSplitBadResponse, layerSplitErrorMessage, layerSplitMissingKeyMessage } from '../utils/layerSplit';
 import { buildNb3LayerDecompositionInput, NB3_LAYER_COUNT_MAX, NB3_LAYER_DECOMPOSITION_API_PATH, runNb3FalImageTool } from '../utils/nanoBanana3ToolsFal';
 import {
     buildLayerReviewPrompt, buildSubSplitRequest, clampIterativeRounds, parseLayerReview,
@@ -20,15 +26,15 @@ import {
     blobThumb, blobToFullPng, canvasPng, imageSize, pieceThumb, pieceToFullPng, projectLayers, subSplitInput, type LayerPiece,
 } from './layerSplitIterativeImage';
 
-export type IterativeSplitChannel = 'nb3' | 'flow';
+export type IterativeSplitChannel = 'nb3' | 'nb3-google' | 'flow';
 /** 拆一次：返回背景在前的图层列表。 */
 export type SplitOnce = (image: Blob, prompt: string, numLayers: number, signal?: AbortSignal) => Promise<Blob[]>;
 
 export function isIterativeSplitChannel(channel: string): channel is IterativeSplitChannel {
-    return channel === 'nb3' || channel === 'flow';
+    return channel === 'nb3' || channel === 'nb3-google' || channel === 'flow';
 }
 
-/** 复用现有 Fal（nano-banana-fal Key）与 Flow（内置浏览器）两条 NB3 拆层发送逻辑。 */
+/** 复用现有 Fal（nano-banana-fal Key）、Google 官方直连与 Flow（内置浏览器）三条 NB3 拆层发送逻辑。 */
 export function createNb3Splitter(channel: IterativeSplitChannel, options: { keyChoice?: string; browserScope?: string } = {}): SplitOnce {
     if (channel === 'flow') {
         return async (image, prompt, _numLayers, signal) => {
@@ -36,6 +42,51 @@ export function createNb3Splitter(channel: IterativeSplitChannel, options: { key
             const { getStudioActiveCanvasId } = await import('../app/studioShell/studioShellStore');
             // Flow 不支持指定层数，部件数量写在提示词里。
             return splitLayersInFlow({ scope: options.browserScope || `canvas:${getStudioActiveCanvasId() || 'unassigned'}`, image, prompt, signal });
+        };
+    }
+    if (channel === 'nb3-google') {
+        return async (image, prompt, numLayers, signal) => {
+            const { apiKey, baseUrl } = resolveLayerSplitAuth('nb3-google', options.keyChoice);
+            if (!apiKey) throw new Error(layerSplitMissingKeyMessage('nb3-google'));
+            const submitUrl = `${normalizeGoogleOfficialBaseUrl(baseUrl || GOOGLE_OFFICIAL_BASE_URL)}/v1beta/models/gemini-nano-banana-3:generateContent`;
+            const srcInlinePart = toGeminiImageOfficialInlineData(await blobToDataURL(image));
+            const targetCount = Math.max(2, Math.min(NB3_LAYER_COUNT_MAX, Math.round(numLayers || 4)));
+            const fgCount = Math.max(1, targetCount - 1);
+            const splitInstruction = prompt
+                ? `Decompose this image into ${targetCount} clean, spatially aligned layers at the exact same aspect ratio and pixel positions: first output 1 reconstructed complete background image with all foreground subjects cleanly removed and inpainted, followed by ${fgCount} separate isolated transparent-background foreground PNG images (${prompt.slice(0, 1500)}). Keep each foreground element at its exact original position and scale.`
+                : `Decompose this image into ${targetCount} clean, spatially aligned layers at the exact same aspect ratio and pixel positions: first output 1 reconstructed complete background image with all foreground subjects cleanly removed and inpainted, followed by ${fgCount} separate isolated transparent-background foreground PNG images for the primary subjects and distinct elements. Keep each foreground element at its exact original position and scale.`;
+            const resp = await fetchWithTauriProxy(submitUrl, {
+                method: 'POST',
+                signal,
+                headers: {
+                    'x-goog-api-key': apiKey,
+                    Accept: 'application/json',
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({
+                    contents: [{ role: 'user', parts: [srcInlinePart, { text: splitInstruction }] }],
+                    generationConfig: {
+                        responseModalities: ['TEXT', 'IMAGE'],
+                        thinkingConfig: { thinkingLevel: 'HIGH' },
+                        imageConfig: { imageSize: '2K', background: 'TRANSPARENT' },
+                    },
+                }),
+            });
+            const respText = await resp.text();
+            let respData: Record<string, unknown> = {};
+            try {
+                respData = respText ? (JSON.parse(respText) as Record<string, unknown>) : {};
+            } catch {
+                throw new Error(describeLayerSplitBadResponse(submitUrl, resp.status, respText));
+            }
+            if (!resp.ok) {
+                throw new Error(
+                    layerSplitErrorMessage(respData, describeLayerSplitBadResponse(submitUrl, resp.status, respText)),
+                );
+            }
+            const extracted = extractGeminiImageOfficialOutput(respData, { preserveLayerOrder: true });
+            if (!extracted.imageDataUrls.length) throw new Error('Nano Banana 3 · Google 图层分解完成但未返回图层图片');
+            return Promise.all(extracted.imageDataUrls.map((url) => getBlobFromUrl(url, { compressForApi: false })));
         };
     }
     return async (image, prompt, numLayers, signal) => {

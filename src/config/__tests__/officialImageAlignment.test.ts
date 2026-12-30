@@ -3,6 +3,7 @@ import { afterEach, expect, it, vi } from 'vitest';
 import { DEFAULT_API_CONFIGS, getRatiosForModel, getResolutionsForModel } from '../api.constants';
 import { DEFAULT_API_CONFIGS as legacyDefaults } from '../api.config';
 import { OFFICIAL_IMAGE_CONFIGS, isAliyunUnifiedImageModel, isOpenAiImageOfficialModel } from '../officialImageModels';
+import { isGoogleImageOfficialModel } from '../googleOfficialModels';
 import { resolveGenModelChannel, filterModelsBySelectedGenChannel } from '../../utils/genModelChannel';
 import { isThirdPartyGatewayApiConfig } from '../../utils/platformGroupTokens';
 import { isGptImage2OfficialSizeUiModel } from '../../utils/gptImage2OfficialSize';
@@ -15,17 +16,27 @@ import { isVolcArkOfficialBuiltinModel } from '../../utils/seedanceArkUrl';
 
 afterEach(() => { vi.unstubAllGlobals(); vi.resetModules(); });
 
-it('exposes the same 29 documented image models in both catalogs with a dedicated OpenAI channel', () => {
-    expect(OFFICIAL_IMAGE_CONFIGS).toHaveLength(29);
-    expect(new Set(OFFICIAL_IMAGE_CONFIGS.map(c => c.id)).size).toBe(29);
+it('exposes the same 30 documented image models in both catalogs with dedicated OpenAI and Google channels', () => {
+    expect(OFFICIAL_IMAGE_CONFIGS).toHaveLength(30);
+    expect(new Set(OFFICIAL_IMAGE_CONFIGS.map(c => c.id)).size).toBe(30);
     const official = filterModelsBySelectedGenChannel(DEFAULT_API_CONFIGS.filter(c => c.type === 'Image'), 'official');
-    expect(official.map(c => c.id)).toEqual(OFFICIAL_IMAGE_CONFIGS.filter(c => !isOpenAiImageOfficialModel(c.id)).map(c => c.id));
+    expect(official.map(c => c.id)).toEqual(
+        OFFICIAL_IMAGE_CONFIGS.filter(c => !isOpenAiImageOfficialModel(c.id) && !isGoogleImageOfficialModel(c.id)).map(c => c.id),
+    );
     const openai = filterModelsBySelectedGenChannel(DEFAULT_API_CONFIGS.filter(c => c.type === 'Image'), 'openai');
     expect(openai.map(c => c.id)).toEqual(OFFICIAL_IMAGE_CONFIGS.filter(c => isOpenAiImageOfficialModel(c.id)).map(c => c.id));
     expect(openai).toHaveLength(7);
+    const google = filterModelsBySelectedGenChannel(DEFAULT_API_CONFIGS.filter(c => c.type === 'Image'), 'google');
+    expect(google.map(c => c.id)).toEqual(OFFICIAL_IMAGE_CONFIGS.filter(c => isGoogleImageOfficialModel(c.id)).map(c => c.id));
+    expect(google).toHaveLength(6);
     for (const config of OFFICIAL_IMAGE_CONFIGS) {
         expect(legacyDefaults.find(c => c.id === config.id)).toEqual(config);
-        expect(resolveGenModelChannel(config)).toBe(isOpenAiImageOfficialModel(config.id) ? 'openai' : 'official');
+        const expectedChannel = isOpenAiImageOfficialModel(config.id)
+            ? 'openai'
+            : isGoogleImageOfficialModel(config.id)
+              ? 'google'
+              : 'official';
+        expect(resolveGenModelChannel(config)).toBe(expectedChannel);
         expect(isThirdPartyGatewayApiConfig(config, 'https://gateway.invalid')).toBe(false);
         expect(config.modelName).not.toMatch(/-preview$|^gpt-4o-image$|^gpt-image-1$|^dall-e|^imagen-/);
         expect(config.followGlobalBaseUrl).toBe(false);

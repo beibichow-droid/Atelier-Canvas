@@ -6,6 +6,7 @@ import { createFrameCoalescer } from '../../utils/frameCoalescer';
 import { apiConfigManager } from '../../config';
 import type { ApiConfig } from '../../config/api.types';
 import { isOpenRouterModel } from '../../config/openRouterModels';
+import { isGoogleChatOfficialModel } from '../../config/googleOfficialModels';
 import { supportsDeepSeekOfficialWebSearch } from '../../utils/deepseekAnthropicChat';
 import type { ChatPanelAttachmentFile } from '../../components/panels/chatAttachmentFiles';
 import { antigravityVariant, withAntigravityModels } from '../../config/antigravityModels';
@@ -712,7 +713,7 @@ export async function sendStudioHomeChat(text: string, files: ChatPanelAttachmen
             temperature: 0.7,
             maxTokens: 16000,
             reasoningEffort: state.effort,
-            webSearchEnabled: (isOpenRouterModel(config.id) || supportsDeepSeekOfficialWebSearch(config.id, baseUrl, config.modelName)) && state.webSearchEnabled,
+            webSearchEnabled: (isOpenRouterModel(config.id) || isGoogleChatOfficialModel(config.id) || supportsDeepSeekOfficialWebSearch(config.id, baseUrl, config.modelName)) && state.webSearchEnabled,
             signal,
         });
         if (!response.ok) {

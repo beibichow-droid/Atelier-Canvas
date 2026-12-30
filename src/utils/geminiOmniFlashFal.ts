@@ -1,5 +1,6 @@
 /** Gemini Omni Flash Fal：1.1 与 1.2（google/gemini-omni-flash/v1.x/*） */
 
+import { isGoogleOmniOfficialModel } from '../config/googleOfficialModels';
 import { resolveGptImage2FalImageUrls } from './gptImage2Fal';
 
 export const GEMINI_OMNI_FLASH_FAL_MODEL_ID = 'gemini-omini-flash-fal';
@@ -57,10 +58,16 @@ export const GEMINI_OMNI_FLASH_WORKFLOW_MODE_OPTIONS: Array<{
 
 export const GEMINI_OMNI_FLASH_FAL_MAX_REF_IMAGES = 7;
 export const GEMINI_OMNI_FLASH_12_FAL_MAX_REF_IMAGES = 10;
+export const GOOGLE_OMNI_OFFICIAL_MAX_REF_IMAGES = 6;
 export const GEMINI_OMNI_FLASH_FAL_MAX_REF_VIDEOS = 3;
 
 export function isGeminiOmniFlash12FalModel(modelId: string | undefined | null): boolean {
     return String(modelId || '').trim() === GEMINI_OMNI_FLASH_12_FAL_MODEL_ID;
+}
+
+/** 具备 Omni 1.2 全五种模式（常规生产 / 视频参考 / 编辑视频 / 延长视频 / 超分视频）的模型 */
+export function isGeminiOmniFlash12WorkflowModel(modelId: string | undefined | null): boolean {
+    return isGeminiOmniFlash12FalModel(modelId) || isGoogleOmniOfficialModel(modelId);
 }
 
 export function isGeminiOmniFlashFalModel(modelId: string | undefined | null): boolean {
@@ -69,6 +76,7 @@ export function isGeminiOmniFlashFalModel(modelId: string | undefined | null): b
 }
 
 export function geminiOmniFlashFalMaxRefImages(modelId?: string | null): number {
+    if (isGoogleOmniOfficialModel(modelId)) return GOOGLE_OMNI_OFFICIAL_MAX_REF_IMAGES;
     return isGeminiOmniFlash12FalModel(modelId)
         ? GEMINI_OMNI_FLASH_12_FAL_MAX_REF_IMAGES
         : GEMINI_OMNI_FLASH_FAL_MAX_REF_IMAGES;
@@ -88,7 +96,7 @@ export function isGeminiOmniFlashFalMode(value: unknown): value is GeminiOmniFla
 export function geminiOmniFlashFalWorkflowModeOptions(
     modelId?: string | null,
 ): Array<{ value: GeminiOmniFlashFalUiMode; label: string }> {
-    if (!isGeminiOmniFlash12FalModel(modelId)) return GEMINI_OMNI_FLASH_WORKFLOW_MODE_OPTIONS;
+    if (!isGeminiOmniFlash12WorkflowModel(modelId)) return GEMINI_OMNI_FLASH_WORKFLOW_MODE_OPTIONS;
     return [
         ...GEMINI_OMNI_FLASH_WORKFLOW_MODE_OPTIONS,
         { value: 'extend', label: '延长视频' },
@@ -102,7 +110,7 @@ export function resolveGeminiOmniFlashFalWorkflowMode(
 ): GeminiOmniFlashFalUiMode {
     const raw = settings?.[GEMINI_OMNI_FLASH_SETTINGS_WORKFLOW_KEY];
     if (raw === 'r2v' || raw === 'edit') return raw;
-    if (isGeminiOmniFlash12FalModel(modelId) && (raw === 'extend' || raw === 'upscale')) return raw;
+    if (isGeminiOmniFlash12WorkflowModel(modelId) && (raw === 'extend' || raw === 'upscale')) return raw;
     // 旧「图生视频」并入常规生产；按是否带图在提交时再走 i2v
     return 't2v';
 }
@@ -134,7 +142,7 @@ export function applyGeminiOmniFlashFalWorkflowModeChange(
     mode: GeminiOmniFlashFalMode,
     modelId?: string | null,
 ): Record<string, unknown> {
-    const v12 = isGeminiOmniFlash12FalModel(modelId);
+    const v12 = isGeminiOmniFlash12WorkflowModel(modelId);
     const uiMode: GeminiOmniFlashFalUiMode =
         mode === 'r2v' || mode === 'edit'
             ? mode
@@ -217,7 +225,7 @@ export function normalizeGeminiOmniFlashFalNodeSettings(
     settings: Record<string, unknown>,
     modelId?: string | null,
 ): void {
-    const v12 = isGeminiOmniFlash12FalModel(modelId);
+    const v12 = isGeminiOmniFlash12WorkflowModel(modelId);
     const raw = settings[GEMINI_OMNI_FLASH_SETTINGS_WORKFLOW_KEY];
     if (raw === 'r2v' || raw === 'edit' || (v12 && (raw === 'extend' || raw === 'upscale'))) {
         settings[GEMINI_OMNI_FLASH_SETTINGS_WORKFLOW_KEY] = raw;

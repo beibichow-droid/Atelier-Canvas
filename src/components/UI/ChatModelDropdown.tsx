@@ -191,7 +191,8 @@ export function ChatModelDropdown({
     const hasGemini = models.some(m => geminiWebMode(m.id));
     const showFlow = Boolean(renderWebChannel);
     const webTabs = IMAGE_NODE_CHANNEL_TABS.filter(tab => (tab.id === 'flow-web' && showFlow) || (tab.id === 'gemini-web' && hasGemini));
-    const channels = chatTabs.flatMap(tab => tab.id === 'openai' ? [tab, ...webTabs] : [tab]);
+    const webInsertAnchor = chatTabs.some(tab => tab.id === 'google') ? 'google' : 'openai';
+    const channels = chatTabs.flatMap(tab => tab.id === webInsertAnchor ? [tab, ...webTabs] : [tab]);
     const webVideos = listModels.some(model => geminiVideoMode(model.id));
     const webImages = listModels.some(model => geminiImageMode(model.id));
     const webMusic = listModels.some(model => model.id === GEMINI_WEB_MUSIC_MODEL);

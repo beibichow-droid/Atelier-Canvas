@@ -1,5 +1,6 @@
 import { isKlingNativeOfficialModel } from '../config/klingOfficial';
 import { getOfficialImageConfig } from '../config/officialImageModels';
+import { isGoogleOfficialModel } from '../config/googleOfficialModels';
 import { isAntigravityModel } from '../config/antigravityModels';
 import { geminiWebMode } from '../config/geminiWebModels';
 import {
@@ -1774,7 +1775,7 @@ export function isThirdPartyGatewayApiConfig(
   config: { url?: string; modelName?: string; id?: string },
   globalBaseUrl: string,
 ): boolean {
-  if (getOfficialImageConfig(config.id) || isKlingNativeOfficialModel(config.id)) return false;
+  if (getOfficialImageConfig(config.id) || isGoogleOfficialModel(config.id) || isKlingNativeOfficialModel(config.id)) return false;
   if (isAntigravityModel(config.id) || geminiWebMode(config.id)) return false;
   if (isDeepSeekOfficialChatModel(config.id) || isMimoOfficialChatModel(config.id) || isOpenRouterModel(config.id) || isRunwareModel(config.id) || isRunningHubModel(config.id) || isReplicateModel(config.id) || isOpenRouterUrl(config.url)) return false;
   const url = String(config.url || globalBaseUrl || '').trim();

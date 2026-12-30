@@ -40,7 +40,7 @@ export function getChatModelLogoUrl(modelId: string, isDark: boolean): string | 
     if (OPENROUTER_VENDOR_LOGOS[vendor]) return OPENROUTER_VENDOR_LOGOS[vendor];
   }
 
-  if (id.includes('gemini')) return CHAT_LOGO_GEMINI;
+  if (id.includes('gemini') || id.includes('gemma') || id.startsWith('google:')) return CHAT_LOGO_GEMINI;
   if (
     id.includes('gpt') ||
     id.includes('openai') ||

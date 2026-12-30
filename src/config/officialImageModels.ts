@@ -1,18 +1,18 @@
 import { KLING_OFFICIAL_CONFIGS } from './klingOfficial';
+import { GOOGLE_OFFICIAL_IMAGE_CONFIGS, isGoogleImageOfficialModel } from './googleOfficialModels';
 import type { ApiConfig } from './api.types';
 
-// Official API catalogs checked 2026-10-28:
+// Official API catalogs checked 2026-12-30:
 // https://developers.openai.com/api/reference/resources/images/methods/generate
 // https://help.aliyun.com/en/model-studio/qwen-image-generation-and-editing-api-reference
 // https://help.aliyun.com/en/model-studio/wan-image-generation-and-editing-api-reference
 // https://console.volcengine.com/ark/region:cn-beijing/docs/image-generation-api
-// https://ai.google.dev/gemini-api/docs/generate-content/image-generation
+// https://ai.google.dev/gemini-api/docs/image-generation
 export const OPENAI_IMAGE_OFFICIAL_URL = 'https://api.openai.com';
 export const ALIYUN_IMAGE_OFFICIAL_URL = 'https://dashscope.aliyuncs.com';
-const GOOGLE_URL = 'https://generativelanguage.googleapis.com';
 const ARK_URL = 'https://ark.cn-beijing.volces.com';
 const RATIOS = ['Auto', '1:1', '2:3', '3:2', '3:4', '4:3', '4:5', '5:4', '9:16', '16:9', '21:9'];
-const GEMINI_WIDE_RATIOS = [...RATIOS, '1:4', '4:1', '1:8', '8:1'];
+export { isGoogleImageOfficialModel };
 
 export const OFFICIAL_IMAGE_CONFIGS: ApiConfig[] = [
     ...KLING_OFFICIAL_CONFIGS.filter(c => c.type === 'Image'),
@@ -61,18 +61,7 @@ export const OFFICIAL_IMAGE_CONFIGS: ApiConfig[] = [
         ratios: id === 'seedream-5.0-pro' ? RATIOS.filter(r => r !== '4:5' && r !== '5:4') : RATIOS,
         resolutions: resolutions as string[],
     })),
-    ...[
-        ['gemini-nano-banana-2.1-official', 'Gemini Nano Banana 2.1', 'gemini-nano-banana-2.1', ['Auto', '1K', '2K', '4K']],
-        ['gemini-3.1-flash-lite-image-official', 'Gemini 3.1 Flash Lite Image', 'gemini-3.1-flash-lite-image', ['1K']],
-        ['gemini-3.1-flash-image-official', 'Gemini 3.1 Flash Image', 'gemini-3.1-flash-image', ['Auto', '512px', '1K', '2K', '4K']],
-        ['gemini-3-pro-image-official', 'Gemini 3 Pro Image', 'gemini-3-pro-image', ['Auto', '1K', '2K', '4K']],
-        ['gemini-2.5-flash-image-official', 'Gemini 2.5 Flash Image', 'gemini-2.5-flash-image', ['Auto']],
-    ].map(([id, label, modelName, resolutions]): ApiConfig => ({
-        id: id as string, provider: `${label} 官`, modelName: modelName as string,
-        type: 'Image', key: '', url: GOOGLE_URL, followGlobalBaseUrl: false,
-        ratios: String(id).includes('nano-banana-2.1') || id === 'gemini-3.1-flash-image-official' ? GEMINI_WIDE_RATIOS : RATIOS,
-        resolutions: resolutions as string[],
-    })),
+    ...GOOGLE_OFFICIAL_IMAGE_CONFIGS,
 ];
 
 export function getOfficialImageConfig(id: string | undefined | null): ApiConfig | undefined {

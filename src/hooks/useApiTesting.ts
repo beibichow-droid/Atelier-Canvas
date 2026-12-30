@@ -16,6 +16,7 @@ import {
     isSeedreamApiModel,
     isGeminiImageOfficialModel,
     isGeminiVeoOfficialModel,
+    isGoogleOfficialModel,
     isGrsaiModel,
     isSeedanceSdolsUnifiedModel,
 } from '../config/api.constants';
@@ -200,9 +201,9 @@ export function useApiTesting({
             let testMethod: 'GET' | 'POST' = 'GET';
             let testBody: string | undefined;
             let testHeaders: Record<string, string> = apiKey ? { Authorization: `Bearer ${apiKey}` } : {};
-            if (isGeminiImageOfficialModel(id) || isGeminiVeoOfficialModel(id)) {
+            if (isGoogleOfficialModel(id) || isGeminiImageOfficialModel(id) || isGeminiVeoOfficialModel(id)) {
                 // 谷歌 Gemini 官方 API：使用 /v1beta/models 列表接口，鉴权用 x-goog-api-key
-                testUrl = `${baseUrl}/v1beta/models`;
+                testUrl = `${baseUrl.replace(/\/+$/, '').replace(/\/v1(?:beta)?$/i, '')}/v1beta/models`;
                 testHeaders = { 'x-goog-api-key': apiKey };
             } else if (isSeedanceSdolsUnifiedModel(id)) {
                 // Seedance 2.0 API / Fast：禁止 POST 创建任务（会落库后台任务并可能计费），仅用 OpenAI 兼容列表测连通与鉴权
@@ -239,7 +240,7 @@ export function useApiTesting({
             console.log(`[API Test] ${id} 响应状态:`, response.status);
             
             // 按提供商校验响应，不能只凭 HTTP 状态推断鉴权成功。
-            if (isGeminiImageOfficialModel(id) || isGeminiVeoOfficialModel(id)) {
+            if (isGoogleOfficialModel(id) || isGeminiImageOfficialModel(id) || isGeminiVeoOfficialModel(id)) {
                 if (response.ok) {
                     setApiStatus(prev => ({ ...prev, [id]: 'success' }));
                 } else {

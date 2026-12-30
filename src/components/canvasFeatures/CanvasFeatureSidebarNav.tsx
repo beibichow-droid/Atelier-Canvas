@@ -30,6 +30,7 @@ const NAV_ICONS: Record<CanvasFeaturePageId, React.ReactNode> = {
     jimeng: <Sparkles size={16} strokeWidth={1.75} />,
     codex: <CircleUserRound size={16} strokeWidth={1.75} />,
     openai: <span className="model-brand-logo" aria-hidden style={{ width: 16, height: 16, backgroundColor: 'currentColor', ['--model-brand-logo' as string]: `url("${getChatModelLogoUrl('openai', false)}")` }} />,
+    google: <span className="model-brand-logo" aria-hidden style={{ width: 16, height: 16, backgroundColor: 'currentColor', ['--model-brand-logo' as string]: `url("${getChatModelLogoUrl('gemini', false)}")` }} />,
     superRes: <Wand2 size={16} strokeWidth={1.75} />,
     cache: <Eraser size={16} strokeWidth={1.75} />,
 };

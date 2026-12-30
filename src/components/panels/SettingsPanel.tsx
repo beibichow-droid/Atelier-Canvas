@@ -37,6 +37,7 @@ import { DEEPSEEK_OFFICIAL_BASE_URL, isDeepSeekOfficialChatModel } from '../../u
 import { MIMO_OFFICIAL_BASE_URL, isMimoOfficialChatModel } from '../../utils/mimoOfficial';
 import { isOpenRouterModel } from '../../config/openRouterModels';
 import { isOpenAiOfficialModel } from '../../config/openAiOfficialModels';
+import { GOOGLE_OFFICIAL_BASE_URL, isGoogleOfficialModel } from '../../config/googleOfficialModels';
 import { isRunwareModel } from '../../utils/runwareSoon';
 import { isElectronNativeShell, isTauriEnvironment } from '../../utils/tauriProxy';
 import {
@@ -95,6 +96,7 @@ import { SettingsModelFilterBar } from '../settings/SettingsModelFilterBar';
 import { JimengCliToolCard } from './JimengCliToolCard';
 import { CodexLocalBridgeToolCard } from './CodexLocalBridgeToolCard';
 import { OpenAiBillingToolCard } from './OpenAiBillingToolCard';
+import { GoogleBillingToolCard } from './GoogleBillingToolCard';
 import { WebviewCacheCleanupToolCard } from './WebviewCacheCleanupToolCard';
 import { SettingsPreferenceRow } from '../settings/SettingsPreferenceRow';
 import { SettingsToggle } from '../settings/SettingsToggle';
@@ -2025,6 +2027,7 @@ export const SettingsPanel: React.FC<SettingsPanelProps> = ({
                     {featurePage === 'jimeng' && <JimengCliToolCard isDark={isDark} layout="sheet" />}
                     {featurePage === 'codex' && <CodexLocalBridgeToolCard isDark={isDark} />}
                     {featurePage === 'openai' && <OpenAiBillingToolCard isDark={isDark} />}
+                    {featurePage === 'google' && <GoogleBillingToolCard isDark={isDark} />}
                     {featurePage === 'cache' && <WebviewCacheCleanupToolCard />}
 
                     {featurePage === 'superRes' && onSetJimengSuperResUrl && onSetJimengSuperResApiKey && (
@@ -2790,7 +2793,7 @@ export const SettingsPanel: React.FC<SettingsPanelProps> = ({
                                                                     }),
                                                                 );
                                                             }}
-                                                            placeholder={isReplicateModel(config.id) ? 'Replicate API Token（r8_…）' : 'sk-...'}
+                                                            placeholder={isReplicateModel(config.id) ? 'Replicate API Token（r8_…）' : isGoogleOfficialModel(config.id) ? 'Google AI Studio Key（AIza…，修改自动同步全部 20 款）' : 'sk-...'}
                                                             className={`min-w-0 flex-1 bg-transparent border-0 outline-none py-1.5 text-xs text-inherit ${
                                                                 keyMeta ? 'pl-0' : 'pl-3'
                                                             } pr-1`}
@@ -2828,9 +2831,9 @@ export const SettingsPanel: React.FC<SettingsPanelProps> = ({
                                                             setShowModelApiKeyOptions(false);
                                                         }}
                                                         className="sketch-dropdown-item flex items-center justify-between"
-                                                        title={tUi(isOpenAiOfficialModel(config.id) ? '清空 OpenAI KEY' : isReplicateModel(config.id) ? '清空 Replicate KEY' : isRunningHubModel(config.id) ? '清空 RunningHub KEY' : isRunwareModel(config.id) ? '清空 Runware KEY' : isOpenRouterModel(config.id) ? '清空 OpenRouter KEY' : '使用全局 KEY')}
+                                                        title={tUi(isOpenAiOfficialModel(config.id) ? '清空 OpenAI KEY' : isGoogleOfficialModel(config.id) ? '清空 Google KEY' : isReplicateModel(config.id) ? '清空 Replicate KEY' : isRunningHubModel(config.id) ? '清空 RunningHub KEY' : isRunwareModel(config.id) ? '清空 Runware KEY' : isOpenRouterModel(config.id) ? '清空 OpenRouter KEY' : '使用全局 KEY')}
                                                     >
-                                                        <span className="truncate">{tUi(isOpenAiOfficialModel(config.id) ? '清空 OpenAI KEY' : isReplicateModel(config.id) ? '清空 Replicate KEY' : isRunningHubModel(config.id) ? '清空 RunningHub KEY' : isRunwareModel(config.id) ? '清空 Runware KEY' : isOpenRouterModel(config.id) ? '清空 OpenRouter KEY' : '使用全局 KEY（不单独填写）')}</span>
+                                                        <span className="truncate">{tUi(isOpenAiOfficialModel(config.id) ? '清空 OpenAI KEY' : isGoogleOfficialModel(config.id) ? '清空 Google KEY' : isReplicateModel(config.id) ? '清空 Replicate KEY' : isRunningHubModel(config.id) ? '清空 RunningHub KEY' : isRunwareModel(config.id) ? '清空 Runware KEY' : isOpenRouterModel(config.id) ? '清空 OpenRouter KEY' : '使用全局 KEY（不单独填写）')}</span>
                                                         {isModelConfigUsingGlobalKey(config) ? (
                                                             <Check size={12} className="shrink-0 ml-2" />
                                                         ) : null}
@@ -2955,7 +2958,9 @@ export const SettingsPanel: React.FC<SettingsPanelProps> = ({
                                                               ? DEEPSEEK_OFFICIAL_BASE_URL
                                                               : isMimoOfficialChatModel(config.id)
                                                                 ? MIMO_OFFICIAL_BASE_URL
-                                                                : 'https://...'
+                                                                : isGoogleOfficialModel(config.id)
+                                                                  ? GOOGLE_OFFICIAL_BASE_URL
+                                                                  : 'https://...'
                                                     }
                                                     className={`${inp} w-full pr-16`}
                                                 />

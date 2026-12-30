@@ -6,7 +6,10 @@ export async function downloadNb3SvgFile(url: string, filename = `nano-banana-3-
     const target = String(url || '').trim();
     if (!target) return;
     try {
-        const resp = await fetchWithTauriProxy(target, { method: 'GET' });
+        const resp =
+            target.startsWith('data:') || target.startsWith('blob:')
+                ? await fetch(target)
+                : await fetchWithTauriProxy(target, { method: 'GET' });
         if (!resp.ok) throw new Error(`下载失败 (${resp.status})`);
         const text = await resp.text();
         const blob = new Blob([text], { type: 'image/svg+xml' });

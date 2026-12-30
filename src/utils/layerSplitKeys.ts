@@ -20,7 +20,7 @@ export function listLayerSplitKeys(channel: LayerSplitChannel, baseUrl: string, 
     const snapshot = endpoint ? connections[endpoint]?.platform : undefined;
     const isActiveEndpoint = endpoint ? activeEndpoint === endpoint
         : Boolean(baseUrl) && resolveLayerSplitApiRoot(activeBase) === resolveLayerSplitApiRoot(baseUrl);
-    const tokens = channel === 'runninghub' ? []
+    const tokens = channel === 'runninghub' || channel === 'nb3-google' ? []
         : isActiveEndpoint
             ? loadPlatformGroupTokens()
             : (snapshot?.groupTokens || []).filter(item => !snapshot?.deletedGroupKeyIds.includes(`platform-group-${item.group}`));
@@ -33,13 +33,13 @@ export function listLayerSplitKeys(channel: LayerSplitChannel, baseUrl: string, 
     const groups = new Set(channel === 'soon' || channel === 'api55' ? getModelEnableGroups(modelName, pricing)
         : listSelectablePlatformGroups(tokens, pricing, modelName, pricingConfigId));
     const config = apiConfigManager.getConfigById(modelId);
-    const modelKey = normalizeEndpointKey(isActiveEndpoint || channel === 'runninghub' || (endpoint && sharedEndpointId(config?.url || '') === endpoint)
+    const modelKey = normalizeEndpointKey(isActiveEndpoint || channel === 'runninghub' || channel === 'nb3-google' || (endpoint && sharedEndpointId(config?.url || '') === endpoint)
         ? config?.key : endpoint ? connections[endpoint]?.modelKeys[modelId]?.key : undefined);
     const knownGatewayKeys = Object.values(connections).flatMap(connection => [
         connection.globalApiKey, ...Object.values(connection.modelKeys).map(item => item.key),
         ...(connection.knownKeys || []), ...(connection.platform?.groupTokens || []).map(item => item.key),
     ]).map(normalizeEndpointKey).filter(Boolean);
-    const accepts = (key: string) => channel === 'runninghub'
+    const accepts = (key: string) => channel === 'runninghub' || channel === 'nb3-google'
         ? !knownGatewayKeys.includes(normalizeEndpointKey(key))
         : !isOtherEndpointKey(key, baseUrl, connections);
     const matchesModel = (key: string) => {

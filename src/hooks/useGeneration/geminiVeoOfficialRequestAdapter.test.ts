@@ -163,3 +163,82 @@ it('useGeneration wires Gemini Veo official protocol helpers', () => {
     expect(source).toContain('pickGeminiVeoOfficialRawInputs');
     expect(source).not.toMatch(/const resolutionToOfficial = \(res: string \| undefined\)/);
 });
+
+it('supports Veo 3.1 Lite 1080p clamping, r2v asset references, and 720p/8s video extension', () => {
+    const lite = planGeminiVeoOfficialRequest({
+        currentModel: 'veo-3.1-lite-official',
+        baseUrl: 'https://generativelanguage.googleapis.com',
+        ratio: '16:9',
+        resolution: '4K',
+        durationNum: 4,
+        isFramesMode: false,
+        workflowMode: 'extend',
+    });
+    expect(lite?.endpoint).toBe(
+        'https://generativelanguage.googleapis.com/v1beta/models/veo-3.1-lite-generate-preview:predictLongRunning',
+    );
+    expect(lite?.workflowMode).toBe('t2v');
+    expect(lite?.officialResolution).toBe('1080p');
+    expect(lite?.durationSeconds).toBe(8);
+
+    const r2vPlan = planGeminiVeoOfficialRequest({
+        currentModel: 'veo-3.1-official',
+        baseUrl: 'https://generativelanguage.googleapis.com',
+        ratio: '16:9',
+        resolution: '720P',
+        durationNum: 4,
+        isFramesMode: false,
+        workflowMode: 'r2v',
+    });
+    expect(r2vPlan?.workflowMode).toBe('r2v');
+    expect(r2vPlan?.durationSeconds).toBe(8);
+    expect(
+        pickGeminiVeoOfficialRawInputs({
+            framesMode: false,
+            refImages: ['a', 'b', 'c', 'd'],
+            workflowMode: 'r2v',
+        }),
+    ).toEqual({
+        startUrl: null,
+        endUrl: null,
+        imageUrl: null,
+        referenceUrls: ['a', 'b', 'c'],
+    });
+
+    const extendPlan = planGeminiVeoOfficialRequest({
+        currentModel: 'veo-3.1-fast-official',
+        baseUrl: 'https://generativelanguage.googleapis.com',
+        ratio: '16:9',
+        resolution: '4K',
+        durationNum: 4,
+        isFramesMode: false,
+        workflowMode: 'extend',
+    });
+    expect(extendPlan?.workflowMode).toBe('extend');
+    expect(extendPlan?.officialResolution).toBe('720p');
+    expect(extendPlan?.parameterResolution).toBeUndefined();
+    expect(extendPlan?.durationSeconds).toBe(8);
+
+    const extendInputs = pickGeminiVeoOfficialRawInputs({
+        framesMode: false,
+        refImages: [],
+        workflowMode: 'extend',
+        refVideos: ['blob:video-1'],
+    });
+    expect(extendInputs.videoUrl).toBe('blob:video-1');
+
+    const extendPayload = buildGeminiVeoOfficialPayload({
+        prompt: 'continue panning right',
+        durationSeconds: extendPlan?.durationSeconds,
+        video: { mimeType: 'video/mp4', bytesBase64Encoded: 'dmlkZW8=' },
+    });
+    expect(extendPayload).toEqual({
+        instances: [
+            {
+                prompt: 'continue panning right',
+                video: { mimeType: 'video/mp4', bytesBase64Encoded: 'dmlkZW8=' },
+            },
+        ],
+        parameters: { durationSeconds: 8 },
+    });
+});

@@ -1,6 +1,7 @@
-import { getCustomModelConfig } from '../config/customModelTemplates';
+import { getCustomModelConfig, getEffectiveModelNativeChat } from '../config/customModelTemplates';
 import { isOpenRouterModel, isOpenRouterUrl } from '../config/openRouterModels';
 import { isOpenAiOfficialModel, isOpenAiOfficialUrl } from '../config/openAiOfficialModels';
+import { isGoogleOfficialModel, isGoogleOfficialUrl } from '../config/googleOfficialModels';
 import { mergeOpenRouterReplyInfo, type OpenRouterReplyInfo } from './openRouterResponse';
 import { localChatOutputLimit } from './localApiAuth';
 import { soonDirectChatProtocol } from './soonDirectChat';
@@ -99,9 +100,17 @@ export async function postAgentChatRequest(params: PostAgentChatRequestParams): 
         maxTokens,
     ));
 
-    const nativeChat = modelId ? getCustomModelConfig(modelId)?.nativeChat : undefined;
+    const nativeChat =
+        getEffectiveModelNativeChat(modelId) ??
+        (modelId ? apiConfigManager.getConfigById(modelId)?.nativeChat : undefined) ??
+        (isGoogleOfficialUrl(baseUrl) ? { protocol: 'gemini' as const } : undefined);
     // 第三方网关（Runware 等）常把整段回复缓冲到生成结束才下发：首包等得更久，避免前端超时而后台照常扣费。
-    const thirdParty = !isOpenAiOfficialModel(modelId) && !isOpenAiOfficialUrl(baseUrl) && !isDeepSeekOfficialUrl(baseUrl);
+    const thirdParty =
+        !isOpenAiOfficialModel(modelId) &&
+        !isOpenAiOfficialUrl(baseUrl) &&
+        !isGoogleOfficialModel(modelId) &&
+        !isGoogleOfficialUrl(baseUrl) &&
+        !isDeepSeekOfficialUrl(baseUrl);
     const chatTimeouts = { signal, timeoutMs: recommendedFirstByteTimeoutMs(reasoningEffort, { thirdParty }), idleTimeoutMs: recommendedStreamTimeoutMs(reasoningEffort, { thirdParty }) };
     if (format === 'gemini-official' && soonProtocol !== 'responses' && !nativeChat && !isOpenAiOfficialModel(modelId) && !openRouter && !isRunwareModel(modelId) && !isRunningHubModel(modelId)) {
         const body = await openAiMessagesToGeminiOfficialBody(messages, sendModelName, {
@@ -165,7 +174,7 @@ export async function postAgentChatRequest(params: PostAgentChatRequestParams): 
                         max_tokens: effectiveMaxTokens,
                         temperature,
                         stream,
-                        ...(params.jsonOutput && !nativeChat ? { response_format: { type: 'json_object' } } : {}),
+                        ...(params.jsonOutput && (!nativeChat || nativeChat.protocol === 'gemini') ? { response_format: { type: 'json_object' } } : {}),
                     },
                     reasoningEffort,
                     { modelId, baseUrl, webSearchEnabled: params.webSearchEnabled },

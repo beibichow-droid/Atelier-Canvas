@@ -8,6 +8,7 @@ export const CANVAS_TOOL_NAV_ITEMS = [
     { id: 'jimeng', label: '即梦' },
     { id: 'codex', label: 'Codex' },
     { id: 'openai', label: 'OpenAI' },
+    { id: 'google', label: 'Google' },
     { id: 'superRes', label: '超清' },
     { id: 'cache', label: '清理缓存' },
 ] as const;
@@ -21,6 +22,7 @@ export const CANVAS_TOOL_PAGE_TITLES: Record<CanvasToolNavId, string> = {
     jimeng: '即梦画布 CLI',
     codex: 'Codex 生图与 Chat',
     openai: 'OpenAI API 额度',
+    google: 'Google API 额度',
     superRes: '即梦智能超清',
     cache: '清理缓存',
 };

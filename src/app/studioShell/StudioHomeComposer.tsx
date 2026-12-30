@@ -316,6 +316,7 @@ export function StudioHomeComposer({
     // 官渠 DeepSeek 时语音输入改用 DeepSeek ASR，其余模型保持浏览器识别 / Whisper
     const deepSeekTranscribe = useMemo(() => createStudioDeepSeekTranscriber(modelId), [modelId]);
     const deepSeekWebSearch = supportsDeepSeekOfficialWebSearch(modelId, apiConfigManager.getResolvedModelBaseUrl(modelId) || selectedConfig?.url, selectedConfig?.modelName);
+    const googleWebSearch = modelId.startsWith('google:');
     const codexSelected = isCodexChatModel(modelId);
     useOpenRouterSendPlatform();
     const showKeyPicker = Boolean(
@@ -475,7 +476,7 @@ export function StudioHomeComposer({
             ? (musePill ? '消息' : (hasMessages ? '继续对话，或描述你想改的地方' : '输入消息，或附上文件开始对话'))
             : '';
 
-    const hasSessionOptions = musePill && (showHistory || showGeminiFormat || showMimoVideoSend || showKeyPicker || isOpenRouterModel(modelId) || deepSeekWebSearch);
+    const hasSessionOptions = musePill && (showHistory || showGeminiFormat || showMimoVideoSend || showKeyPicker || isOpenRouterModel(modelId) || deepSeekWebSearch || googleWebSearch);
 
     const modelDropdownNode = (
         <ChatModelDropdown
@@ -619,10 +620,10 @@ export function StudioHomeComposer({
                             />
                         </div>
                     ) : null}
-                    {(isOpenRouterModel(modelId) || deepSeekWebSearch) && onWebSearchChange ? (
+                    {(isOpenRouterModel(modelId) || deepSeekWebSearch || googleWebSearch) && onWebSearchChange ? (
                         <div className="studio-muse-options__row">
                             <span className="studio-muse-options__label">{tUi('联网搜索')}</span>
-                            <label className="studio-muse-options__switch" title={deepSeekWebSearch ? 'DeepSeek 官方联网搜索与读链接' : 'OpenRouter 平台联网搜索；按平台计费'}>
+                            <label className="studio-muse-options__switch" title={googleWebSearch ? 'Google 官方 Search Grounding 实时联网搜索' : deepSeekWebSearch ? 'DeepSeek 官方联网搜索与读链接' : 'OpenRouter 平台联网搜索；按平台计费'}>
                                 <input type="checkbox" checked={webSearchEnabled} onChange={event => onWebSearchChange(event.target.checked)} />
                                 <span>{webSearchEnabled ? tUi('已开启') : tUi('已关闭')}</span>
                             </label>
@@ -1002,7 +1003,7 @@ export function StudioHomeComposer({
                                 menuClassName="w-44"
                             />
                         ) : null}
-                        {(isOpenRouterModel(modelId) || deepSeekWebSearch) && onWebSearchChange ? <label className="sketch-chat-web-chip" title={deepSeekWebSearch ? 'DeepSeek 官方联网搜索与读链接' : 'OpenRouter 平台联网搜索；按平台计费'}>
+                        {(isOpenRouterModel(modelId) || deepSeekWebSearch || googleWebSearch) && onWebSearchChange ? <label className="sketch-chat-web-chip" title={googleWebSearch ? 'Google 官方 Search Grounding 实时联网搜索' : deepSeekWebSearch ? 'DeepSeek 官方联网搜索与读链接' : 'OpenRouter 平台联网搜索；按平台计费'}>
                             <input type="checkbox" checked={webSearchEnabled} onChange={event => onWebSearchChange(event.target.checked)} />
                             <span>联网</span>
                         </label> : null}

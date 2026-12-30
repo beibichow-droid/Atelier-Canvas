@@ -17,6 +17,7 @@ mod http_clients;
 mod media_transfer;
 mod openai_image_hosting;
 mod openai_billing;
+mod google_billing;
 mod s3_path;
 mod oss_disk_cache;
 
@@ -5815,6 +5816,11 @@ pub fn run() {
       openai_billing::openai_billing_extension_setup,
       openai_billing::openai_billing_logout,
       openai_billing::openai_billing_sync,
+      google_billing::google_billing_login,
+      google_billing::google_billing_status,
+      google_billing::google_billing_extension_setup,
+      google_billing::google_billing_logout,
+      google_billing::google_billing_sync,
       xyq_account::xyq_account_status,
       xyq_account::xyq_account_logout,
       workspace_browser::workspace_browser_owned_tabs,

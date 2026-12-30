@@ -35,6 +35,9 @@ import {
     seedance26SoonRequestHeaders,
 } from './useGeneration/seedance26SoonRequestAdapter';
 import { isGeminiOmniFlashSoonModel } from '../utils/geminiOmniFlashSoon';
+import { isGoogleOmniOfficialModel, normalizeGoogleOfficialBaseUrl } from '../config/googleOfficialModels';
+import { downloadGoogleOfficialFileBlob } from '../utils/googleOfficialFilesApi';
+import { extractGeminiOmniOfficialVideoResult } from './useGeneration/geminiOmniOfficialRequestAdapter';
 import {
     geminiOmniFlashSoonPollUrl,
     geminiOmniFlashSoonRequestHeaders,
@@ -412,6 +415,8 @@ export function useTaskRefresh({
                 pollUrl = sandAiMagi2PollUrl(item.remoteTaskId);
             } else if (isSeedance26SoonModel(modelId)) {
                 pollUrl = seedance26SoonPollUrl(item.remoteTaskId);
+            } else if (isGoogleOmniOfficialModel(modelId)) {
+                pollUrl = `${normalizeGoogleOfficialBaseUrl(effectiveBaseUrl)}/v1beta/interactions/${encodeURIComponent(item.remoteTaskId)}`;
             } else if (isGeminiOmniFlashSoonModel(modelId)) {
                 pollUrl = geminiOmniFlashSoonPollUrl(item.remoteTaskId);
             } else if (isHappyWanComflyModel(modelId) && isSoonHappyWanUrl(effectiveBaseUrl)) {
@@ -444,9 +449,9 @@ export function useTaskRefresh({
             // Gemini Veo Official 轮询需要 x-goog-api-key
             // 【修复】在 Tauri dev / packaged 中，直接 fetch generativelanguage.googleapis.com 会触发 CORS
             // 因此对 Vidu 与 Gemini Official（含 Veo）统一走 fetchWithTauriProxy
-            const isGeminiOfficial = isGeminiVeoOfficialModel(modelId) || pollUrl.includes('generativelanguage.googleapis.com');
+            const isGeminiOfficial = isGeminiVeoOfficialModel(modelId) || isGoogleOmniOfficialModel(modelId) || pollUrl.includes('generativelanguage.googleapis.com');
             const authScheme = isViduModel(modelId) ? 'Token' : 'Bearer';
-            const useGoogApiKeyHeader = isGeminiVeoOfficialModel(modelId) && pollUrl.includes('generativelanguage.googleapis.com');
+            const useGoogApiKeyHeader = (isGeminiVeoOfficialModel(modelId) || isGoogleOmniOfficialModel(modelId)) && pollUrl.includes('generativelanguage.googleapis.com');
             const headers: Record<string, string> = useGoogApiKeyHeader
                 ? { 'x-goog-api-key': effectiveApiKey }
                 : { 'Authorization': `${authScheme} ${effectiveApiKey}` };
@@ -534,6 +539,79 @@ export function useTaskRefresh({
             }
             if (customProtocol) rawData = await resolveCustomMediaPollResponse(rawData, customProtocol, effectiveBaseUrl, effectiveApiKey, item.remoteTaskId, config?.requestHeaders);
 
+            if (isGoogleOmniOfficialModel(modelId)) {
+                const omniExtracted = extractGeminiOmniOfficialVideoResult(rawData);
+                if (omniExtracted.errorMessage) {
+                    setHistory((prev) => prev.map((h) => h.id === item.id ? { ...h, status: 'failed' as const, progress: 0, errorMsg: omniExtracted.errorMessage } : h));
+                    return;
+                }
+                if (!omniExtracted.videoBase64 && !omniExtracted.videoUri) {
+                    const progress = Math.min(Math.max(item.progress || 0, 10), 90);
+                    setHistory((prev) => prev.map((h) => h.id === item.id ? { ...h, status: 'generating' as const, progress } : h));
+                    return;
+                }
+                let blob: Blob;
+                let sourceRef = omniExtracted.videoUri || `omni://${omniExtracted.interactionId || item.id}.mp4`;
+                if (omniExtracted.videoBase64) {
+                    const binary = atob(omniExtracted.videoBase64);
+                    const bytes = new Uint8Array(binary.length);
+                    for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
+                    blob = new Blob([bytes], { type: omniExtracted.mimeType || 'video/mp4' });
+                } else {
+                    const downloaded = await downloadGoogleOfficialFileBlob({
+                        baseUrl: effectiveBaseUrl,
+                        apiKey: effectiveApiKey,
+                        uriOrFileName: omniExtracted.videoUri!,
+                        checkFileActive: true,
+                    });
+                    blob = downloaded.blob;
+                    sourceRef = downloaded.downloadUrl;
+                }
+                const { assetStore } = await import('../utils/assetStore');
+                await assetStore.init();
+                const assetId = `${item.id}_video`;
+                await assetStore.saveBlobAsset(assetId, blob, sourceRef);
+                const blobUrl = await assetStore.getAssetUrl(assetId);
+                const {
+                    adoptVideoBlobToGlobalOss,
+                    historyPatchFromAdoptedVideo,
+                    pickGenVideoPlaybackUrl,
+                } = await import('../utils/globalOssMaterial');
+                const omniPack = await adoptVideoBlobToGlobalOss(blob, item.id, sourceRef);
+                const playback = omniPack
+                    ? pickGenVideoPlaybackUrl(omniPack, sourceRef, blobUrl) || blobUrl || ''
+                    : blobUrl || '';
+                if (!playback) throw new Error('保存视频到本地缓存失败（无法获取播放地址）');
+                setHistory((prev) => prev.map((h) => h.id === item.id ? {
+                    ...h,
+                    status: 'completed' as const,
+                    progress: 100,
+                    errorMsg: undefined,
+                    ...(omniPack
+                        ? historyPatchFromAdoptedVideo(omniPack, sourceRef)
+                        : { url: playback, _assetId: assetId }),
+                } : h));
+                const sourceNodeId = item.sourceNodeId;
+                if (sourceNodeId) {
+                    const connectedPreviewIds = connections.filter((c) => c.from === sourceNodeId).map((c) => c.to);
+                    commitSetNodes((prev) => prev.map((n) => {
+                        if (n.id === sourceNodeId) {
+                            return {
+                                ...n,
+                                isGenerating: false,
+                                content: playback,
+                                settings: { ...(n.settings || {}), isGenerating: false, progress: 100, error: null, ...(omniPack?.ossSettings || {}) },
+                            };
+                        }
+                        if (connectedPreviewIds.includes(n.id) && n.type === 'preview') {
+                            return { ...n, content: playback, previewType: 'video' as const };
+                        }
+                        return n;
+                    }));
+                }
+                return;
+            }
+
             if (isGeminiVeoOfficialModel(modelId)) {
                 const done = Boolean(rawData.done);
                 if (!done) {
@@ -557,12 +635,11 @@ export function useTaskRefresh({
                     setHistory((prev) => prev.map((h) => h.id === item.id ? { ...h, status: 'failed' as const, progress: 0, errorMsg: 'Veo 官方接口返回完成，但未找到视频下载地址' } : h));
                     return;
                 }
-                const videoResp = await fetchWithTauriProxy(videoUri, { headers: { 'x-goog-api-key': effectiveApiKey } });
-                if (!videoResp.ok) {
-                    const errorText = await videoResp.text();
-                    throw new Error(`下载视频失败: HTTP ${videoResp.status}: ${errorText.slice(0, 180)}`);
-                }
-                const blob = await videoResp.blob();
+                const { blob } = await downloadGoogleOfficialFileBlob({
+                    baseUrl: effectiveBaseUrl,
+                    apiKey: effectiveApiKey,
+                    uriOrFileName: videoUri,
+                });
                 const { assetStore } = await import('../utils/assetStore');
                 await assetStore.init();
                 const assetId = `${item.id}_video`;

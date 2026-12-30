@@ -1,5 +1,6 @@
 /** 自定义拆分：框选归一化、region token → `<bbox>` */
 import { SEEDREAM_55_SOON_MODEL_ID } from './seedreamSoonIds';
+import { GOOGLE_NANO_BANANA_3_OFFICIAL_ID } from '../config/googleOfficialModels';
 import { buildNb3LayerDecompositionInput, NB3_LAYER_DECOMPOSITION_API_PATH } from './nanoBanana3ToolsFal';
 
 export const LAYER_SPLIT_MAX_REGIONS = 16;
@@ -16,7 +17,7 @@ export const LAYER_SPLIT_FAL55_PATH = 'bytedance/seedream/v5.5/layerize';
 export const LAYER_SPLIT_FAL55_MAX_IMAGES = 30;
 export const LAYER_SPLIT_CHANNEL_STORAGE_KEY = 'qiaodoumayi_layer_split_channel';
 
-export type LayerSplitChannel = 'api' | 'fal' | 'fal55' | 'nb3' | 'flow' | 'runninghub' | 'soon' | 'api55';
+export type LayerSplitChannel = 'api' | 'fal' | 'fal55' | 'nb3' | 'nb3-google' | 'flow' | 'runninghub' | 'soon' | 'api55';
 export const LAYER_SPLIT_SOON_API_MODEL = 'seedream-v5.5/layer-decomposition';
 /** Comfly / T8Star：POST /v1/images/generations，同步返回 data[] 图层列表 */
 export const LAYER_SPLIT_API55_MODEL = 'seedream-v5.5/layer-decomposition';
@@ -32,6 +33,7 @@ export const LAYER_SPLIT_CHANNELS: Array<{ id: LayerSplitChannel; label: string 
     { id: 'api55', label: 'Seedream 5.5 · API' },
     { id: 'fal55', label: 'Seedream 5.5 · Fal' },
     { id: 'nb3', label: 'Nano Banana 3 · Fal' },
+    { id: 'nb3-google', label: 'Nano Banana 3 · Google' },
     { id: 'flow', label: 'Nano Banana 3 · Flow' },
 ];
 
@@ -58,6 +60,7 @@ export function layerSplitChannelEndpointLabel(channel: LayerSplitChannel): stri
     if (channel === 'api55') return `${LAYER_SPLIT_API55_MODEL} · /v1/images/generations`;
     if (channel === 'fal55') return LAYER_SPLIT_FAL55_PATH;
     if (channel === 'nb3') return NB3_LAYER_DECOMPOSITION_API_PATH;
+    if (channel === 'nb3-google') return 'gemini-nano-banana-3 · /v1beta/models/gemini-nano-banana-3:generateContent';
     if (channel === 'flow') return 'Flow Image Extract · 已登录的 Flow 项目';
     return 'Seedream 5.0 Pro Layerize';
 }
@@ -91,6 +94,7 @@ export function normalizeLayerSplitChannel(raw: unknown): LayerSplitChannel {
         : value === 'api55' ? 'api55'
         : value === 'fal55' ? 'fal55'
         : value === 'nb3' ? 'nb3'
+        : value === 'nb3-google' ? 'nb3-google'
         : value === 'flow' ? 'flow'
         : value === 'fal' ? 'fal'
         : value === 'runninghub' ? 'runninghub'
@@ -116,6 +120,7 @@ export function writeLayerSplitChannel(channel: LayerSplitChannel): void {
 export function layerSplitCredentialModelId(channel: LayerSplitChannel): string {
     if (channel === 'soon') return SEEDREAM_55_SOON_MODEL_ID;
     if (channel === 'api55') return LAYER_SPLIT_API55_CREDENTIAL_MODEL_ID;
+    if (channel === 'nb3-google') return GOOGLE_NANO_BANANA_3_OFFICIAL_ID;
     return isLayerSplitFalChannel(channel)
         ? LAYER_SPLIT_FAL_MODEL_ID
         : channel === 'runninghub' ? LAYER_SPLIT_RH_MODEL_ID : LAYER_SPLIT_MODEL_ID;
@@ -126,12 +131,14 @@ export function layerSplitHistoryModelName(channel: LayerSplitChannel): string {
     if (channel === 'api55') return '图层分解 · Seedream 5.5 · API';
     if (channel === 'fal55') return '图层分解 · Seedream 5.5 · Fal';
     if (channel === 'nb3') return '图层分解 · Nano Banana 3 · Fal';
+    if (channel === 'nb3-google') return '图层分解 · Nano Banana 3 · Google';
     if (channel === 'flow') return '图层分解 · Nano Banana 3 · Flow';
     return channel === 'fal' ? '图层分解 · Fal' : channel === 'runninghub' ? '图层分解 · RH' : LAYER_SPLIT_HISTORY_MODEL;
 }
 
 export function layerSplitMissingKeyMessage(channel: LayerSplitChannel): string {
     if (channel === 'soon') return '请先在 API 设置的 Soon 渠道配置 API Key';
+    if (channel === 'nb3-google') return '请先在 API 设置的 Google 渠道填写 API Key';
     if (channel === 'api55') return '请先在「模型接口配置」中为 Seedream 5.5 API（seedream-5.5-api）填写 API Key';
     if (channel === 'runninghub') return '请先在「模型接口配置」中为 RunningHub 模型填写 API Key（企业级-共享）';
     return isLayerSplitFalChannel(channel)

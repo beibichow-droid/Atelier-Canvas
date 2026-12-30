@@ -5,6 +5,12 @@ import { mediaUrlToGeminiPart } from '../../utils/geminiChatApi';
 import { rewriteJevChatRequest, systemoneResultToChatCompletion } from '../../utils/typesafeSystemone';
 import { normalizeReasoningEffortForModel, usesClaudeAdaptiveThinking } from '../../utils/reasoningEffort';
 import { isRunwareApiUrl } from '../../utils/runwareSoon';
+import {
+    prepareGoogleOfficialVideoInput,
+    resolveCanvasMediaBlobForGoogleOfficial,
+} from '../../utils/googleOfficialFilesApi';
+import { isGoogleChatOfficialModel } from '../../config/googleOfficialModels';
+import { stripUnsupportedChatToolSchema } from '../../utils/webSearchChat';
 
 export type NativeChatConfig = { protocol: 'gemini' | 'anthropic' | 'azure'; apiVersion?: string };
 type Json = Record<string, any>;
@@ -13,22 +19,98 @@ const decodeCall = (id: string): Json => { try { return JSON.parse(decodeURIComp
 const textOf = (value: any) => typeof value === 'string' ? value : Array.isArray(value) ? value.filter((p) => p.type === 'text').map((p) => p.text).join('\n') : '';
 const parseArgs = (value: unknown) => { try { const parsed = typeof value === 'string' ? JSON.parse(value || '{}') : value; return parsed && typeof parsed === 'object' && !Array.isArray(parsed) ? parsed : {}; } catch { return {}; } };
 
-async function nativeParts(content: any, protocol: 'gemini' | 'anthropic', signal?: AbortSignal): Promise<Json[]> {
+const GOOGLE_GEMINI_THINKING_LEVELS = new Set(['minimal', 'low', 'medium', 'high', 'xhigh']);
+
+function encodeBytesBase64(bytes: Uint8Array): string {
+    let binary = '';
+    for (let offset = 0; offset < bytes.length; offset += 8192) {
+        binary += String.fromCharCode(...bytes.subarray(offset, offset + 8192));
+    }
+    return btoa(binary);
+}
+
+function inferGeminiAttachmentMime(url: string, fallback: string): string {
+    const lower = url.toLowerCase();
+    if (/\.jpe?g(\?|#|$)/.test(lower)) return 'image/jpeg';
+    if (/\.png(\?|#|$)/.test(lower)) return 'image/png';
+    if (/\.webp(\?|#|$)/.test(lower)) return 'image/webp';
+    if (/\.gif(\?|#|$)/.test(lower)) return 'image/gif';
+    if (/\.webm(\?|#|$)/.test(lower)) return 'video/webm';
+    if (/\.mov(\?|#|$)/.test(lower)) return 'video/quicktime';
+    if (/\.(mp4|m4v)(\?|#|$)/.test(lower)) return 'video/mp4';
+    if (/\.wav(\?|#|$)/.test(lower)) return 'audio/wav';
+    if (/\.mp3(\?|#|$)/.test(lower)) return 'audio/mpeg';
+    if (/\.ogg(\?|#|$)/.test(lower)) return 'audio/ogg';
+    return fallback;
+}
+
+async function nativeParts(
+    content: any,
+    protocol: 'gemini' | 'anthropic',
+    signal?: AbortSignal,
+    geminiAuth?: { apiKey: string; baseUrl: string },
+): Promise<Json[]> {
     const parts: Json[] = [];
     for (const p of typeof content === 'string' ? [{ type: 'text', text: content }] : content || []) {
         if (p.type === 'text') { if (p.text) parts.push(protocol === 'gemini' ? { text: p.text } : { type: 'text', text: p.text }); }
-        else if (p.type === 'image_url') {
-            const url = typeof p.image_url === 'string' ? p.image_url : p.image_url.url;
+        else if (protocol === 'gemini' && p.type === 'input_audio' && p.input_audio?.data) {
+            const fmt = String(p.input_audio.format || 'wav').toLowerCase();
+            const mimeType = fmt === 'mp3' ? 'audio/mpeg' : `audio/${fmt}`;
+            parts.push({ inlineData: { mimeType, data: String(p.input_audio.data) } });
+        } else if (
+            p.type === 'image_url' ||
+            (protocol === 'gemini' && (p.type === 'video_url' || p.type === 'audio_url'))
+        ) {
+            const rawField = p.type === 'video_url' ? p.video_url : p.type === 'audio_url' ? p.audio_url : p.image_url;
+            const url = String(typeof rawField === 'string' ? rawField : rawField?.url || '').trim();
+            const fallbackMime =
+                p.type === 'video_url' ? 'video/mp4' : p.type === 'audio_url' ? 'audio/mpeg' : 'image/jpeg';
             if (protocol === 'gemini') {
-                if (/^https?:\/\//.test(url)) {
+                if (url.startsWith('data:')) {
+                    parts.push(await mediaUrlToGeminiPart(url));
+                } else if (
+                    /^https:\/\/generativelanguage\.googleapis\.com\/v1beta\/files\//i.test(url) ||
+                    /^https?:\/\/(?:www\.|m\.)?(?:youtube\.com|youtu\.be)\//i.test(url)
+                ) {
+                    const explicitMime = String(rawField?.mime_type || p.mime_type || '').trim();
+                    const mimeType =
+                        explicitMime ||
+                        (/^https?:\/\/(?:www\.|m\.)?(?:youtube\.com|youtu\.be)\//i.test(url)
+                            ? 'video/mp4'
+                            : inferGeminiAttachmentMime(url, p.type === 'image_url' ? 'video/mp4' : fallbackMime));
+                    parts.push({ fileData: { mimeType, fileUri: url } });
+                } else if (p.type === 'video_url' && geminiAuth?.apiKey) {
+                    const prepared = await prepareGoogleOfficialVideoInput({
+                        rawUrl: url,
+                        apiKey: geminiAuth.apiKey,
+                        baseUrl: geminiAuth.baseUrl,
+                        signal,
+                    });
+                    if (prepared.kind === 'inline') {
+                        parts.push({ inlineData: { mimeType: prepared.mimeType, data: prepared.base64 } });
+                    } else {
+                        parts.push({ fileData: { mimeType: prepared.mimeType, fileUri: prepared.uri } });
+                    }
+                } else if (/^https?:\/\//i.test(url)) {
                     const response = await fetchWithTauriProxy(url, { signal });
                     if (!response.ok) throw new Error(`无法读取参考图片（HTTP ${response.status}）`);
                     const bytes = new Uint8Array(await response.arrayBuffer());
-                    let binary = ''; for (let offset = 0; offset < bytes.length; offset += 8192) binary += String.fromCharCode(...bytes.subarray(offset, offset + 8192));
-                    const mimeType = response.headers.get('content-type')?.split(';')[0] || 'image/jpeg';
+                    const mimeType = response.headers.get('content-type')?.split(';')[0] || inferGeminiAttachmentMime(url, fallbackMime);
                     if (!/^(image|video|audio)\//.test(mimeType)) throw new Error('参考素材地址未返回媒体');
-                    parts.push({ inlineData: { mimeType, data: btoa(binary) } });
-                } else parts.push(await mediaUrlToGeminiPart(url));
+                    parts.push({ inlineData: { mimeType, data: encodeBytesBase64(bytes) } });
+                } else if (/^(?:blob:|local-asset:\/\/|asset:\/\/)/i.test(url)) {
+                    const mediaKind = p.type === 'video_url' ? 'video' : 'image';
+                    const resolved = await resolveCanvasMediaBlobForGoogleOfficial(url, mediaKind, signal);
+                    const mimeType = resolved.mimeType || inferGeminiAttachmentMime(url, fallbackMime);
+                    parts.push({
+                        inlineData: {
+                            mimeType,
+                            data: encodeBytesBase64(new Uint8Array(await resolved.blob.arrayBuffer())),
+                        },
+                    });
+                } else {
+                    parts.push(await mediaUrlToGeminiPart(url));
+                }
             }
             else {
                 const data = url.match(/^data:(image\/[^;]+);base64,(.+)$/s);
@@ -51,7 +133,12 @@ export async function buildNativeChatRequest(config: NativeChatConfig, baseUrl: 
     const messages: Json[] = [], system: string[] = [], calls = new Map<string, string>();
     for (const m of body.messages || []) {
         if (m.role === 'system' || m.role === 'developer') { system.push(textOf(m.content)); continue; }
-        const parts = await nativeParts(m.content, config.protocol, signal);
+        const parts = await nativeParts(
+            m.content,
+            config.protocol,
+            signal,
+            config.protocol === 'gemini' ? { apiKey: key, baseUrl: base } : undefined,
+        );
         for (const call of m.tool_calls || []) {
             calls.set(call.id, call.function.name);
             if (config.protocol === 'gemini') {
@@ -77,16 +164,42 @@ export async function buildNativeChatRequest(config: NativeChatConfig, baseUrl: 
     const tools = (body.tools || []).filter((t: Json) => t.type === 'function').map((t: Json) => t.function);
     if (config.protocol === 'gemini') {
         headers['x-goog-api-key'] = key;
+        const rawModel = String(body.model || '').replace(/^models\//, '').trim();
         const generationConfig: Json = {};
         if (body.max_tokens || body.max_completion_tokens) generationConfig.maxOutputTokens = body.max_tokens || body.max_completion_tokens;
         if (body.temperature != null) generationConfig.temperature = body.temperature;
+        if (body.response_format?.type === 'json_object') {
+            generationConfig.responseMimeType = 'application/json';
+        } else if (body.response_format?.type === 'json_schema' && body.response_format?.json_schema?.schema) {
+            generationConfig.responseMimeType = 'application/json';
+            generationConfig.responseJsonSchema = stripUnsupportedChatToolSchema(body.response_format.json_schema.schema);
+        }
+        const rawEffort = body.reasoning_effort ?? body.reasoning?.effort;
+        if (rawEffort === 'none') {
+            generationConfig.thinkingConfig = { thinkingBudget: 0 };
+        } else if (typeof rawEffort === 'string' && rawEffort.trim()) {
+            const googleModelId = `google:${rawModel}`;
+            const clamped = isGoogleChatOfficialModel(googleModelId)
+                ? normalizeReasoningEffortForModel(googleModelId, rawEffort, rawModel)
+                : rawEffort.trim().toLowerCase();
+            if (GOOGLE_GEMINI_THINKING_LEVELS.has(String(clamped).toLowerCase())) {
+                generationConfig.thinkingConfig = {
+                    thinkingLevel: String(clamped).toUpperCase(),
+                    includeThoughts: true,
+                };
+            }
+        }
         const payload: Json = { contents: messages, generationConfig };
         if (system.length) payload.systemInstruction = { parts: [{ text: system.join('\n\n') }] };
-        if (tools.length) payload.tools = [{ functionDeclarations: tools.map((t: Json) => ({ name: t.name, description: t.description, parametersJsonSchema: t.parameters })) }];
+        if (tools.length) {
+            payload.tools = [{ functionDeclarations: tools.map((t: Json) => ({ name: t.name, description: t.description, parametersJsonSchema: stripUnsupportedChatToolSchema(t.parameters) })) }];
+        } else if (body.google_search) {
+            payload.tools = [{ google_search: {} }];
+        }
         if (tools.length && body.tool_choice) payload.toolConfig = { functionCallingConfig: { mode: body.tool_choice === 'none' ? 'NONE' : body.tool_choice === 'required' || typeof body.tool_choice === 'object' ? 'ANY' : 'AUTO', ...(body.tool_choice?.function?.name ? { allowedFunctionNames: [body.tool_choice.function.name] } : {}) } };
         const modelPath = base.match(/^(.*\/models\/)[^/]+:(?:generateContent|streamGenerateContent)$/)?.[1]
             || `${base.replace(/\/v1(?:beta)?$/, '')}/v1beta/models/`;
-        return { url: `${modelPath}${encodeURIComponent(String(body.model).replace(/^models\//, ''))}:${body.stream ? 'streamGenerateContent?alt=sse' : 'generateContent'}`, headers, body: payload };
+        return { url: `${modelPath}${encodeURIComponent(rawModel)}:${body.stream ? 'streamGenerateContent?alt=sse' : 'generateContent'}`, headers, body: payload };
     }
     headers['x-api-key'] = key; headers['anthropic-version'] = '2023-06-01'; headers['anthropic-dangerous-direct-browser-access'] = 'true';
     const payload: Json = { model: body.model, messages, max_tokens: body.max_tokens || body.max_completion_tokens || 8192, stream: !!body.stream };
@@ -130,12 +243,12 @@ export function nativeCompletion(protocol: 'gemini' | 'anthropic', data: Json): 
     return { choices: [{ index: 0, message: { role: 'assistant', content, ...(reasoning ? { reasoning_content: reasoning } : {}), ...(tool_calls.length ? { tool_calls } : {}) }, finish_reason: /MAX_TOKENS|max_tokens/.test(finish || '') ? 'length' : tool_calls.length ? 'tool_calls' : finish ? 'stop' : null }], usage: nativeUsage(protocol, data) };
 }
 
-/** 官库 openrouter.ai 与 Soon /openrouter/v1 的 LLM 回答要边收边显示，不能等 proxy_fetch_raw 缓冲完整包。 */
+/** 官库 openrouter.ai、Soon /openrouter/v1 与 Google 官方 Gemini SSE 的 LLM 回答要边收边显示，不能等 proxy_fetch_raw 缓冲完整包。 */
 function isLiveOpenRouterChatUrl(url: string): boolean {
     try {
         const parsed = new URL(url);
         const host = parsed.hostname.toLowerCase();
-        if (host === 'openrouter.ai' || host === 'eu.openrouter.ai') return true;
+        if (host === 'openrouter.ai' || host === 'eu.openrouter.ai' || host === 'generativelanguage.googleapis.com') return true;
         return parsed.pathname.includes('/openrouter/v1/');
     } catch {
         return false;
@@ -145,7 +258,8 @@ function isLiveOpenRouterChatUrl(url: string): boolean {
 /** 转换为画布已有的 Chat JSON/SSE；权限、工具执行与取消仍由现有调用方负责。 */
 export async function fetchNativeChatOrCompatible(url: string, init: RequestInit, config?: NativeChatConfig, liveStream = false): Promise<Response> {
     if (isRunwareApiUrl(url)) return fetchWithTauriProxy(url, init);
-    const send = liveStream || isLiveOpenRouterChatUrl(url) ? fetchStreamingWithTauriProxy : fetchWithTauriProxy;
+    const nonStreamExplicit = /"stream"\s*:\s*false/.test(String(init.body || ''));
+    const send = (liveStream || (isLiveOpenRouterChatUrl(url) && !nonStreamExplicit)) ? fetchStreamingWithTauriProxy : fetchWithTauriProxy;
     if (!config) {
         const rewritten = rewriteJevChatRequest(url, init);
         if (!rewritten) return send(url, init);

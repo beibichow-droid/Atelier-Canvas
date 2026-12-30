@@ -14,6 +14,7 @@ import { buildNavActionClass, type TopNavbarRightActionsProps } from './topNavba
 import { TokenBalanceBadge } from './TokenBalanceBadge';
 import { JimengBalanceBadge } from './JimengBalanceBadge';
 import { OpenAiBalanceBadge } from './OpenAiBalanceBadge';
+import { GoogleBalanceBadge } from './GoogleBalanceBadge';
 import {
     LazyCanvasFeatureWorkspace,
     MountWhen,
@@ -99,6 +100,7 @@ const TopNavbarRightActionsComponent: React.FC<TopNavbarRightActionsProps> = ({
             <TokenBalanceBadge ref={balanceBadgeRef} isDark={isDark} compact={compact} onClick={onOpenSettings} />
             <JimengBalanceBadge isDark={isDark} compact={compact} />
             <OpenAiBalanceBadge isDark={isDark} compact={compact} />
+            <GoogleBalanceBadge isDark={isDark} compact={compact} />
 
             <button
                 onClick={() => onDownloadSelected?.()}

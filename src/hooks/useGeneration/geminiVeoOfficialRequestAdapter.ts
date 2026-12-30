@@ -1,18 +1,78 @@
 import { isGeminiVeoOfficialModel } from '../../config/api.constants';
+import {
+    getGoogleOfficialVideoConfig,
+    GOOGLE_VEO_31_LITE_OFFICIAL_ID,
+    googleVeoOfficialSupportsReferenceAndExtend,
+    normalizeGoogleOfficialBaseUrl,
+} from '../../config/googleOfficialModels';
 
 export const GEMINI_VEO_OFFICIAL_DEFAULT_MODEL = 'veo-3.1-generate-preview';
+export const GEMINI_VEO_OFFICIAL_SETTINGS_WORKFLOW_KEY = 'veoOfficialWorkflowMode';
 
+export type GeminiVeoOfficialWorkflowMode = 't2v' | 'r2v' | 'extend';
 export type GeminiVeoOfficialAspectRatio = '16:9' | '9:16';
 export type GeminiVeoOfficialResolution = '720p' | '1080p' | '4k';
 export type GeminiVeoOfficialImage = { mimeType: string; bytesBase64Encoded: string };
+export type GeminiVeoOfficialVideo =
+    | { mimeType: string; bytesBase64Encoded: string }
+    | { uri: string };
 export type GeminiVeoOfficialReferenceImage = {
     image: GeminiVeoOfficialImage;
     referenceType: 'asset';
 };
 
+export const GEMINI_VEO_OFFICIAL_WORKFLOW_MODE_OPTIONS: Array<{
+    value: GeminiVeoOfficialWorkflowMode;
+    label: string;
+}> = [
+    { value: 't2v', label: '常规生产' },
+    { value: 'r2v', label: '参考生视频' },
+    { value: 'extend', label: '延长视频' },
+];
+
+export function isGeminiVeoOfficialWorkflowMode(
+    value: unknown,
+): value is GeminiVeoOfficialWorkflowMode {
+    return value === 't2v' || value === 'r2v' || value === 'extend';
+}
+
+export function resolveGeminiVeoOfficialWorkflowMode(
+    settings: Record<string, unknown> | null | undefined,
+    currentModel?: string | null,
+): GeminiVeoOfficialWorkflowMode {
+    if (currentModel && !googleVeoOfficialSupportsReferenceAndExtend(currentModel)) {
+        return 't2v';
+    }
+    const raw = settings?.[GEMINI_VEO_OFFICIAL_SETTINGS_WORKFLOW_KEY];
+    if (raw === 'r2v' || raw === 'extend') return raw;
+    return 't2v';
+}
+
+export function applyGeminiVeoOfficialWorkflowModeChange(
+    settings: Record<string, unknown>,
+    mode: GeminiVeoOfficialWorkflowMode,
+    currentModel?: string | null,
+): Record<string, unknown> {
+    const resolved =
+        currentModel && !googleVeoOfficialSupportsReferenceAndExtend(currentModel) ? 't2v' : mode;
+    const next: Record<string, unknown> = {
+        ...settings,
+        [GEMINI_VEO_OFFICIAL_SETTINGS_WORKFLOW_KEY]: resolved,
+    };
+    if (resolved !== 't2v') {
+        next.veoFramesMode = false;
+        next.duration = '8s';
+    }
+    if (resolved === 'extend') {
+        next.resolution = '720P';
+    }
+    return next;
+}
+
 export type GeminiVeoOfficialRequestPlan = {
     endpoint: string;
     modelName: string;
+    workflowMode: GeminiVeoOfficialWorkflowMode;
     aspectRatio?: GeminiVeoOfficialAspectRatio;
     officialResolution?: GeminiVeoOfficialResolution;
     parameterResolution?: '1080p' | '4k';
@@ -34,20 +94,33 @@ export function resolveGeminiVeoOfficialAspectRatio(
 
 export function resolveGeminiVeoOfficialResolution(
     resolution: string | undefined,
+    currentModel?: string,
 ): GeminiVeoOfficialResolution | undefined {
     if (!resolution || resolution === 'Auto') return undefined;
-    if (resolution === '720P') return '720p';
-    if (resolution === '1080P') return '1080p';
-    if (resolution === '4K') return '4k';
+    const upper = resolution.toUpperCase();
+    if (upper === '720P') return '720p';
+    if (upper === '1080P') return '1080p';
+    if (upper === '4K') {
+        return currentModel === GOOGLE_VEO_31_LITE_OFFICIAL_ID ? '1080p' : '4k';
+    }
     return undefined;
 }
 
 export function resolveGeminiVeoOfficialDurationSeconds(
     durationNum: number,
     officialResolution: GeminiVeoOfficialResolution | undefined,
+    opts?: { workflowMode?: GeminiVeoOfficialWorkflowMode; hasReferenceImages?: boolean },
 ): number {
     let durationSeconds = Number.isFinite(durationNum) ? durationNum : 8;
-    if (officialResolution === '1080p' || officialResolution === '4k') durationSeconds = 8;
+    if (
+        officialResolution === '1080p' ||
+        officialResolution === '4k' ||
+        opts?.workflowMode === 'r2v' ||
+        opts?.workflowMode === 'extend' ||
+        opts?.hasReferenceImages
+    ) {
+        durationSeconds = 8;
+    }
     return durationSeconds;
 }
 
@@ -60,25 +133,39 @@ export function planGeminiVeoOfficialRequest(params: {
     resolution?: string;
     durationNum: number;
     isFramesMode: boolean;
+    workflowMode?: GeminiVeoOfficialWorkflowMode;
 }): GeminiVeoOfficialRequestPlan | null {
     if (!isGeminiVeoOfficialModel(params.currentModel)) return null;
-    const modelName = params.modelName || GEMINI_VEO_OFFICIAL_DEFAULT_MODEL;
-    const officialResolution = resolveGeminiVeoOfficialResolution(params.resolution);
+    const config = getGoogleOfficialVideoConfig(params.currentModel);
+    const modelName = params.modelName || config?.modelName || GEMINI_VEO_OFFICIAL_DEFAULT_MODEL;
+    const workflowMode: GeminiVeoOfficialWorkflowMode =
+        params.workflowMode && googleVeoOfficialSupportsReferenceAndExtend(params.currentModel)
+            ? params.workflowMode
+            : 't2v';
+    const officialResolution =
+        workflowMode === 'extend'
+            ? '720p'
+            : resolveGeminiVeoOfficialResolution(params.resolution, params.currentModel);
     return {
-        endpoint: `${params.baseUrl.replace(/\/+$/, '')}/v1beta/models/${modelName}:predictLongRunning`,
+        endpoint: `${normalizeGoogleOfficialBaseUrl(params.baseUrl)}/v1beta/models/${modelName}:predictLongRunning`,
         modelName,
+        workflowMode,
         aspectRatio: resolveGeminiVeoOfficialAspectRatio(params.ratio),
         officialResolution,
         parameterResolution:
             officialResolution && officialResolution !== '720p' ? officialResolution : undefined,
-        durationSeconds: resolveGeminiVeoOfficialDurationSeconds(params.durationNum, officialResolution),
-        isFramesMode: params.isFramesMode,
+        durationSeconds: resolveGeminiVeoOfficialDurationSeconds(
+            params.durationNum,
+            officialResolution,
+            { workflowMode },
+        ),
+        isFramesMode: workflowMode === 't2v' ? params.isFramesMode : false,
     };
 }
 
 /**
- * 仅组官方 JSON。图片转 { mimeType, bytesBase64Encoded } 仍由装配层完成。
- * 不发 inlineData / fileData / uri。
+ * 仅组官方 JSON。图片与视频转 { mimeType, bytesBase64Encoded } 仍由装配层完成。
+ * 不发 inlineData / fileData。
  */
 export function buildGeminiVeoOfficialPayload(params: {
     prompt: string;
@@ -88,10 +175,12 @@ export function buildGeminiVeoOfficialPayload(params: {
     image?: GeminiVeoOfficialImage;
     lastFrame?: GeminiVeoOfficialImage;
     referenceImages?: GeminiVeoOfficialReferenceImage[];
+    video?: GeminiVeoOfficialVideo;
 }): Record<string, unknown> {
     const instance: Record<string, unknown> = { prompt: params.prompt };
     if (params.image) instance.image = params.image;
     if (params.lastFrame) instance.lastFrame = params.lastFrame;
+    if (params.video) instance.video = params.video;
     if (params.referenceImages && params.referenceImages.length > 0) {
         instance.referenceImages = params.referenceImages;
     }
@@ -112,10 +201,12 @@ export type GeminiVeoOfficialRawInputs = {
     endUrl: string | null;
     imageUrl: string | null;
     referenceUrls: string[];
+    videoUrl?: string | null;
 };
 
 /**
- * 帧模式只读首尾帧口，允许单帧；两口都空才用参考条第一张做 image、其后最多 3 张做 reference。
+ * 帧模式只读首尾帧口，允许单帧；参考生视频（r2v）只取最多 3 张资产参考图而不锁首帧；
+ * 延长模式（extend）读取连接视频；默认模式保持第一张为起始帧、其后最多 3 张为 reference。
  * 不读节点、不上传。不与 Hailuo / Vidu / 网关 Veo 混用。
  */
 export function pickGeminiVeoOfficialRawInputs(params: {
@@ -123,7 +214,26 @@ export function pickGeminiVeoOfficialRawInputs(params: {
     startPort?: string | null;
     endPort?: string | null;
     refImages: string[];
+    workflowMode?: GeminiVeoOfficialWorkflowMode;
+    refVideos?: string[];
 }): GeminiVeoOfficialRawInputs {
+    if (params.workflowMode === 'extend') {
+        return {
+            startUrl: null,
+            endUrl: null,
+            imageUrl: null,
+            referenceUrls: [],
+            videoUrl: params.refVideos?.[0] || null,
+        };
+    }
+    if (params.workflowMode === 'r2v') {
+        return {
+            startUrl: null,
+            endUrl: null,
+            imageUrl: null,
+            referenceUrls: params.refImages.slice(0, GEMINI_VEO_OFFICIAL_MAX_REFERENCE_IMAGES),
+        };
+    }
     const startUrl = params.framesMode ? params.startPort || null : null;
     const endUrl = params.framesMode ? params.endPort || null : null;
     if (startUrl || endUrl) {

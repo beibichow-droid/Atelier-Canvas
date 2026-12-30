@@ -1,5 +1,6 @@
 /** Soon 目录模型：POST /v1/videos，公开名 gemini-omni-1.2-flash */
 
+import { isGoogleOmniOfficialModel } from '../config/googleOfficialModels';
 import {
     GEMINI_OMNI_FLASH_FAL_RATIOS,
     GEMINI_OMNI_FLASH_SETTINGS_WORKFLOW_KEY,
@@ -25,9 +26,13 @@ export function isGeminiOmniFlashSoonModel(modelId: string | undefined | null): 
     return String(modelId || '').trim() === GEMINI_OMNI_FLASH_SOON_MODEL_ID;
 }
 
-/** 画布视频节点与 Fal 版共用同一套模式、比例和参考条。 */
+/** 画布视频节点与 Fal / Google 官方版共用同一套模式、比例和参考条。 */
 export function isGeminiOmniFlashCanvasModel(modelId: string | undefined | null): boolean {
-    return isGeminiOmniFlashFalModel(modelId) || isGeminiOmniFlashSoonModel(modelId);
+    return (
+        isGeminiOmniFlashFalModel(modelId) ||
+        isGeminiOmniFlashSoonModel(modelId) ||
+        isGoogleOmniOfficialModel(modelId)
+    );
 }
 
 export function clampGeminiOmniFlashSoonDuration(durationSec: number): number {

@@ -1,4 +1,5 @@
 import { fetchNativeChatOrCompatible, type NativeChatConfig } from '../features/apiAccess/nativeChatTransport';
+import { isGoogleOfficialUrl } from '../config/googleOfficialModels';
 import { isCanvasNodeCreationOnlyRequest, runCanvasNodeCreation } from './canvasChatAgentNodeCreation';
 /**
  * Chat 侧栏 Agent：工具循环 + 生成偏好 + 人机选择 + 执行后校验
@@ -5861,7 +5862,8 @@ async function callAgentCompletion(args: {
     const temperature = args.deterministicTools ? vendor.inquireTemperature : AGENT_TEMPERATURE;
     const useWebSearch = Boolean(args.webSearchEnabled);
     const officialMimo = usesMimoOfficialThinking(undefined, args.modelName, args.baseUrl);
-    const useResponses = !isOpenRouterUrl(args.baseUrl) && !officialMimo && !args.nativeChat && (isOpenAiOfficialUrl(args.baseUrl) || args.apiProtocol === 'responses' || useWebSearch);
+    const effectiveNativeChat = args.nativeChat ?? (isGoogleOfficialUrl(args.baseUrl) ? { protocol: 'gemini' as const } : undefined);
+    const useResponses = !isOpenRouterUrl(args.baseUrl) && !officialMimo && !effectiveNativeChat && (isOpenAiOfficialUrl(args.baseUrl) || args.apiProtocol === 'responses' || useWebSearch);
     const useTools = tools.length > 0;
     const responseTools = [
         ...(useTools ? convertChatToolsToResponsesTools(tools) : []),
@@ -5926,7 +5928,7 @@ async function callAgentCompletion(args: {
     try {
         ({ response, controller } = await requestAgentCompletionWithRetry({
             endpoint,
-            nativeChat: args.nativeChat,
+            nativeChat: effectiveNativeChat,
             headers,
             body: bodyStr,
             signal: args.signal,
@@ -5955,7 +5957,7 @@ async function callAgentCompletion(args: {
         );
         ({ response, controller } = await requestAgentCompletionWithRetry({
             endpoint,
-            nativeChat: args.nativeChat,
+            nativeChat: effectiveNativeChat,
             headers,
             body: bodyStr,
             signal: args.signal,

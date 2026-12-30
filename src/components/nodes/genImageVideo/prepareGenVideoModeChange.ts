@@ -4,7 +4,10 @@ import { applyVideoFramesModeChange, applyGrok15ToolbarWorkflowMode,
     applyGeminiOmniFlashToolbarWorkflowMode, applyKlingNative4kToolbarWorkflowMode,
     applyHappyHorseToolbarWorkflowMode,
     applyKlingV4FalToolbarWorkflowMode,
-    applyFlux3ToolbarWorkflowMode, resolveVideoToolbarParamOptions } from '../../../utils/genVideoSettingsParams';
+    applyFlux3ToolbarWorkflowMode,
+    applyGeminiVeoOfficialToolbarWorkflowMode,
+    resolveVideoToolbarParamOptions } from '../../../utils/genVideoSettingsParams';
+import { googleVeoOfficialSupportsReferenceAndExtend } from '../../../config/googleOfficialModels';
 import { isGrok15VideoUiModel } from '../../../utils/grokImagineVideo15Fal';
 import { isGeminiOmniFlashCanvasModel } from '../../../utils/geminiOmniFlashSoon';
 import { isKlingO3FalFamily } from '../../../utils/klingNative4kFal';
@@ -46,7 +49,7 @@ export function listVideoGenModeOptions(modelId: string, settings: Record<string
     const custom = getCustomModelConfig(modelId);
     if (custom?.customProtocol && !custom.localComfy) return resolveCustomVideoControls(custom.customProtocol).options;
     const params = resolveVideoToolbarParamOptions(modelId, {});
-    const listed = isGrok15VideoUiModel(modelId) || isGeminiOmniFlashCanvasModel(modelId) || isKlingO3FalFamily(modelId) || isHappyHorseFalModel(modelId) || isKlingV4FalModel(modelId) || isFlux3VideoFalModel(modelId);
+    const listed = isGrok15VideoUiModel(modelId) || isGeminiOmniFlashCanvasModel(modelId) || isKlingO3FalFamily(modelId) || isHappyHorseFalModel(modelId) || isKlingV4FalModel(modelId) || isFlux3VideoFalModel(modelId) || googleVeoOfficialSupportsReferenceAndExtend(modelId);
     if (listed) return params.grok15ModeOptions;
     if (!params.showGenMode || !params.modeLabels) return [];
     return [
@@ -114,6 +117,9 @@ export function prepareGenVideoModeChange(model: string, settings: Record<string
     }
     if (isFlux3VideoFalModel(model)) {
         return { settings: applyFlux3ToolbarWorkflowMode(settings, mode), memoryUpdates: [] };
+    }
+    if (googleVeoOfficialSupportsReferenceAndExtend(model)) {
+        return { settings: applyGeminiVeoOfficialToolbarWorkflowMode(settings, mode, model), memoryUpdates: [] };
     }
     if (isMiniMaxH3MaxFalModel(model)) {
         const uiMode = mode === 'frames' || mode === 'turbo' || mode === 'director' || mode === 'ref-director' || mode === 'camera' || mode === 'lipsync' || mode === 'reframe' ? mode : 'reference';

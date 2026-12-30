@@ -12,6 +12,7 @@ import { isThirdPartyGatewayApiConfig } from './platformGroupTokens';
 import { loadHiddenModelIdsFromLocalStorage } from './modelListDisplay';
 import { isOpenRouterModel } from '../config/openRouterModels';
 import { isOpenAiOfficialModel } from '../config/openAiOfficialModels';
+import { isGoogleOfficialModel } from '../config/googleOfficialModels';
 import { isRunwareModel } from './runwareSoon';
 import { isReplicateModel } from './replicate';
 import { isRunningHubModel } from './runningHubApi';
@@ -99,7 +100,7 @@ export function shouldShowBrandModelLogo(
   if (hidden) return false;
 
   if (
-    isOpenAiImageOfficialModel(id) || isKlingOfficialModel(id) ||
+    isOpenAiImageOfficialModel(id) || isKlingOfficialModel(id) || isGoogleOfficialModel(id) ||
     isOpenAiOfficialModel(id) || isOpenRouterModel(id) || isRunwareModel(id) || isRunningHubModel(id) || isReplicateModel(id) ||
     isByteDanceOrJimengFamily(id) ||
     isGoogleOfficialFamily(id) ||

@@ -64,6 +64,8 @@ import { fetchWithTauriProxy } from './tauriProxy';
 import { readMiniMaxH3MetasoUploadRef } from '../hooks/useGeneration/minimaxH3MetasoRequestAdapter';
 import { isDeepSeekOfficialUrl } from './deepseekOfficial';
 import { isMimoOfficialUrl } from './mimoOfficial';
+import { isGoogleOfficialUrl } from '../config/googleOfficialModels';
+import { GOOGLE_INLINE_MEDIA_MAX_BYTES, uploadBlobToGoogleFilesApi } from './googleOfficialFilesApi';
 import { isCanvasViewInteracting } from './canvasDragState';
 import { yieldToMain } from './yieldToMain';
 
@@ -1210,11 +1212,11 @@ export function isChatUpstreamFetchableOssImageUrl(url: string | undefined | nul
     return isOssPublicHttpUrl(String(url || '').trim());
 }
 
-/** 官方 DeepSeek / MiMo：上游拉不了本应用图床，Chat 改 base64 内联 */
+/** 官方 DeepSeek / MiMo / Google：上游拉不了本应用图床，Chat 改 base64 内联 */
 export function chatPrefersInlineImagesForBaseUrl(baseUrl?: string | null): boolean {
     const base = String(baseUrl || '').trim();
     return Boolean(base && (
-        isDeepSeekOfficialUrl(base) || isMimoOfficialUrl(base)
+        isDeepSeekOfficialUrl(base) || isMimoOfficialUrl(base) || isGoogleOfficialUrl(base)
     ));
 }
 
@@ -2081,6 +2083,31 @@ export async function resolveChatReferenceVideoUrlForApi(
     if (!rawUrl) throw new Error('参考视频为空');
 
     const normalizedSource = normalizeChatReferenceVideoSourceUrl(rawUrl, opts.assetId);
+    if (isGoogleOfficialUrl(opts.baseUrl)) {
+        if (
+            /^https?:\/\/(?:www\.|m\.)?(?:youtube\.com|youtu\.be)\//i.test(rawUrl) ||
+            /^https:\/\/generativelanguage\.googleapis\.com\/v1beta\/files\//i.test(rawUrl)
+        ) {
+            return rawUrl;
+        }
+        const source = normalizeChatReferenceVideoSourceUrl(rawUrl, opts.assetId);
+        if (source.startsWith('data:video/')) return source;
+        const blob = await urlToVideoBlob(source, opts.assetId);
+        if (blob.size <= GOOGLE_INLINE_MEDIA_MAX_BYTES) {
+            return blobToVideoDataUrl(blob);
+        }
+        if (!opts.apiKey?.trim()) {
+            throw new Error('Google 官方大体积视频需要配置 Google API Key 后通过 Files API 上传');
+        }
+        const uploaded = await uploadBlobToGoogleFilesApi({
+            blob,
+            mimeType: blob.type || 'video/mp4',
+            displayName: `chat-video-${Date.now()}`,
+            apiKey: opts.apiKey.trim(),
+            baseUrl: opts.baseUrl,
+        });
+        return uploaded.uri;
+    }
     if (isMimoOfficialUrl(opts.baseUrl) && !opts.forceInline) {
         const publicUrl = pickPublicHttpVideoUrl(rawUrl, normalizedSource);
         if (publicUrl) {

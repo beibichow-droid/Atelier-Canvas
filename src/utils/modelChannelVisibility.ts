@@ -44,6 +44,7 @@ export const MODEL_CHANNEL_CATALOG: readonly ModelChannelCatalogEntry[] = [
     { value: 'replicate', label: 'Replicate', group: 'thirdParty' },
     // 官方与本地工具
     { value: 'openai', label: 'OpenAI', group: 'officialLocal' },
+    { value: 'google', label: 'Google', group: 'officialLocal' },
     { value: 'official', label: '官渠', group: 'officialLocal' },
     { value: 'jimengCli', label: '即梦CLI', group: 'officialLocal', desktopOnly: true },
     { value: 'flow-web', label: 'Flow', group: 'officialLocal', desktopOnly: true },
@@ -304,6 +305,7 @@ export function getConfiguredChannelMap(): Record<string, boolean> {
     map['runninghub'] = Boolean(readSharedRunningHubKey()) || hasModelKeyForChannel('runninghub');
     map['replicate'] = hasModelKeyForChannel('replicate');
     map['openai'] = hasModelKeyForChannel('openai');
+    map['google'] = hasModelKeyForChannel('google');
     map['official'] = hasModelKeyForChannel('official');
     map['custom'] = configs.some((cfg) => cfg.isCustom || cfg.id?.startsWith('custom-'));
 

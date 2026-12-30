@@ -19,6 +19,20 @@ import {
     runNb3FalImageTool,
     type Nb3DenseTask,
 } from '../../../utils/nanoBanana3ToolsFal';
+import { apiConfigManager } from '../../../config';
+import {
+    GOOGLE_NANO_BANANA_3_OFFICIAL_ID,
+    GOOGLE_OFFICIAL_BASE_URL,
+    isGoogleOfficialModel,
+    normalizeGoogleOfficialBaseUrl,
+} from '../../../config/googleOfficialModels';
+import { resolveModelConfigApiKey } from '../../../utils/savedApiKeys';
+import { fetchWithTauriProxy } from '../../../utils/tauriProxy';
+import { blobToDataURL, getBlobFromUrl } from '../../../hooks/useGeneration/helpers';
+import {
+    extractGeminiImageOfficialOutput,
+    toGeminiImageOfficialInlineData,
+} from '../../../hooks/useGeneration/geminiImageOfficialRequestAdapter';
 import { contentStore } from '../../../utils/contentStore';
 import { persistRembgResultToLocalCache } from '../../../utils/rembgLocalCache';
 import { scheduleHistoryThumbnailSave } from '../../../utils/scheduleHistoryThumbnailSave';
@@ -43,6 +57,16 @@ type UseGenMediaNb3DenseToolParams = {
 };
 
 const NB3_DENSE_MODEL_NAME = `Fal / ${NB3_DENSE_PERCEPTION_API_PATH}`;
+const NB3_DENSE_GOOGLE_MODEL_NAME = 'Nano Banana 3 · Google';
+
+const NB3_DENSE_GOOGLE_PROMPTS: Record<Nb3DenseTask, string> = {
+    metric_depth:
+        'Generate an accurate, high-precision pixel-aligned metric depth map for this image (smooth continuous depth gradient from near to far, preserving exact object boundaries, camera perspective, and aspect ratio, with no text or annotations).',
+    surface_normals:
+        'Generate an accurate, pixel-aligned tangent-space RGB surface normal map for this image (standard X=Red, Y=Green, Z=Blue surface normal encoding, preserving fine 3D geometry details, exact silhouettes, and aspect ratio, with no text or annotations).',
+    instance_segmentation:
+        'Generate an accurate, pixel-aligned instance segmentation map for this image where every distinct object instance and background region is filled with a clean, flat, high-contrast solid color with crisp boundaries and no shading, text, or labels.',
+};
 
 /**
  * 绘画节点：Nano Banana 3 dense-perception（深度图 / 法线图 / 实例分割图）。
@@ -95,8 +119,13 @@ export function useGenMediaNb3DenseTool({
             if (isNb3DenseProcessing) return;
             const task = normalizeNb3DenseTask(taskInput);
             const taskLabel = NB3_DENSE_TASK_LABELS[task];
-            if (!globalApiKey) {
-                showAppToast('error', '请先在 API 设置中填写 Key');
+            const googleNb3Config = apiConfigManager.getConfigById(GOOGLE_NANO_BANANA_3_OFFICIAL_ID);
+            const googleOfficialKey = resolveModelConfigApiKey(googleNb3Config, '');
+            const useGoogleOfficialDense =
+                Boolean(googleOfficialKey) &&
+                (isGoogleOfficialModel(String(node.settings?.model || '')) || !globalApiKey);
+            if (!useGoogleOfficialDense && !globalApiKey) {
+                showAppToast('error', '请先在 API 设置中填写 Google 或 Fal 渠道 Key');
                 return;
             }
             if (!setNodes || !setConnections) {
@@ -157,7 +186,7 @@ export function useGenMediaNb3DenseTool({
                         time: new Date().toLocaleTimeString(),
                         status: 'generating',
                         progress: 5,
-                        modelName: NB3_DENSE_MODEL_NAME,
+                        modelName: useGoogleOfficialDense ? NB3_DENSE_GOOGLE_MODEL_NAME : NB3_DENSE_MODEL_NAME,
                         sourceNodeId: node.id,
                         targetPreviewId: previewNodeId,
                         startTime: startedAt,
@@ -170,22 +199,72 @@ export function useGenMediaNb3DenseTool({
                 const imageUrl = await resolveSourceUrl();
                 if (!imageUrl) throw new Error('无法解析图片地址');
 
-                const savedBaseUrl = localStorage.getItem(FAL_GLOBAL_BASE_URL_KEY) || '';
-                const falPrefix = getFalPrefix(
-                    normalizeBaseUrl(savedBaseUrl || DEFAULT_FAL_BASE_URL),
-                );
-                const resultUrls = await runNb3FalImageTool({
-                    falPrefix,
-                    apiKey: globalApiKey,
-                    modelPath: NB3_DENSE_PERCEPTION_API_PATH,
-                    body: buildNb3DensePerceptionInput({ imageUrl, task }),
-                    onProgress: (p) => {
-                        if (!setHistory || !historyId) return;
+                let resultUrls: string[] = [];
+                if (useGoogleOfficialDense) {
+                    const googleBase = normalizeGoogleOfficialBaseUrl(
+                        apiConfigManager.getResolvedModelBaseUrl(GOOGLE_NANO_BANANA_3_OFFICIAL_ID) ||
+                            googleNb3Config?.url ||
+                            GOOGLE_OFFICIAL_BASE_URL,
+                    );
+                    const srcBlob = await getBlobFromUrl(imageUrl, { compressForApi: true });
+                    const srcDataUrl = await blobToDataURL(srcBlob);
+                    const srcInline = toGeminiImageOfficialInlineData(srcDataUrl);
+                    if (setHistory && historyId) {
                         setHistory((prev) =>
-                            prev.map((h) => (h.id === historyId ? { ...h, progress: p } : h)),
+                            prev.map((h) => (h.id === historyId ? { ...h, progress: 35 } : h)),
                         );
-                    },
-                });
+                    }
+                    const resp = await fetchWithTauriProxy(
+                        `${googleBase}/v1beta/models/gemini-nano-banana-3:generateContent`,
+                        {
+                            method: 'POST',
+                            headers: {
+                                'Content-Type': 'application/json',
+                                'x-goog-api-key': googleOfficialKey,
+                            },
+                            body: JSON.stringify({
+                                contents: [
+                                    {
+                                        role: 'user',
+                                        parts: [srcInline, { text: NB3_DENSE_GOOGLE_PROMPTS[task] }],
+                                    },
+                                ],
+                                generationConfig: {
+                                    responseModalities: ['TEXT', 'IMAGE'],
+                                    thinkingConfig: { thinkingLevel: 'MEDIUM' },
+                                    imageConfig: { imageSize: '2K' },
+                                },
+                            }),
+                        },
+                    );
+                    const respJson = (await resp.json().catch(() => ({}))) as Record<string, unknown>;
+                    if (!resp.ok) {
+                        const errObj = respJson.error as { message?: string } | string | undefined;
+                        const errMsg =
+                            typeof errObj === 'string'
+                                ? errObj
+                                : errObj?.message || `Google Nano Banana 3 请求失败 (${resp.status})`;
+                        throw new Error(errMsg);
+                    }
+                    resultUrls = extractGeminiImageOfficialOutput(respJson).imageDataUrls;
+                } else {
+                    const savedBaseUrl = localStorage.getItem(FAL_GLOBAL_BASE_URL_KEY) || '';
+                    const falPrefix = getFalPrefix(
+                        normalizeBaseUrl(savedBaseUrl || DEFAULT_FAL_BASE_URL),
+                    );
+                    resultUrls = await runNb3FalImageTool({
+                        falPrefix,
+                        apiKey: globalApiKey,
+                        modelPath: NB3_DENSE_PERCEPTION_API_PATH,
+                        body: buildNb3DensePerceptionInput({ imageUrl, task }),
+                        onProgress: (p) => {
+                            if (!setHistory || !historyId) return;
+                            setHistory((prev) =>
+                                prev.map((h) => (h.id === historyId ? { ...h, progress: p } : h)),
+                            );
+                        },
+                    });
+                }
                 const resultUrl = resultUrls[0];
                 if (!resultUrl) throw new Error('未返回结果图片');
 
@@ -271,7 +350,7 @@ export function useGenMediaNb3DenseTool({
                                       timestamp: finishedAt,
                                       status: 'completed' as const,
                                       progress: 100,
-                                      modelName: NB3_DENSE_MODEL_NAME,
+                                      modelName: useGoogleOfficialDense ? NB3_DENSE_GOOGLE_MODEL_NAME : NB3_DENSE_MODEL_NAME,
                                       sourceNodeId: node.id,
                                       targetPreviewId: previewNodeId,
                                       startTime: h.startTime ?? startedAt,

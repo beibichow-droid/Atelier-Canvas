@@ -9,6 +9,7 @@ import { GEMINI_WEB_MUSIC_MODEL } from '../config/geminiWebMusic';
 import { isFlowWebModel } from '../config/flowWebModels';
 import { isOpenRouterModel } from '../config/openRouterModels';
 import { isOpenAiOfficialModel } from '../config/openAiOfficialModels';
+import { isGoogleOfficialModel } from '../config/googleOfficialModels';
 import { isGrokVoiceFalModel } from './grokVoiceFal';
 import { isJimengCliModel } from './jimengCliUrl';
 import { isJimengCliAudioModel } from './jimengCliAudio';
@@ -20,9 +21,9 @@ import { SEEDANCE_26_FLASH_SOON_MODEL_ID, SEEDANCE_26_SOON_MODEL_ID } from './se
 import { SEED_AUDIO_SOON_MODEL_ID } from './seedAudioSoon';
 import { isSoonGatewayOnlyGenModel } from './gptImage26SoonIds';
 
-export type ModelChannelId = 'metaso' | 'custom' | 'platform' | 'fal' | 'official' | 'jimengCli' | 'codex' | 'gemini-web' | 'antigravity' | 'openai' | 'openrouter' | 'runware' | 'runninghub' | 'replicate' | 'flow-web';
-export type GenModelChannelId = 'metaso' | 'custom' | 'platform' | 'fal' | 'openai' | 'openrouter' | 'runware' | 'runninghub' | 'replicate' | 'official' | 'jimengCli' | 'flow-web' | 'gemini-web';
-export type ChatModelChannelId = 'custom' | 'platform' | 'codex' | 'gemini-web' | 'antigravity' | 'official' | 'openai' | 'openrouter' | 'runware' | 'runninghub';
+export type ModelChannelId = 'metaso' | 'custom' | 'platform' | 'fal' | 'official' | 'jimengCli' | 'codex' | 'gemini-web' | 'antigravity' | 'openai' | 'google' | 'openrouter' | 'runware' | 'runninghub' | 'replicate' | 'flow-web';
+export type GenModelChannelId = 'metaso' | 'custom' | 'platform' | 'fal' | 'openai' | 'google' | 'openrouter' | 'runware' | 'runninghub' | 'replicate' | 'official' | 'jimengCli' | 'flow-web' | 'gemini-web';
+export type ChatModelChannelId = 'custom' | 'platform' | 'codex' | 'gemini-web' | 'antigravity' | 'official' | 'openai' | 'google' | 'openrouter' | 'runware' | 'runninghub';
 export type AudioModelChannelId = 'custom' | 'platform' | 'gemini-web' | 'fal' | 'official' | 'jimengCli' | 'runware' | 'runninghub';
 
 export type ModelChannelTab<T extends string = ModelChannelId> = {
@@ -42,14 +43,15 @@ export const DEFAULT_GEN_MODEL_CHANNEL: GenModelChannelId = 'platform';
 export const DEFAULT_CHAT_MODEL_CHANNEL: ChatModelChannelId = 'platform';
 export const DEFAULT_AUDIO_MODEL_CHANNEL: AudioModelChannelId = 'platform';
 
-export const GEN_MODEL_CHANNEL_IDS = ['metaso', 'custom', 'platform', 'fal', 'openai', 'flow-web', 'gemini-web', 'openrouter', 'runware', 'runninghub', 'replicate', 'official', 'jimengCli'] as const;
-export const CHAT_MODEL_CHANNEL_IDS = ['custom', 'platform', 'codex', 'gemini-web', 'antigravity', 'official', 'openai', 'openrouter', 'runware', 'runninghub'] as const;
+export const GEN_MODEL_CHANNEL_IDS = ['metaso', 'custom', 'platform', 'fal', 'openai', 'google', 'flow-web', 'gemini-web', 'openrouter', 'runware', 'runninghub', 'replicate', 'official', 'jimengCli'] as const;
+export const CHAT_MODEL_CHANNEL_IDS = ['custom', 'platform', 'codex', 'gemini-web', 'antigravity', 'official', 'openai', 'google', 'openrouter', 'runware', 'runninghub'] as const;
 export const AUDIO_MODEL_CHANNEL_IDS = ['custom', 'platform', 'gemini-web', 'fal', 'official', 'jimengCli', 'runware', 'runninghub'] as const;
 
 export const GEN_MODEL_CHANNEL_TABS: ModelChannelTab<GenModelChannelId>[] = [
     { id: 'platform', label: 'API' },
     { id: 'metaso', label: '秘塔' },
     { id: 'openai', label: 'OpenAI' },
+    { id: 'google', label: 'Google' },
     { id: 'flow-web', label: 'Flow' },
     { id: 'custom', label: '自定义' },
     { id: 'fal', label: 'Fal' },
@@ -67,6 +69,7 @@ export const IMAGE_NODE_CHANNEL_TABS = GEN_MODEL_CHANNEL_TABS.flatMap(tab =>
 export const CHAT_MODEL_CHANNEL_TABS: ModelChannelTab<ChatModelChannelId>[] = [
     { id: 'platform', label: 'API' },
     { id: 'openai', label: 'OpenAI' },
+    { id: 'google', label: 'Google' },
     { id: 'openrouter', label: 'OpenRouter' },
     { id: 'runware', label: 'Runware' },
     { id: 'runninghub', label: 'RunningHub' },
@@ -98,6 +101,7 @@ export function isGenModelChannelId(value: unknown): value is GenModelChannelId 
         || value === 'flow-web' || value === 'gemini-web'
         || value === 'fal'
         || value === 'openai'
+        || value === 'google'
         || value === 'openrouter' || value === 'runware' || value === 'runninghub' || value === 'replicate'
         || value === 'official'
         || value === 'jimengCli';
@@ -132,6 +136,7 @@ export function resolveGenModelChannel(config: GenModelChannelConfig | string | 
     if (geminiMediaMode(id)) return 'gemini-web';
     if (isFlowWebModel(id)) return 'flow-web';
     if (id === 'codex-image' || isOpenAiOfficialModel(id)) return 'openai';
+    if (isGoogleOfficialModel(id)) return 'google';
     if (isOpenRouterModel(id)) return 'openrouter';
     if (isRunwareModel(id)) return 'runware';
     if (isRunningHubModel(id)) return 'runninghub';
@@ -151,6 +156,7 @@ export function resolveChatModelChannel(config: GenModelChannelConfig | string |
     if (typeof config === 'string' ? config.startsWith('custom-') : config.isCustom || config.apiProviderId || config.id?.startsWith('custom-')) return 'custom';
     const id = typeof config === 'string' ? config : config.id;
     if (isOpenAiOfficialModel(id)) return 'openai';
+    if (isGoogleOfficialModel(id)) return 'google';
     if (isOpenRouterModel(id)) return 'openrouter';
     if (isRunwareModel(id)) return 'runware';
     if (isRunningHubModel(id)) return 'runninghub';
@@ -256,6 +262,8 @@ export function formatChannelModelLabel(
         next = next.replace(/\s*·\s*OpenRouter$/i, '');
     } else if (channel === 'openai') {
         next = next.replace(/\s*·\s*OpenAI$/i, '');
+    } else if (channel === 'google') {
+        next = next.replace(/\s*(?:·\s*Google|官)$/i, '');
     } else if (channel === 'platform') {
         next = next.replace(/\s+API$/i, '');
         if (gatewayId === 'soonstudio') {

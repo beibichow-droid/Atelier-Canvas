@@ -13,6 +13,11 @@ const HIDE_OPENAI_NAV_BALANCE_CHANGED_EVENT = 'qiaodoumayi_hide_openai_nav_balan
 const loadHideOpenAiNavBalance = () => loadFlag(HIDE_OPENAI_NAV_BALANCE_STORAGE_KEY);
 const saveHideOpenAiNavBalance = (hide: boolean) => saveFlag(HIDE_OPENAI_NAV_BALANCE_STORAGE_KEY, HIDE_OPENAI_NAV_BALANCE_CHANGED_EVENT, hide);
 
+const HIDE_GOOGLE_NAV_BALANCE_STORAGE_KEY = 'qiaodoumayi_hide_google_nav_balance';
+const HIDE_GOOGLE_NAV_BALANCE_CHANGED_EVENT = 'qiaodoumayi_hide_google_nav_balance_changed';
+const loadHideGoogleNavBalance = () => loadFlag(HIDE_GOOGLE_NAV_BALANCE_STORAGE_KEY);
+const saveHideGoogleNavBalance = (hide: boolean) => saveFlag(HIDE_GOOGLE_NAV_BALANCE_STORAGE_KEY, HIDE_GOOGLE_NAV_BALANCE_CHANGED_EVENT, hide);
+
 function loadFlag(key: string): boolean {
   try {
     return localStorage.getItem(key) === '1';
@@ -101,4 +106,11 @@ export function useHideOpenAiNavBalance() {
     loadHideOpenAiNavBalance, saveHideOpenAiNavBalance, HIDE_OPENAI_NAV_BALANCE_CHANGED_EVENT,
   );
   return { hideOpenAiNavBalance, setHideOpenAiNavBalance };
+}
+
+export function useHideGoogleNavBalance() {
+  const [hideGoogleNavBalance, setHideGoogleNavBalance] = useHideFlag(
+    loadHideGoogleNavBalance, saveHideGoogleNavBalance, HIDE_GOOGLE_NAV_BALANCE_CHANGED_EVENT,
+  );
+  return { hideGoogleNavBalance, setHideGoogleNavBalance };
 }

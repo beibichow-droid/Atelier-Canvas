@@ -2,6 +2,7 @@ import { stripChatAgentReasoningMarkup } from './chatAgentReferenceSemantics';
 import { soonDirectChatProtocol } from './soonDirectChat';
 import { isOpenRouterModel } from '../config/openRouterModels';
 import { isOpenAiOfficialModel, isOpenAiOfficialUrl, getOpenAiOfficialEfforts } from '../config/openAiOfficialModels';
+import { isGoogleChatOfficialModel, isGoogleOfficialUrl } from '../config/googleOfficialModels';
 import { isRunwareModel } from './runwareSoon';
 import { isRunningHubModel } from './runningHubApi';
 import { applyReasoningEffortToResponsesBody, type ReasoningEffort } from './reasoningEffort';
@@ -55,7 +56,7 @@ export function supportsWebSearchForModel(
     modelId: string | undefined | null,
     modelName?: string | null,
 ): boolean {
-    if (isOpenAiOfficialModel(modelId)) return true;
+    if (isOpenAiOfficialModel(modelId) || isGoogleChatOfficialModel(modelId)) return true;
     if (isRunwareModel(modelId) || isRunningHubModel(modelId)) return false;
     if (isOpenRouterModel(modelId)) return true;
     const id = String(modelId || '').trim().toLowerCase();
@@ -487,6 +488,7 @@ export function shouldUseResponsesApiProtocol(opts: {
     protocol?: ChatApiProtocol;
 }): boolean {
     if (isOpenAiOfficialModel(opts.modelId)) return true;
+    if (isGoogleChatOfficialModel(opts.modelId) || isGoogleOfficialUrl(opts.baseUrl)) return false;
     if (opts.useGeminiOfficial) return false;
     const soon = soonDirectChatProtocol(opts.baseUrl, opts.modelName, opts.modelId);
     if (soon) return soon === 'responses';

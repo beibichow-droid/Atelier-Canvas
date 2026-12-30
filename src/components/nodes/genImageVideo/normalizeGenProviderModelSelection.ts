@@ -7,6 +7,14 @@ import { isGrok15VideoFalModel, normalizeGrok15VideoFalNodeSettings } from '../.
 import { isGrokImagineVideoFalModel, normalizeGrokImagineVideoFalNodeSettings } from '../../../utils/grokImagineVideoFal';
 import { isGeminiOmniFlashFalModel, normalizeGeminiOmniFlashFalNodeSettings } from '../../../utils/geminiOmniFlashFal';
 import { isGeminiOmniFlashSoonModel, normalizeGeminiOmniFlashSoonNodeSettings } from '../../../utils/geminiOmniFlashSoon';
+import {
+    getGoogleOfficialImageConfig,
+    getGoogleOfficialVideoConfig,
+    isGoogleImageOfficialModel,
+    isGoogleOmniOfficialModel,
+    isGoogleVeoOfficialModel,
+    isNanoBanana3OfficialModel,
+} from '../../../config/googleOfficialModels';
 import { isKlingO3FalFamily, normalizeKlingNative4kFalNodeSettings } from '../../../utils/klingNative4kFal';
 import { isHappyHorseFalModel, normalizeHappyHorseFalNodeSettings } from '../../../utils/happyHorseFal';
 import { isKling45Model, kling45Params } from '../../../utils/kling45Fal';
@@ -18,7 +26,12 @@ import { isAnyGptImageFalModel, normalizeAnyGptImageFalNodeSettings } from '../.
 import { NANO_BANANA_2_FAL_MODEL_ID, normalizeNanoBanana2FalNodeSettings } from '../../../utils/nanoBanana2Fal';
 import { GEMINI_31_FLASH_IMAGE_FAL_MODEL_ID, normalizeGemini31FlashImageFalNodeSettings } from '../../../utils/nanoBanana2FlashFal';
 import { GEMINI_NANO_BANANA_21_FAL_MODEL_ID, normalizeGeminiNanoBanana21FalNodeSettings } from '../../../utils/nanoBanana21Fal';
-import { NANO_BANANA_3_FAL_MODEL_ID, normalizeNanoBanana3FalNodeSettings } from '../../../utils/nanoBanana3Fal';
+import {
+    NANO_BANANA_3_FAL_MODEL_ID,
+    normalizeNanoBanana3FalNodeSettings,
+    resolveNanoBanana3FalBackground,
+    resolveNanoBanana3FalThinkingLevel,
+} from '../../../utils/nanoBanana3Fal';
 import { GEMINI_31_FLASH_LITE_IMAGE_FAL_MODEL_ID, normalizeGemini31FlashLiteImageFalNodeSettings } from '../../../utils/nanoBananaLiteFal';
 import { NANO_BANANA_FAL_MODEL_ID, normalizeNanoBananaFalNodeSettings } from '../../../utils/nanoBananaFal';
 import { MUSE_IMAGE_FAL_MODEL_ID, normalizeMuseImageFalNodeSettings } from '../../../utils/museImageFal';
@@ -132,6 +145,19 @@ export function normalizeGenProviderModelSelection(newSettings: Record<string, u
     if (nodeType === 'gen-image' && isBasicNanoBananaComflyModel(modelId)) {
         normalizeNanoBananaComflyNodeSettings(newSettings);
     }
+    if (nodeType === 'gen-image' && isGoogleImageOfficialModel(modelId)) {
+        const gCfg = getGoogleOfficialImageConfig(modelId);
+        if (gCfg?.ratios?.length && !gCfg.ratios.includes(String(newSettings.ratio || 'Auto'))) {
+            newSettings.ratio = 'Auto';
+        }
+        if (gCfg?.resolutions?.length && !gCfg.resolutions.includes(String(newSettings.resolution || ''))) {
+            newSettings.resolution = gCfg.resolutions[0] || 'Auto';
+        }
+        if (isNanoBanana3OfficialModel(modelId)) {
+            newSettings.nb3ThinkingLevel = resolveNanoBanana3FalThinkingLevel(newSettings.nb3ThinkingLevel);
+            newSettings.nb3Background = resolveNanoBanana3FalBackground(newSettings.nb3Background);
+        }
+    }
     if (nodeType === 'gen-video' && modelId === GROK_3_VIDEO_FAL_MODEL_ID) {
         normalizeGrok3VideoFalNodeSettings(newSettings);
     }
@@ -160,9 +186,26 @@ export function normalizeGenProviderModelSelection(newSettings: Record<string, u
         newSettings.model = modelId;
         normalizeGeminiOmniFlashSoonNodeSettings(newSettings);
     }
-    if (nodeType === 'gen-video' && isGeminiOmniFlashFalModel(modelId)) {
+    if (nodeType === 'gen-video' && (isGeminiOmniFlashFalModel(modelId) || isGoogleOmniOfficialModel(modelId))) {
         newSettings.model = modelId;
         normalizeGeminiOmniFlashFalNodeSettings(newSettings, modelId);
+    }
+    if (nodeType === 'gen-video' && isGoogleVeoOfficialModel(modelId)) {
+        newSettings.model = modelId;
+        const gVideo = getGoogleOfficialVideoConfig(modelId);
+        const ratios = gVideo?.ratios || ['16:9', '9:16'];
+        if (!ratios.includes(String(newSettings.ratio || ''))) {
+            newSettings.ratio = '16:9';
+        }
+        const durations = gVideo?.durations || ['4s', '6s', '8s'];
+        if (!durations.includes(String(newSettings.duration || ''))) {
+            newSettings.duration = '8s';
+        }
+        const resolutions = gVideo?.resolutions || ['720P', '1080P'];
+        const matchRes = resolutions.find(
+            (r) => r.toLowerCase() === String(newSettings.resolution || '').toLowerCase(),
+        );
+        newSettings.resolution = matchRes || resolutions[0] || '720P';
     }
     if (nodeType === 'gen-video' && isKlingO3FalFamily(modelId)) {
         newSettings.model = modelId;

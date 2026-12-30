@@ -277,7 +277,7 @@ export const GenRatioResolutionPopover: React.FC<GenRatioResolutionPopoverProps>
                 isDark={isDark}
                 align="center"
                 minWidth={0}
-                maxHeight={560}
+                maxHeight={settingsSlot ? 820 : 560}
                 placement="auto"
                 zIndex={menuZIndex}
                 className="qiaodoumayi-gen-ratio-panel qiaodoumayi-gen-size-panel !overflow-y-auto !overflow-x-hidden"

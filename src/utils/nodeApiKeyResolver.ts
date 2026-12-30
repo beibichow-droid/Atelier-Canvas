@@ -8,6 +8,7 @@ import { isOfficialBuiltinModel } from './genModelChannel';
 import { allowsLocalNoAuth } from './localApiAuth';
 import { isOpenRouterModel } from '../config/openRouterModels';
 import { isOpenAiOfficialModel } from '../config/openAiOfficialModels';
+import { isGoogleOfficialModel } from '../config/googleOfficialModels';
 import { isMetasoModel } from '../config/api.constants';
 import { getRunwareSendPlatform, isRunwareModel, resolveSoonRunwareApiKey } from './runwareSoon';
 import { isReplicateModel } from './replicate';
@@ -104,7 +105,7 @@ export function resolveNodeApiKey(
         return stripApiKeyWrapper(resolveModelConfigApiKey({ id: options?.modelId || '', key: configKey || '',
             savedApiKeyId: options?.modelSavedApiKeyId || undefined }, ''));
     }
-    if (isOpenAiOfficialModel(options?.modelId) || isOfficialBuiltinModel(options?.modelId) || isMetasoModel(options?.modelId || undefined)) {
+    if (isOpenAiOfficialModel(options?.modelId) || isGoogleOfficialModel(options?.modelId) || isOfficialBuiltinModel(options?.modelId) || isMetasoModel(options?.modelId || undefined)) {
         return stripApiKeyWrapper(resolveModelConfigApiKey({
             id: options?.modelId || '', key: configKey || '',
             savedApiKeyId: options?.modelSavedApiKeyId || undefined,

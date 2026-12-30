@@ -1,6 +1,7 @@
 import type { ApiConfig } from './api.types';
 import { isOpenRouterModel } from './openRouterModels';
 import { isOpenAiOfficialModel } from './openAiOfficialModels';
+import { getGoogleOfficialChatConfig, isGoogleChatOfficialModel } from './googleOfficialModels';
 import { isRunwareModel } from '../utils/runwareSoon';
 import { isRunningHubModel } from '../utils/runningHubApi';
 import { createCustomMediaProtocol, validateCustomMediaProtocol } from './customMediaProtocol';
@@ -36,9 +37,15 @@ export function getCustomModelConfig(id: string): ApiConfig | undefined {
     return customConfigs.get(id);
 }
 
+export function getEffectiveModelNativeChat(id: string | null | undefined): ApiConfig['nativeChat'] {
+    const key = String(id || '').trim();
+    if (!key) return undefined;
+    return customConfigs.get(key)?.nativeChat ?? getGoogleOfficialChatConfig(key)?.nativeChat;
+}
+
 export function resolveCustomChatProtocol(config: (Pick<ApiConfig, 'isCustom' | 'type' | 'chatProtocol'> & { id?: string; url?: string; modelName?: string }) | undefined, fallback: 'chat' | 'responses'): 'chat' | 'responses' {
     if (isOpenAiOfficialModel(config?.id)) return 'responses';
-    if (isOpenRouterModel(config?.id) || isRunwareModel(config?.id) || isRunningHubModel(config?.id)) return 'chat';
+    if (isGoogleChatOfficialModel(config?.id) || isOpenRouterModel(config?.id) || isRunwareModel(config?.id) || isRunningHubModel(config?.id)) return 'chat';
     return config?.isCustom && config.type === 'Chat' && config.chatProtocol
         ? config.chatProtocol : soonDirectChatProtocol(config?.url, config?.modelName, config?.id) ?? fallback;
 }

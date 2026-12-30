@@ -51,7 +51,7 @@ export function LayerSplitPanel({
     const [activeDropdown, setActiveDropdown] = useState<NodeDropdownActive>(null);
     const [chatMenu, setChatMenu] = useState<ChatModelDropdownActive>(null);
     const { iterative, setIterative, iterativeRounds, setIterativeRounds, reviewChatId, setReviewChatId, reviewChatGroup, setReviewChatGroup } = session;
-    const iterativeChannel = channel === 'nb3' || channel === 'flow';
+    const iterativeChannel = channel === 'nb3' || channel === 'nb3-google' || channel === 'flow';
     const reviewModels = useMemo(() => (iterative && iterativeChannel ? layerSplitReviewChatModels(reviewChatId || '') : []), [iterative, iterativeChannel, reviewChatId, isSubmitting]);
     const reviewValue = reviewModels.some(m => m.id === reviewChatId) ? reviewChatId : reviewModels[0]?.id || '';
     const reviewConfig = reviewModels.find(m => m.id === reviewValue);
@@ -79,7 +79,7 @@ export function LayerSplitPanel({
             <div className="flex h-12 w-full items-center justify-between px-4">
                 <span className="text-sm font-semibold"> {tUi(T.panelTitle)}</span>
                 <span className={`text-xs ${isDark ? 'text-zinc-400' : 'text-zinc-500'}`}>
-                    {channel === 'nb3' || channel === 'flow' ? tUi('3–6 层（含背景）') : isLayerSplit55Channel(channel) ? tUi('最多 30 层') : T.regionLimit(LAYER_SPLIT_MAX_REGIONS)}
+                    {channel === 'nb3' || channel === 'nb3-google' || channel === 'flow' ? tUi('3–6 层（含背景）') : isLayerSplit55Channel(channel) ? tUi('最多 30 层') : T.regionLimit(LAYER_SPLIT_MAX_REGIONS)}
                 </span>
             </div>
 

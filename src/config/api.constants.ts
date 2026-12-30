@@ -5,6 +5,20 @@ import { KLING_COMFLY_CONFIGS, KLING_OFFICIAL_CONFIGS, getKlingOfficialModel } f
 import { METASO_IMAGE_API_MODEL, METASO_IMAGE_MODEL_ID, METASO_IMAGE_PROTOCOL, METASO_IMAGE_RATIOS, METASO_IMAGE_RESOLUTIONS } from './metasoImage';
 import { GEMINI_WEB_VIDEO_RATIOS, geminiVideoMode } from './geminiWebModels';
 import { OFFICIAL_IMAGE_CONFIGS, getOfficialImageConfig } from './officialImageModels';
+import {
+    GOOGLE_OFFICIAL_CHAT_CONFIGS,
+    GOOGLE_OFFICIAL_VIDEO_CONFIGS,
+    GOOGLE_OMNI_OFFICIAL_RESOLUTIONS,
+    GOOGLE_VEO_LITE_OFFICIAL_RESOLUTIONS,
+    GOOGLE_VEO_OFFICIAL_DURATIONS,
+    GOOGLE_VEO_OFFICIAL_RESOLUTIONS,
+    isGoogleChatOfficialModel,
+    isGoogleImageOfficialModel,
+    isGoogleOfficialModel,
+    isGoogleOmniOfficialModel,
+    isGoogleVeoOfficialModel,
+    isGoogleVideoOfficialModel,
+} from './googleOfficialModels';
 // API 常量配置
 // 这里集中管理所有 API 端点和默认配置，方便一键切换
 
@@ -1488,8 +1502,6 @@ export const DELETED_MODEL_IDS = [
     'grsai-nano-banana-fast',
     'grsai-nano-banana-pro',
     'grsai-nano-banana-2',
-    'veo-3.1-official',
-    'veo-3.1-fast-official',
     'z-image-turbo', // 已移除第三方 Z-Image Turbo，保留官方 z-image-official
     'gpt-5-1',
     'gpt-5-2',
@@ -1823,7 +1835,7 @@ export function buildSunoInspirationHintTags(prompt: string, extraStyle?: string
 // ============================================
 
 /** 默认模型清单版本：变更 DEFAULT_API_CONFIGS / DELETED_MODEL_IDS 时递增，触发本地配置合并 */
-export const DEFAULT_API_CONFIGS_REVISION = '20261228-t8star-comfly-sync';
+export const DEFAULT_API_CONFIGS_REVISION = '20261230-google-official-channel';
 
 export const DEFAULT_API_CONFIGS: ApiConfig[] = [
     // ========== Chat Models ==========
@@ -2284,6 +2296,7 @@ export const DEFAULT_API_CONFIGS: ApiConfig[] = [
     },
     ...OPENROUTER_CHAT_CONFIGS,
     ...OPENAI_OFFICIAL_CHAT_CONFIGS,
+    ...GOOGLE_OFFICIAL_CHAT_CONFIGS,
     ...OPENROUTER_IMAGE_CONFIGS,
     ...OPENROUTER_VIDEO_CONFIGS,
 
@@ -2400,8 +2413,9 @@ export const DEFAULT_API_CONFIGS: ApiConfig[] = [
         key: '',
         url: DEFAULT_BASE_URL,
     },
-    // 官方图像模型：与原生接口和参数保持一致。
+    // 官方图像与谷歌官方视频模型：与原生接口和参数保持一致。
     ...OFFICIAL_IMAGE_CONFIGS,
+    ...GOOGLE_OFFICIAL_VIDEO_CONFIGS,
     ...KLING_OFFICIAL_CONFIGS.filter(c => c.type === 'Video'),
     ...KLING_COMFLY_CONFIGS,
     { 
@@ -4255,8 +4269,8 @@ export function getRatiosForModel(modelId: string | undefined): string[] {
     if (isMuseVideoModel(modelId)) return [...MUSE_VIDEO_RATIOS];
     if (isSandAiMagi2Model(modelId)) return [...SAND_AI_MAGI2_RATIOS];
     if (isSeedance26SoonModel(modelId)) return [...SEEDANCE_26_SOON_RATIOS];
-    // Veo（Comfly / Fal / Gemini Official）：上游仅稳支持 16:9 / 9:16
-    if (isVeoVideoUiModel(modelId) || isGeminiVeoOfficialModel(modelId)) {
+    // Veo / Omni Official（Comfly / Fal / Google Official）：上游仅稳支持 16:9 / 9:16
+    if (isVeoVideoUiModel(modelId) || isGeminiVeoOfficialModel(modelId) || isGoogleOmniOfficialModel(modelId)) {
         return [...VEO31_FAL_RATIOS];
     }
     if (modelId === 'codex-image') {
@@ -4675,7 +4689,7 @@ export function getResolutionsForModel(
         return [...GROK_IMAGE_RESOLUTIONS];
     }
     if (isGrok3VideoFalModel(modelId)) return ['480p', '720p'];
-    if (isGeminiOmniFlashFalModel(modelId) || isGeminiOmniFlashSoonModel(modelId)) return [...GEMINI_OMNI_FLASH_FAL_RESOLUTIONS];
+    if (isGeminiOmniFlashFalModel(modelId) || isGeminiOmniFlashSoonModel(modelId) || isGoogleOmniOfficialModel(modelId)) return [...GOOGLE_OMNI_OFFICIAL_RESOLUTIONS];
     if (isFlux3VideoFalModel(modelId)) return [...FLUX_3_FAL_RESOLUTIONS];
     if (isKlingO3FalFamily(modelId)) return [];
     if (isHappyHorseFalModel(modelId)) return [...HAPPY_HORSE_FAL_RESOLUTIONS];
@@ -4703,8 +4717,12 @@ export function getResolutionsForModel(
     // Veo 3.1 Fast / Lite 支持 720P 和 1080P
     if (isVeo31FastModel(modelId)) return ['720P', '1080P'];
     if (isVeo31LiteModel(modelId)) return ['720P', '1080P'];
-    // Veo 3.1 / Veo 3.1 Fast 官方接口：支持 720p/1080p/4k（UI 用 720P/1080P/4K）
-    if (isGeminiVeoOfficialModel(modelId)) return ['720P', '1080P', '4K'];
+    // Veo 3.1 / Fast / Lite 官方接口：3.1 与 Fast 支持 720p/1080p/4k，Lite 支持 720p/1080p
+    if (isGeminiVeoOfficialModel(modelId)) {
+        return modelId === 'veo-3.1-lite-official'
+            ? [...GOOGLE_VEO_LITE_OFFICIAL_RESOLUTIONS]
+            : [...GOOGLE_VEO_OFFICIAL_RESOLUTIONS];
+    }
     // Veo 3.1 (veo3.1-components) 支持 720P, 1080P 和 4K
     if (isVeoModel(modelId) && !isVeo31ProModel(modelId)) return ['720P', '1080P', '4K'];
     // Hailuo 2.0 支持 512P, 768P, 1080P
@@ -5192,6 +5210,7 @@ export function getDurationsForModel(
     if (modelId.includes('sora-2-pro')) return ['4s', '8s', '10s', '12s', '15s', '25s'];
     if (modelId.includes('sora')) return ['4s', '5s', '8s', '10s', '12s', '15s'];
     if (isVeo31VideoFalModel(modelId)) return [...VEO31_FAL_DURATIONS];
+    if (isGeminiVeoOfficialModel(modelId)) return [...GOOGLE_VEO_OFFICIAL_DURATIONS];
     if (modelId.includes('veo')) return ['8s'];
     if (isGrok3VideoFalModel(modelId)) return GROK_3_VIDEO_FAL_DURATIONS;
     if (isGeminiOmniFlashFalModel(modelId)) return [...GEMINI_OMNI_FLASH_FAL_DURATIONS];
@@ -5249,7 +5268,8 @@ export function getDefaultDurationForModel(modelId: string | undefined): string 
     if (modelId === 'grok-3') return '10s';
     if (modelId === 'grok-3-fal') return '6s';
     if (isGeminiOmniFlashSoonModel(modelId)) return '5s';
-    if (isGeminiOmniFlashFalModel(modelId)) return '8s';
+    if (isGeminiOmniFlashFalModel(modelId) || isGoogleOmniOfficialModel(modelId)) return '8s';
+    if (isGeminiVeoOfficialModel(modelId)) return '8s';
     if (isFlux3VideoFalModel(modelId)) return '5s';
     if (isKlingO3FalFamily(modelId)) return '5s';
     if (isHappyHorseFalModel(modelId)) return '5s';
@@ -5653,9 +5673,10 @@ export function supportsStartEndFrames(modelId: string | undefined): boolean {
         isMetasoVideoModel(modelId) ||
         // MiniMax H3 Max - Fal：首尾帧 image_url + end_image_url；全能参考 reference-to-video；Turbo 文生/图生 h3-max-turbo；导演模式 WMA WebRTC；参考导演 reference-director；相机控制 camera-controls；口型同步 lip-sync/image-to-video；画幅扩展 reframe-video
         isMiniMaxH3MaxFalModel(modelId) ||
-        // Gemini Omni Flash 常规生产：veo_start / veo_end（Fal 与 Soon 同一套节点）
+        // Gemini Omni Flash 常规生产：veo_start / veo_end（Fal、Soon 与 Google 官方同一套节点）
         isGeminiOmniFlashFalModel(modelId) ||
         isGeminiOmniFlashSoonModel(modelId) ||
+        isGoogleOmniOfficialModel(modelId) ||
         // Flux 3 Fal 常规生产：veo_start / veo_end → first-last-frame
         isFlux3VideoFalModel(modelId) ||
         // Kling O3 Fal（Omni Pro / Native 4K）常规生产：veo_start / veo_end
@@ -5895,18 +5916,24 @@ export function isGrsaiModel(modelId: string | undefined): boolean {
     return modelId.startsWith('grsai-nano-banana');
 }
 
+export {
+    isGoogleImageOfficialModel,
+    isGoogleOfficialModel,
+    isGoogleOmniOfficialModel,
+    isGoogleVeoOfficialModel,
+    isGoogleVideoOfficialModel,
+};
+
 export function isGeminiImageOfficialModel(modelId: string | undefined): boolean {
-    if (!modelId) return false;
-    return getOfficialImageConfig(modelId)?.url === GEMINI_IMAGE_OFFICIAL_BASE_URL;
+    return isGoogleImageOfficialModel(modelId);
 }
 
 /**
  * 检查是否为谷歌 Veo 官方视频模型（Gemini API / v1beta / predictLongRunning）
- * 包含：Veo 3.1 官、Veo 3.1 Fast 官
+ * 包含：Veo 3.1、Veo 3.1 Fast、Veo 3.1 Lite
  */
 export function isGeminiVeoOfficialModel(modelId: string | undefined): boolean {
-    if (!modelId) return false;
-    return modelId === 'veo-3.1-official' || modelId === 'veo-3.1-fast-official';
+    return isGoogleVeoOfficialModel(modelId);
 }
 
 

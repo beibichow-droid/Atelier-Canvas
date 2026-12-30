@@ -1,4 +1,9 @@
 import { isKlingOfficialModel } from '../../../config/klingOfficial';
+import {
+  googleImageOfficialSupportsVideoInput,
+  googleVeoOfficialSupportsReferenceAndExtend,
+} from '../../../config/googleOfficialModels';
+import { isNanoBanana3FalModel } from '../../../utils/nanoBanana3Fal';
 import { useMemo } from 'react';
 import type { GenImageVideoNodeInlineProps, ConnectedInputItem } from './types/genImageVideoNodeTypes';
 import { isGrok15VideoUiModel, isGeminiOmniFlashCanvasModel, isKlingO3FalFamily, isHappyHorseFalModel, isKlingV4FalModel, isFlux3VideoFalModel, isOminiVideoModel, isMiniMaxH3Model, isMetasoVideoModel, isMiniMaxH3MaxFalModel, isWan30VideoFamily } from "../../../config/api.constants";
@@ -50,6 +55,13 @@ export function useGenConnectedReferences({ node, currentModel, getConnectedInpu
             (node.settings || {}) as Record<string, unknown>,
           )
         : "";
+      const veoOfficialAcceptVideo =
+        googleVeoOfficialSupportsReferenceAndExtend(currentModel) &&
+        String(node.settings?.veoOfficialWorkflowMode || "t2v") === "extend";
+      const genImageAcceptsVideo =
+        node.type === "gen-image" &&
+        (isNanoBanana3FalModel(currentModel) ||
+          googleImageOfficialSupportsVideoInput(currentModel));
       // Grok 1.5：常规生产/参考视频只吃图片；视频仅剪辑/扩展接纳
       const grok15AcceptVideo =
         grok15Mode === "edit" || grok15Mode === "extend";
@@ -79,11 +91,17 @@ export function useGenConnectedReferences({ node, currentModel, getConnectedInpu
           isKlingO3FalFamily(currentModel) ||
           isHappyHorseFalModel(currentModel) ||
           isKlingV4FalModel(currentModel) ||
-          isFlux3VideoFalModel(currentModel)) &&
+          isFlux3VideoFalModel(currentModel) ||
+          googleVeoOfficialSupportsReferenceAndExtend(currentModel)) &&
         getConnectedInputItems
           ? (getConnectedInputItems(node.id) || [])
               .filter((x) => {
                 if (!x?.type) return false;
+                if (googleVeoOfficialSupportsReferenceAndExtend(currentModel)) {
+                  if (x.type === "image") return !veoOfficialAcceptVideo;
+                  if (x.type === "video") return veoOfficialAcceptVideo;
+                  return false;
+                }
                 if (isGrok15VideoUiModel(currentModel)) {
                   if (x.type === "image") return true;
                   if (x.type === "video") return grok15AcceptVideo;
@@ -122,20 +140,38 @@ export function useGenConnectedReferences({ node, currentModel, getConnectedInpu
               .filter(filt)
           : getConnectedInputItems
             ? (getConnectedInputItems(node.id) || [])
-                .filter((x) => node.type !== "gen-image" || x.type === "image")
+                .filter(
+                  (x) =>
+                    node.type !== "gen-image" ||
+                    x.type === "image" ||
+                    (genImageAcceptsVideo && x.type === "video"),
+                )
                 .map((x) => String(x.url).trim())
                 .filter(filt)
             : (getConnectedInputImages(node.id) || [])
                 .map((u) => String(u).trim())
-                .filter((u) => filt(u) && (node.type !== "gen-image" || !isVideoUrl(u)));
+                .filter(
+                  (u) =>
+                    filt(u) &&
+                    (node.type !== "gen-image" || genImageAcceptsVideo || !isVideoUrl(u)),
+                );
       const fromSettings = (
         (node.settings?.referenceImages as string[] | undefined) || []
       )
         .map((u) => String(u).trim())
-        .filter((u) => filt(u) && (node.type !== "gen-image" || !isVideoUrl(u)));
+        .filter(
+          (u) =>
+            filt(u) &&
+            (node.type !== "gen-image" || genImageAcceptsVideo || !isVideoUrl(u)),
+        );
       const connectionAssetIds = getConnectedInputItems
         ? (getConnectedInputItems(node.id) || [])
-            .filter((x) => node.type !== "gen-image" || x.type === "image")
+            .filter(
+              (x) =>
+                node.type !== "gen-image" ||
+                x.type === "image" ||
+                (genImageAcceptsVideo && x.type === "video"),
+            )
             .map((x) => x?.assetId)
         : [];
       const order = (node.settings?.inputImageOrder as string[] | undefined)
@@ -162,6 +198,7 @@ export function useGenConnectedReferences({ node, currentModel, getConnectedInpu
       node.settings?.happyHorseWorkflowMode,
       node.settings?.klingV4FalWorkflowMode,
       node.settings?.flux3WorkflowMode,
+      node.settings?.veoOfficialWorkflowMode,
       nodeDirtyVersion,
       connections,
     ]);
@@ -211,11 +248,26 @@ export function useGenConnectedReferences({ node, currentModel, getConnectedInpu
             (node.settings || {}) as Record<string, unknown>,
           )
         : "";
+      const veoOfficialAcceptVideo =
+        googleVeoOfficialSupportsReferenceAndExtend(currentModel) &&
+        String(node.settings?.veoOfficialWorkflowMode || "t2v") === "extend";
+      const genImageAcceptsVideo =
+        node.type === "gen-image" &&
+        (isNanoBanana3FalModel(currentModel) ||
+          googleImageOfficialSupportsVideoInput(currentModel));
       const flux3AcceptVideo = flux3Mode
         ? flux3FalWorkflowAcceptsConnectedVideo(flux3Mode)
         : false;
       return items.filter((x) => {
         if (!x?.type) return false;
+        if (node.type === "gen-image") {
+          return x.type === "image" || (genImageAcceptsVideo && x.type === "video");
+        }
+        if (googleVeoOfficialSupportsReferenceAndExtend(currentModel)) {
+          if (x.type === "image") return !veoOfficialAcceptVideo;
+          if (x.type === "video") return veoOfficialAcceptVideo;
+          return false;
+        }
         if (isGrok15VideoUiModel(currentModel)) {
           if (x.type === "image") return true;
           if (x.type === "video") return grok15AcceptVideo;
@@ -261,6 +313,7 @@ export function useGenConnectedReferences({ node, currentModel, getConnectedInpu
       node.settings?.happyHorseWorkflowMode,
       node.settings?.klingV4FalWorkflowMode,
       node.settings?.flux3WorkflowMode,
+      node.settings?.veoOfficialWorkflowMode,
     ]);
 
     return { connectedImages, connectedImageItems };

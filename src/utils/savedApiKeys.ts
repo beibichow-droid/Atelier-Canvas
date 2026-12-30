@@ -6,6 +6,7 @@ import { isOtherEndpointKey, loadEndpointConnections, sharedEndpointId, type Sha
 import { isDeletedApiKeyId } from './deletedApiKeyIds';
 import { isOpenRouterModel } from '../config/openRouterModels';
 import { isOpenAiOfficialModel } from '../config/openAiOfficialModels';
+import { isGoogleOfficialModel } from '../config/googleOfficialModels';
 import { isSoonStudioOpenRouterSend, resolveOpenRouterSoonApiKey } from './openRouterSoon';
 import { getRunwareSendPlatform, isRunwareModel, resolveSoonRunwareApiKey } from './runwareSoon';
 import { isReplicateModel } from './replicate';
@@ -103,7 +104,7 @@ export function resolveModelConfigApiKey(
     if (isRunwareModel(config?.id) && getRunwareSendPlatform() === 'soon') return resolveSoonRunwareApiKey();
     if (isDeletedApiKeyId(config?.savedApiKeyId)) return '';
     const fromSaved = getSavedApiKeyById(config?.savedApiKeyId);
-    if (isOpenAiOfficialModel(config?.id)) return String(fromSaved?.key || config?.key || '').trim();
+    if (isOpenAiOfficialModel(config?.id) || isGoogleOfficialModel(config?.id)) return String(fromSaved?.key || config?.key || '').trim();
     if (isRunwareModel(config?.id) || isReplicateModel(config?.id)) return String(fromSaved?.key || config?.key || '').trim();
     // RunningHub：模型 Key → RH 工作流节点已保存的 Key；不使用全局中转 Key
     if (isRunningHubModel(config?.id)) return String(fromSaved?.key || config?.key || '').trim() || readSharedRunningHubKey();

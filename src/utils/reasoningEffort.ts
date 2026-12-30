@@ -32,6 +32,13 @@ import {
 import { applyMimoOfficialChatMode, isMimoOfficialChatModel, isMimoOfficialUrl } from './mimoOfficial';
 import { isOpenRouterModel, isOpenRouterUrl, getOpenRouterReasoning, normalizeOpenRouterEffort, applyOpenRouterRequestOptions } from '../config/openRouterModels';
 import { isOpenAiOfficialModel, getOpenAiOfficialEfforts, type OpenAiOfficialEffort } from '../config/openAiOfficialModels';
+import {
+    getGoogleOfficialChatEfforts,
+    getGoogleOfficialDefaultChatEffort,
+    isGoogleChatOfficialModel,
+    isGoogleOfficialUrl,
+    type GoogleOfficialChatEffort,
+} from '../config/googleOfficialModels';
 import { getRunwareModel, schemaOptions } from '../config/runwareModels';
 import { isRunwareModel } from './runwareSoon';
 import { isRunningHubModel } from './runningHubApi';
@@ -244,6 +251,7 @@ export function usesGemini31VariantSendModel(
     modelId?: string | null,
     modelName?: string | null,
 ): boolean {
+    if (isGoogleChatOfficialModel(modelId)) return false;
     if (modelKeyInSet(GEMINI_31_VARIANT_MODEL_IDS, modelId, modelName)) return true;
     return matchGemini31VariantModel(String(modelId || '')) || matchGemini31VariantModel(String(modelName || ''));
 }
@@ -252,6 +260,7 @@ export function usesGemini35VariantSendModel(
     modelId?: string | null,
     modelName?: string | null,
 ): boolean {
+    if (isGoogleChatOfficialModel(modelId)) return false;
     if (modelKeyInSet(GEMINI_35_VARIANT_MODEL_IDS, modelId, modelName)) return true;
     return matchGemini35VariantModel(String(modelId || '')) || matchGemini35VariantModel(String(modelName || ''));
 }
@@ -269,6 +278,7 @@ export function usesGeminiThinkingSendModel(
     modelId?: string | null,
     modelName?: string | null,
 ): boolean {
+    if (isGoogleChatOfficialModel(modelId)) return false;
     const id = String(modelId || '').trim().toLowerCase();
     const name = String(modelName || '').trim().toLowerCase();
     if (GEMINI_FLASH_THINKING_MODEL_IDS.has(id) || GEMINI_FLASH_THINKING_MODEL_IDS.has(name)) {
@@ -356,6 +366,10 @@ export function getReasoningEffortOptionsForModel(
     if (geminiWebMode(modelId)) return geminiWebMode(modelId) === 'auto' ? [] : GEMINI_WEB_EFFORTS;
     if (isOpenAiOfficialModel(modelId)) return getOpenAiOfficialEfforts(modelId).map(value => ({ value,
         label: ({ none: '关闭', low: '轻度', medium: '中', high: '高', xhigh: '极高', max: '最大' })[value] }));
+    if (isGoogleChatOfficialModel(modelId)) return getGoogleOfficialChatEfforts(modelId, modelName).map(value => ({
+        value,
+        label: ({ minimal: '极轻', low: '轻度', medium: '中', high: '高', xhigh: '极高' })[value],
+    }));
     if (isRunningHubModel(modelId)) return getRunningHubLlmModel(modelId)?.reasoning ? REASONING_EFFORT_OPTIONS : [];
     if (isRunwareModel(modelId)) return schemaOptions(getRunwareModel(modelId)?.request.properties.settings?.properties?.thinkingLevel)
         .filter(value => value !== 'adaptive').map(value => String(value).toLowerCase() === 'off' ? 'none' : String(value).toLowerCase())
@@ -389,6 +403,18 @@ export function normalizeReasoningEffortForModel(
         if (value === 'none' || value === 'minimal' || value === 'low') return efforts[0] || 'medium';
         if (value === 'max' || value === 'ultra') return efforts.at(-1) || 'high';
         return 'high';
+    }
+    if (isGoogleChatOfficialModel(modelId)) {
+        const efforts = getGoogleOfficialChatEfforts(modelId, modelName);
+        const defaultEffort = getGoogleOfficialDefaultChatEffort(modelId, modelName);
+        if (efforts.includes(value as GoogleOfficialChatEffort)) return value as GoogleOfficialChatEffort;
+        if (value === 'none' || value === 'minimal') return efforts[0] || defaultEffort;
+        if (value === 'low') return efforts.includes('low') ? 'low' : (efforts[0] || defaultEffort);
+        if (value === 'medium') return efforts.includes('medium') ? 'medium' : defaultEffort;
+        if (value === 'xhigh' || value === 'max' || value === 'ultra' || value === 'persistent') {
+            return efforts[efforts.length - 1] || defaultEffort;
+        }
+        return defaultEffort;
     }
     if (isRunwareModel(modelId) || isRunningHubModel(modelId)) {
         const options = getReasoningEffortOptionsForModel(modelId);
@@ -523,6 +549,7 @@ export function resolveThinkingSendModelName(
     const rawName = String(modelName || '').trim();
     if (isRunwareModel(modelId) || isRunningHubModel(modelId)) return rawName;
     if (isOpenRouterModel(modelId)) return rawName;
+    if (isGoogleChatOfficialModel(modelId) || isGoogleOfficialUrl(baseUrl)) return rawName;
     const source = rawName || String(modelId || '').trim();
     if (usesClaudeAdaptiveThinking(modelId, source)) return source.replace(/-thinking$/i, '');
     if (!effort) return rawName;
@@ -556,6 +583,7 @@ export function supportsReasoningEffortForModel(
 ): boolean {
     if (geminiWebMode(modelId)) return geminiWebMode(modelId) !== 'auto';
     if (isOpenAiOfficialModel(modelId)) return getOpenAiOfficialEfforts(modelId).length > 0;
+    if (isGoogleChatOfficialModel(modelId)) return getGoogleOfficialChatEfforts(modelId, modelName).length > 0;
     if (isRunwareModel(modelId) || isRunningHubModel(modelId)) return getReasoningEffortOptionsForModel(modelId).length > 0;
     if (isOpenRouterModel(modelId)) return !!getOpenRouterReasoning(modelId)?.efforts.length;
     if (usesClaudeAdaptiveThinking(modelId, modelName)) return true;
@@ -685,6 +713,19 @@ export function applyReasoningEffortToChatCompletionsBody(
     effort?: ReasoningEffort | null,
     ctx?: ReasoningEffortApplyCtx | null,
 ): Record<string, unknown> {
+    if (isGoogleChatOfficialModel(ctx?.modelId) || isGoogleOfficialUrl(ctx?.baseUrl)) {
+        const rawModel = typeof body.model === 'string' ? body.model : '';
+        const googleId = isGoogleChatOfficialModel(ctx?.modelId)
+            ? ctx!.modelId!
+            : `google:${rawModel.replace(/^models\//i, '').trim()}`;
+        if (effort) {
+            body.reasoning_effort = normalizeReasoningEffortForModel(googleId, effort, rawModel);
+        }
+        if (ctx?.webSearchEnabled) {
+            body.google_search = true;
+        }
+        return body;
+    }
     if (isRunwareModel(ctx?.modelId) || isRunningHubModel(ctx?.modelId)) {
         if (effort) body.reasoning_effort = normalizeReasoningEffortForModel(ctx?.modelId, effort);
         return body;

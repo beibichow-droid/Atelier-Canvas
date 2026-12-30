@@ -2,6 +2,7 @@ import { KLING_45_REPLICATE } from '../utils/replicate';
 import { KLING_45_FAL } from '../utils/kling45Fal';
 import { KLING_COMFLY_CONFIGS, KLING_OFFICIAL_CONFIGS } from './klingOfficial';
 import { OFFICIAL_IMAGE_CONFIGS } from './officialImageModels';
+import { GOOGLE_OFFICIAL_CHAT_CONFIGS, GOOGLE_OFFICIAL_VIDEO_CONFIGS } from './googleOfficialModels';
 // API 配置 - 统一管理所有模型的 API 接口
 import { ApiConfig, type ApiType } from './api.types';
 import { SEEDANCE_ARK_OFFICIAL_URL } from '../utils/seedanceArkUrl';
@@ -140,6 +141,7 @@ export const DEFAULT_API_CONFIGS: ApiConfig[] = [
     { id: 'glm-5.4', provider: 'GLM 5.4', modelName: 'glm-5.4', type: 'Chat', key: '', url: DEFAULT_BASE_URL },
     { id: 'qwen3.8-max', provider: 'Qwen 3.8 Max', modelName: 'qwen3.8-max', type: 'Chat', key: '', url: DEFAULT_BASE_URL },
     { id: 'doubao-seed-2-0-pro-260215', provider: 'Seed 2.0 Pro', modelName: 'doubao-seed-2-0-pro-260215', type: 'Chat', key: '', url: SEEDANCE_ARK_OFFICIAL_URL },
+    ...GOOGLE_OFFICIAL_CHAT_CONFIGS,
 
     // Image Models - 图像生成模型
     { id: 'nano-banana', provider: 'Nano Banana', modelName: 'nano-banana', type: 'Image', key: '', url: DEFAULT_BASE_URL },
@@ -154,8 +156,9 @@ export const DEFAULT_API_CONFIGS: ApiConfig[] = [
     { id: 'gemini-3.1-flash-lite-image-fal', provider: 'Nano Banana 2 Lite - Fal', modelName: 'google/nano-banana-2-lite', type: 'Image', key: '', url: DEFAULT_BASE_URL },
     { id: 'gemini-3.1-flash-image-preview-fal', provider: 'Nano Banana 2 - Fal', modelName: 'nano-banana-2', type: 'Image', key: '', url: DEFAULT_BASE_URL },
     { id: 'nano-banana-2-fal', provider: 'Nano Banana Pro - Fal', modelName: 'gemini-3-pro-image-preview', type: 'Image', key: '', url: DEFAULT_BASE_URL },
-    // 官方图像模型：与原生接口和参数保持一致。
+    // 官方图像与谷歌官方视频模型：与原生接口和参数保持一致。
     ...OFFICIAL_IMAGE_CONFIGS,
+    ...GOOGLE_OFFICIAL_VIDEO_CONFIGS,
     ...KLING_OFFICIAL_CONFIGS.filter(c => c.type === 'Video'),
     ...KLING_COMFLY_CONFIGS,
     { id: 'gpt-image', provider: 'GPT-4o Image', modelName: 'gpt-4o-image', type: 'Image', key: '', url: DEFAULT_BASE_URL },

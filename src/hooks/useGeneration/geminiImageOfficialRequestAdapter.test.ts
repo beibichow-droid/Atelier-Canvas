@@ -3,6 +3,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import {
     buildGeminiImageOfficialPayload,
+    extractGeminiImageOfficialOutput,
     pickGeminiImageOfficialSourceImages,
     planGeminiImageOfficialRequest,
     resolveGeminiImageOfficialImageSize,
@@ -147,4 +148,106 @@ it('useGeneration wires Gemini image official protocol helpers', () => {
     expect(source).toContain('buildGeminiImageOfficialPayload');
     expect(source).toContain('toGeminiImageOfficialInlineData');
     expect(source).not.toContain('refImages.slice(0, geminiImagePlan.maxRefs)');
+});
+
+it('supports Nano Banana 3 official 8K, transparent background, thinking, upscale, SVG layering, hard mask, video input, and search grounding', () => {
+    expect(resolveGeminiImageOfficialImageSize('8K')).toBe('8K');
+    const nb3Plan = planGeminiImageOfficialRequest({
+        currentModel: 'gemini-nano-banana-3-official',
+        baseUrl: 'https://generativelanguage.googleapis.com',
+        ratio: '1:8',
+        resolution: '8K',
+        settings: {
+            nb3Background: 'transparent',
+            nb3ThinkingLevel: 'high',
+            falEnableWebSearch: true,
+            nb3EnableImageSearch: true,
+        },
+    })!;
+    expect(nb3Plan.endpoint).toBe(
+        'https://generativelanguage.googleapis.com/v1beta/models/gemini-nano-banana-3:generateContent',
+    );
+    expect(nb3Plan.aspectRatio).toBe('1:8');
+    expect(nb3Plan.imageSize).toBe('8K');
+    expect(nb3Plan.background).toBe('TRANSPARENT');
+    expect(nb3Plan.thinkingLevel).toBe('HIGH');
+    expect(nb3Plan.enableWebSearch).toBe(true);
+    expect(nb3Plan.enableImageSearch).toBe(true);
+
+    const maskedPayload = buildGeminiImageOfficialPayload({
+        prompt: 'replace sky with aurora',
+        aspectRatio: nb3Plan.aspectRatio,
+        imageSize: nb3Plan.imageSize,
+        includeImageSize: nb3Plan.includeImageSize,
+        inlineDataParts: [toGeminiImageOfficialInlineData('data:image/png;base64,baseimg')],
+        maskPart: toGeminiImageOfficialInlineData('data:image/png;base64,maskimg'),
+        videoParts: [{ file_data: { file_uri: 'https://generativelanguage.googleapis.com/v1beta/files/v123', mime_type: 'video/mp4' } }],
+        background: nb3Plan.background,
+        thinkingLevel: nb3Plan.thinkingLevel,
+        enableWebSearch: nb3Plan.enableWebSearch,
+        enableImageSearch: nb3Plan.enableImageSearch,
+    });
+    expect(maskedPayload).toMatchObject({
+        contents: [
+            {
+                role: 'user',
+                parts: [
+                    { inline_data: { mime_type: 'image/png', data: 'baseimg' }, imageMetadata: { referenceType: 'BASE_IMAGE' } },
+                    { inline_data: { mime_type: 'image/png', data: 'maskimg' }, imageMetadata: { referenceType: 'MASK' } },
+                    { file_data: { file_uri: 'https://generativelanguage.googleapis.com/v1beta/files/v123', mime_type: 'video/mp4' } },
+                    { text: 'replace sky with aurora' },
+                ],
+            },
+        ],
+        generationConfig: {
+            responseModalities: ['TEXT', 'IMAGE'],
+            thinkingConfig: { thinkingLevel: 'HIGH' },
+            imageConfig: { aspectRatio: '1:8', imageSize: '8K', background: 'TRANSPARENT' },
+        },
+        tools: [{ google_search: { searchTypes: { webSearch: {}, imageSearch: {} } } }],
+    });
+
+    const upscalePlan = planGeminiImageOfficialRequest({
+        currentModel: 'gemini-nano-banana-3-official',
+        baseUrl: 'https://generativelanguage.googleapis.com',
+        ratio: '16:9',
+        resolution: '8K',
+        hasReferenceImage: true,
+        settings: { nb3OfficialTask: 'upscale', nb3Background: 'transparent', nb3ThinkingLevel: 'high' },
+    })!;
+    expect(upscalePlan.task).toBe('UPSCALE');
+    expect(upscalePlan.aspectRatio).toBeUndefined();
+    const upscalePayload = buildGeminiImageOfficialPayload({
+        prompt: 'ignored during direct upscale',
+        imageSize: upscalePlan.imageSize,
+        includeImageSize: upscalePlan.includeImageSize,
+        task: upscalePlan.task,
+        inlineDataParts: [toGeminiImageOfficialInlineData('data:image/png;base64,lowres')],
+    });
+    expect(upscalePayload).toEqual({
+        contents: [{ role: 'user', parts: [{ inline_data: { mime_type: 'image/png', data: 'lowres' } }] }],
+        generationConfig: {
+            responseModalities: ['IMAGE'],
+            imageConfig: { task: 'UPSCALE', imageSize: '8K' },
+        },
+    });
+
+    const extracted = extractGeminiImageOfficialOutput({
+        candidates: [
+            {
+                content: {
+                    parts: [
+                        { thought: true, inline_data: { mime_type: 'image/png', data: 'draft1' } },
+                        { inline_data: { mime_type: 'image/svg+xml', data: 'c3Zn' } },
+                        { inlineData: { mimeType: 'image/png', data: 'finalpng' } },
+                    ],
+                },
+            },
+        ],
+    });
+    expect(extracted).toEqual({
+        imageDataUrls: ['data:image/png;base64,finalpng'],
+        svgDataUrl: 'data:image/svg+xml;base64,c3Zn',
+        primaryIndex: 0,
+    });
 });

@@ -12,6 +12,8 @@ import {
     isFlux3VideoFalModel,
     resolveFlux3FalWorkflowMode,
 } from './flux3VideoFal';
+import { googleVeoOfficialSupportsReferenceAndExtend } from '../config/googleOfficialModels';
+import { resolveGeminiVeoOfficialWorkflowMode } from '../hooks/useGeneration/geminiVeoOfficialRequestAdapter';
 import { isMiniMaxH3MaxFalModel } from './minimaxH3MaxFal';
 import type { CanvasNode, Connection } from '../types';
 import { getCustomModelConfig } from '../config/customModelTemplates';
@@ -56,6 +58,9 @@ export function isGenVideoFramesMode(node: CanvasNode | undefined): boolean {
     }
     if (isFlux3VideoFalModel(model)) {
         return resolveFlux3FalWorkflowMode(settings) === 't2v';
+    }
+    if (googleVeoOfficialSupportsReferenceAndExtend(model)) {
+        return resolveGeminiVeoOfficialWorkflowMode(settings, model) === 't2v';
     }
     if (isMiniMaxH3MaxFalModel(model) && (Boolean(settings?.h3MaxFalTurbo) || Boolean(settings?.h3MaxFalDirector) || Boolean(settings?.h3MaxFalReferenceDirector) || Boolean(settings?.h3MaxFalCameraControls) || Boolean(settings?.h3MaxFalLipSync) || Boolean(settings?.h3MaxFalReframe))) {
         return false;

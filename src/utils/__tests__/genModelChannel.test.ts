@@ -49,7 +49,8 @@ it('classifies fal / official / jimeng / platform models', () => {
     expect(resolveGenModelChannel({ id: 'grok-imagine-image-quality-fal' })).toBe('fal');
     expect(resolveGenModelChannel({ id: 'grok-imagine-image-2.0-fal' })).toBe('fal');
     expect(resolveGenModelChannel({ id: 'grok-imagine-video-fal' })).toBe('fal');
-    expect(resolveGenModelChannel({ id: 'gemini-3-pro-image-official', provider: 'Gemini 3 Pro 官' })).toBe('official');
+    expect(resolveGenModelChannel({ id: 'gemini-3-pro-image-official', provider: 'Nano Banana Pro · Google' })).toBe('google');
+    expect(resolveGenModelChannel({ id: 'qwen-image-3.0-pro-official', provider: 'Qwen Image 3.0 Pro 官' })).toBe('official');
     expect(resolveGenModelChannel({ id: 'jimeng-cli-5.0' })).toBe('jimengCli');
     expect(resolveGenModelChannel({ id: 'gpt-image-2', provider: 'GPT Image 2' })).toBe('platform');
     expect(resolveGenModelChannel({ id: 'openrouter:openai/gpt-image-2', provider: 'GPT Image 2 · OpenRouter' })).toBe('openrouter');
@@ -66,13 +67,15 @@ it('shows only the selected channel', () => {
         { id: 'grok-imagine-image-fal', provider: 'Grok-Imagine - Fal' },
         { id: 'grok-imagine-image-quality-fal', provider: 'Grok-Quality - Fal' },
         { id: 'grok-imagine-image-2.0-fal', provider: 'Grok-Imagine 2.0 - Fal' },
-        { id: 'gemini-3-pro-image-official', provider: 'Gemini 3 Pro 官' },
+        { id: 'gemini-3-pro-image-official', provider: 'Nano Banana Pro · Google' },
+        { id: 'qwen-image-3.0-pro-official', provider: 'Qwen Image 3.0 Pro 官' },
         { id: 'jimeng-cli-5.0' },
     ];
     expect(filterModelsBySelectedGenChannel(models, 'platform').map((m) => m.id)).toEqual(['gpt-image-2']);
     expect(filterModelsBySelectedGenChannel(models, 'openai').map((m) => m.id)).toEqual(['codex-image']);
+    expect(filterModelsBySelectedGenChannel(models, 'google').map((m) => m.id)).toEqual(['gemini-3-pro-image-official']);
     expect(filterModelsBySelectedGenChannel(models, 'fal').map((m) => m.id)).toEqual(['gpt-image-2-fal', 'grok-imagine-image-fal', 'grok-imagine-image-quality-fal', 'grok-imagine-image-2.0-fal']);
-    expect(filterModelsBySelectedGenChannel(models, 'official').map((m) => m.id)).toEqual(['gemini-3-pro-image-official']);
+    expect(filterModelsBySelectedGenChannel(models, 'official').map((m) => m.id)).toEqual(['qwen-image-3.0-pro-official']);
     expect(filterModelsBySelectedGenChannel(models, 'jimengCli').map((m) => m.id)).toEqual(['jimeng-cli-5.0']);
 });
 

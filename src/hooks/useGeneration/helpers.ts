@@ -709,6 +709,43 @@ export const extractResultUrls = (
                 }
             }
         }
+
+        // 【Google Gemini 官方 generateContent 格式】candidates[0].content.parts[].inline_data / inlineData
+        const candidates = pollData.candidates as
+            | Array<{ content?: { parts?: Array<Record<string, unknown>> } }>
+            | undefined;
+        if (Array.isArray(candidates) && candidates.length > 0) {
+            const parts = candidates[0]?.content?.parts;
+            if (Array.isArray(parts) && parts.length > 0) {
+                const finalImages: string[] = [];
+                const thoughtImages: string[] = [];
+                for (const part of parts) {
+                    if (!part || typeof part !== 'object') continue;
+                    const inline = (part.inline_data ?? part.inlineData) as
+                        | { data?: string; mime_type?: string; mimeType?: string }
+                        | undefined;
+                    if (!inline || typeof inline.data !== 'string' || !inline.data.trim()) continue;
+                    const mime = String(inline.mime_type ?? inline.mimeType ?? 'image/png').trim() || 'image/png';
+                    if (mime.toLowerCase().includes('svg')) continue;
+                    const dataUrl = `data:${mime};base64,${inline.data.trim()}`;
+                    if (part.thought) {
+                        thoughtImages.push(dataUrl);
+                    } else {
+                        finalImages.push(dataUrl);
+                    }
+                }
+                const picked =
+                    finalImages.length > 0
+                        ? finalImages
+                        : thoughtImages.length > 0
+                          ? [thoughtImages[thoughtImages.length - 1]]
+                          : [];
+                if (picked.length > 0) {
+                    log('[Gemini Official] 从 candidates[0].content.parts 提取到图片:', picked.length, '张');
+                    return picked;
+                }
+            }
+        }
     }
 
     // 【新增】Wan 2.6 Image 官方 API 格式：output.choices[].message.content[]

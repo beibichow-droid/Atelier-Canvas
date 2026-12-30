@@ -4,7 +4,17 @@ import { isOpenAiImageOfficialModel } from '../../../config/officialImageModels'
 import { isMuseVideoModel, MUSE_VIDEO_VIP_RATIOS } from '../../../utils/museVideo';
 import { museVideoChannelGroup } from '../../../utils/soonVideoApi';
 import { MuseVideoSettings } from './MuseVideoSettings';
-import { NanoBanana3FalSettings, formatNanoBanana3FalSummary } from './NanoBanana3FalSettings';
+import {
+    GoogleOfficialImageSettings,
+    NanoBanana3FalSettings,
+    formatGoogleOfficialImageSummary,
+    formatNanoBanana3FalSummary,
+} from './NanoBanana3FalSettings';
+import {
+    googleVeoOfficialSupportsReferenceAndExtend,
+    isGoogleImageOfficialModel,
+    isNanoBanana3OfficialModel,
+} from '../../../config/googleOfficialModels';
 import { getJimengCanvasFixedImageCount, getJimengCanvasModel } from '../../../utils/jimengCanvasModels';
 import { KlingOfficialSettings } from '../../UI/KlingOfficialSettings';
 import { prepareGenVideoResolutionChange, prepareGenVideoDurationChange } from './prepareGenVideoParamChange';
@@ -922,8 +932,23 @@ export const GenFullBottomToolbar = memo(function GenFullBottomToolbar({ api }: 
                     ? tUi(formatKlingV4LongImageFalSummary((node.settings || {}) as Record<string, unknown>))
                     : undefined;
                 const isNb3Fal = isNanoBanana3FalModel(currentModel);
+                const isGoogleOfficialImage = isGoogleImageOfficialModel(currentModel);
                 const nb3FalSettingsSlot = isNb3Fal ? (
                     <NanoBanana3FalSettings
+                        settings={(node.settings || {}) as Record<string, unknown>}
+                        isDark={isDark}
+                        onUpdateSettings={(patch, memoryPatch) => {
+                            updateNode(node.id, {
+                                settings: { ...(node.settings || {}), ...patch },
+                            });
+                            if (memoryPatch) {
+                                saveModelSettings(currentModel, memoryPatch);
+                            }
+                        }}
+                    />
+                ) : isGoogleOfficialImage ? (
+                    <GoogleOfficialImageSettings
+                        currentModel={currentModel}
                         settings={(node.settings || {}) as Record<string, unknown>}
                         isDark={isDark}
                         onUpdateSettings={(patch, memoryPatch) => {
@@ -938,7 +963,12 @@ export const GenFullBottomToolbar = memo(function GenFullBottomToolbar({ api }: 
                 ) : undefined;
                 const nb3FalSummary = isNb3Fal
                     ? formatNanoBanana3FalSummary((node.settings || {}) as Record<string, unknown>)
-                    : undefined;
+                    : isGoogleOfficialImage
+                      ? formatGoogleOfficialImageSummary(
+                            currentModel,
+                            (node.settings || {}) as Record<string, unknown>,
+                        )
+                      : undefined;
                 const jimengBackgrounds = node.type === 'gen-image' ? getJimengCanvasModel(currentModel)?.backgrounds : undefined;
                 const jimengBackgroundSlot = jimengBackgrounds?.length ? (
                     <div className="mt-3">
@@ -1060,8 +1090,9 @@ export const GenFullBottomToolbar = memo(function GenFullBottomToolbar({ api }: 
                 const isHappyHorse = isHappyHorseFalModel(currentModel);
                 const isKlingV4Fal = isKlingV4FalModel(currentModel);
                 const isFlux3 = isFlux3VideoFalModel(currentModel);
-                const isListWorkflow = isGrok15 || isGeminiOmniFal || isKlingNative4k || isHappyHorse || isKlingV4Fal || isFlux3;
-                const showFramesSubMode = (isGeminiOmniFal || isKlingNative4k || isFlux3) &&
+                const isVeoOfficialMultiMode = googleVeoOfficialSupportsReferenceAndExtend(currentModel);
+                const isListWorkflow = isGrok15 || isGeminiOmniFal || isKlingNative4k || isHappyHorse || isKlingV4Fal || isFlux3 || isVeoOfficialMultiMode;
+                const showFramesSubMode = (isGeminiOmniFal || isKlingNative4k || isFlux3 || isVeoOfficialMultiMode) &&
                     (videoParams.grok15WorkflowMode || 't2v') === 't2v';
                 const museVip = isMuseVideoModel(currentModel) && museVideoChannelGroup(node.settings || {}) === 'vip';
                 const modeOptions = listVideoGenModeOptions(currentModel, node.settings || {});
@@ -1111,7 +1142,7 @@ export const GenFullBottomToolbar = memo(function GenFullBottomToolbar({ api }: 
                         onSelectRatio={(r) => {
                             applyRatioChange(r);
                         }}
-                        compactWorkflowPanel={isKling45 ? 'wide' : isSeedance25ApiWorkflowModel(currentModel) || isGeminiOmniFal || isKlingNative4k || isHappyHorse || isKlingV4Fal}
+                        compactWorkflowPanel={isKling45 ? 'wide' : isSeedance25ApiWorkflowModel(currentModel) || isGeminiOmniFal || isKlingNative4k || isHappyHorse || isKlingV4Fal || isVeoOfficialMultiMode}
                         framesModeOptions={
                             showFramesSubMode
                                 ? [
@@ -1620,6 +1651,24 @@ export const GenFullBottomToolbar = memo(function GenFullBottomToolbar({ api }: 
                 )}
             </div>
         )}
+        {node.type === 'gen-image' && isNanoBanana3OfficialModel(currentModel) && typeof node.settings?.nb3LastSvgUrl === 'string' && node.settings.nb3LastSvgUrl ? (
+            <button
+                type="button"
+                onClick={(e) => {
+                    e.stopPropagation();
+                    void downloadNb3SvgFile(String(node.settings?.nb3LastSvgUrl || ''));
+                }}
+                onMouseDown={(e) => e.stopPropagation()}
+                className={`node-dropdown-button flex items-center gap-1 px-2 py-1 rounded text-[10px] border shrink-0 ${
+                    isDark
+                        ? 'bg-transparent hover:bg-white/5 text-white border-white/30'
+                        : 'bg-transparent hover:bg-black/5 text-gray-900 border-gray-300'
+                }`}
+                title={tUi("下载上一次生成的分层 SVG 文件")}
+            >
+                {tUi("下载 SVG")}
+            </button>
+        ) : null}
         {node.type === 'gen-image' && isAnyNanoBananaFalModel(currentModel) && (() => {
             if (isNanoBanana3FalModel(currentModel)) {
                 // Nano Banana 3 Fal 参数已收拢至左侧 GenRatioResolutionPopover 弹层，底栏仅在存在分层 SVG 结果时按需显示快捷下载

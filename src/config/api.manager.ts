@@ -7,6 +7,7 @@ import type { ApiConfig, ApiEndpoint, ApiType } from './api.types';
 import { isAliyunVideoOfficialModel, normalizeAliyunVideoBaseUrl } from '../utils/aliyunVideoOfficial';
 import { isOpenRouterModel } from './openRouterModels';
 import { isOpenAiOfficialModel } from './openAiOfficialModels';
+import { isGoogleOfficialModel, normalizeGoogleOfficialBaseUrl } from './googleOfficialModels';
 import { resolveOpenRouterRequestBaseUrl } from '../utils/openRouterSoon';
 import { isReplicateModel, KLING_45_REPLICATE } from '../utils/replicate';
 import { isRunwareModel, resolveRunwareBaseUrl } from '../utils/runwareSoon';
@@ -339,6 +340,7 @@ export class ApiConfigManager {
         const metasoKeySource = configs.find(c => isMetasoModel(c.id) && (c.key || c.savedApiKeyId));
         const openRouterKeySource = configs.find(c => isOpenRouterModel(c.id) && c.type === 'Chat' && !c.isCustom && resolveModelConfigApiKey(c, ''));
         const openAiKeySource = configs.find(c => isOpenAiOfficialModel(c.id) && !c.isCustom && resolveModelConfigApiKey(c, ''));
+        const googleKeySource = configs.find(c => isGoogleOfficialModel(c.id) && !c.isCustom && resolveModelConfigApiKey(c, ''));
         const runwareKeySource = configs.find(c => isRunwareModel(c.id) && !c.isCustom && resolveModelConfigApiKey(c, ''));
         const seedanceKeySource = configs.find(c => c.id.startsWith('seedance-') && isVolcArkOfficialBuiltinModel(c.id) && resolveModelConfigApiKey(c, ''));
         const aliyunVideoKeySource = configs.find(c => isAliyunVideoOfficialModel(c.id) && resolveModelConfigApiKey(c, ''));
@@ -397,13 +399,14 @@ export class ApiConfigManager {
                 }
                 const runwareKey = isRunwareModel(defaultConfig.id) && !resolveModelConfigApiKey(existingConfig, '') ? runwareKeySource : undefined;
                 const openAiKey = isOpenAiOfficialModel(defaultConfig.id) && !existingConfig.key && !existingConfig.savedApiKeyId ? openAiKeySource : undefined;
+                const googleKey = isGoogleOfficialModel(defaultConfig.id) && !existingConfig.key && !existingConfig.savedApiKeyId ? googleKeySource : undefined;
                 orderedConfigs.push(withDeepSeekCapabilities({
                     ...defaultConfig,
                     modelName: defaultConfig.type === 'Chat' ? (isRunwareModel(defaultConfig.id) ? getRunwareModel(existingConfig.modelName)?.air : undefined) || existingConfig.modelName || defaultConfig.modelName : defaultConfig.modelName,
-                    key: existingConfig.key || openAiKey?.key || runwareKey?.key || defaultConfig.key,
-                    savedApiKeyId: openAiKey?.savedApiKeyId || runwareKey?.savedApiKeyId || existingConfig.savedApiKeyId,
-                    followGlobalBaseUrl: (getOfficialImageConfig(defaultConfig.id) || isKlingNativeOfficialModel(defaultConfig.id)) ? false : existingConfig.followGlobalBaseUrl,
-                    url,
+                    key: existingConfig.key || openAiKey?.key || googleKey?.key || runwareKey?.key || defaultConfig.key,
+                    savedApiKeyId: openAiKey?.savedApiKeyId || googleKey?.savedApiKeyId || runwareKey?.savedApiKeyId || existingConfig.savedApiKeyId,
+                    followGlobalBaseUrl: (getOfficialImageConfig(defaultConfig.id) || isGoogleOfficialModel(defaultConfig.id) || isKlingNativeOfficialModel(defaultConfig.id)) ? false : existingConfig.followGlobalBaseUrl,
+                    url: isGoogleOfficialModel(defaultConfig.id) ? normalizeGoogleOfficialBaseUrl(url) : url,
                 }));
             } else {
                 const imageDefault = getOfficialImageConfig(defaultConfig.id);
@@ -418,6 +421,7 @@ export class ApiConfigManager {
                     ? { key: openRouterKeySource.key, savedApiKeyId: openRouterKeySource.savedApiKeyId } : {}),
                     ...(isMetasoModel(defaultConfig.id) && metasoKeySource ? { key: metasoKeySource.key, savedApiKeyId: metasoKeySource.savedApiKeyId } : {}),
                     ...(isOpenAiOfficialModel(defaultConfig.id) && openAiKeySource ? { key: openAiKeySource.key, savedApiKeyId: openAiKeySource.savedApiKeyId } : {}),
+                    ...(isGoogleOfficialModel(defaultConfig.id) && googleKeySource ? { key: googleKeySource.key, savedApiKeyId: googleKeySource.savedApiKeyId, url: normalizeGoogleOfficialBaseUrl(googleKeySource.url || defaultConfig.url) } : {}),
                     ...(isRunwareModel(defaultConfig.id) && runwareKeySource ? { key: runwareKeySource.key, savedApiKeyId: runwareKeySource.savedApiKeyId } : {}),
                     ...(officialSource ? { key: officialSource.key, savedApiKeyId: officialSource.savedApiKeyId,
                         url: klingSource ? normalizeKlingOfficialBaseUrl(klingSource.url || '') : imageSource ? (isAliyunImageOfficialModel(defaultConfig.id) ? normalizeAliyunImageBaseUrl(imageSource.url || '') : imageSource.url || defaultConfig.url)
@@ -915,10 +919,11 @@ export class ApiConfigManager {
         const isMimoOfficial = isMimoOfficialApiConfig(source);
         const isOpenRouter = isOpenRouterModel(source.id);
         const isOpenAi = isOpenAiOfficialModel(source.id);
+        const isGoogle = isGoogleOfficialModel(source.id);
         const isRunware = isRunwareModel(source.id);
         const isRunningHub = isRunningHubModel(source.id);
         const isMetaso = isMetasoModel(source.id);
-        if (!isMimoOfficial && !isOpenRouter && !isOpenAi && !isRunware && !isRunningHub && !isMetaso) return this.configs;
+        if (!isMimoOfficial && !isOpenRouter && !isOpenAi && !isGoogle && !isRunware && !isRunningHub && !isMetaso) return this.configs;
 
         let synced = 0;
         const next = this.configs.map((c) => {
@@ -926,6 +931,7 @@ export class ApiConfigManager {
             if (isMimoOfficial && !isMimoOfficialApiConfig(c)) return c;
             if (isOpenRouter && !isOpenRouterModel(c.id)) return c;
             if (isOpenAi && !isOpenAiOfficialModel(c.id)) return c;
+            if (isGoogle && !isGoogleOfficialModel(c.id)) return c;
             if (isRunware && !isRunwareModel(c.id)) return c;
             if (isRunningHub && !isRunningHubModel(c.id)) return c;
             if (isMetaso && !isMetasoModel(c.id)) return c;
@@ -941,7 +947,7 @@ export class ApiConfigManager {
         });
 
         if (synced > 0) {
-            const group = isOpenAi ? 'OpenAI' : isOpenRouter ? 'OpenRouter' : isRunware ? 'Runware' : isRunningHub ? 'RunningHub' : isMetaso ? '秘塔' : 'MiMo 官渠';
+            const group = isOpenAi ? 'OpenAI' : isGoogle ? 'Google' : isOpenRouter ? 'OpenRouter' : isRunware ? 'Runware' : isRunningHub ? 'RunningHub' : isMetaso ? '秘塔' : 'MiMo 官渠';
             console.log(`[API Config] 已将 ${group} Key 同步到同组 ${synced} 个模型（源: ${source.id}）`);
         }
         return next;

@@ -1031,6 +1031,7 @@ async fn run_extension_bridge_server(state: BridgeState, started_flag: Arc<Atomi
     ))
     .with_state(state.clone())
     .merge(crate::openai_billing::router(state.app.clone()))
+    .merge(crate::google_billing::router(state.app.clone()))
     .layer(cors);
 
     let addr = format!("127.0.0.1:{}", EXTENSION_BRIDGE_PORT);

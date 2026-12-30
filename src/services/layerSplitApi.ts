@@ -25,7 +25,12 @@ import {
 import { fetchWithTauriProxy } from '../utils/tauriProxy';
 import { runRunningHubTask } from '../utils/runningHubTask';
 import { resolveModelConfigApiKey } from '../utils/savedApiKeys';
-import { getBlobFromUrl } from '../hooks/useGeneration/helpers';
+import { blobToDataURL, getBlobFromUrl } from '../hooks/useGeneration/helpers';
+import {
+    extractGeminiImageOfficialOutput,
+    toGeminiImageOfficialInlineData,
+} from '../hooks/useGeneration/geminiImageOfficialRequestAdapter';
+import { GOOGLE_OFFICIAL_BASE_URL, normalizeGoogleOfficialBaseUrl } from '../config/googleOfficialModels';
 import { getImageDimensionsFromBlob } from '../utils/helpers';
 import { calcInputImageNodeDisplaySize } from '../utils/imageOptimizer';
 import { patchInputImageAssetSettings } from '../utils/editImageHistoryLocalCache';
@@ -82,9 +87,18 @@ function resolveLayerSplitDefaultAuth(channel: LayerSplitChannel = 'api'): {
         } catch { /* 提交时统一提示缺少密钥，允许用户先选择模型。 */ }
         return { channel: next, modelId, apiKey, baseUrl: soonVideoApiOrigin() };
     }
-    if (next === 'runninghub') {
-        return { channel: next, modelId, apiKey: resolveModelConfigApiKey(apiConfigManager.getConfigById(modelId), ''),
-            baseUrl: apiConfigManager.getResolvedModelBaseUrl(modelId) };
+    if (next === 'runninghub' || next === 'nb3-google') {
+        return {
+            channel: next,
+            modelId,
+            apiKey: resolveModelConfigApiKey(apiConfigManager.getConfigById(modelId), ''),
+            baseUrl:
+                next === 'nb3-google'
+                    ? normalizeGoogleOfficialBaseUrl(
+                          apiConfigManager.getResolvedModelBaseUrl(modelId) || GOOGLE_OFFICIAL_BASE_URL,
+                      )
+                    : apiConfigManager.getResolvedModelBaseUrl(modelId),
+        };
     }
     return {
         channel: next,
@@ -184,6 +198,63 @@ export async function runSeedreamLayerSplit(
         input.onProgress?.(100);
         const blobs = await Promise.all(urls.map((u) => getBlobFromUrl(u, { compressForApi: false })));
         return { blobs, urls, taskId: rhTaskId };
+    }
+
+    if (channel === 'nb3-google') {
+        const submitUrl = `${normalizeGoogleOfficialBaseUrl(baseUrl)}/v1beta/models/gemini-nano-banana-3:generateContent`;
+        const srcBlob = await getBlobFromUrl(imageUrl, { compressForApi: true });
+        const srcDataUrl = await blobToDataURL(srcBlob);
+        const srcInlinePart = toGeminiImageOfficialInlineData(srcDataUrl);
+        const splitInstruction = prompt
+            ? `Decompose this image into 4 to 6 clean, spatially aligned layers at the exact same aspect ratio and pixel positions: first output 1 reconstructed complete background image with all foreground subjects cleanly removed and inpainted, followed by separate isolated transparent-background foreground PNG images for each requested element (${prompt.slice(0, 1500)}). Keep each foreground element at its exact original position and scale.`
+            : 'Decompose this image into 4 clean, spatially aligned layers at the exact same aspect ratio and pixel positions: first output 1 reconstructed complete background image with all foreground subjects cleanly removed and inpainted, followed by 3 separate isolated transparent-background foreground PNG images for the primary subjects and distinct elements. Keep each foreground element at its exact original position and scale.';
+        const body: Record<string, unknown> = {
+            contents: [
+                {
+                    role: 'user',
+                    parts: [srcInlinePart, { text: splitInstruction }],
+                },
+            ],
+            generationConfig: {
+                responseModalities: ['TEXT', 'IMAGE'],
+                thinkingConfig: { thinkingLevel: 'HIGH' },
+                imageConfig: {
+                    imageSize: '2K',
+                    background: 'TRANSPARENT',
+                },
+            },
+        };
+        input.onProgress?.(20);
+        const resp = await fetchWithTauriProxy(submitUrl, {
+            method: 'POST',
+            signal: input.signal,
+            headers: {
+                'x-goog-api-key': apiKey,
+                Accept: 'application/json',
+                'Content-Type': 'application/json',
+            },
+            body: JSON.stringify(body),
+        });
+        const respText = await resp.text();
+        let respData: Record<string, unknown> = {};
+        try {
+            respData = respText ? (JSON.parse(respText) as Record<string, unknown>) : {};
+        } catch {
+            throw new Error(describeLayerSplitBadResponse(submitUrl, resp.status, respText));
+        }
+        if (!resp.ok) {
+            throw new Error(
+                layerSplitErrorMessage(respData, describeLayerSplitBadResponse(submitUrl, resp.status, respText)),
+            );
+        }
+        const extracted = extractGeminiImageOfficialOutput(respData, { preserveLayerOrder: true });
+        const layerUrls = extracted.imageDataUrls;
+        if (!layerUrls.length) throw new Error('Nano Banana 3 · Google 图层分解完成但未返回图层图片');
+        input.onProgress?.(100);
+        const layerBlobs = await Promise.all(
+            layerUrls.map((u) => getBlobFromUrl(u, { compressForApi: false })),
+        );
+        return { blobs: layerBlobs, urls: layerUrls, taskId: '' };
     }
 
     if (channel === 'api55') {

@@ -6,6 +6,8 @@ import { toolboxExecution } from '../features/toolbox/toolboxService';
 import type { ChatModelCapabilities } from '../config/api.types';
 import { isOpenRouterModel, isOpenRouterUrl } from '../config/openRouterModels';
 import { isOpenAiOfficialModel, isOpenAiOfficialUrl } from '../config/openAiOfficialModels';
+import { isGoogleOfficialModel, isGoogleOfficialUrl } from '../config/googleOfficialModels';
+import { getEffectiveModelNativeChat } from '../config/customModelTemplates';
 import { soonDirectChatProtocol } from '../utils/soonDirectChat';
 import { isSoonStudioOpenRouterSend, openRouterSoonChatHeaders, resolveOpenRouterSoonChatCompletionsUrl } from '../utils/openRouterSoon';
 import { assertHarnessMediaInput, assertHarnessMessageMedia, harnessInputBudget, estimateHarnessMessageTokens, estimateHarnessTextTokens } from '../utils/harnessModelCapabilities';
@@ -976,9 +978,19 @@ async function callLocalSkillCompletion(args: {
         .filter(tool => !args.commandUnavailable || !['run_command', 'win_bash', 'start_process', 'run_code'].includes(tool.function.name)));
     const openRouter = isOpenRouterModel(args.modelId) || isOpenRouterUrl(args.baseUrl);
     const soonOpenRouter = openRouter && isSoonStudioOpenRouterSend();
-    const openRouterModelId = args.modelId || (openRouter ? `openrouter:${args.modelName}` : undefined);
+    const effectiveNativeChat =
+        args.nativeChat ??
+        getEffectiveModelNativeChat(args.modelId) ??
+        (isGoogleOfficialUrl(args.baseUrl) ? { protocol: 'gemini' as const } : undefined);
+    const openRouterModelId =
+        args.modelId ||
+        (openRouter
+            ? `openrouter:${args.modelName}`
+            : isGoogleOfficialUrl(args.baseUrl)
+              ? `google:${args.modelName}`
+              : undefined);
     const replayClaudeThinking = /claude/i.test(args.modelName);
-    const keepReasoning = !args.nativeChat && (usesDeepSeekOfficialThinking(undefined, args.modelName, args.baseUrl) || replayClaudeThinking);
+    const keepReasoning = !effectiveNativeChat && (usesDeepSeekOfficialThinking(undefined, args.modelName, args.baseUrl) || replayClaudeThinking);
     const requestMessages: LocalSkillApiMessage[] = args.messages.map(message => {
         if (message.role !== 'assistant' || keepReasoning) return message;
         const { reasoning_content: _reasoning, reasoning_details, annotations, ...rest } = message;
@@ -1013,7 +1025,7 @@ async function callLocalSkillCompletion(args: {
         : undefined);
     const officialMimo = usesMimoOfficialThinking(undefined, args.modelName, args.baseUrl);
     const soonProtocol = soonDirectChatProtocol(args.baseUrl, args.modelName, args.modelId);
-    const useResponses = !openRouter && !args.nativeChat && !officialMimo && (soonProtocol
+    const useResponses = !openRouter && !effectiveNativeChat && !officialMimo && (soonProtocol
         ? soonProtocol === 'responses'
         : isOpenAiOfficialModel(args.modelId) || isOpenAiOfficialUrl(args.baseUrl) || args.apiProtocol === 'responses' || useWebSearch);
     const responseTools = [
@@ -1040,7 +1052,7 @@ async function callLocalSkillCompletion(args: {
               {
                   model: args.modelName,
                   // 官方 DeepSeek 认 latest_reminder 角色（Responses 不认，只用于 Chat Completions）
-                  messages: !openRouter && !args.nativeChat && isDeepSeekOfficialUrl(args.baseUrl) ? withDeepSeekLatestReminder(requestMessages) : requestMessages,
+                  messages: !openRouter && !effectiveNativeChat && isDeepSeekOfficialUrl(args.baseUrl) ? withDeepSeekLatestReminder(requestMessages) : requestMessages,
                   tools,
                   tool_choice: args.toolChoice ?? 'auto',
                   stream: true,
@@ -1075,8 +1087,8 @@ async function callLocalSkillCompletion(args: {
         }, args.modelId ? apiConfigManager.getConfigById(args.modelId)?.requestHeaders : undefined),
         body: JSON.stringify(withNewApiModelGroup(body as Record<string, unknown>, group)),
         signal,
-    }, args.nativeChat, Boolean(args.onStreamDelta || args.coding)), (() => {
-        const thirdParty = !officialMimo && !isOpenAiOfficialModel(args.modelId) && !isOpenAiOfficialUrl(args.baseUrl) && !isDeepSeekOfficialUrl(args.baseUrl);
+    }, effectiveNativeChat, Boolean(args.onStreamDelta || args.coding)), (() => {
+        const thirdParty = !officialMimo && !isOpenAiOfficialModel(args.modelId) && !isOpenAiOfficialUrl(args.baseUrl) && !isGoogleOfficialModel(openRouterModelId) && !isGoogleOfficialUrl(args.baseUrl) && !isDeepSeekOfficialUrl(args.baseUrl);
         return { signal: args.signal, timeoutMs: recommendedFirstByteTimeoutMs(reasoningEffort, { thirdParty }), idleTimeoutMs: recommendedStreamTimeoutMs(reasoningEffort, { thirdParty }) };
     })()).catch(error => {
         const failure = classifyLocalSkillModelFailure(error);

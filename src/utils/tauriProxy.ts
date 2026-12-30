@@ -8,6 +8,7 @@ import { withSoonDirectChatHeaders } from './soonDirectChat';
 import { isRunwareApiUrl } from './runwareSoon';
 import { fetchRunwareChat, fetchRunwareTask } from './runwareTransport';
 import { trackOpenAiBillingResponse } from './openAiBilling';
+import { trackGoogleBillingResponse } from './googleWebsiteBilling';
 import { isOfficialOpenAiImageRequest } from './openAiImageHosting';
 import { isOpenAiOfficialUrl } from '../config/openAiOfficialModels';
 
@@ -80,7 +81,11 @@ export function hasRustProxyFetchBackend(): boolean {
 /** Home coding opt-in: keep SSE bytes live instead of buffering them in proxy_fetch_raw. */
 export async function fetchStreamingWithTauriProxy(url: string, options: RequestInit): Promise<Response> {
   options = withSoonDirectChatHeaders(url, options);
-  return trackOpenAiBillingResponse(url, options, await fetchStreamingWithTauriProxyImpl(url, options));
+  return trackGoogleBillingResponse(
+    url,
+    options,
+    trackOpenAiBillingResponse(url, options, await fetchStreamingWithTauriProxyImpl(url, options)),
+  );
 }
 
 async function fetchStreamingWithTauriProxyImpl(url: string, options: RequestInit): Promise<Response> {
@@ -649,7 +654,11 @@ export async function fetchWithTauriProxy(
     try { streaming = JSON.parse(options.body).stream === true; } catch { /* Let the upstream validate malformed JSON. */ }
     if (streaming) return fetchStreamingWithTauriProxy(url, options);
   }
-  return trackOpenAiBillingResponse(url, options, await fetchWithTauriProxyImpl(url, withSoonDirectChatHeaders(url, options)));
+  return trackGoogleBillingResponse(
+    url,
+    options,
+    trackOpenAiBillingResponse(url, options, await fetchWithTauriProxyImpl(url, withSoonDirectChatHeaders(url, options))),
+  );
 }
 
 async function fetchWithTauriProxyImpl(url: string, options: RequestInit = {}): Promise<Response> {
@@ -780,9 +789,15 @@ async function fetchWithTauriProxyImpl(url: string, options: RequestInit = {}): 
     }
   }
 
-  // Tauri + 谷歌 Gemini 图片官方 API：走后端代理，避免 WebView 下 CORS / Failed to fetch（仅此模型易出现网络错误）
+  // Tauri + 谷歌 Gemini 官方 API：走后端代理，避免 WebView 下 CORS / Failed to fetch
   const isGeminiOfficialUrl = url.includes('generativelanguage.googleapis.com');
   if (isTauri && isGeminiOfficialUrl) {
+    const method = (options.method || 'GET').toUpperCase();
+    const isBinaryMediaDownload =
+      method === 'GET' && (url.includes(':download') || url.includes('alt=media'));
+    if (isBinaryMediaDownload && hasRustProxyFetchBackend()) {
+      return fetchViaBuiltinStreamingProxy(url, { ...options, method: 'GET' });
+    }
     try {
       const headers = getHeadersFromOptions(options);
       let body: string | undefined;
@@ -790,16 +805,15 @@ async function fetchWithTauriProxyImpl(url: string, options: RequestInit = {}): 
         if (typeof options.body === 'string') body = options.body;
         else if (typeof (options.body as Blob).text === 'function') body = await (options.body as Blob).text();
       }
-      const method = (options.method || 'GET').toUpperCase();
       // Gemini 官方接口（尤其 Files resumable upload）需要读取响应头（x-goog-upload-url 等）
-      // 因此使用 proxy_fetch_raw 返回 status + headers + body
+      // 8K 生图与 Omni 1.2 Flash 同步生成视频耗时较长，POST/PUT 放宽到 360 秒
       const raw = await invoke<{ status: number; headers: Record<string, string>; body: string }>('proxy_fetch_raw', {
         args: {
           url,
           method,
           headers,
           body: body ?? undefined,
-          timeoutSecs: method === 'POST' ? 180 : 60,
+          timeoutSecs: method === 'POST' || method === 'PUT' ? 360 : 60,
         },
       });
       const respHeaders = new Headers();

@@ -104,14 +104,25 @@ import {
     GEMINI_OMNI_FLASH_12_FAL_EXTEND_DURATIONS,
     GEMINI_OMNI_FLASH_12_FAL_UPSCALE_RESOLUTIONS,
     applyGeminiOmniFlashFalWorkflowModeChange,
+    geminiOmniFlashFalMaxRefImages,
     geminiOmniFlashFalWorkflowModeOptions,
     geminiOmniFlashFalWorkflowShowsDuration,
     geminiOmniFlashFalWorkflowShowsRatio,
     geminiOmniFlashFalWorkflowShowsResolution,
-    isGeminiOmniFlash12FalModel,
+    isGeminiOmniFlash12WorkflowModel,
     isGeminiOmniFlashFalMode,
     resolveGeminiOmniFlashFalWorkflowMode,
 } from './geminiOmniFlashFal';
+import {
+    googleVeoOfficialSupportsReferenceAndExtend,
+    isGoogleOmniOfficialModel,
+} from '../config/googleOfficialModels';
+import {
+    applyGeminiVeoOfficialWorkflowModeChange,
+    GEMINI_VEO_OFFICIAL_WORKFLOW_MODE_OPTIONS,
+    isGeminiVeoOfficialWorkflowMode,
+    resolveGeminiVeoOfficialWorkflowMode,
+} from '../hooks/useGeneration/geminiVeoOfficialRequestAdapter';
 import { isGeminiOmniFlashCanvasModel } from './geminiOmniFlashSoon';
 import {
     KLING_NATIVE_4K_WORKFLOW_MODE_OPTIONS,
@@ -335,6 +346,7 @@ export function resolveVideoToolbarParamOptions(
     const isHappyHorse = isHappyHorseFalModel(modelId);
     const isKlingV4Fal = isKlingV4FalModel(modelId);
     const isFlux3 = isFlux3VideoFalModel(modelId);
+    const isVeoOfficialMultiMode = googleVeoOfficialSupportsReferenceAndExtend(modelId);
     const isSeedance25Api = isSeedance25ApiWorkflowModel(modelId);
     const seedance25Mode = resolveSeedance25WorkflowMode(settings, !isSeedance25FalModel(modelId));
     const seedance25HasVideo = Boolean(context?.hasReferenceVideo) || (Array.isArray(settings.seedanceMaterials) && settings.seedanceMaterials.some((m) => m?.type === 'video'));
@@ -351,6 +363,7 @@ export function resolveVideoToolbarParamOptions(
     const happyHorseMode = isHappyHorse ? resolveHappyHorseFalWorkflowMode(settings) : null;
     const klingV4Mode = isKlingV4Fal ? resolveKlingV4FalWorkflowMode(settings) : null;
     const flux3Mode = isFlux3 ? resolveFlux3FalWorkflowMode(settings) : null;
+    const veoOfficialMode = isVeoOfficialMultiMode ? resolveGeminiVeoOfficialWorkflowMode(settings, modelId) : null;
     const framesMode =
         (isSeedance25Api ? seedance25Mode === 'frames' : !!settings.veoFramesMode) &&
         !(isMiniMaxH3MaxFalModel(modelId) && isMiniMaxH3MaxFalTurboEnabled(settings)) &&
@@ -362,8 +375,9 @@ export function resolveVideoToolbarParamOptions(
         supportsStartEndFrames(modelId) &&
         (!isGeminiOmniFal || geminiOmniMode === 't2v') &&
         (!isKlingNative4k || klingNative4kMode === 't2v') &&
-        (!isFlux3 || flux3Mode === 't2v');
-    const showGenMode = isSeedance25Api || supportsStartEndFrames(modelId) || isGrok15 || isGeminiOmniFal || isKlingNative4k || isHappyHorse || isKlingV4Fal || isFlux3;
+        (!isFlux3 || flux3Mode === 't2v') &&
+        (!isVeoOfficialMultiMode || veoOfficialMode === 't2v');
+    const showGenMode = isSeedance25Api || supportsStartEndFrames(modelId) || isGrok15 || isGeminiOmniFal || isKlingNative4k || isHappyHorse || isKlingV4Fal || isFlux3 || isVeoOfficialMultiMode;
     const modeLabels = supportsStartEndFrames(modelId) ? getVideoGenModeLabels(modelId) : null;
     const grok15ModeOptions = isGrok15Fal
         ? GROK_15_VIDEO_FAL_WORKFLOW_MODE_OPTIONS.map((o) => ({
@@ -408,9 +422,14 @@ export function resolveVideoToolbarParamOptions(
                     value: o.value,
                     label: o.label,
                 }))
+            : isVeoOfficialMultiMode
+              ? GEMINI_VEO_OFFICIAL_WORKFLOW_MODE_OPTIONS.map((o) => ({
+                    value: o.value,
+                    label: o.label,
+                }))
             : [];
     const modeLayout: 'pills' | 'list' = 'pills';
-    const listWorkflowMode = grok15WorkflowMode || geminiOmniMode || klingNative4kMode || happyHorseMode || klingV4Mode || flux3Mode;
+    const listWorkflowMode = grok15WorkflowMode || geminiOmniMode || klingNative4kMode || happyHorseMode || klingV4Mode || flux3Mode || veoOfficialMode;
     const showRatioSection = modelId === 'happyhorse-1.1-i2v-official' ? false : isGrokImagineFal
         ? grokImagineVideoFalWorkflowShowsRatio(grok15WorkflowMode || 't2v')
         : isGrok15
@@ -425,6 +444,8 @@ export function resolveVideoToolbarParamOptions(
             ? klingV4FalWorkflowShowsRatio(klingV4Mode || 't2v')
           : isFlux3
             ? flux3FalWorkflowShowsRatio(flux3Mode || 't2v')
+          : isVeoOfficialMultiMode && veoOfficialMode === 'extend'
+            ? false
           : // 相机控制无 aspect_ratio，画幅跟随首帧；H3 Max Fal 指定比例会 letterbox 首/尾帧，仍展示比例。
             isMiniMaxH3MaxFalModel(modelId) &&
             (isMiniMaxH3MaxFalCameraEnabled(settings) || isMiniMaxH3MaxFalLipSyncEnabled(settings))
@@ -445,6 +466,8 @@ export function resolveVideoToolbarParamOptions(
             ? true
           : isFlux3
             ? flux3FalWorkflowShowsResolution(flux3Mode || 't2v')
+          : isVeoOfficialMultiMode && veoOfficialMode === 'extend'
+            ? false
           : true;
     const showDurationSection = isMiniMaxH3MaxFalDirectorEnabled(settings) ||
         isMiniMaxH3MaxFalReferenceDirectorEnabled(settings) ||
@@ -465,6 +488,8 @@ export function resolveVideoToolbarParamOptions(
             ? klingV4FalWorkflowShowsDuration(klingV4Mode || 't2v')
           : isFlux3
             ? flux3FalWorkflowShowsDuration(flux3Mode || 't2v')
+          : isVeoOfficialMultiMode && (veoOfficialMode === 'extend' || veoOfficialMode === 'r2v')
+            ? false
           : true;
     const metasoHappyWan = modelId === METASO_HAPPYWAN_MODEL.id;
     const ratioHint =
@@ -497,25 +522,31 @@ export function resolveVideoToolbarParamOptions(
                 : (isGrok15Official || isGrokImagineFal) && (grok15WorkflowMode === 'edit' || grok15WorkflowMode === 'extend')
                   ? '继承原片'
                     : isGeminiOmniFal && geminiOmniMode === 't2v' && framesMode
-                    ? isGeminiOmniFlash12FalModel(modelId)
+                    ? isGeminiOmniFlash12WorkflowModel(modelId)
                       ? '连线首帧、尾帧；有尾帧时最长 10 秒'
                       : '连线首帧、尾帧'
                     : isGeminiOmniFal && geminiOmniMode === 't2v'
-                      ? isGeminiOmniFlash12FalModel(modelId)
-                        ? '一张图走图生，多图走角色参考（最多 10 张）'
+                      ? isGeminiOmniFlash12WorkflowModel(modelId)
+                        ? `一张图走图生，多图走角色参考（最多 ${geminiOmniFlashFalMaxRefImages(modelId)} 张）`
                         : '一张图走图生，多图走角色参考'
                       : isGeminiOmniFal && geminiOmniMode === 'r2v'
-                        ? isGeminiOmniFlash12FalModel(modelId)
-                          ? '可连最多 10 张参考图与 3 条参考视频（每条不超过 15 秒）'
+                        ? isGeminiOmniFlash12WorkflowModel(modelId)
+                          ? isGoogleOmniOfficialModel(modelId)
+                            ? '可连最多 6 张参考图与 3 条参考视频（11–15 秒限 1 条视频）'
+                            : '可连最多 10 张参考图与 3 条参考视频（每条不超过 15 秒）'
                           : '可连参考图与最多 3 条参考视频（每条不超过 3 秒）'
                         : isGeminiOmniFal && geminiOmniMode === 'edit'
-                          ? isGeminiOmniFlash12FalModel(modelId)
+                          ? isGeminiOmniFlash12WorkflowModel(modelId)
                             ? '源视频不超过 15 秒，继承原片时长与构图'
                             : '继承原片时长与构图'
                           : isGeminiOmniFal && geminiOmniMode === 'extend'
                             ? '按提示词续写 3–10 秒，参考原片最后 10 秒'
                             : isGeminiOmniFal && geminiOmniMode === 'upscale'
                               ? '源视频不超过 15 秒，目标分辨率须高于原片'
+                  : isVeoOfficialMultiMode && veoOfficialMode === 'r2v'
+                    ? '连接 1–3 张主体/风格资产参考图（Ingredients to Video，固定 8 秒）'
+                  : isVeoOfficialMultiMode && veoOfficialMode === 'extend'
+                    ? '连接一条源视频向后续写（固定 720P · 8 秒）'
                   : isFlux3 && flux3Mode === 't2v' && framesMode
                     ? '连线首帧、尾帧'
                     : isFlux3 && flux3Mode === 't2v'
@@ -614,7 +645,7 @@ export function resolveVideoToolbarParamOptions(
     if (isGrokImagineFal && grok15WorkflowMode === 'r2v') {
         durationOptions = GROK_IMAGINE_VIDEO_FAL_R2V_DURATIONS.slice();
     }
-    if (isGeminiOmniFlash12FalModel(modelId) && geminiOmniMode === 'extend') {
+    if (isGeminiOmniFlash12WorkflowModel(modelId) && geminiOmniMode === 'extend') {
         durationOptions = [...GEMINI_OMNI_FLASH_12_FAL_EXTEND_DURATIONS];
     }
 
@@ -708,7 +739,7 @@ export function resolveVideoToolbarParamOptions(
         if (isGrokImagineFal && grok15WorkflowMode === 'edit') {
             resolutionOptions = [...GROK_IMAGINE_VIDEO_FAL_EDIT_RESOLUTIONS];
         }
-        if (isGeminiOmniFlash12FalModel(modelId) && geminiOmniMode === 'upscale') {
+        if (isGeminiOmniFlash12WorkflowModel(modelId) && geminiOmniMode === 'upscale') {
             resolutionOptions = [...GEMINI_OMNI_FLASH_12_FAL_UPSCALE_RESOLUTIONS];
         }
 
@@ -956,6 +987,15 @@ export function applyFlux3ToolbarWorkflowMode(
 ): Record<string, unknown> {
     if (!isFlux3FalMode(mode)) return settings;
     return applyFlux3FalWorkflowModeChange(settings, mode);
+}
+
+export function applyGeminiVeoOfficialToolbarWorkflowMode(
+    settings: Record<string, unknown>,
+    mode: string,
+    modelId?: string,
+): Record<string, unknown> {
+    if (!isGeminiVeoOfficialWorkflowMode(mode)) return settings;
+    return applyGeminiVeoOfficialWorkflowModeChange(settings, mode, modelId);
 }
 
 export function applyGrok15ToolbarVoiceToggle(

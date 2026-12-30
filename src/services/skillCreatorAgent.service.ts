@@ -4,6 +4,7 @@ import { isAntigravityModel } from '../config/antigravityModels';
 import { completeAntigravityHarnessTurn } from './antigravityChat';
 import { completeCodexAgentTurn } from './codexAgentCompletion';
 import { fetchNativeChatOrCompatible, type NativeChatConfig } from '../features/apiAccess/nativeChatTransport';
+import { isGoogleOfficialUrl } from '../config/googleOfficialModels';
 import { applyReasoningEffortToChatCompletionsBody, type ReasoningEffort } from '../utils/reasoningEffort';
 import { stripUnsupportedChatToolSchema, buildResponsesBody, convertAgentMessagesToResponsesInput, convertChatToolsToResponsesTools } from '../utils/webSearchChat';
 import { resolveOpenAiCompatChatCompletionsUrl, resolveOpenAiCompatResponsesUrl } from '../utils/deepseekOfficial';
@@ -129,7 +130,8 @@ async function completeOnce(params: {
         });
         return { content: message.content, toolCalls: message.tool_calls, codexUsage: message.codexUsage, reasoning: message.reasoning_content };
     }
-    const officialOpenAi = !params.nativeChat && isOpenAiOfficialUrl(params.baseUrl);
+    const effectiveNativeChat = params.nativeChat ?? (isGoogleOfficialUrl(params.baseUrl) ? { protocol: 'gemini' as const } : undefined);
+    const officialOpenAi = !effectiveNativeChat && isOpenAiOfficialUrl(params.baseUrl);
     const body = officialOpenAi ? buildResponsesBody({
         modelName: params.modelName, baseUrl: params.baseUrl, input: convertAgentMessagesToResponsesInput(params.messages),
         tools: [...convertChatToolsToResponsesTools(TOOLS), ...(params.webSearchEnabled ? [{ type: 'web_search' }] : [])],
@@ -154,7 +156,7 @@ async function completeOnce(params: {
         },
         body: JSON.stringify(body),
         signal: params.signal,
-    }, params.nativeChat);
+    }, effectiveNativeChat);
     if (!response.ok) {
         throw new Error((await response.text()) || `API 错误: ${response.status}`);
     }
