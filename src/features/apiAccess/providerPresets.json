@@ -1,64 +1,5 @@
 [
   {
-    "id": "preset-soullens",
-    "name": "Soullens",
-    "type": "new-api",
-    "baseUrl": "https://api.soullens.org/",
-    "enabled": false,
-    "isCustom": true,
-    "isPreset": true,
-    "category": "聚合平台",
-    "icon": "soullens",
-    "endpointConfigs": {
-      "openai-chat-completions": {
-        "baseUrl": "https://api.soullens.org/"
-      },
-      "openai-responses": {
-        "inheritDefaultBaseUrl": true
-      },
-      "anthropic-messages": {
-        "inheritDefaultBaseUrl": true
-      },
-      "gemini-generate-content": {
-        "inheritDefaultBaseUrl": true
-      },
-      "image-generations": {
-        "inheritDefaultBaseUrl": true
-      },
-      "image-edits": {
-        "inheritDefaultBaseUrl": true
-      },
-      "video": {
-        "inheritDefaultBaseUrl": true
-      },
-      "audio-speech": {
-        "inheritDefaultBaseUrl": true
-      }
-    },
-    "asyncTasks": {
-      "image": {
-        "pollEndpoint": "/v1/images/tasks/{task_id}",
-        "pollMethod": "GET",
-        "pollIntervalMs": 2000,
-        "taskIdPath": "task_id",
-        "statusPath": "status",
-        "progressPath": "progress",
-        "errorPath": "error.message",
-        "queryParam": "task_id",
-        "successStatuses": [
-          "completed"
-        ],
-        "failureStatuses": [
-          "failed"
-        ]
-      }
-    },
-    "description": "Soullens 内置服务入口，按 New API 兼容协议处理，图片生成走异步任务接口。",
-    "websites": {
-      "official": "https://soullens.org/"
-    }
-  },
-  {
     "id": "preset-comfyui",
     "name": "ComfyUI",
     "type": "new-api",
@@ -215,7 +156,7 @@
     "isPreset": true,
     "category": "账号登录",
     "icon": "jimeng",
-    "description": "在 SoulLens 中登录你的即梦账号，使用账号权益生成图片和视频。",
+    "description": "登录即梦账号，使用账号权益生成图片和视频。",
     "websites": {
       "official": "https://jimeng.jianying.com/ai-tool/home",
       "officialLabel": "即梦 AI",
@@ -234,7 +175,7 @@
     "isPreset": true,
     "category": "账号登录",
     "icon": "xyq",
-    "description": "在 SoulLens 中登录你的小云雀账号，使用账号权益生成视频。",
+    "description": "登录小云雀账号，使用账号权益生成视频。",
     "modelSource": "remote",
     "autoListModels": true,
     "showApiKey": false,
