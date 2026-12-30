@@ -45,7 +45,7 @@
 ### 参考数据来源（2026-09-21 导入的本地快照）
 
 - `providerPresets.json`：用户提供的 `SoulLens-API接入-逆向分析/src/presets/provider-presets.json` 和 `provider-websites.json`。保留原始端点、区域、媒体路由等配置数据供对照，不运行参考脚本。
-- `providerLogoFiles.json` / `logos/`：该资料的 `data/_scratch/_provider-avatar-map.json` 映射，与同目录下 `SoulLens-API-逆向/_extract/app/dist/assets/` 的品牌图标；内联图标解码为本地文件。59 个本地图标覆盖所有预设，未引入远程 favicon 请求。品牌图标归其各自权利人所有。
+- `providerLogoFiles.json` / `logos/`：该资料的 `data/_scratch/_provider-avatar-map.json` 映射，与同目录下 `SoulLens-API-逆向/_extract/app/dist/assets/` 的品牌图标；内联图标解码为本地文件。当前保留的 58 个本地图标映射覆盖所有预设，未引入远程 favicon 请求。品牌图标归其各自权利人所有。
 - 服务商地址与能力可能随提供方变化；快照不能替代其最新接口文档或真实请求验证。
 
 ## 模型目录参数与画布映射

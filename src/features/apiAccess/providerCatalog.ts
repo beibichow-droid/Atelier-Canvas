@@ -14,9 +14,9 @@ export interface ProviderPreset {
     websites: { official?: string; docs?: string; apiKey?: string };
 }
 // 只使用参考资料的配置数据与品牌图标，不执行其脚本或后端代码。
-export const PROVIDER_PRESETS = (rawPresets as unknown as ProviderPreset[]).filter((p) => p.id !== 'preset-soullens');
+export const PROVIDER_PRESETS = rawPresets as ProviderPreset[];
 const assets = import.meta.glob('./logos/*.{png,svg,webp}', { eager: true, query: '?url', import: 'default' }) as Record<string, string>;
-export const PROVIDER_LOGOS = Object.fromEntries(Object.entries({ ...logoFiles, ...transparentLogoFiles }).filter(([key]) => key !== 'soullens').map(([key, file]) => [key, assets[`./logos/${file}`]]));
+export const PROVIDER_LOGOS = Object.fromEntries(Object.entries({ ...logoFiles, ...transparentLogoFiles }).map(([key, file]) => [key, assets[`./logos/${file}`]]));
 
 export function presetRestriction(preset?: ProviderPreset): string | undefined {
     if (!preset) return;
