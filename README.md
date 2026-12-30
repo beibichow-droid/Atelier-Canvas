@@ -1,6 +1,6 @@
 ﻿<div align="center">
 
-<img src="public/brand-logo.png" alt="Atelier Canvas Logo" width="96" height="96" style="border-radius: 22px;" />
+<img src="src-tauri/icons/icon.png" alt="Atelier Canvas Logo" width="112" height="112" />
 
 # Atelier Canvas
 
